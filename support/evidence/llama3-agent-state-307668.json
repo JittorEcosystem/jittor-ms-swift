@@ -1,0 +1,54 @@
+{
+  "node": "tests/test_align/test_template/test_agent.py::test_llama3",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "runs": [
+    {
+      "step": "307379.0",
+      "host": "cscg-qh10",
+      "elapsed": "00:00:28",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "852c1ca8e8503bf0d1dce8b366f26fa124f4ea85d472f1c037a51a99dea6e64d"
+    },
+    {
+      "step": "307379.1",
+      "host": "cscg-qh10",
+      "elapsed": "00:07:06",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "4584735ef55d4d5e29a24cc50f60cbc5c909617df9113483dd1cb59d69ba7103"
+    },
+    {
+      "step": "307609.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:00:56",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "be30ef6f8557091e4d506fc7995266d37ec527a277227b47404ed17056f84569"
+    },
+    {
+      "step": "307668.0",
+      "host": "cscg-qh06",
+      "elapsed": "00:07:16",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "185a142c02888a01c747b4a50f3410a340e7067e5cc36a69b484fdbac508cc00"
+    }
+  ],
+  "state_manifest_sha256": "5547155d9445bb9c66edfff87bc22fb3f8ecca0cf20505d02f2425647051d8a8",
+  "rotary": {
+    "positions": 406,
+    "fallback": 0,
+    "cos": {
+      "values": 51968,
+      "sha256": "9ef687e3ba70ef6fa127b74704d90cb4081b7de17ae1a1d51584c16f5b317517",
+      "different": 0
+    },
+    "sin": {
+      "values": 51968,
+      "sha256": "81c961a28e6cae431dcbc220b50701974e1fbf538efae6369a9640c532fbe661",
+      "different": 0
+    }
+  },
+  "model_revision": "4e7231b81c151c73632184994ac9a0149fcb22fd"
+}

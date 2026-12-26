@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 288 | 180 | 108 | 225 | 126 | 7 | 33 |
+| 634 | 289 | 181 | 108 | 225 | 126 | 7 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -489,7 +489,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_video.py::test_qwen2_5_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-qwen2-5-vl-20261219.en.md)
 - `tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/lmdeploy-deepseek_vl-pipeline-307332.en.md)
 - `tests/test_align/test_template/test_llm.py::test_skywork_o1` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-astra2-skywork-o1-20261221.en.md)
-- `tests/test_align/test_template/test_agent.py::test_llama3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-astra2-llama3-agent-l2-20261221.en.md)
+- `tests/test_align/test_template/test_agent.py::test_llama3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/llama3-agent-state-307668.en.md)
 - `tests/test_align/test_template/test_video.py::test_keye_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-keye-vl-20261219.en.md)
 - `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-astra2-qwen2-vl-20261218.en.md)
 - `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_5_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md)

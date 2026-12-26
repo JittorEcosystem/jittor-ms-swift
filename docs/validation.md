@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 288 | 180 | 108 | 225 | 126 | 7 | 33 |
+| 634 | 289 | 181 | 108 | 225 | 126 | 7 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -489,7 +489,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_video.py::test_qwen2_5_vl` · CUDA L2 · [双侧复核证据](../support/evidence/a-qwen2-5-vl-20261219.md)
 - `tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/lmdeploy-deepseek_vl-pipeline-307332.md)
 - `tests/test_align/test_template/test_llm.py::test_skywork_o1` · CUDA L2 · [双侧复核证据](../support/evidence/a-astra2-skywork-o1-20261221.md)
-- `tests/test_align/test_template/test_agent.py::test_llama3` · CUDA L2 · [双侧复核证据](../support/evidence/g-astra2-llama3-agent-l2-20261221.md)
+- `tests/test_align/test_template/test_agent.py::test_llama3` · CUDA L2 · [双侧复核证据](../support/evidence/llama3-agent-state-307668.md)
 - `tests/test_align/test_template/test_video.py::test_keye_vl` · CUDA L2 · [双侧复核证据](../support/evidence/a-keye-vl-20261219.md)
 - `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` · CUDA L2 · [双侧复核证据](../support/evidence/g-astra2-qwen2-vl-20261218.md)
 - `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_5_vl` · CUDA L2 · [双侧复核证据](../support/evidence/g-astra2-qwen2-5-vl-20261218.md)

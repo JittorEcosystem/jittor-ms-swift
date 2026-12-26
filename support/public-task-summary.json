@@ -834,7 +834,7 @@
       },
       {
         "nodeid": "tests/test_align/test_template/test_agent.py::test_llama3",
-        "evidence": "support/evidence/g-astra2-llama3-agent-l2-20261221.md"
+        "evidence": "support/evidence/llama3-agent-state-307668.md"
       },
       {
         "nodeid": "tests/test_align/test_template/test_video.py::test_keye_vl",
