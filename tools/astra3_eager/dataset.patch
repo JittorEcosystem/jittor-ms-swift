@@ -6,7 +6,7 @@
 +from dataclasses import InitVar, asdict, dataclass, field, fields
  from PIL import Image
 @@ -95,3 +95,6 @@
- 
+
 -    def __post_init__(self):
 +    # Routing metadata belongs to the dataset, not the wire payload.
 +    dataset: InitVar[Optional[str]] = field(default=None, kw_only=True)
