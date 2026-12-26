@@ -116,7 +116,8 @@
         "tests/deploy/test_logprobs.py::test_pt",
         "tests/models/test_llm.py::test_llama3",
         "tests/deploy/test_logprobs.py::test_lmdeploy",
-        "tests/export/test_quant.py::test_lora_merge_export_minimal"
+        "tests/export/test_quant.py::test_lora_merge_export_minimal",
+        "tests/test_align/test_lmdeploy_vlm.py::test_internvl2"
       ]
     },
     "C": {
