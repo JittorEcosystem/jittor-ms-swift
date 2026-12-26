@@ -1,4 +1,4 @@
-"""Opt-in actual Swift loader/template/Trainer training, independently on CPU/CUDA."""
+"""Opt-in actual Swift loader/template/Trainer training on CPU/CUDA/Ascend."""
 
 import os
 from pathlib import Path
@@ -28,7 +28,7 @@ class EcosystemSwift(EcosystemComparison):
         self.assertTrue(_candidate_is_configured(), 'Swift candidate interpreter must be configured; worker verifies the shim')
         self.assertFalse(SPEED_RATIO, 'Swift Trainer correctness gate has no speed ratio')
         self.device = os.environ.get('JITTOR_TEST_DEVICES', 'cpu')
-        self.assertIn(self.device, ('cpu', 'cuda'))
+        self.assertIn(self.device, ('cpu', 'cuda', 'npu'))
         upstream, wheel = (os.environ.get(name, '') for name in
                            ('JITTOR_SWIFT_UPSTREAM', 'JITTOR_SWIFT_WHEEL'))
         self.assertTrue(upstream and Path(upstream).is_dir(), 'JITTOR_SWIFT_UPSTREAM must name a clean pinned checkout')

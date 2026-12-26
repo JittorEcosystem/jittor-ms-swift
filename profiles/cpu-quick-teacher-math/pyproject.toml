@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=80.9.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jittor-ms-swift"
+version = "2.0.0.dev1+cpu.quick.teacher.math"
+description = "Explicit matched CPU dependency recipe for original teacher top-k and MathAccuracy utility tests"
+requires-python = ">=3.10"
+dependencies = [
+  "jittor @ git+file:///data6/cgq/jittor-lab/worktrees/codex-ms-swift-Core80be-CPU-20261207-v1@96d8433c8f195512e2bf5e08de70e7f343be2d6e",
+  "jittor-compat @ git+file:///data6/cgq/jittor-lab/worktrees/codex-ms-swift-Core80be-CPU-20261207-v1@96d8433c8f195512e2bf5e08de70e7f343be2d6e#subdirectory=compat",
+  "ms-swift @ git+file:///data6/cgq/jittor-lab/worktrees/codex-ms-swift-neft-exact-push-stub-20261207-v1@141650441446324af8d9e0ba5964fbe750f4f029",
+  "transformers==5.4.0",
+  "regex==2026.12.2",
+  "peft==0.18.1",
+  "accelerate==1.16.0",
+  "trl==0.26.2",
+  "numpy==2.2.6",
+  "pyarrow==26.0.1",
+  "datasets==4.8.4",
+  "torch==2.10.0+cpu",
+  "torchvision==0.25.0+cpu",
+  "torchao==0.16.0",
+  "optimum==2.3.0",
+  "gptqmodel==7.0.0",
+  "msgspec==0.23.0",
+  "math-verify[antlr4-13-2]==0.9.0",
+  "latex2sympy2_extended[antlr4_13_2]==1.11.0",
+  "antlr4-python3-runtime==4.13.2",
+  "sympy==1.14.0",
+]
+
+[tool.setuptools]
+packages = ["jittor_ms_swift"]
+package-dir = {jittor_ms_swift = "jittor_ms_swift"}

@@ -1,9 +1,11 @@
 include README.md README.en.md LICENSE.txt AGENTS.md compatibility.json
+include .github/workflows/ci.yml
 graft docs
 graft support
 graft tools
 graft tests
 graft examples
 graft upstream
+graft recipes
 global-exclude *.py[cod]
 global-exclude __pycache__

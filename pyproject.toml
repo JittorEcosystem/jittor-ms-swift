@@ -16,7 +16,7 @@ dependencies = [
   "transformers==4.56.2", "peft==0.17.1", "accelerate==1.10.1", "trl==0.26.2", "msgspec==0.19.0", "numpy==1.26.4", "pyarrow==19.0.1", "datasets==3.6.0",
 ]
 [project.optional-dependencies]
-test = ["pytest==7.4.4", "build", "wheel"]
+test = ["pytest==7.4.4", "build", "wheel", "PyYAML==6.0.2"]
 [project.urls]
 Repository = "https://github.com/JittorEcosystem/jittor-ms-swift"
 Issues = "https://github.com/JittorEcosystem/jittor-ms-swift/issues"

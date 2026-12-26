@@ -26,7 +26,7 @@ def installed_dependencies(site):
         package = site / name
         package.mkdir(parents=True, exist_ok=True)
         origin = package / '__init__.py'
-        origin.write_text('__version__ = %r\n' % version)
+        origin.write_text('__version__ = %r\n' % version, encoding='utf-8', newline='\n')
         result[name] = {'version': version, 'origin': str(origin), 'installed_files_sha256': {
             path.relative_to(package).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in package.rglob('*') if path.is_file()}}
