@@ -66,7 +66,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert f'| NVIDIA / CUDA | {l1}' in first
         assert f'L1 {l1}, L2 123, L3 7, L4 33' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
-        assert f'| 634 | 281 | 173 | 108 | {l1} | 123 | 7 | 33 |' in summary
+        assert f'| 634 | 282 | 174 | 108 | {l1} | 123 | 7 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -88,9 +88,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '173/634' in cuda_cell
+        assert '174/634' in cuda_cell
         assert f'L1 {l1} · L2 123 · L3 7 · L4 33' in cuda_cell
-        assert '281/634' in cuda_cell
+        assert '282/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
