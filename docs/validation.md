@@ -9028,6 +9028,34 @@ fallback 数值为原父进程探针；工作器内张量驻留须另核原始 t
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
+<a id="execution-astra3-qwen25vl-video-native-20261226"></a>
+
+### 独立 PyTorch · astra3-qwen25vl-video-native-20261226
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$D/env/bin/python" -B -u "$R/runner/run.py"
+```
+
+原任务启动脚本：`astra3 Qwen2.5-VL native single-GPU wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：307014.0，cscg-qh04，单张 RTX 4090。Qwen2.5-VL-3B-Instruct、vLLM 0.7.3、Transformers 4.49.0，64 个生成 token 的完整文本通过原断言。原视频按 URL 映射至离线副本，解码 18 帧。预热时的最大多模态长度警告针对模拟输入，实测输入 2716 个 token。退出时出现 NCCL 清理警告。仅原生功能对照，不计入 Jittor 或数值验收。 SHA-256 (JUnit) 1b2cc6fa9e7de7637596557cc5d52b3960fe966d2696d060d387be2276028db4.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
 <a id="execution-performance-companions"></a>
 
 ### 配套性能测量（非官方 pytest）

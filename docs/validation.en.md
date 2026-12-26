@@ -9028,6 +9028,34 @@ Run boundary: 306934.0 on cscg-qh04, one RTX 4090. Qwen2.5-VL-3B-Instruct, vLLM 
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra3-qwen25vl-video-native-20261226"></a>
+
+### Independent PyTorch · astra3-qwen25vl-video-native-20261226
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$D/env/bin/python" -B -u "$R/runner/run.py"
+```
+
+Original task launcher: `astra3 Qwen2.5-VL native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 307014.0 on cscg-qh04, one RTX 4090. Qwen2.5-VL-3B-Instruct, vLLM 0.7.3 and Transformers 4.49.0. The full 64-token output passed the original text assertion. The original video URL resolved to an offline copy with 18 frames decoded. The context-length warning concerned worst-case profiling. The request used 2,716 input tokens. NCCL warned during cleanup. Native control only. Jittor and numerical alignment remain open. SHA-256 (JUnit) 1b2cc6fa9e7de7637596557cc5d52b3960fe966d2696d060d387be2276028db4.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
