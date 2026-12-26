@@ -1119,6 +1119,13 @@ def unit_lines(registry,lock,english):
             evidence = 'support/evidence/unit-review-20261206.en.md#nemotron'
         lines.append('- `' + record['nodeid'] + '` · ['
                      + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
+        if record['evidence'] == 'support/evidence/cuda-unit-301155.md':
+            control = json.loads((ROOT / 'support/evidence/cuda-unit-301155-native.json').read_text())
+            if (control['nodeid'] != record['nodeid'] or control['exit_code'] != '0:0'
+                    or control['allocated_gpu_count'] != 1 or control['numerical_credit']):
+                raise ValueError('Review PaddleOCR-VL native control')
+            label = 'Native control only, text differs' if english else '原生功能对照，文本有差异'
+            lines[-1] += f" · {label} `{control['step']}`"
     for record in unit['additional_cuda_l2']:
         evidence = record['evidence']
         if english and evidence.endswith('.md'):

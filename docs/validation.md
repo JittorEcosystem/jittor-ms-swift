@@ -445,7 +445,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · [复核证据](../support/evidence/b-astra2-ministral-reasoning-20261220.md)
 - `tests/test_align/test_template/test_llm.py::test_skywork_o1` · [复核证据](../support/evidence/a-astra2-skywork-o1-20261221.md)
 - `tests/test_align/test_vllm_vlm.py::test_deepseek_ocr` · [复核证据](../support/evidence/cuda-unit-300951.md)
-- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [复核证据](../support/evidence/cuda-unit-301155.md)
+- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [复核证据](../support/evidence/cuda-unit-301155.md) · 原生功能对照，文本有差异 `306565.0`
 - `tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2` · [复核证据](../support/evidence/cuda-unit-304709.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)

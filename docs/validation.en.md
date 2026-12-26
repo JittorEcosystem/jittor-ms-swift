@@ -445,7 +445,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · [Reviewed evidence](../support/evidence/b-astra2-ministral-reasoning-20261220.en.md)
 - `tests/test_align/test_template/test_llm.py::test_skywork_o1` · [Reviewed evidence](../support/evidence/a-astra2-skywork-o1-20261221.en.md)
 - `tests/test_align/test_vllm_vlm.py::test_deepseek_ocr` · [Reviewed evidence](../support/evidence/cuda-unit-300951.en.md)
-- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [Reviewed evidence](../support/evidence/cuda-unit-301155.en.md)
+- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [Reviewed evidence](../support/evidence/cuda-unit-301155.en.md) · Native control only, text differs `306565.0`
 - `tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2` · [Reviewed evidence](../support/evidence/cuda-unit-304709.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
