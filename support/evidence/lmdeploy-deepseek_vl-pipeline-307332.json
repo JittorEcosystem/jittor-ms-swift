@@ -1,0 +1,54 @@
+{
+  "node": "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": "configured pipeline L2",
+  "swift": "283262.0 / 283669.0",
+  "runs": [
+    {
+      "step": "307001.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:00:43",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "scores_sha256": "c2285725a8aceb09b9765044e45035289a714d83f5e852c94f44ddf23e3e4007",
+      "weights_sha256": "0f0a00951a2ce21abd512a5d85785b8afa9b6d1882016ca0ef9db0466fe1f4ac",
+      "raw_log_sha256": "5b24d215efd76152c01498517a78268a6b54d86180ca36fc299ecab5e952a8d0",
+      "source_check_sha256": "659fddc25160ce7b6d3f655ed0be00cb2fe5c3710915f0e40aad304cb3e3ad1a",
+      "asset_trace_sha256": "07f71614a8e42295dce3a4d8d71897d3b81e8410730dbd3b88bb4dfcd3e3211c"
+    },
+    {
+      "step": "307332.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:01:39",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "scores_sha256": "c2285725a8aceb09b9765044e45035289a714d83f5e852c94f44ddf23e3e4007",
+      "weights_sha256": "0f0a00951a2ce21abd512a5d85785b8afa9b6d1882016ca0ef9db0466fe1f4ac",
+      "raw_log_sha256": "ae14500e0490e5dcab7dde8179189921ef2e229932aa846676256daa911b73a8",
+      "source_check_sha256": "aef687150158fffbbd23f9fb188c13d1c1129861bd538145dc436a2aac7d1a34",
+      "asset_trace_sha256": "07f71614a8e42295dce3a4d8d71897d3b81e8410730dbd3b88bb4dfcd3e3211c"
+    }
+  ],
+  "comparison": {
+    "native": "307001.0",
+    "candidate": "307332.0",
+    "checks": {
+      "native_swift_reply": true,
+      "native_swift_weights": true,
+      "candidate_swift_reply": true,
+      "candidate_swift_weights": true,
+      "state.json": true,
+      "prompt.json": true,
+      "response.json": true,
+      "entries": true,
+      "ids": true,
+      "pixel": true,
+      "vision": true,
+      "projection": true,
+      "full_scores": true
+    },
+    "unequal": 0,
+    "max_abs": 0.0,
+    "scope": "pipeline L2"
+  }
+}

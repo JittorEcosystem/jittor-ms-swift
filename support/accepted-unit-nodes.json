@@ -332,7 +332,8 @@
         "tests/app/test_app.py::test_audio",
         "tests/infer/test_main.py::test_dataset",
         "tests/eval/test_eval.py::test_eval_native",
-        "tests/app/test_app.py::test_lora"
+        "tests/app/test_app.py::test_lora",
+        "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl"
       ]
     }
   }
