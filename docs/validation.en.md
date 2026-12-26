@@ -8912,6 +8912,62 @@ Run boundary: Staged validation: the same official node’s 16-step training and
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra3-dataset-vllm-origin-native-20261226"></a>
+
+### Independent PyTorch · astra3-dataset-vllm-origin-native-20261226
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_dataset.py::test_vllm_origin`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_dataset.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$PN" -P -B "$LOCAL_WRAPPER/run_vllm_origin.py" --out "$WORK/native"
+```
+
+Original task launcher: `astra3 dataset vllm_origin single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: 306504.0 on qh04, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit..
+
+Run boundary: 306504.0 on qh04, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-dataset-vllm-native-20261226"></a>
+
+### Independent PyTorch · astra3-dataset-vllm-native-20261226
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_dataset.py::test_vllm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_dataset.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$PN" -P -B "$LOCAL_WRAPPER/run_vllm.py" --out "$WORK/native"
+```
+
+Original task launcher: `astra3 dataset vllm single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: 306505.0 on qh06, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit..
+
+Run boundary: 306505.0 on qh06, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)

@@ -5358,6 +5358,92 @@
       },
       "failure_summary": null,
       "public_summary_anchor": "execution-astra3-streaming16-reused-train-20261223"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra3-dataset-vllm-origin-native-20261226",
+      "nodes": [
+        "tests/deploy/test_dataset.py::test_vllm_origin"
+      ],
+      "command": "\"$PN\" -P -B \"$LOCAL_WRAPPER/run_vllm_origin.py\" --out \"$WORK/native\"",
+      "launcher": "astra3 dataset vllm_origin single-GPU wrapper",
+      "command_status": "306504.0 on qh04, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit.",
+      "level_note": {
+        "zh": "306504.0，qh04，单张 RTX 4090。原生 PyTorch 功能对照，1000 个请求均返回非空 choices。私有副本的 InferRequest 接收 dataset 路由字段但不传给服务端（分支提交 46b0851）。官方测试、输入、断言和阈值未变。未计入 Jittor 或数值验收。",
+        "en": "306504.0 on qh04, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/deploy/test_dataset.py::test_vllm_origin",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra3-dataset-vllm-origin-native-20261226"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra3-dataset-vllm-native-20261226",
+      "nodes": [
+        "tests/deploy/test_dataset.py::test_vllm"
+      ],
+      "command": "\"$PN\" -P -B \"$LOCAL_WRAPPER/run_vllm.py\" --out \"$WORK/native\"",
+      "launcher": "astra3 dataset vllm single-GPU wrapper",
+      "command_status": "306505.0 on qh06, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit.",
+      "level_note": {
+        "zh": "306505.0，qh06，单张 RTX 4090。原生 PyTorch 功能对照，1000 个请求均返回非空 choices。私有副本的 InferRequest 接收 dataset 路由字段但不传给服务端（分支提交 46b0851）。官方测试、输入、断言和阈值未变。未计入 Jittor 或数值验收。",
+        "en": "306505.0 on qh06, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/deploy/test_dataset.py::test_vllm",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra3-dataset-vllm-native-20261226"
     }
   ],
   "performance": [
