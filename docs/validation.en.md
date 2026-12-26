@@ -9000,6 +9000,34 @@ Run boundary: 299815.0 on qh04 used one RTX 4090. The test requested devices 0,1
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra3-qwen25vl-image-native-20261226"></a>
+
+### Independent PyTorch · astra3-qwen25vl-image-native-20261226
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$D/env/bin/python" -B -u "$R/runner/run.py"
+```
+
+Original task launcher: `astra3 Qwen2.5-VL native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 306934.0 on cscg-qh04, one RTX 4090. Qwen2.5-VL-3B-Instruct, vLLM 0.7.3 and Transformers 4.49.0. The full 64-token output passed the original text assertion. The earlier native failure at 306511.0 is retained. Pre-expansion input IDs matched and generated IDs diverged at token three. Native control only. Jittor and numerical alignment remain open. SHA-256 (JUnit) 8528c793b104862cb50fc582a7817669c18f5e628e330e53d038c4a20965757c.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
