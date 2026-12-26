@@ -8971,6 +8971,34 @@ Run boundary: 306505.0 on qh06, one RTX 4090. Native PyTorch functional control.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra3-freeze-lora-aligner-native-20261224"></a>
+
+### Independent PyTorch · astra3-freeze-lora-aligner-native-20261224
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_freeze.py::test_lora_aligner`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_freeze.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -B -u "$M/run.py"
+```
+
+Original task launcher: `astra3 freeze-align-native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 299815.0 on qh04 used one RTX 4090. The test requested devices 0,1 and the allocation guard kept only device 0 visible. Qwen2-VL-7B-Instruct (ddf2be4), Transformers 5.13.0, LoRA on the aligner with both backbones frozen. Five steps on 38 training and two validation examples. Peak sampled memory was 23,788 MiB. Native control only. Jittor acceptance remains open. SHA-256 (adapter) 3487f9b039344c84f6e86e8bef2946ab0e2252c98469e09e8d6159d4612c6283.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)

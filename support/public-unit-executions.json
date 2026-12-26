@@ -5444,6 +5444,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra3-dataset-vllm-native-20261226"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra3-freeze-lora-aligner-native-20261224",
+      "nodes": [
+        "tests/train/test_freeze.py::test_lora_aligner"
+      ],
+      "command": "\"$P\" -B -u \"$M/run.py\"",
+      "launcher": "astra3 freeze-align-native single-GPU wrapper",
+      "command_status": "Private wrapper, original pytest node, Slurm 0:0.",
+      "level_note": {
+        "zh": "299815.0 在 qh04 单张 RTX 4090 完成原生训练。原例请求设备 0,1，设备保护将可见范围保持为分配的 0。Qwen2-VL-7B-Instruct (ddf2be4)，Transformers 5.13.0，冻结语言和视觉主干，仅对齐层启用 LoRA。38 条训练、2 条验证，完成 5 步，显存采样峰值 23,788 MiB。仅原生对照，未计入 Jittor 验收。 SHA-256 (adapter) 3487f9b039344c84f6e86e8bef2946ab0e2252c98469e09e8d6159d4612c6283.",
+        "en": "299815.0 on qh04 used one RTX 4090. The test requested devices 0,1 and the allocation guard kept only device 0 visible. Qwen2-VL-7B-Instruct (ddf2be4), Transformers 5.13.0, LoRA on the aligner with both backbones frozen. Five steps on 38 training and two validation examples. Peak sampled memory was 23,788 MiB. Native control only. Jittor acceptance remains open. SHA-256 (adapter) 3487f9b039344c84f6e86e8bef2946ab0e2252c98469e09e8d6159d4612c6283."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_freeze.py::test_lora_aligner",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra3-freeze-lora-aligner-native-20261224"
     }
   ],
   "performance": [
