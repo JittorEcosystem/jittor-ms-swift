@@ -73,7 +73,8 @@
         "tests/llm/test_custom.py::TestCustom::test_custom_model",
         "tests/train/test_sample.py::test_sampling",
         "tests/llm/test_template.py::TestTemplate::test_template",
-        "tests/train/test_sft.py::test_full_sft_minimal"
+        "tests/train/test_sft.py::test_full_sft_minimal",
+        "tests/train/test_sft.py::test_resume_from_checkpoint"
       ]
     },
     "B": {
