@@ -854,7 +854,7 @@
       },
       {
         "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5",
-        "evidence": "support/evidence/g-astra2-internvl25-4b-20261219.md"
+        "evidence": "support/evidence/lmdeploy-internvl2_5-pipeline-307325.md"
       },
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmv4_6",

@@ -1,0 +1,58 @@
+{
+  "node": "tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": "configured pipeline L2",
+  "swift": "287279.0 / 287340.0",
+  "runs": [
+    {
+      "step": "307085.0",
+      "host": "cscg-qh10",
+      "elapsed": "00:00:46",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "scores_sha256": "72cf7e79d0792e833ded11cbd13a6500b79d1752462217e3085680e370df4fcf",
+      "weights_sha256": "e307f2ce83bb63c8eed053c102d1780250395479347bac0cf043fcdfea920057",
+      "raw_log_sha256": "c1ef22ebacaeb6aa1e8ebc1d0ebcd21fad35d6c76a1cd2877efbe9e4e7c5944b",
+      "source_check_sha256": "003fb243d453701b0b87cdf04fe66e9aa831f7511c1f8a7757f41e18697a0a91",
+      "asset_trace_sha256": "5f896ba696b2cff8f26034ef9a378a22ffc6f05f486f23d8c573c750161caaf7"
+    },
+    {
+      "step": "307325.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:01:06",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "scores_sha256": "72cf7e79d0792e833ded11cbd13a6500b79d1752462217e3085680e370df4fcf",
+      "weights_sha256": "e307f2ce83bb63c8eed053c102d1780250395479347bac0cf043fcdfea920057",
+      "raw_log_sha256": "b8e1f65249e068f9bcc94310e0ee274ee647d4da9e413a8ba883eacf95e90815",
+      "source_check_sha256": "5c8e455ed293099a7fd54cdfb28f3499720077073eef0671bc3cc72972ca3e9f",
+      "asset_trace_sha256": "5f896ba696b2cff8f26034ef9a378a22ffc6f05f486f23d8c573c750161caaf7"
+    }
+  ],
+  "comparison": {
+    "native": "307085.0",
+    "candidate": "307325.0",
+    "checks": {
+      "native_swift_reply": true,
+      "native_swift_native_exact": true,
+      "native_swift_value_hashes": true,
+      "candidate_swift_reply": true,
+      "candidate_swift_native_exact": true,
+      "archived_candidate_layout_delta_only": true,
+      "candidate_swift_value_hashes": true,
+      "response.json": true,
+      "vision-state.json": true,
+      "entries": true,
+      "ids": true,
+      "input_ids": true,
+      "input_embeddings": true,
+      "input_embedding_ranges": true,
+      "tokens": true,
+      "vision": true,
+      "full_scores": true
+    },
+    "unequal": 0,
+    "max_abs": 0.0,
+    "scope": "pipeline L2"
+  }
+}
