@@ -1,17 +1,11 @@
 --- a/upstream/snapshot/source/swift/infer_engine/protocol.py
 +++ b/upstream/snapshot/source/swift/infer_engine/protocol.py
-@@ -7,7 +7,7 @@
- import time
- import uuid
+@@ -9,3 +9,3 @@
  from copy import deepcopy
 -from dataclasses import asdict, dataclass, field, fields
 +from dataclasses import InitVar, asdict, dataclass, field, fields
  from PIL import Image
- from pydantic import AfterValidator, BaseModel, Field, PlainSerializer, field_validator
- from typing import Annotated, Any, Dict, List, Literal, Optional, Tuple, Union
-@@ -93,7 +93,10 @@
-     objects: Dict[str, Any] = field(default_factory=dict)
-     chat_template_kwargs: Dict[str, Any] = field(default_factory=dict)
+@@ -95,3 +95,6 @@
  
 -    def __post_init__(self):
 +    # Routing metadata belongs to the dataset, not the wire payload.
@@ -19,5 +13,3 @@
 +
 +    def __post_init__(self, dataset=None):
          for key in ['images', 'audios', 'videos']:
-             val = getattr(self, key)
-             if isinstance(val, str):
