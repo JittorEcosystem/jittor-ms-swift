@@ -1,0 +1,14 @@
+# Isolated CUDA checks for unit group 2
+
+These files run in separate validation processes. The distribution registers no hooks. Keep the independent native reference, official model, assertions and thresholds.
+
+- For InternVL2.5-4B with LMDeploy 0.7.1, verify the SHA-256 of `lmdeploy/turbomind/deploy/module.py` is `a290331864bad6b7257be849e95eae5b32e739a2177f62f40d531e6d076f0490`. Apply `lmdeploy-071-qkv.patch` to the isolated candidate copy. Check the bias shape [2560] and matrix shape [2, 2560]. See [307325.0](../../support/evidence/lmdeploy-internvl2_5-pipeline-307325.en.md).
+- For the two Guard models with Transformers 4.56.2, call `rope_sleef.install()` before model construction in an isolated candidate process. This only covers Qwen3 default RoPE with head width 128 and base 1,000,000. Compile SLEEF 3.8 using the command below and place standalone.so next to the script. See [307370.0](../../support/evidence/qwen3guard-complete-l2-307370.en.md) and [307423.0](../../support/evidence/yufeng-complete-l2-307423.en.md).
+- For Llama3 with Transformers 4.48.3, call `rope5.install()` in the isolated candidate process. It retains the original interpolation formula and evaluates the two terms separately before addition to preserve FP32 rounding.
+- `target_build.py` resumes offline builds only for isolated Linux-6.1.188-xcc and arch4dd62c4bba caches with existing build records. Retain the original interpreter, compiler, CUDA architecture, JITTOR_HOME, JITTOR_TORCH_EXTENSIONS_DIR and JITTOR_FLASH_ATTN_JITTOR_SRC. Set CUDA_VISIBLE_DEVICES to an empty string. The script locates ABI-matched cores through the recorded flash_api command and uses the Jittor builder for verification and compilation. Never reuse incompatible targets.
+
+Run from the SLEEF 3.8 source root. The archive SHA-256 is `a12ccd50f57083c530e1c76f10d52865defbd19fc9e2c85b483493065709874a`.
+
+```bash
+gcc -O2 -fPIC -shared -ffp-contract=off -DENABLE_PUREC_SCALAR -Isrc/common -Isrc/arch -Isrc/libm src/libm/sleefsimdsp.c src/libm/rempitab.c -lm -o standalone.so
+```

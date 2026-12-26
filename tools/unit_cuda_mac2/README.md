@@ -1,0 +1,14 @@
+# 单测 2 的隔离 CUDA 复现
+
+这些文件用于单独的验收进程，未注册到发行包。保留原生参考、官方模型、原断言及阈值。以下改动分别用于不同用例。
+
+- InternVL2.5-4B 使用 LMDeploy 0.7.1。先核对 `lmdeploy/turbomind/deploy/module.py` 的 SHA-256 为 `a290331864bad6b7257be849e95eae5b32e739a2177f62f40d531e6d076f0490`，对候选独立副本应用 `lmdeploy-071-qkv.patch`。验证偏置输出为 [2560]、矩阵输出仍为 [2, 2560]。见 [307325.0](../../support/evidence/lmdeploy-internvl2_5-pipeline-307325.md)。
+- 两个 Guard 使用 Transformers 4.56.2。在独立候选进程构造模型前调用 `rope_sleef.install()`。只适用默认 RoPE、head_dim 128、基数 1,000,000 的 Qwen3。用下方命令从 SLEEF 3.8 源码构建，将 standalone.so 放在脚本旁。见 [307370.0](../../support/evidence/qwen3guard-complete-l2-307370.md) 和 [307423.0](../../support/evidence/yufeng-complete-l2-307423.md)。
+- Llama3 使用 Transformers 4.48.3。只在独立候选进程调用 `rope5.install()`，保留原频率缩放公式，在相加前分别求值两项，避免融合改变 FP32 舍入。
+- `target_build.py` 供离线续编使用。仅适用于已有 Linux-6.1.188-xcc、arch4dd62c4bba 构建记录的独立缓存。使用原解释器、编译器与 CUDA 架构，保留 JITTOR_HOME、JITTOR_TORCH_EXTENSIONS_DIR 和 JITTOR_FLASH_ATTN_JITTOR_SRC，令 CUDA_VISIBLE_DEVICES 为空。脚本从实际 flash_api 编译命令读取目录，定位同 ABI 的核心库，调用 Jittor 原构建器校验和构建。不能跨不兼容目标复用。
+
+从 SLEEF 3.8 源码根目录执行以下命令。归档 SHA-256 为 `a12ccd50f57083c530e1c76f10d52865defbd19fc9e2c85b483493065709874a`。
+
+```bash
+gcc -O2 -fPIC -shared -ffp-contract=off -DENABLE_PUREC_SCALAR -Isrc/common -Isrc/arch -Isrc/libm src/libm/sleefsimdsp.c src/libm/rempitab.c -lm -o standalone.so
+```

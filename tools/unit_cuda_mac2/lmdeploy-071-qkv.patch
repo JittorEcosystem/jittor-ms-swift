@@ -1,0 +1,9 @@
+--- a/lmdeploy/turbomind/deploy/module.py
++++ b/lmdeploy/turbomind/deploy/module.py
+@@ -35,5 +35,5 @@
+     qkv = qkv.view(-1, qkv.size(-1) * tp)
+     if q.dim() == 1:
+-        qkv.squeeze_()
++        qkv = qkv.reshape(-1)
+
+     return qkv
