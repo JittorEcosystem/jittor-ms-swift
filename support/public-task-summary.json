@@ -665,6 +665,10 @@
       {
         "nodeid": "tests/app/test_app.py::test_lora",
         "evidence": "support/evidence/cuda-unit-306572.md"
+      },
+      {
+        "nodeid": "tests/deploy/test_logprobs.py::test_vllm_origin",
+        "evidence": "support/evidence/cuda-unit-306856.md"
       }
     ],
     "additional_cuda_l2": [
