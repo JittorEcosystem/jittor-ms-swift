@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 286 | 178 | 108 | 225 | 124 | 7 | 33 |
+| 634 | 287 | 179 | 108 | 225 | 125 | 7 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -501,6 +501,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-astra2-ministral-reasoning-l2-20261223.en.md)
 - `tests/test_align/test_template/test_vision.py::test_mistral_2512` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-astra2-ministral-instruct-l2-20261223.en.md)
 - `tests/train/test_sft.py::test_resume_from_checkpoint` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-306843.en.md)
+- `tests/test_align/test_template/test_llm.py::test_qwen3_guard` · CUDA L2 · [Reviewed paired evidence](../support/evidence/qwen3guard-complete-l2-307370.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmo-image-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [Paired inference measurements](../support/evidence/b-astra3-internvl3-9b-l4-20261221.en.md)
@@ -748,7 +749,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 225, L2 124, L3 7, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 225, L2 125, L3 7, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
