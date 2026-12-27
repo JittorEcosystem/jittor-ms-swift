@@ -24,3 +24,7 @@ gcc -O2 -fPIC -shared -ffp-contract=off -DENABLE_PUREC_SCALAR -Isrc/common -Isrc
 ### XComposer2.5 的独立修复配置
 
 原始 test_xcomposer2_5 将 torch.float16 作为第二个位置参数传入。xcomposer25.patch 让 torch_dtype 同时接受位置参数和关键字，并在两个设备钩子注册后返回模型。仅对独立的 ff512877 副本使用 git apply -p4。运行 python3 tools/unit_cuda_mac2/check_xcomposer25.py 可在临时副本核对接口和钩子位置。此检查不计为 CUDA 或默认安装验收。
+
+### Qwen-VL-Chat 的 TurboMind 权重维度
+
+在含 Qwen-VL-Chat 子目录的工作区使用原生 Torch 运行 qwen_vl_dimensions.py。它只读取元数据，逐层检查 32 组 w1、w2 和 c_proj 的形状。确定 96 个投影均使用 11008 后，在两个独立的 LMDeploy 0.7.1 副本中分别运行 python qwen_vl_width.py <副本中包含 lmdeploy 的目录>。转换器原先将门控分支总宽度 22016 用于每个分支，多分配 8657043456 字节。此修复只处理指定形状的 QWenLMHeadModel 视觉配置，不改变模型参数、精度和原测试。元数据验证不代表 CUDA 验收。

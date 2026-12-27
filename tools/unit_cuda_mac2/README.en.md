@@ -24,3 +24,7 @@ Use the same standalone.so in an isolated candidate process. With Transformers 4
 ### Isolated XComposer2.5 configuration
 
 The original test_xcomposer2_5 passes torch.float16 as its second positional argument. xcomposer25.patch accepts torch_dtype by position or keyword and returns the model after both device hooks are installed. Apply with git apply -p4 only to an isolated ff512877 copy. Run python3 tools/unit_cuda_mac2/check_xcomposer25.py to verify binding and hook sites in a temporary copy. This check grants no CUDA or default installation credit.
+
+### Qwen-VL-Chat dimensions in TurboMind
+
+Run qwen_vl_dimensions.py with native Torch from the directory containing Qwen-VL-Chat. It checks the checkpoint metadata for w1, w2 and c_proj in all 32 layers. After confirming a width of 11008 for all 96 projections, run qwen_vl_width.py with the parent directory of each isolated LMDeploy 0.7.1 package as its argument. The original converter assigned the combined width of 22016 to each gated branch, reserving 8657043456 extra bytes. The change is restricted to the identified visual QWenLMHeadModel configuration and preserves the parameters, precision and test. Metadata validation alone grants no CUDA credit.
