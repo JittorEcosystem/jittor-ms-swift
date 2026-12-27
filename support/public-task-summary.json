@@ -798,7 +798,7 @@
       },
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmo",
-        "evidence": "support/evidence/f-astra2-minicpmo-image-l2-20261220.md"
+        "evidence": "support/evidence/minicpmo-state-310598.md"
       },
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmv4_5",

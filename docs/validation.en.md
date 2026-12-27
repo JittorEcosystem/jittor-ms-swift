@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 294 | 186 | 108 | 225 | 126 | 7 | 33 |
+| 634 | 295 | 187 | 108 | 225 | 126 | 7 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -480,7 +480,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-astra2-internvl3-9b-l2-20261220.en.md)
 - `tests/eval/test_eval.py::test_eval_native` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-arc-20261219.en.md)
 - `tests/train/test_sample.py::test_sampling` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-sampling-20261218.en.md)
-- `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-astra2-minicpmo-image-l2-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L2 · [Reviewed paired evidence](../support/evidence/minicpmo-state-310598.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmv4_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/minicpmv4-5-state-310526.en.md)
 - `tests/llm/test_template.py::TestTemplate::test_template` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-gptq-block1-270496-20261216.en.md)
 - `tests/test_align/test_template/test_video.py::test_minicpmv4_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-minicpmv4-5-20261219.en.md)
