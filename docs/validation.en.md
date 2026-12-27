@@ -9146,6 +9146,64 @@ Run boundary: 311520.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd ·
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra2-yi-vl-native-312050"></a>
+
+### Independent PyTorch · astra2-yi-vl-native-312050
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_yi_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+Original task launcher: `astra2 Yi-VL single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with the scoped Yi-VL loader and score capture. Original pytest node. Slurm 0:0..
+
+Run boundary: 312050.0 · qh04 · 1 × RTX 4090 · Yi-VL-6B ad4c640 · Transformers 4.48.3 · Swift dc3048a · Yi f73194c. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 820 state entries, inputs, 11 and 128 generated tokens and replies. The two rounds had 538,544 and 5,837,118 unequal scores with maximum absolute differences of 0.21875 and 0.25. L2 failed. Full acceptance remains open. JUnit SHA-256 342d47b4b164e7576e836b25ef3c492b23d0a9f7cb190ccf6557589be27328e1.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-yi-vl-candidate-312319"></a>
+
+### Jittor · astra2-yi-vl-candidate-312319
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_yi_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run3.py"
+```
+
+Original task launcher: `astra2 Yi-VL single-GPU candidate wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with the scoped Yi-VL loader and score capture. Original pytest node. Slurm 0:0..
+
+Run boundary: 312319.0 · qh15 · 1 × RTX 4090 · Yi-VL-6B ad4c640 · Transformers 4.48.3 · Swift dc3048a · Yi f73194c. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 820 state entries, inputs, 11 and 128 generated tokens and replies. The two rounds had 538,544 and 5,837,118 unequal scores with maximum absolute differences of 0.21875 and 0.25. L2 failed. Full acceptance remains open. The candidate used FP32 rotary frequencies and prebuilt BF16 FlashAttention extensions (e2a989a) with zero fallback. Steps 312051.0 and 312174.0 timed out. JUnit SHA-256 59cb9407144afabd0ea8146a34f47740e5c6cb49242813490ed2c4e79583d4d4.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)

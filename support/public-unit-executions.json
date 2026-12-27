@@ -5702,6 +5702,92 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-qwen-vl-lmdeploy-candidate-20261228"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.5.1+cu124",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-yi-vl-native-312050",
+      "nodes": [
+        "tests/test_align/test_template/test_vision.py::test_yi_vl"
+      ],
+      "command": "\"$P\" -Bu \"$BASE/run.py\"",
+      "launcher": "astra2 Yi-VL single-GPU native wrapper",
+      "command_status": "Private wrapper with the scoped Yi-VL loader and score capture. Original pytest node. Slurm 0:0.",
+      "level_note": {
+        "zh": "312050.0 · qh04 · 1 × RTX 4090 · Yi-VL-6B ad4c640 · Transformers 4.48.3 · Swift dc3048a · Yi f73194c. 原始 pytest 节点通过，包含两轮问答，无回复断言。独立配置的两端 820 项状态、输入、11 和 128 个生成词元及回复一致。两轮分别有 538,544 和 5,837,118 个分数不相等，最大绝对差为 0.21875 和 0.25。L2 未通过，不计入完整验收。 JUnit SHA-256 342d47b4b164e7576e836b25ef3c492b23d0a9f7cb190ccf6557589be27328e1.",
+        "en": "312050.0 · qh04 · 1 × RTX 4090 · Yi-VL-6B ad4c640 · Transformers 4.48.3 · Swift dc3048a · Yi f73194c. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 820 state entries, inputs, 11 and 128 generated tokens and replies. The two rounds had 538,544 and 5,837,118 unequal scores with maximum absolute differences of 0.21875 and 0.25. L2 failed. Full acceptance remains open. JUnit SHA-256 342d47b4b164e7576e836b25ef3c492b23d0a9f7cb190ccf6557589be27328e1."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_vision.py::test_yi_vl",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-yi-vl-native-312050"
+    },
+    {
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "1c5326234abce6d0443cbf0e8df75a52126fcaae",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-yi-vl-candidate-312319",
+      "nodes": [
+        "tests/test_align/test_template/test_vision.py::test_yi_vl"
+      ],
+      "command": "\"$P\" -Bu \"$BASE/run3.py\"",
+      "launcher": "astra2 Yi-VL single-GPU candidate wrapper",
+      "command_status": "Private wrapper with the scoped Yi-VL loader and score capture. Original pytest node. Slurm 0:0.",
+      "level_note": {
+        "zh": "312319.0 · qh15 · 1 × RTX 4090 · Yi-VL-6B ad4c640 · Transformers 4.48.3 · Swift dc3048a · Yi f73194c. 原始 pytest 节点通过，包含两轮问答，无回复断言。独立配置的两端 820 项状态、输入、11 和 128 个生成词元及回复一致。两轮分别有 538,544 和 5,837,118 个分数不相等，最大绝对差为 0.21875 和 0.25。L2 未通过，不计入完整验收。 候选使用 FP32 旋转频率计算和预编译的 BF16 FlashAttention 扩展（e2a989a），零回退。312051.0 与 312174.0 超时。 JUnit SHA-256 59cb9407144afabd0ea8146a34f47740e5c6cb49242813490ed2c4e79583d4d4.",
+        "en": "312319.0 · qh15 · 1 × RTX 4090 · Yi-VL-6B ad4c640 · Transformers 4.48.3 · Swift dc3048a · Yi f73194c. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 820 state entries, inputs, 11 and 128 generated tokens and replies. The two rounds had 538,544 and 5,837,118 unequal scores with maximum absolute differences of 0.21875 and 0.25. L2 failed. Full acceptance remains open. The candidate used FP32 rotary frequencies and prebuilt BF16 FlashAttention extensions (e2a989a) with zero fallback. Steps 312051.0 and 312174.0 timed out. JUnit SHA-256 59cb9407144afabd0ea8146a34f47740e5c6cb49242813490ed2c4e79583d4d4."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_vision.py::test_yi_vl",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-yi-vl-candidate-312319"
     }
   ],
   "performance": [
