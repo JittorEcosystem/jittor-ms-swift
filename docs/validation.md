@@ -219,7 +219,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 | `tests/infer/test_infer_engine_limits.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle) | 3 | CPU / host |
 | `tests/infer/test_transformers_engine.py`<br>[Jittor transformers-engine-candidate · 0/0/0 · 收集错误](#execution-transformers-engine-candidate), [Jittor transformers-engine-candidate-v2 · 0/0/0 · 收集错误](#execution-transformers-engine-candidate-v2), [Jittor transformers-engine-candidate-v3 · 0/0/0 · 收集错误](#execution-transformers-engine-candidate-v3), [Jittor transformers-engine-candidate-v5 · 3/0/0](#execution-transformers-engine-candidate-v5), [PyTorch transformers-engine-oracle · 3/0/0](#execution-transformers-engine-oracle), [PyTorch transformers-engine-oracle-placement-v2 · 3/0/0](#execution-transformers-engine-oracle-placement-v2) | 3 | NVIDIA / CUDA |
 | `tests/llm/test_template.py`<br>`tests/llm/test_custom.py`<br>[PyTorch gptq-native-original · 1/0/0](#execution-gptq-native-original), [Jittor gptq-jittor-original · 1/0/0](#execution-gptq-jittor-original), [Jittor a-nemotron-supported-profile-original-262933 · 1/0/0](#execution-a-nemotron-supported-profile-original-262933) | 2 | NVIDIA / CUDA |
-| `tests/test_align/test_template/test_llm.py`<br>[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373) | 3 | NVIDIA / CUDA |
+| `tests/test_align/test_template/test_llm.py`<br>[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373), [PyTorch astra2-codegeex4-native-312408 · 1/0/0](#execution-astra2-codegeex4-native-312408), [Jittor astra2-codegeex4-candidate-312409 · 1/0/0](#execution-astra2-codegeex4-candidate-312409) | 3 | NVIDIA / CUDA |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4) | 7 | CPU / host |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2) | 5 | NVIDIA / CUDA |
 | `tests/test_align/test_rlhf_loss.py`<br>[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement) | 5 | NVIDIA / CUDA |
@@ -807,7 +807,7 @@ GPTQ 第 1 层单卡诊断 270496.0 已逐字节复现两端冻结参考。输�
 
 上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/test_align/test_template/test_llm.py`。
 
-选定 CPU/主机：0；CUDA L1/L2/L3/L4：3/1/0/0。原始 Jittor/原生批次：[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：3/1/0/0。原始 Jittor/原生批次：[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373), [PyTorch astra2-codegeex4-native-312408 · 1/0/0](#execution-astra2-codegeex4-native-312408), [Jittor astra2-codegeex4-candidate-312409 · 1/0/0](#execution-astra2-codegeex4-candidate-312409)。原始日志仓外留存；源码链接单独不构成执行证据。
 
 仅 `tests/test_align/test_template/test_llm.py::test_qwen2_5_math`：独立 Native 与 Jittor 各在单卡 RTX 4090 通过原始两模板响应断言；相同精确资产、两组 51-token 输入、两组 128-token 输出及响应文本完全吻合，候选回退 0。只授本原例的 L1/L2 输出验收；L3/L4 源码不适用，默认安装未验收。见[完整限定证据](../support/evidence/a-qwen25-math15b-template-20261209.md)。 另 `test_qwen3` 在 Native253416.0/Jittor253434.0 各单卡通过四次生成的原模板相等断言，精确 Qwen3-4B/BF16/回退0；只授 L1，L2 待数值或任务质量核对，措辞差异不直接判数值失败。见 [Qwen3 限定证据](../support/evidence/a-qwen3-4b-template-l1-20261210.md)。
 
@@ -9201,6 +9201,64 @@ fallback 数值为原父进程探针；工作器内张量驻留须另核原始 t
 命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
 
 阶段边界：312319.0 · qh15 · 1 × RTX 4090 · Yi-VL-6B ad4c640 · Transformers 4.48.3 · Swift dc3048a · Yi f73194c. 原始 pytest 节点通过，包含两轮问答，无回复断言。独立配置的两端 820 项状态、输入、11 和 128 个生成词元及回复一致。两轮分别有 538,544 和 5,837,118 个分数不相等，最大绝对差为 0.21875 和 0.25。L2 未通过，不计入完整验收。 候选使用 FP32 旋转频率计算和预编译的 BF16 FlashAttention 扩展（e2a989a），零回退。312051.0 与 312174.0 超时。 JUnit SHA-256 59cb9407144afabd0ea8146a34f47740e5c6cb49242813490ed2c4e79583d4d4.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-astra2-codegeex4-native-312408"></a>
+
+### 独立 PyTorch · astra2-codegeex4-native-312408
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.6.0+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_llm.py::test_codegeex4`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+原任务启动脚本：`astra2 CodeGeeX4 single-GPU native wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：312408.0 · qh04 · 1 × RTX 4090 · ZhipuAI/codegeex4-all-9b · Transformers 4.56.2. 原例四轮通过，未断言回复相等。两端使用旧式生成缓存接口。284 项状态仅旋转频率缓冲区类型不同，原生为 BF16，候选为 FP32。第二轮前 8 步输入相同，853,940 个分数不同，最大绝对差 0.1875。第 8 步原生选择 99343，候选选择 102394。L2 未通过，不计入完整验收。 JUnit SHA-256 121fda4668e8dcf65471fcfc1e9d4bf46587a093d089ef6d9cc0f5755d257858.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-astra2-codegeex4-candidate-312409"></a>
+
+### Jittor · astra2-codegeex4-candidate-312409
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_llm.py::test_codegeex4`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+原任务启动脚本：`astra2 CodeGeeX4 single-GPU candidate wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：312409.0 · qh04 · 1 × RTX 4090 · ZhipuAI/codegeex4-all-9b · Transformers 4.56.2. 原例四轮通过，未断言回复相等。两端使用旧式生成缓存接口。284 项状态仅旋转频率缓冲区类型不同，原生为 BF16，候选为 FP32。第二轮前 8 步输入相同，853,940 个分数不同，最大绝对差 0.1875。第 8 步原生选择 99343，候选选择 102394。L2 未通过，不计入完整验收。 候选使用预编译的 BF16 FlashAttention 扩展，回退为零。 JUnit SHA-256 1b51c7da07093641781a958a80cb1af9595a022638dd87dc8fcd8926bee37316.
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 

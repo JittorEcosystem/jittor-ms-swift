@@ -5788,6 +5788,92 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-yi-vl-candidate-312319"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.6.0+cu124",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-codegeex4-native-312408",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_codegeex4"
+      ],
+      "command": "\"$P\" -Bu \"$BASE/run.py\"",
+      "launcher": "astra2 CodeGeeX4 single-GPU native wrapper",
+      "command_status": "Private wrapper with the scoped CodeGeeX4 loader and score capture. Original pytest node. Slurm 0:0.",
+      "level_note": {
+        "zh": "312408.0 · qh04 · 1 × RTX 4090 · ZhipuAI/codegeex4-all-9b · Transformers 4.56.2. 原例四轮通过，未断言回复相等。两端使用旧式生成缓存接口。284 项状态仅旋转频率缓冲区类型不同，原生为 BF16，候选为 FP32。第二轮前 8 步输入相同，853,940 个分数不同，最大绝对差 0.1875。第 8 步原生选择 99343，候选选择 102394。L2 未通过，不计入完整验收。 JUnit SHA-256 121fda4668e8dcf65471fcfc1e9d4bf46587a093d089ef6d9cc0f5755d257858.",
+        "en": "312408.0 · qh04 · 1 × RTX 4090 · ZhipuAI/codegeex4-all-9b · Transformers 4.56.2. The original test passed four rounds without a reply equality assertion. Both runs used the legacy generation cache API. Of 284 state entries only the rotary frequency buffer dtype differed (native BF16, candidate FP32). Over the first eight matching inputs in round two, 853,940 scores differed with a maximum absolute difference of 0.1875. At step eight the native run chose 99343 and the candidate chose 102394. L2 failed. Full acceptance remains open. JUnit SHA-256 121fda4668e8dcf65471fcfc1e9d4bf46587a093d089ef6d9cc0f5755d257858."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_codegeex4",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-codegeex4-native-312408"
+    },
+    {
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "1c5326234abce6d0443cbf0e8df75a52126fcaae",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-codegeex4-candidate-312409",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_codegeex4"
+      ],
+      "command": "\"$P\" -Bu \"$BASE/run.py\"",
+      "launcher": "astra2 CodeGeeX4 single-GPU candidate wrapper",
+      "command_status": "Private wrapper with the scoped CodeGeeX4 loader and score capture. Original pytest node. Slurm 0:0.",
+      "level_note": {
+        "zh": "312409.0 · qh04 · 1 × RTX 4090 · ZhipuAI/codegeex4-all-9b · Transformers 4.56.2. 原例四轮通过，未断言回复相等。两端使用旧式生成缓存接口。284 项状态仅旋转频率缓冲区类型不同，原生为 BF16，候选为 FP32。第二轮前 8 步输入相同，853,940 个分数不同，最大绝对差 0.1875。第 8 步原生选择 99343，候选选择 102394。L2 未通过，不计入完整验收。 候选使用预编译的 BF16 FlashAttention 扩展，回退为零。 JUnit SHA-256 1b51c7da07093641781a958a80cb1af9595a022638dd87dc8fcd8926bee37316.",
+        "en": "312409.0 · qh04 · 1 × RTX 4090 · ZhipuAI/codegeex4-all-9b · Transformers 4.56.2. The original test passed four rounds without a reply equality assertion. Both runs used the legacy generation cache API. Of 284 state entries only the rotary frequency buffer dtype differed (native BF16, candidate FP32). Over the first eight matching inputs in round two, 853,940 scores differed with a maximum absolute difference of 0.1875. At step eight the native run chose 99343 and the candidate chose 102394. L2 failed. Full acceptance remains open. The candidate loaded prebuilt BF16 FlashAttention extensions with zero fallback. JUnit SHA-256 1b51c7da07093641781a958a80cb1af9595a022638dd87dc8fcd8926bee37316."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_codegeex4",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-codegeex4-candidate-312409"
     }
   ],
   "performance": [
