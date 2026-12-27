@@ -1,0 +1,25 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "runs": [
+    {
+      "step": "309543.0",
+      "host": "cscg-qh08",
+      "elapsed": "00:01:08",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "68b038746ef350e3e8bf692173e2986a279e0c43e1e8b2fd9a32056b266b807d"
+    },
+    {
+      "step": "309572.0",
+      "host": "cscg-qh11",
+      "elapsed": "00:08:28",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "bfec62daf8a282daba2296bb3e4d2805ed1b2d863dc5befea3073fd94b75bf5d"
+    }
+  ],
+  "state_manifest_sha256": "3bbb1b180823680810199721397447e4d68f1eb62ef5ffc10a88eae1e2c2ee86",
+  "entries": 340,
+  "model_revision": "175138a8e0f757b8c9598e138b16aeb28e798660"
+}

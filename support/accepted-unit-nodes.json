@@ -76,7 +76,8 @@
         "tests/train/test_sft.py::test_full_sft_minimal",
         "tests/train/test_sft.py::test_resume_from_checkpoint",
         "tests/test_align/test_template/test_llm.py::test_qwen3_guard",
-        "tests/test_align/test_template/test_llm.py::test_yufeng_xguard"
+        "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
+        "tests/test_align/test_template/test_llm.py::test_qwen2_5"
       ]
     },
     "B": {

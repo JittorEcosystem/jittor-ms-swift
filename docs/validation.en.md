@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 289 | 181 | 108 | 225 | 126 | 7 | 33 |
+| 634 | 290 | 182 | 108 | 225 | 126 | 7 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -474,7 +474,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_audio.py::test_midashenglm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-midashenglm-20261219.en.md)
 - `tests/test_align/test_template/test_audio.py::test_qwen2_audio` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-qwen2-audio-20261219.en.md)
 - `tests/test_align/test_template/test_video.py::test_qwen2_5_omni` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-qwen2-5-omni-20261219.en.md)
-- `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-astra2-qwen25-7b-1m-l2-20261220.en.md)
+- `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/qwen2-5-state-309572.en.md)
 - `tests/infer/test_main.py::test_dataset` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-dataset-stream-20261217.en.md)
 - `tests/models/test_llm.py::test_llama3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-llama3-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-astra2-internvl3-9b-l2-20261220.en.md)
