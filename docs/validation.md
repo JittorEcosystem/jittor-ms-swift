@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 295 | 187 | 108 | 225 | 126 | 7 | 33 |
+| 634 | 296 | 188 | 108 | 225 | 126 | 7 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -498,7 +498,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_vision.py::test_minicpmv4_6` · CUDA L2 · [双侧复核证据](../support/evidence/minicpmv4-6-state-310099.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L2 · [双侧复核证据](../support/evidence/a-full-sft-state-20261217.md)
 - `tests/export/test_quant.py::test_lora_merge_export_minimal` · CUDA L2 · [双侧复核证据](../support/evidence/b-merge-training-logits-20261223.md)
-- `tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · CUDA L2 · [双侧复核证据](../support/evidence/b-astra2-ministral-reasoning-l2-20261223.md)
+- `tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · CUDA L2 · [双侧复核证据](../support/evidence/mistral-2512-thinking-state-311093.md)
 - `tests/test_align/test_template/test_vision.py::test_mistral_2512` · CUDA L2 · [双侧复核证据](../support/evidence/mistral-2512-state-310537.md)
 - `tests/train/test_sft.py::test_resume_from_checkpoint` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-306843.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen3_guard` · CUDA L2 · [双侧复核证据](../support/evidence/qwen3guard-complete-l2-307370.md)
