@@ -16,3 +16,7 @@ gcc -O2 -fPIC -shared -ffp-contract=off -DENABLE_PUREC_SCALAR -Isrc/common -Isrc
 ### MiniCPM4-0.5B 诊断
 
 在独立主机进程中，用模型配置、上述 SLEEF 动态库路径及 MKL 2024.2.0 的 libmkl_rt.so.2 路径调用 `minicpm4_cache.build`。仅覆盖 32768 个短上下文位置。309702.0 中两端 290 个状态条目一致。使用 `pairing.Pairing` 逐请求核验前缀，第二轮在第 41 个位置分叉。可比位置中仍有 7,089,274 个分数超差，未通过 CUDA L2。
+
+### 视觉模型的文本旋转频率
+
+在独立候选进程中，使用同一份 standalone.so。MiniCPM-V 4.5 和 MiniCPM-o 2.6 对应 Transformers 4.51.3，分别调用 `minicpm_vision_rope.install('minicpmv')` 和 `minicpm_vision_rope.install('minicpmo')`。Ministral 2512 使用原有分开求值的 YaRN 配置与 Transformers 5.7.0，调用 `yarn_sleef.install()`。这两个入口只用于基数 1,000,000、宽度 128 的模型。验收需另核对所有加载条目及历史请求位置上的 BF16 正余弦。

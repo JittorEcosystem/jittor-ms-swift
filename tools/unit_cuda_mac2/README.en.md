@@ -16,3 +16,7 @@ gcc -O2 -fPIC -shared -ffp-contract=off -DENABLE_PUREC_SCALAR -Isrc/common -Isrc
 ### MiniCPM4-0.5B diagnostics
 
 In an isolated host process, call `minicpm4_cache.build` with the model configuration, the SLEEF library path above and the path to MKL 2024.2.0 libmkl_rt.so.2. This covers 32,768 short-context positions. All 290 state entries matched in 309702.0. Per-request prefix checks with `pairing.Pairing` showed divergence at position 41 of the second turn. Across comparable positions, 7,089,274 scores remained outside tolerance. CUDA L2 failed.
+
+### Text rotary frequencies in vision models
+
+Use the same standalone.so in an isolated candidate process. With Transformers 4.51.3 call `minicpm_vision_rope.install('minicpmv')` for MiniCPM-V 4.5 or `minicpm_vision_rope.install('minicpmo')` for MiniCPM-o 2.6. For Ministral 2512 call `yarn_sleef.install()` with the existing separate YaRN products and Transformers 5.7.0. These paths require base 1,000,000 and width 128. Acceptance also requires the entire loaded state and BF16 sine and cosine checks for the recorded positions.
