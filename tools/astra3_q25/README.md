@@ -132,3 +132,21 @@ the global attention operator. On one RTX 4090, Step 311380.0 matched all
 32 visual block digests and the first 15 generated IDs from 307233.0.
 The merger still differed. The successful diagnostic exit does not certify
 layer equivalence or the original test.
+
+### Patch merger diagnostics
+
+Run `stage_merger.py DEST video` or `stage_merger.py DEST image` in a
+fresh directory. Build the stage-specific library inside that directory
+with CUDA 12.2 before requesting a GPU.
+
+```sh
+nvcc -O3 -std=c++17 -arch=sm_89 -shared -Xcompiler -fPIC merge.cu q25_rms.cu -lcublasLt -o merge.so
+```
+
+The two profiles use distinct row counts. Both require cuBLASLt 12.2.5,
+the corresponding visual block libraries and the BF16 input from the live
+model. The runtime does not consume captured reference activations.
+Steps 311504.0 and 311551.0 matched the respective native norm, first
+linear, GELU and final linear outputs. In video Step 311519.0, all 36
+observations up to and including the visual projection agreed. The first
+language block differed and the original assertion remains unverified.
