@@ -29,3 +29,31 @@ Use `video_wire.tensor_bytes(arr, tensor.dtype, tensor.nbytes)` in place
 of the untyped NumPy byte export in the video process's private Jittor Var
 serializer. It preserves the BF16 wire dtype and rejects unexpected sizes
 or inexact expansion. The public library and other profiles are unchanged.
+
+## Optional first-block RMSNorm probe for the image profile
+
+Build on the login host with the same CUDA 12.2 toolchain and CUB headers
+as the matched candidate. Place the shared library alongside visual_rms.py.
+
+```bash
+nvcc -O3 -std=c++17 -arch=sm_89 -Xcompiler -fPIC -shared q25_rms.cu -o q25_rms.so
+nvcc -O3 -std=c++17 -arch=sm_89 probe.cu -o probe
+```
+
+The standalone probe expects the 2916 x 1280 window-reordered activations
+and 1280-element original gain vector, both in contiguous little-endian BF16.
+Run the following only inside an allocated single-GPU step.
+
+```bash
+./probe input.bin weight.bin output.bin
+```
+
+The reference is the captured first visual norm output. Compare all BF16
+values before enabling the integration. Call visual_rms.activate immediately
+after image_conv.activate. This diagnostic replaces only the first visual
+block's norm1 and norm2 forward methods. Its residual path performs an
+explicit BF16 addition before normalization. It never changes model weights.
+The kernel follows the reduction geometry and two BF16 roundings of
+[vLLM 0.7.3](https://github.com/vllm-project/vllm/blob/v0.7.3/csrc/layernorm_kernels.cu).
+Inference only, eager execution, one visible CUDA device. The isolated
+operator comparison does not establish equivalence of any subsequent layer.
