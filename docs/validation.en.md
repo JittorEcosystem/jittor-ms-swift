@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 293 | 185 | 108 | 225 | 126 | 7 | 33 |
+| 634 | 294 | 186 | 108 | 225 | 126 | 7 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -499,7 +499,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-full-sft-state-20261217.en.md)
 - `tests/export/test_quant.py::test_lora_merge_export_minimal` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-merge-training-logits-20261223.en.md)
 - `tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-astra2-ministral-reasoning-l2-20261223.en.md)
-- `tests/test_align/test_template/test_vision.py::test_mistral_2512` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-astra2-ministral-instruct-l2-20261223.en.md)
+- `tests/test_align/test_template/test_vision.py::test_mistral_2512` · CUDA L2 · [Reviewed paired evidence](../support/evidence/mistral-2512-state-310537.en.md)
 - `tests/train/test_sft.py::test_resume_from_checkpoint` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-306843.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen3_guard` · CUDA L2 · [Reviewed paired evidence](../support/evidence/qwen3guard-complete-l2-307370.en.md)
 - `tests/test_align/test_template/test_llm.py::test_yufeng_xguard` · CUDA L2 · [Reviewed paired evidence](../support/evidence/yufeng-complete-l2-307423.en.md)
