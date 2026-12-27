@@ -122,3 +122,13 @@ On one RTX 4090, Step 311193.0 matched the reference digests from 309393.0
 for the pixels, patch projection and all 32 visual blocks. The merger was
 the first differing observation. The first generated token was 785 and the
 reference was 32. This diagnostic failed and gives no official test credit.
+
+### Image visual blocks
+
+Use `stage_attention.py DEST --all-image` for the isolated image diagnostic.
+It uses 49 local windows or one 2,916-token segment, with fused output
+projection bias. Step 311310.0 matched all 3,732,480 reference values in
+the global attention operator. On one RTX 4090, Step 311380.0 matched all
+32 visual block digests and the first 15 generated IDs from 307233.0.
+The merger still differed. The successful diagnostic exit does not certify
+layer equivalence or the original test.
