@@ -6,7 +6,9 @@ import shutil
 from stage_video import stage as stage_video
 
 
-def stage(dest, video):
+def stage(dest, video, video_norm2=False):
+    if video_norm2 and not video:
+        raise ValueError("The second video norm requires the video profile")
     source = Path(__file__).resolve().parent
     if video:
         stage_video(dest)
@@ -19,6 +21,11 @@ def stage(dest, video):
     for name in ('q25_attention.py', 'visual_attention.cu', 'build_attention.sh'):
         shutil.copyfile(source / name, dest / name)
     text = rms.read_text()
+    if video_norm2:
+        first = r'install_video_norm(self.blocks[0].norm1)\n'
+        second = r'        install_video_norm(self.blocks[0].norm2)\n'
+        assert text.count(first) == 1 and second not in text
+        text = text.replace(first, first + second)
     marker = '    patched = src.replace(marker, change + marker)'
     assert text.count(marker) == 1
     insert = r"""    change += b'        from q25_attention import install as install_visual_attention\n'
@@ -37,5 +44,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('dest', type=Path)
     parser.add_argument('--video', action='store_true')
+    parser.add_argument('--video-norm2', action='store_true')
     args = parser.parse_args()
-    stage(args.dest, args.video)
+    stage(args.dest, args.video, args.video_norm2)

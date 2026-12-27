@@ -85,3 +85,10 @@ first attention context on both inputs. CUDA replay 310157.0 differed on
 312 image and 286 video elements. Computing the exponent by multiplication
 with the rounded reciprocal of 40 restored exact equality in 310235.0.
 This is an operator result only. The complete model requires separate checks.
+
+For the second video normalization diagnostic, pass both `--video` and
+`--video-norm2`. In 310418.0 the projected output and the BF16 residual
+matched the reference, while 96 elements of the next normalization differed.
+Step 310503.0 verified all 13,777,920 outputs with the original second
+normalization weight and the confirmed residual. This option affects
+only the first visual block in the staged video directory.
