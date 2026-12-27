@@ -67,3 +67,21 @@ exact video node in a new overlay. Only norm1 of the first visual block is
 included. The video operator fixture uses 10764 rows in place of 2916 in
 probe.cu. For a single prefill observation of the 2716-token video prompt,
 the diagnostic uses max_num_batched_tokens=3072, keeping max_model_len=8192.
+
+## First visual attention block
+
+Run `python stage_attention.py NEW_DIRECTORY` for the image probe or add
+`--video` for the video probe. Use the same isolated profile activation
+and RMSNorm library as above. In that new directory run
+`bash build_attention.sh` offline with the four paths specified in the
+script. It checks the exact BF16 object and matching headers. The wrapper
+accepts only one visible device and the corresponding single input grid.
+It uses the model's own QKV and projection and computes rotary frequencies
+from grid coordinates in FP32. The noncausal head-96 specialization handles
+the logical head width of 80. No captured values enter the model.
+
+Native vLLM 0.7.3 used xFormers for vision. Step 310102.0 reproduced its
+first attention context on both inputs. CUDA replay 310157.0 differed on
+312 image and 286 video elements. Computing the exponent by multiplication
+with the rounded reciprocal of 40 restored exact equality in 310235.0.
+This is an operator result only. The complete model requires separate checks.
