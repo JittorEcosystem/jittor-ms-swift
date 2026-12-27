@@ -12,3 +12,7 @@ Run from the SLEEF 3.8 source root. The archive SHA-256 is `a12ccd50f57083c530e1
 ```bash
 gcc -O2 -fPIC -shared -ffp-contract=off -DENABLE_PUREC_SCALAR -Isrc/common -Isrc/arch -Isrc/libm src/libm/sleefsimdsp.c src/libm/rempitab.c -lm -o standalone.so
 ```
+
+### MiniCPM4-0.5B diagnostics
+
+In an isolated host process, call `minicpm4_cache.build` with the model configuration, the SLEEF library path above and the path to MKL 2024.2.0 libmkl_rt.so.2. This covers 32,768 short-context positions. All 290 state entries matched in 309702.0. Per-request prefix checks with `pairing.Pairing` showed divergence at position 41 of the second turn. Across comparable positions, 7,089,274 scores remained outside tolerance. CUDA L2 failed.

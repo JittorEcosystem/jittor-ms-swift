@@ -12,3 +12,7 @@
 ```bash
 gcc -O2 -fPIC -shared -ffp-contract=off -DENABLE_PUREC_SCALAR -Isrc/common -Isrc/arch -Isrc/libm src/libm/sleefsimdsp.c src/libm/rempitab.c -lm -o standalone.so
 ```
+
+### MiniCPM4-0.5B 诊断
+
+在独立主机进程中，用模型配置、上述 SLEEF 动态库路径及 MKL 2024.2.0 的 libmkl_rt.so.2 路径调用 `minicpm4_cache.build`。仅覆盖 32768 个短上下文位置。309702.0 中两端 290 个状态条目一致。使用 `pairing.Pairing` 逐请求核验前缀，第二轮在第 41 个位置分叉。可比位置中仍有 7,089,274 个分数超差，未通过 CUDA L2。
