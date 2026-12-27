@@ -1,0 +1,28 @@
+--- a/upstream/snapshot/source/swift/infer_engine/transformers_engine.py
++++ b/upstream/snapshot/source/swift/infer_engine/transformers_engine.py
+@@ -52,6 +52,7 @@
+     def __init__(
+             self,
+             model: Union[str, nn.Module],
++            torch_dtype: Optional[torch.dtype] = None,
+             *,
+             template: Optional[Template] = None,
+             adapters: Optional[List[str]] = None,
+@@ -59,7 +60,6 @@
+             max_batch_size: int = 1,  # 0/1: no limit
+             reranker_use_activation: bool = True,
+             # model kwargs
+-            torch_dtype: Optional[torch.dtype] = None,
+             model_type: Optional[str] = None,
+             attn_impl: Optional[str] = None,
+             experts_impl: Optional[str] = None,
+--- a/upstream/snapshot/source/swift/model/models/internlm.py
++++ b/upstream/snapshot/source/swift/model/models/internlm.py
+@@ -411,6 +411,7 @@
+         if self.version == 'v2.5':
+             patch_output_to_input_device(model.vit)
+             patch_output_to_input_device(model.vision_proj)
++        return model
+
+
+ register_model(

@@ -20,3 +20,7 @@ In an isolated host process, call `minicpm4_cache.build` with the model configur
 ### Text rotary frequencies in vision models
 
 Use the same standalone.so in an isolated candidate process. With Transformers 4.51.3 call `minicpm_vision_rope.install('minicpmv')` for MiniCPM-V 4.5 or `minicpm_vision_rope.install('minicpmo')` for MiniCPM-o 2.6. For Ministral 2512 call `yarn_sleef.install()` with the existing separate YaRN products and Transformers 5.7.0. These paths require base 1,000,000 and width 128. Acceptance also requires the entire loaded state and BF16 sine and cosine checks for the recorded positions.
+
+### Isolated XComposer2.5 configuration
+
+The original test_xcomposer2_5 passes torch.float16 as its second positional argument. xcomposer25.patch accepts torch_dtype by position or keyword and returns the model after both device hooks are installed. Apply with git apply -p4 only to an isolated ff512877 copy. Run python3 tools/unit_cuda_mac2/check_xcomposer25.py to verify binding and hook sites in a temporary copy. This check grants no CUDA or default installation credit.

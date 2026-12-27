@@ -20,3 +20,7 @@ gcc -O2 -fPIC -shared -ffp-contract=off -DENABLE_PUREC_SCALAR -Isrc/common -Isrc
 ### 视觉模型的文本旋转频率
 
 在独立候选进程中，使用同一份 standalone.so。MiniCPM-V 4.5 和 MiniCPM-o 2.6 对应 Transformers 4.51.3，分别调用 `minicpm_vision_rope.install('minicpmv')` 和 `minicpm_vision_rope.install('minicpmo')`。Ministral 2512 使用原有分开求值的 YaRN 配置与 Transformers 5.7.0，调用 `yarn_sleef.install()`。这两个入口只用于基数 1,000,000、宽度 128 的模型。验收需另核对所有加载条目及历史请求位置上的 BF16 正余弦。
+
+### XComposer2.5 的独立修复配置
+
+原始 test_xcomposer2_5 将 torch.float16 作为第二个位置参数传入。xcomposer25.patch 让 torch_dtype 同时接受位置参数和关键字，并在两个设备钩子注册后返回模型。仅对独立的 ff512877 副本使用 git apply -p4。运行 python3 tools/unit_cuda_mac2/check_xcomposer25.py 可在临时副本核对接口和钩子位置。此检查不计为 CUDA 或默认安装验收。
