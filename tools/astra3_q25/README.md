@@ -18,3 +18,9 @@ generation parameters and assertions intact.
 * `verify_profile.py REF CANDIDATE [--video]` compares complete tensor digests
   recorded at each observed layer. A mismatch or missing record fails this
   diagnostic. The diagnostic cannot certify an official pytest pass.
+
+For this single-video request only, call `video_fps.single_video_inputs`
+at the Swift-to-vLLM boundary. The installed processor requires a scalar
+sample rate. Preserve the one rate supplied by Swift without resampling or
+editing the source request. The function returns a shallow copy and leaves
+the original list, video tensor and token sequence untouched.
