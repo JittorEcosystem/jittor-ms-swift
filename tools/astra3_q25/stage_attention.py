@@ -6,7 +6,9 @@ import shutil
 from stage_video import stage as stage_video
 
 
-def stage(dest, video, video_norm2=False, first_windows=False):
+def stage(dest, video, video_norm2=False, first_windows=False, image_projection=False):
+    if image_projection and video:
+        raise ValueError('Image projection is unavailable in the video profile')
     if first_windows and not video_norm2:
         raise ValueError('First-window video probe requires the verified second norm')
     if video_norm2 and not video:
@@ -54,6 +56,13 @@ def stage(dest, video, video_norm2=False, first_windows=False):
                   + b'        for _index in range(7):\n'
                   + b'            self.blocks[_index].attn._astra_grid_verified = _verified\n')
     patched = src.replace(marker, change + marker).replace(grid_marker, grid_check + grid_marker)"""
+    if image_projection:
+        for name in ('image_projection.py', 'projection.cu'):
+            shutil.copyfile(source / name, dest / name)
+        pos = insert.index('    grid_marker = ')
+        insert = insert[:pos] + r"""    change += b'        from image_projection import install as install_image_projection\n'
+    change += f'        install_image_projection(self, {node!r})\n'.encode()
+""" + insert[pos:]
     text = text.replace(marker, insert)
     compile(text, str(rms), 'exec')
     rms.write_text(text)
@@ -65,5 +74,6 @@ if __name__ == '__main__':
     parser.add_argument('--video', action='store_true')
     parser.add_argument('--video-norm2', action='store_true')
     parser.add_argument('--first-windows', action='store_true')
+    parser.add_argument('--image-projection', action='store_true')
     args = parser.parse_args()
-    stage(args.dest, args.video, args.video_norm2, args.first_windows)
+    stage(args.dest, args.video, args.video_norm2, args.first_windows, args.image_projection)

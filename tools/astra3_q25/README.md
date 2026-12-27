@@ -98,3 +98,14 @@ For the first seven video window blocks, append `--first-windows` to
 digests for blocks 0 through 6. The first mismatch was block 7, which
 uses full attention. The first generated token still differed. This
 diagnostic does not modify blocks 7 through 31 or the language model.
+
+## Image block 0 output projection
+
+Stage with `--image-projection` in the image profile only. Build offline
+with CUDA 12.2 using `nvcc -O3 -std=c++17 -arch=sm_89 -shared -Xcompiler -fPIC projection.cu -lcublasLt -o projection.so`.
+The isolated worker checks cuBLASLt 12.2.5. Step 311082.0 replayed the
+original 2916 by 1280 input with the original projection parameters.
+The bias epilogue matched all 3,732,480 BF16 values. Applying bias after
+a BF16 intermediate differed on 1,322,473 elements. Applying bias
+after FP32 output differed on 1,557,628. The model path selects only
+the verified fused mode. No video projection changes are included.
