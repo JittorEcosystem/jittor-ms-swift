@@ -1,0 +1,5 @@
+--- a/swift/arguments/infer_args.py
++++ b/swift/arguments/infer_args.py
+@@ -33 +33 @@
+-    lmdeploy_cache_max_entry_count: float = 0.8
++    lmdeploy_cache_max_entry_count: float = 0.5
