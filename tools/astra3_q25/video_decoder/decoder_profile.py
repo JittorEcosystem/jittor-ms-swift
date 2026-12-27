@@ -56,3 +56,41 @@ def enable(model, node):
 
     norm.forward = normalized
     rope.forward = rotate
+
+    attention = first.self_attn.attn
+    if (attention.attn_backend.forward_includes_kv_cache_update
+            or attention.kv_sharing_target_layer_name is not None):
+        raise ValueError('Expected independent KV updates')
+    causal = load_attention()
+    def prefill(layer, query, key, value, kv_cache, attn_metadata,
+                output, output_scale=None, output_block_scale=None):
+        if (layer is not attention or output_scale is not None or output_block_scale is not None
+                or attn_metadata.num_actual_tokens != 2716 or attn_metadata.max_query_len != 2716
+                or attn_metadata.max_seq_len != 2716 or not kv_cache.is_cuda):
+            raise ValueError('Expected a single full video prefill with separate KV writes')
+        cu = attn_metadata.query_start_loc.contiguous()
+        if cu.dtype != torch.int32 or cu.cpu().numpy().tolist() != [0,2716]:
+            raise ValueError('Unexpected sequence boundaries')
+        for tensor, heads in ((query,16),(key,2),(value,2),(output,16)):
+            if tuple(tensor.shape) != (2716,heads,128) or tensor.dtype != torch.bfloat16:
+                raise ValueError('Expected BF16 GQA video prefill')
+        args = [query.contiguous(),key.contiguous(),value.contiguous(),cu,output,
+                torch.empty((16,2716),device=query.device,dtype=torch.float32)]
+        if any(not t.is_cuda or t.device != query.device for t in args):
+            raise ValueError('Attention buffers must be colocated')
+        pointers = [t.data_ptr() for t in args]
+        torch.cuda.synchronize()
+        rc = causal(*pointers,2716,64)
+        if rc:
+            raise RuntimeError(f'Causal kernel returned {rc}')
+        torch.cuda.synchronize()
+        print('VIDEO_CAUSAL_64', layer.layer_name, flush=True)
+        return output
+    attention.impl.forward = prefill
+
+
+def load_attention():
+    op = ct.CDLL(str(Path(__file__).with_name('fast.so'))).causal
+    op.argtypes = [ct.c_void_p]*6 + [ct.c_int]*2
+    op.restype = ct.c_int
+    return op
