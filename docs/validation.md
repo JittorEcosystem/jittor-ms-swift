@@ -9059,6 +9059,34 @@ fallback 数值为原父进程探针；工作器内张量驻留须另核原始 t
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
+<a id="execution-astra3-lmdeploy-dataset-native-20261227"></a>
+
+### 独立 PyTorch · astra3-lmdeploy-dataset-native-20261227
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/deploy/test_dataset.py::test_lmdeploy`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_dataset.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$PN" -P -B "$D/run_lm.py" --out "$WORK/native"
+```
+
+原任务启动脚本：`astra3 LMDeploy dataset single-GPU wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：311470.0，qh04，单张 RTX 4090。原生 PyTorch 功能对照使用 LMDeploy 0.7.1、Transformers 4.48.3 和 Qwen2-7B-Instruct 39693e977abe。311137.0、311309.0 在默认 KV 比例 0.8 下超时。仅该私有副本将比例调至 0.5，保留完整调优和 810 秒外层限时。沿用 dataset 路由字段兼容处理。配置补丁 9c5367d。原测试未改，1000 次聊天请求均返回 HTTP 200 和非空 choices。清理时报告一个残留信号量。仅此配置通过，不计入 Jittor、数值或性能验收。 JUnit SHA-256 0a54305e67f3fa21f4b4c9285487ff8a714780c71fd72e4b67df39860e3751c5.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
 <a id="execution-performance-companions"></a>
 
 ### 配套性能测量（非官方 pytest）

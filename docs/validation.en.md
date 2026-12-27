@@ -9059,6 +9059,34 @@ Run boundary: 307014.0 on cscg-qh04, one RTX 4090. Qwen2.5-VL-3B-Instruct, vLLM 
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra3-lmdeploy-dataset-native-20261227"></a>
+
+### Independent PyTorch · astra3-lmdeploy-dataset-native-20261227
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_dataset.py::test_lmdeploy`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_dataset.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$PN" -P -B "$D/run_lm.py" --out "$WORK/native"
+```
+
+Original task launcher: `astra3 LMDeploy dataset single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, scoped KV fraction 0.5, original pytest node, Slurm 0:0..
+
+Run boundary: 311470.0 on qh04, one RTX 4090. Native PyTorch control with LMDeploy 0.7.1, Transformers 4.48.3 and Qwen2-7B-Instruct 39693e977abe. Steps 311137.0 and 311309.0 timed out with the default KV fraction of 0.8. The private copy used 0.5 with full tuning, the same 810-second outer limit and the dataset routing compatibility patch. See 9c5367d. The original test was unchanged. All 1,000 chat requests returned HTTP 200 and nonempty choices. Cleanup reported one leaked semaphore. This result covers only this configuration and grants no Jittor, numerical or performance credit. JUnit SHA-256 0a54305e67f3fa21f4b4c9285487ff8a714780c71fd72e4b67df39860e3751c5.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
