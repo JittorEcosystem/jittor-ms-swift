@@ -30,3 +30,5 @@ gcc -O2 -fPIC -shared -ffp-contract=off -DENABLE_PUREC_SCALAR -Isrc/common -Isrc
 在含 Qwen-VL-Chat 子目录的工作区使用原生 Torch 运行 qwen_vl_dimensions.py。它只读取元数据，逐层检查 32 组 w1、w2 和 c_proj 的形状。确定 96 个投影均使用 11008 后，在两个独立的 LMDeploy 0.7.1 副本中分别运行 python qwen_vl_width.py <副本中包含 lmdeploy 的目录>。转换器原先将门控分支总宽度 22016 用于每个分支，多分配 8657043456 字节。此修复只处理指定形状的 QWenLMHeadModel 视觉配置，不改变模型参数、精度和原测试。元数据验证不代表 CUDA 验收。
 
 在独立候选工作目录运行 qwen_vl_meta.py。它只在 LMDeploy 0.7.1 的 Qwen 视觉模型创建空参数时启用 Transformers 的 no_init_weights，避免对 meta 参数做随机写入。仍需从原检查点载入实际权重。部署前核对所有 853 个参数名和形状。无卡检查时 579 个参数使用 meta，另 274 个参数位于主机，均有对应的检查点数据。
+
+qwen_vl_format.py 按 Qwen-VL 分词器 from_list_format 的编号和空格处理开头的裸图像占位行，保留已带编号或嵌入正文的占位符。参数为独立环境中包含 lmdeploy 的目录。311489.0 的原始两路输入在第 14 个零基位置出现 5 个 token 的前缀差异。修复后原生 311553.0 在 qh10 单卡通过原断言，独立参考仍需与候选端比较。
