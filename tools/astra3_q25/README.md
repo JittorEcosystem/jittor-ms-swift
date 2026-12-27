@@ -109,3 +109,16 @@ The bias epilogue matched all 3,732,480 BF16 values. Applying bias after
 a BF16 intermediate differed on 1,322,473 elements. Applying bias
 after FP32 output differed on 1,557,628. The model path selects only
 the verified fused mode. No video projection changes are included.
+
+### Video visual blocks
+
+Use `stage_attention.py DEST --video --all-video` for the isolated video
+diagnostic. This option enables both visual norms and uses the validated
+attention implementation on 28 windowed blocks and four global blocks.
+Blocks 7, 15, 23 and 31 each use nine sequences of 1,196 positions. Other
+profiles retain the earlier window kernel.
+
+On one RTX 4090, Step 311193.0 matched the reference digests from 309393.0
+for the pixels, patch projection and all 32 visual blocks. The merger was
+the first differing observation. The first generated token was 785 and the
+reference was 32. This diagnostic failed and gives no official test credit.

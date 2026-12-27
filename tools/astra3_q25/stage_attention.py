@@ -1,4 +1,4 @@
-"""Stage a private first-block attention diagnostic beside its RMSNorm profile."""
+"""Stage a private visual attention diagnostic beside its RMSNorm profile."""
 from pathlib import Path
 import argparse
 import shutil
@@ -6,7 +6,12 @@ import shutil
 from stage_video import stage as stage_video
 
 
-def stage(dest, video, video_norm2=False, first_windows=False, image_projection=False):
+def stage(dest, video, video_norm2=False, first_windows=False, image_projection=False,
+          all_video=False):
+    if all_video:
+        if not video or first_windows:
+            raise ValueError('Choose a single video block range')
+        video_norm2 = True
     if image_projection and video:
         raise ValueError('Image projection is unavailable in the video profile')
     if first_windows and not video_norm2:
@@ -24,6 +29,9 @@ def stage(dest, video, video_norm2=False, first_windows=False, image_projection=
         shutil.copyfile(source / 'image_conv.py', dest / 'image_conv.py')
     for name in ('q25_attention.py', 'visual_attention.cu', 'build_attention.sh'):
         shutil.copyfile(source / name, dest / name)
+    if all_video:
+        for name in ('q25_attention.py', 'visual_attention.cu'):
+            shutil.copyfile(source / 'video_blocks' / name, dest / name)
     text = rms.read_text()
     if video_norm2:
         first = r'install_video_norm(self.blocks[0].norm1)\n'
@@ -39,7 +47,7 @@ def stage(dest, video, video_norm2=False, first_windows=False, image_projection=
     grid_check = (b'        from q25_attention import GRIDS\n'
                   + f'        self.blocks[0].attn._astra_grid_verified = grid_thw is not None and len(grid_thw) == 1 and tuple(grid_thw[0]) == GRIDS[{node!r}]\n'.encode())
     patched = src.replace(marker, change + marker).replace(grid_marker, grid_check + grid_marker)"""
-    if first_windows:
+    if first_windows or all_video:
         insert = insert[:insert.index('    grid_marker = ')] + r"""    iteration = (b'        from types import SimpleNamespace as _WindowView\n'
                  b'        if tuple(self.fullatt_block_indexes) != (7, 15, 23, 31):\n'
                  b'            raise ValueError("Unexpected full attention indices")\n'
@@ -63,6 +71,12 @@ def stage(dest, video, video_norm2=False, first_windows=False, image_projection=
         insert = insert[:pos] + r"""    change += b'        from image_projection import install as install_image_projection\n'
     change += f'        install_image_projection(self, {node!r})\n'.encode()
 """ + insert[pos:]
+    if all_video:
+        text = text.replace('Only the first block in the diagnostic', 'Only the video visual blocks')
+        insert = insert.replace('range(1, 7)', 'range(1, 32)').replace('range(7)', 'range(32)')
+        call = '_WindowView(blocks=[_block]), {node!r})'
+        assert insert.count(call) == 1
+        insert = insert.replace(call, '_WindowView(blocks=[_block]), {node!r}, full=_index in self.fullatt_block_indexes)')
     text = text.replace(marker, insert)
     compile(text, str(rms), 'exec')
     rms.write_text(text)
@@ -75,5 +89,6 @@ if __name__ == '__main__':
     parser.add_argument('--video-norm2', action='store_true')
     parser.add_argument('--first-windows', action='store_true')
     parser.add_argument('--image-projection', action='store_true')
+    parser.add_argument('--all-video', action='store_true')
     args = parser.parse_args()
-    stage(args.dest, args.video, args.video_norm2, args.first_windows, args.image_projection)
+    stage(args.dest, args.video, args.video_norm2, args.first_windows, args.image_projection, args.all_video)
