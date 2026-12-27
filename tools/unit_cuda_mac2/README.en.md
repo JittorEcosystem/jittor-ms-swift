@@ -32,3 +32,9 @@ Run qwen_vl_dimensions.py with native Torch from the directory containing Qwen-V
 Run qwen_vl_meta.py from the isolated candidate directory. It scopes Transformers no_init_weights to empty Qwen vision model construction in LMDeploy 0.7.1 so random initialization cannot write to meta storage. Loading the actual checkpoint remains mandatory. Verify all 853 names and shapes before deployment. The offline probe found 579 meta parameters and 274 host parameters, all backed by checkpoint entries.
 
 qwen_vl_format.py follows the tokenizer's from_list_format numbering and spacing for leading bare image lines. It preserves existing labels and inline markers. Supply the parent directory of the isolated lmdeploy package. The input streams in 311489.0 differed by a five-token prefix at zero-based position 14. Native step 311553.0 passed the unchanged assertion on one GPU on qh10. Candidate comparison remains separate.
+
+### Single-GPU Yi-VL-6B configuration
+
+`yi_vl/` contains the frequency initializer and extension loader used for 312319.0. The configuration uses Swift loader dc3048a, Yi f73194c and Transformers 4.48.3. Both runs kept the original test_yi_vl. Native 312050.0 and candidate 312319.0 matched on state, all 139 generated tokens and replies. Scores differed. This does not establish default CUDA support.
+
+Scripts expect the worker layout. The initializer uses a separately built SLEEF FP32 xpowf. Only the command-line self-check reads a reference digest. Build both sm_89 BF16 templates (96 and 128) offline with the settings in faenv.sh and record the SHA-256 of the main and packed libraries. direct.sh selects the prebuilt module. The loader verifies a single loaded Jittor runtime, generated headers and both library digests. Binaries, models and private execution directories are excluded. compare.py accepts the two completed step directories and checks state, inputs, replies, tokens and scores. The recorded pair fails score comparison.

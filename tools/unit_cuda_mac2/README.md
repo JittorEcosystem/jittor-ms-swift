@@ -32,3 +32,9 @@ gcc -O2 -fPIC -shared -ffp-contract=off -DENABLE_PUREC_SCALAR -Isrc/common -Isrc
 在独立候选工作目录运行 qwen_vl_meta.py。它只在 LMDeploy 0.7.1 的 Qwen 视觉模型创建空参数时启用 Transformers 的 no_init_weights，避免对 meta 参数做随机写入。仍需从原检查点载入实际权重。部署前核对所有 853 个参数名和形状。无卡检查时 579 个参数使用 meta，另 274 个参数位于主机，均有对应的检查点数据。
 
 qwen_vl_format.py 按 Qwen-VL 分词器 from_list_format 的编号和空格处理开头的裸图像占位行，保留已带编号或嵌入正文的占位符。参数为独立环境中包含 lmdeploy 的目录。311489.0 的原始两路输入在第 14 个零基位置出现 5 个 token 的前缀差异。修复后原生 311553.0 在 qh10 单卡通过原断言，独立参考仍需与候选端比较。
+
+### Yi-VL-6B 单卡配置
+
+`yi_vl/` 保留 312319.0 使用的频率计算和扩展加载代码。仅用于独立配置，不能认定为默认 CUDA 支持。Swift 加载器使用 dc3048a，Yi 使用 f73194c，Transformers 为 4.48.3。两端均保留原始 test_yi_vl。原生 312050.0 与候选 312319.0 的状态、139 个生成词元与回复一致，分数不一致。
+
+脚本使用工作器目录结构。频率计算依赖单独编译的 SLEEF FP32 xpowf，不读取参考参数。命令行自检才读取原生哈希。扩展使用 sm_89 的 BF16 96 和 128 模板。指定模块前需按 faenv.sh 离线构建并记录主库与 packed 库的 SHA-256。direct.sh 选用预编译模块，校验当前进程只映射一套 Jittor 核心，核对生成头文件和两份动态库。仓库不包含二进制文件、模型或私有运行目录。compare.py 接收两个完整的步骤目录，逐步比较输入、回复、词元、状态与分数，当前记录预期在分数比较处失败。
