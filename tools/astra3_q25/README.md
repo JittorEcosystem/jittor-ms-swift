@@ -57,3 +57,13 @@ The kernel follows the reduction geometry and two BF16 roundings of
 [vLLM 0.7.3](https://github.com/vllm-project/vllm/blob/v0.7.3/csrc/layernorm_kernels.cu).
 Inference only, eager execution, one visible CUDA device. The isolated
 operator comparison does not establish equivalence of any subsequent layer.
+
+## Separate video projection and first norm probe
+
+Use `python stage_video.py NEW_DIRECTORY` to stage the video-only entry
+points. Place the same offline-built q25_rms.so next to the staged modules.
+Call video_image_conv.activate then video_visual_rms.activate using the
+exact video node in a new overlay. Only norm1 of the first visual block is
+included. The video operator fixture uses 10764 rows in place of 2916 in
+probe.cu. For a single prefill observation of the 2716-token video prompt,
+the diagnostic uses max_num_batched_tokens=3072, keeping max_model_len=8192.
