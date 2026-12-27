@@ -1,0 +1,41 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_skywork_o1",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "runs": [
+    {
+      "step": "309549.0",
+      "host": "cscg-qh11",
+      "elapsed": "00:00:59",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "339a79398abc803c242ef792d2dabc7c670715b4711119dfb86a085992126a39"
+    },
+    {
+      "step": "309636.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:01:44",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "70d461d0333b854300687a50d6c23eb18b3a56877bb9fd977878db6dd6da1258"
+    }
+  ],
+  "state_manifest_sha256": "7228bba451c1709cb2bc1456ddedb79c140902a546ef23a8466c369515d2a550",
+  "entries": 292,
+  "model_revision": "66e84281bc81615126d6ec7c1324c2adfcac5d2d",
+  "rotary": {
+    "positions": 288,
+    "fallback": 0,
+    "cos": {
+      "values": 36864,
+      "sha256": "67d0bc98683535967c670a3ccba4117e98fd372d2b9577fa601a3c378a8ceaad",
+      "different": 0
+    },
+    "sin": {
+      "values": 36864,
+      "sha256": "b6266020dac68e19f0c8f9a4c9093a00322e7de180d712fa46607046a02e0700",
+      "different": 0
+    }
+  },
+  "fix_sha256": "add20aba222f2d843d2d04058a12f288d252c7118294dfcef3a2e042ce9dfc1d",
+  "initial_comparison": "309575.0: inv_freq[29]"
+}
