@@ -28,3 +28,5 @@ The original test_xcomposer2_5 passes torch.float16 as its second positional arg
 ### Qwen-VL-Chat dimensions in TurboMind
 
 Run qwen_vl_dimensions.py with native Torch from the directory containing Qwen-VL-Chat. It checks the checkpoint metadata for w1, w2 and c_proj in all 32 layers. After confirming a width of 11008 for all 96 projections, run qwen_vl_width.py with the parent directory of each isolated LMDeploy 0.7.1 package as its argument. The original converter assigned the combined width of 22016 to each gated branch, reserving 8657043456 extra bytes. The change is restricted to the identified visual QWenLMHeadModel configuration and preserves the parameters, precision and test. Metadata validation alone grants no CUDA credit.
+
+Run qwen_vl_meta.py from the isolated candidate directory. It scopes Transformers no_init_weights to empty Qwen vision model construction in LMDeploy 0.7.1 so random initialization cannot write to meta storage. Loading the actual checkpoint remains mandatory. Verify all 853 names and shapes before deployment. The offline probe found 579 meta parameters and 274 host parameters, all backed by checkpoint entries.
