@@ -6,7 +6,9 @@ import shutil
 from stage_video import stage as stage_video
 
 
-def stage(dest, video, video_norm2=False):
+def stage(dest, video, video_norm2=False, first_windows=False):
+    if first_windows and not video_norm2:
+        raise ValueError('First-window video probe requires the verified second norm')
     if video_norm2 and not video:
         raise ValueError("The second video norm requires the video profile")
     source = Path(__file__).resolve().parent
@@ -35,6 +37,23 @@ def stage(dest, video, video_norm2=False):
     grid_check = (b'        from q25_attention import GRIDS\n'
                   + f'        self.blocks[0].attn._astra_grid_verified = grid_thw is not None and len(grid_thw) == 1 and tuple(grid_thw[0]) == GRIDS[{node!r}]\n'.encode())
     patched = src.replace(marker, change + marker).replace(grid_marker, grid_check + grid_marker)"""
+    if first_windows:
+        insert = insert[:insert.index('    grid_marker = ')] + r"""    iteration = (b'        from types import SimpleNamespace as _WindowView\n'
+                 b'        if tuple(self.fullatt_block_indexes) != (7, 15, 23, 31):\n'
+                 b'            raise ValueError("Unexpected full attention indices")\n'
+                 b'        for _index in range(1, 7):\n'
+                 b'            _block = self.blocks[_index]\n'
+                 b'            install_video_norm(_block.norm1)\n'
+                 b'            install_video_norm(_block.norm2)\n'
+                 + f'            install_visual_attention(_WindowView(blocks=[_block]), {node!r})\n'.encode())
+    change += iteration
+    grid_marker = b'        hidden_states = x.to(device=self.device, dtype=self.dtype)'
+    assert src.count(grid_marker) == 1
+    grid_check = (b'        from q25_attention import GRIDS\n'
+                  + f'        _verified = grid_thw is not None and len(grid_thw) == 1 and tuple(grid_thw[0]) == GRIDS[{node!r}]\n'.encode()
+                  + b'        for _index in range(7):\n'
+                  + b'            self.blocks[_index].attn._astra_grid_verified = _verified\n')
+    patched = src.replace(marker, change + marker).replace(grid_marker, grid_check + grid_marker)"""
     text = text.replace(marker, insert)
     compile(text, str(rms), 'exec')
     rms.write_text(text)
@@ -45,5 +64,6 @@ if __name__ == '__main__':
     parser.add_argument('dest', type=Path)
     parser.add_argument('--video', action='store_true')
     parser.add_argument('--video-norm2', action='store_true')
+    parser.add_argument('--first-windows', action='store_true')
     args = parser.parse_args()
-    stage(args.dest, args.video, args.video_norm2)
+    stage(args.dest, args.video, args.video_norm2, args.first_windows)

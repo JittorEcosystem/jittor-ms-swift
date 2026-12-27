@@ -92,3 +92,9 @@ matched the reference, while 96 elements of the next normalization differed.
 Step 310503.0 verified all 13,777,920 outputs with the original second
 normalization weight and the confirmed residual. This option affects
 only the first visual block in the staged video directory.
+
+For the first seven video window blocks, append `--first-windows` to
+`--video --video-norm2`. Step 310614.0 matched the native BF16 output
+digests for blocks 0 through 6. The first mismatch was block 7, which
+uses full attention. The first generated token still differed. This
+diagnostic does not modify blocks 7 through 31 or the language model.
