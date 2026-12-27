@@ -24,3 +24,8 @@ at the Swift-to-vLLM boundary. The installed processor requires a scalar
 sample rate. Preserve the one rate supplied by Swift without resampling or
 editing the source request. The function returns a shallow copy and leaves
 the original list, video tensor and token sequence untouched.
+
+Use `video_wire.tensor_bytes(arr, tensor.dtype, tensor.nbytes)` in place
+of the untyped NumPy byte export in the video process's private Jittor Var
+serializer. It preserves the BF16 wire dtype and rejects unexpected sizes
+or inexact expansion. The public library and other profiles are unchanged.
