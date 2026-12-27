@@ -9087,6 +9087,64 @@ fallback 数值为原父进程探针；工作器内张量驻留须另核原始 t
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
+<a id="execution-astra2-qwen-vl-lmdeploy-native-20261228"></a>
+
+### 独立 PyTorch · astra2-qwen-vl-lmdeploy-native-20261228
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_lmdeploy_vlm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -Bu "$exec_script"
+```
+
+原任务启动脚本：`astra2 LMDeploy single-GPU native wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：311553.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd · LMDeploy 0.7.1 · FFN 11008 (791060f). 原生端使用 Transformers 4.48.3 和独立修复 8eee23e，按模型分词器格式补全图片编号。两路输入均为 285 个标记，均生成 17 个标记。 两端配置不同。Swift 路径输入一致，但视觉特征不同，生成的第 13 个标记首次分歧。原回复相等断言在本端通过，跨端 L2 未通过，未授予性能或完整验收。 JUnit SHA-256 4d4265bf68a8074282e8d1a28d1ddd812a6a857db3ecdd91640d789e45081dba.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-astra2-qwen-vl-lmdeploy-candidate-20261228"></a>
+
+### Jittor · astra2-qwen-vl-lmdeploy-candidate-20261228
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_lmdeploy_vlm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -Bu "$exec_script"
+```
+
+原任务启动脚本：`astra2 LMDeploy single-GPU candidate wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：311520.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd · LMDeploy 0.7.1 · FFN 11008 (791060f). 候选端使用 Transformers 4.56.2 和独立修复 fe8c16b，构造空模型时禁用随机初始化。管线和 Swift 的输入分别为 280 和 285 个标记，均生成 14 个标记。 两端配置不同。Swift 路径输入一致，但视觉特征不同，生成的第 13 个标记首次分歧。原回复相等断言在本端通过，跨端 L2 未通过，未授予性能或完整验收。 JUnit SHA-256 8fc14d1ce5c62fab6f3e1082728b41002c5deed2328fbf208e6cda2031f04cff.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
 <a id="execution-performance-companions"></a>
 
 ### 配套性能测量（非官方 pytest）

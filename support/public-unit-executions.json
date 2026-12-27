@@ -5616,6 +5616,92 @@
         }
       ],
       "public_summary_anchor": "execution-astra3-lmdeploy-dataset-native-20261227"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.5.1+cu124",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-qwen-vl-lmdeploy-native-20261228",
+      "nodes": [
+        "tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl"
+      ],
+      "command": "\"$P\" -Bu \"$exec_script\"",
+      "launcher": "astra2 LMDeploy single-GPU native wrapper",
+      "command_status": "Private wrapper with scoped LMDeploy fixes and score capture. Unmodified official pytest node. Slurm 0:0.",
+      "level_note": {
+        "zh": "311553.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd · LMDeploy 0.7.1 · FFN 11008 (791060f). 原生端使用 Transformers 4.48.3 和独立修复 8eee23e，按模型分词器格式补全图片编号。两路输入均为 285 个标记，均生成 17 个标记。 两端配置不同。Swift 路径输入一致，但视觉特征不同，生成的第 13 个标记首次分歧。原回复相等断言在本端通过，跨端 L2 未通过，未授予性能或完整验收。 JUnit SHA-256 4d4265bf68a8074282e8d1a28d1ddd812a6a857db3ecdd91640d789e45081dba.",
+        "en": "311553.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd · LMDeploy 0.7.1 · FFN 11008 (791060f). The native run used Transformers 4.48.3 and isolated fix 8eee23e for image numbering from the model tokenizer. Both paths had 285 input tokens and generated 17 tokens. Configurations differ. Swift inputs matched across backends, but visual features differed and the first unequal generated token was number 13. The original within-backend response assertion passed. Cross-backend L2 failed. No performance or full acceptance credit. JUnit SHA-256 4d4265bf68a8074282e8d1a28d1ddd812a6a857db3ecdd91640d789e45081dba."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-qwen-vl-lmdeploy-native-20261228"
+    },
+    {
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "1c5326234abce6d0443cbf0e8df75a52126fcaae",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-qwen-vl-lmdeploy-candidate-20261228",
+      "nodes": [
+        "tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl"
+      ],
+      "command": "\"$P\" -Bu \"$exec_script\"",
+      "launcher": "astra2 LMDeploy single-GPU candidate wrapper",
+      "command_status": "Private wrapper with scoped LMDeploy fixes and score capture. Unmodified official pytest node. Slurm 0:0.",
+      "level_note": {
+        "zh": "311520.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd · LMDeploy 0.7.1 · FFN 11008 (791060f). 候选端使用 Transformers 4.56.2 和独立修复 fe8c16b，构造空模型时禁用随机初始化。管线和 Swift 的输入分别为 280 和 285 个标记，均生成 14 个标记。 两端配置不同。Swift 路径输入一致，但视觉特征不同，生成的第 13 个标记首次分歧。原回复相等断言在本端通过，跨端 L2 未通过，未授予性能或完整验收。 JUnit SHA-256 8fc14d1ce5c62fab6f3e1082728b41002c5deed2328fbf208e6cda2031f04cff.",
+        "en": "311520.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd · LMDeploy 0.7.1 · FFN 11008 (791060f). The candidate used Transformers 4.56.2 and isolated fix fe8c16b to disable random initialization during empty model construction. Pipeline and Swift inputs had 280 and 285 tokens respectively. Both generated 14 tokens. Configurations differ. Swift inputs matched across backends, but visual features differed and the first unequal generated token was number 13. The original within-backend response assertion passed. Cross-backend L2 failed. No performance or full acceptance credit. JUnit SHA-256 8fc14d1ce5c62fab6f3e1082728b41002c5deed2328fbf208e6cda2031f04cff."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-qwen-vl-lmdeploy-candidate-20261228"
     }
   ],
   "performance": [

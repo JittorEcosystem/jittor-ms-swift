@@ -9087,6 +9087,64 @@ Run boundary: 311470.0 on qh04, one RTX 4090. Native PyTorch control with LMDepl
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra2-qwen-vl-lmdeploy-native-20261228"></a>
+
+### Independent PyTorch · astra2-qwen-vl-lmdeploy-native-20261228
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_lmdeploy_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$exec_script"
+```
+
+Original task launcher: `astra2 LMDeploy single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with scoped LMDeploy fixes and score capture. Unmodified official pytest node. Slurm 0:0..
+
+Run boundary: 311553.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd · LMDeploy 0.7.1 · FFN 11008 (791060f). The native run used Transformers 4.48.3 and isolated fix 8eee23e for image numbering from the model tokenizer. Both paths had 285 input tokens and generated 17 tokens. Configurations differ. Swift inputs matched across backends, but visual features differed and the first unequal generated token was number 13. The original within-backend response assertion passed. Cross-backend L2 failed. No performance or full acceptance credit. JUnit SHA-256 4d4265bf68a8074282e8d1a28d1ddd812a6a857db3ecdd91640d789e45081dba.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-qwen-vl-lmdeploy-candidate-20261228"></a>
+
+### Jittor · astra2-qwen-vl-lmdeploy-candidate-20261228
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_lmdeploy_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$exec_script"
+```
+
+Original task launcher: `astra2 LMDeploy single-GPU candidate wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with scoped LMDeploy fixes and score capture. Unmodified official pytest node. Slurm 0:0..
+
+Run boundary: 311520.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd · LMDeploy 0.7.1 · FFN 11008 (791060f). The candidate used Transformers 4.56.2 and isolated fix fe8c16b to disable random initialization during empty model construction. Pipeline and Swift inputs had 280 and 285 tokens respectively. Both generated 14 tokens. Configurations differ. Swift inputs matched across backends, but visual features differed and the first unequal generated token was number 13. The original within-backend response assertion passed. Cross-backend L2 failed. No performance or full acceptance credit. JUnit SHA-256 8fc14d1ce5c62fab6f3e1082728b41002c5deed2328fbf208e6cda2031f04cff.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
