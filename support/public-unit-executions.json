@@ -6089,6 +6089,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-streaming-native-ce128-313664"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-vl-rows-native-313761",
+      "nodes": [
+        "tests/deploy/test_logprobs.py::test_vllm_vlm"
+      ],
+      "command": "$P -BSu frame_worker.py",
+      "launcher": "astra2 Qwen2-VL single-GPU native deployment",
+      "command_status": "Original pytest node with adapted vLLM vision batching and prebuilt FlashInfer sampling. Slurm 0:0.",
+      "level_note": {
+        "zh": "313761.0 · qh04 · 1 × RTX 4090 · Qwen2-VL-7B-Instruct · vLLM 0.29.0. 原生修复配置通过。独立视觉后端按时间分批，逐位置的 MLP 和旋转编码每块最多 8192 行，保留整帧注意力、全部输入、32768 上限和 0.9 显存比例。可用 KV 容量为 42288 个词元。两个样本共输入 1504 个词元、生成 55 个。仅登记原生执行，不计固定版或跨框架验收。 JUnit SHA-256 65247bcd78ffc88df8a2f44c62a8f6db996aec38697e1637a5f78c7f71d92a61.",
+        "en": "313761.0 · qh04 · 1 × RTX 4090 · Qwen2-VL-7B-Instruct · vLLM 0.29.0. Native execution passed with an isolated vision backend. Temporal batches and 8192-row tiles for the pointwise MLP and rotary embedding preserved full-frame attention, all inputs, the 32768 context limit and 0.9 memory fraction. KV capacity reached 42288 tokens. Two samples used 1504 prompt tokens and generated 55 tokens. Neither unmodified nor cross-framework acceptance is claimed. JUnit SHA-256 65247bcd78ffc88df8a2f44c62a8f6db996aec38697e1637a5f78c7f71d92a61."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/deploy/test_logprobs.py::test_vllm_vlm",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-vl-rows-native-313761"
     }
   ],
   "performance": [

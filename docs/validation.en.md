@@ -9407,6 +9407,34 @@ Run boundary: 313664.0 · qh04 · 1 × RTX 4090 · Qwen2-7B-Instruct · Transfor
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra2-vl-rows-native-313761"></a>
+
+### Independent PyTorch · astra2-vl-rows-native-313761
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_logprobs.py::test_vllm_vlm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_logprobs.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+$P -BSu frame_worker.py
+```
+
+Original task launcher: `astra2 Qwen2-VL single-GPU native deployment`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with adapted vLLM vision batching and prebuilt FlashInfer sampling. Slurm 0:0..
+
+Run boundary: 313761.0 · qh04 · 1 × RTX 4090 · Qwen2-VL-7B-Instruct · vLLM 0.29.0. Native execution passed with an isolated vision backend. Temporal batches and 8192-row tiles for the pointwise MLP and rotary embedding preserved full-frame attention, all inputs, the 32768 context limit and 0.9 memory fraction. KV capacity reached 42288 tokens. Two samples used 1504 prompt tokens and generated 55 tokens. Neither unmodified nor cross-framework acceptance is claimed. JUnit SHA-256 65247bcd78ffc88df8a2f44c62a8f6db996aec38697e1637a5f78c7f71d92a61.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
