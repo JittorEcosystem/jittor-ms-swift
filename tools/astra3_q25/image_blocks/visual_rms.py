@@ -20,6 +20,8 @@ def install(module):
         raise RuntimeError('The image profile requires Jittor with strict placement')
     if module.variance_epsilon != 1e-6 or tuple(module.weight.shape) != (1280,):
         raise ValueError('Unexpected visual RMSNorm configuration')
+    if jt.flags.auto_graph_replay != 0:
+        raise RuntimeError('Image worker requires replay disabled')
     op = load_op()
 
     def forward(x, residual=None):
@@ -74,7 +76,8 @@ def activate(root, node):
     iteration += f'            install_image_projection(_WindowView(blocks=[_block]), {node!r})\n'.encode()
     change += iteration
     change += b'        from image_qkv_profile import install as install_first_qkv\n'
-    change += f'        install_first_qkv(self, {node!r})\n'.encode()
+    change += (b'        for _qkv_index in range(32):\n'
+               + f'            install_first_qkv(_WindowView(blocks=[self.blocks[_qkv_index]]), {node!r})\n'.encode())
     grid_marker = b'        hidden_states = x.to(device=self.device, dtype=self.dtype)'
     assert src.count(grid_marker) == 1
     grid_check = (b'        from q25_attention import GRIDS\n'
