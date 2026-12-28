@@ -645,6 +645,7 @@ def repaired_templates(lock):
     for model, stem in [
             ('DeepSeek-R1-Distill', 'e-astra3-deepseek-r1-profile-20261217'),
             ('DeepSeek-R1-Distill-Qwen-7B (test_tool.py)', 'a-r1-tool-profile-313336'),
+            ('GPT-OSS-20B MXFP4', 'a-gpt-oss-profile-313733'),
             ('MiniCPM4', 'e-astra3-minicpm4-profile-20261217'),
             ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
@@ -877,6 +878,8 @@ def unit_lines(registry,lock,english):
         if stem == 'a-astra2-qwen3-4b-profile-20261219':
             suffix = '.en' if english else ''
             result += f' · [RoPE 313154.0](../support/evidence/cuda-unit-313154{suffix}.md)'
+        if stem == 'a-gpt-oss-profile-313733':
+            result = 'Failed · 313435.0 → 313733.0' if english else '未通过 · 313435.0 → 313733.0'
         if stem == 'a-r1-tool-profile-313336':
             result = 'Failed · 313335.0 → 313336.0' if english else '未通过 · 313335.0 → 313336.0'
         functional = passed
