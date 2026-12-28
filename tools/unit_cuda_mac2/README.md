@@ -44,3 +44,9 @@ qwen_vl_format.py 按 Qwen-VL 分词器 from_list_format 的编号和空格处�
 `codegeex4/compare_prefix.py` 接收原生、候选两个步骤目录。需要 JUnit、exit、receipt.json、state.json 和四轮 logits 数组。只对输入和历史相同的步骤统计差值，包含第一次产生不同词元的那一步。完整比较仍检查全部状态、输入、生成词元、文本和分数。312408.0 和 312409.0 的第二轮在第 8 步分叉，复核程序按预期返回失败。
 
 `offline.py` 和 `glm_dtype_fixture.py` 是这两个步骤的独立加载配置，依赖本地快照、预编译扩展和私有工作器目录。仅在独立测试进程内使用。`buffer_check.py` 是后续无卡复现，读取同一快照第一片及两个步骤的状态。按 BF16 注册载入的频率只对齐缓冲区类型，未改变 256 个位置的缓存。CUDA 作业未采用此后续修改。
+
+### Valley 加载与分数复核
+
+仅在候选独立进程内将 `valley/` 加入模块路径，设置 `SIDE=candidate`，在创建模型前调用 `repair.install()`。本次限定 Transformers 4.55.2、Valley-Eagle-7B 4817fd0、BF16。旋转频率由配置独立生成，依赖相邻私有目录 `mac2-guard26/standalone.so` 提供的 xpowf，使用前核对 SHA-256。视觉注意力头按请求精度转换，原生端保持原样。
+
+`python valley/compare_prefix.py <原生步骤目录> <候选步骤目录>` 读取两个步骤的 JUnit、退出码、状态、receipt.json 和两轮 logits 数组。仅相同前缀可比较分数。完整比较要求两轮输入、分数哈希、生成词元、回复和模型状态相同。

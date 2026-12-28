@@ -44,3 +44,9 @@ Scripts expect the worker layout. The initializer uses a separately built SLEEF 
 Run `codegeex4/compare_prefix.py` with the native and candidate step directories containing JUnit, exit, receipt.json, state.json and all four logits arrays. Score diagnostics stop after the last matching input and history, including the step predicting the first divergent token. The final check still requires full state, input, token, reply and score equality. The replay of 312408.0 and 312409.0 fails as expected at the eighth token in round two.
 
 The isolated loader in `offline.py` and `glm_dtype_fixture.py` requires the local snapshot, prebuilt extensions and private worker layout. Use it in a dedicated test process. The later offline reproducer `buffer_check.py` reads the first shard and both state receipts. Registering the loaded frequency buffer in BF16 matched its dtype and left the 256-position cache unchanged. Neither CUDA job used this later change.
+
+### Valley loader and score check
+
+In an isolated candidate process, add `valley/` to the module path, set `SIDE=candidate` and call `repair.install()` before model creation. This run used Transformers 4.55.2, Valley-Eagle-7B 4817fd0 and BF16. Rotary frequencies are derived from the configuration using xpowf from a private sibling file `mac2-guard26/standalone.so` verified by SHA-256. The vision attention head follows the requested precision. Leave the native process unchanged.
+
+`python valley/compare_prefix.py <native-step> <candidate-step>` reads JUnit, exit status, model state, receipt.json and both logits arrays from each step. Only matching prefixes enter score comparisons. Full equality requires matching inputs, score hashes, generated tokens, replies and model state across both rounds.
