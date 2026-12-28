@@ -38,6 +38,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [`test_keye_vl`](../support/evidence/cuda-unit-314744.md) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败，未计双端或 L2 验收。
 
+<a id="candidate-314748"></a>
+
+### MiniCPM-V 2.6
+
+[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.md) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 文本断言失败，未计双端或 L2 验收。
+
 <a id="vl-deploy-314030"></a>
 
 ### Qwen2-VL 部署修复配置
