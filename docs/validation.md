@@ -220,7 +220,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 | `tests/infer/test_infer_engine_limits.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle) | 3 | CPU / host |
 | `tests/infer/test_transformers_engine.py`<br>[Jittor transformers-engine-candidate · 0/0/0 · 收集错误](#execution-transformers-engine-candidate), [Jittor transformers-engine-candidate-v2 · 0/0/0 · 收集错误](#execution-transformers-engine-candidate-v2), [Jittor transformers-engine-candidate-v3 · 0/0/0 · 收集错误](#execution-transformers-engine-candidate-v3), [Jittor transformers-engine-candidate-v5 · 3/0/0](#execution-transformers-engine-candidate-v5), [PyTorch transformers-engine-oracle · 3/0/0](#execution-transformers-engine-oracle), [PyTorch transformers-engine-oracle-placement-v2 · 3/0/0](#execution-transformers-engine-oracle-placement-v2) | 3 | NVIDIA / CUDA |
 | `tests/llm/test_template.py`<br>`tests/llm/test_custom.py`<br>[PyTorch gptq-native-original · 1/0/0](#execution-gptq-native-original), [Jittor gptq-jittor-original · 1/0/0](#execution-gptq-jittor-original), [Jittor a-nemotron-supported-profile-original-262933 · 1/0/0](#execution-a-nemotron-supported-profile-original-262933) | 2 | NVIDIA / CUDA |
-| `tests/test_align/test_template/test_llm.py`<br>[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373), [PyTorch astra2-codegeex4-native-312408 · 1/0/0](#execution-astra2-codegeex4-native-312408), [Jittor astra2-codegeex4-candidate-312409 · 1/0/0](#execution-astra2-codegeex4-candidate-312409) | 3 | NVIDIA / CUDA |
+| `tests/test_align/test_template/test_llm.py`<br>[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373), [PyTorch astra2-codegeex4-native-312408 · 1/0/0](#execution-astra2-codegeex4-native-312408), [Jittor astra2-codegeex4-candidate-312409 · 1/0/0](#execution-astra2-codegeex4-candidate-312409), [PyTorch astra2-gpt-oss-native-313435 · 1/0/0](#execution-astra2-gpt-oss-native-313435) | 3 | NVIDIA / CUDA |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4) | 7 | CPU / host |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2) | 5 | NVIDIA / CUDA |
 | `tests/test_align/test_rlhf_loss.py`<br>[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement) | 5 | NVIDIA / CUDA |
@@ -810,7 +810,7 @@ GPTQ 第 1 层单卡诊断 270496.0 已逐字节复现两端冻结参考。输�
 
 上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/test_align/test_template/test_llm.py`。
 
-选定 CPU/主机：0；CUDA L1/L2/L3/L4：3/1/0/0。原始 Jittor/原生批次：[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373), [PyTorch astra2-codegeex4-native-312408 · 1/0/0](#execution-astra2-codegeex4-native-312408), [Jittor astra2-codegeex4-candidate-312409 · 1/0/0](#execution-astra2-codegeex4-candidate-312409)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：3/1/0/0。原始 Jittor/原生批次：[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373), [PyTorch astra2-codegeex4-native-312408 · 1/0/0](#execution-astra2-codegeex4-native-312408), [Jittor astra2-codegeex4-candidate-312409 · 1/0/0](#execution-astra2-codegeex4-candidate-312409), [PyTorch astra2-gpt-oss-native-313435 · 1/0/0](#execution-astra2-gpt-oss-native-313435)。原始日志仓外留存；源码链接单独不构成执行证据。
 
 仅 `tests/test_align/test_template/test_llm.py::test_qwen2_5_math`：独立 Native 与 Jittor 各在单卡 RTX 4090 通过原始两模板响应断言；相同精确资产、两组 51-token 输入、两组 128-token 输出及响应文本完全吻合，候选回退 0。只授本原例的 L1/L2 输出验收；L3/L4 源码不适用，默认安装未验收。见[完整限定证据](../support/evidence/a-qwen25-math15b-template-20261209.md)。 另 `test_qwen3` 在 Native253416.0/Jittor253434.0 各单卡通过四次生成的原模板相等断言，精确 Qwen3-4B/BF16/回退0；只授 L1，L2 待数值或任务质量核对，措辞差异不直接判数值失败。见 [Qwen3 限定证据](../support/evidence/a-qwen3-4b-template-l1-20261210.md)。
 
@@ -9348,6 +9348,34 @@ fallback 数值为原父进程探针；工作器内张量驻留须另核原始 t
 命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
 
 阶段边界：312933.0 · qh06 · 1 × RTX 4090 · Qwen1.5-MoE-A2.7B-Chat-GPTQ-Int4 · Transformers 4.55.2. 原生 pytest 通过。中英文 Alpaca 各取 100 条，训练 25 步，保存适配器后推理 2 条。99 个训练微批次和 5 个评估批次的损失均有限。第 1 步梯度范数为 NaN，第 5、10、15、20、25 步记录均有限。仅登记原生执行，不授予跨框架验收。 JUnit SHA-256 44dacfac3cb52e55d1e51b844d4a6cc29f0e060a414bc607441ee70a23952267.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-astra2-gpt-oss-native-313435"></a>
+
+### 独立 PyTorch · astra2-gpt-oss-native-313435
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_llm.py::test_gpt_oss`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+原任务启动脚本：`astra2 GPT-OSS single-GPU native wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：313435.0 · qh04 · 1 × RTX 4090 · GPT-OSS-20B MXFP4 · Transformers 4.56.2. 原生 pytest 通过。输入 73 个词元，保留 128 步、每步 201088 个分数。仅登记原生执行，跨框架数值尚未验收。 JUnit SHA-256 2da3caeab57e2a903da1aa76e79d3e38622884c1545d9dd21c5072d33ef6baa6.
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 

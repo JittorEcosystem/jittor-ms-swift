@@ -6003,6 +6003,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-moe-native-312933"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-gpt-oss-native-313435",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_gpt_oss"
+      ],
+      "command": "\"$P\" -Bu \"$BASE/run.py\"",
+      "launcher": "astra2 GPT-OSS single-GPU native wrapper",
+      "command_status": "Original pytest node with offline weights and Triton kernels. Slurm 0:0.",
+      "level_note": {
+        "zh": "313435.0 · qh04 · 1 × RTX 4090 · GPT-OSS-20B MXFP4 · Transformers 4.56.2. 原生 pytest 通过。输入 73 个词元，保留 128 步、每步 201088 个分数。仅登记原生执行，跨框架数值尚未验收。 JUnit SHA-256 2da3caeab57e2a903da1aa76e79d3e38622884c1545d9dd21c5072d33ef6baa6.",
+        "en": "313435.0 · qh04 · 1 × RTX 4090 · GPT-OSS-20B MXFP4 · Transformers 4.56.2. Native pytest passed with 73 input tokens. Scores were retained for 128 steps over 201088 entries per step. Cross-framework numerical validation remains open. JUnit SHA-256 2da3caeab57e2a903da1aa76e79d3e38622884c1545d9dd21c5072d33ef6baa6."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_gpt_oss",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-gpt-oss-native-313435"
     }
   ],
   "performance": [
