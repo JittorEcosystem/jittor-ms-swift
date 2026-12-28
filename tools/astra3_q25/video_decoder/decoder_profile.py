@@ -1,4 +1,4 @@
-"""Scoped layer-zero prefill experiment on the single video request."""
+"""Scoped 36-layer prefill experiment on the single video request."""
 import ctypes as ct
 import os
 from pathlib import Path
@@ -18,7 +18,15 @@ def enable(model, node):
             or not issubclass(torch.Tensor, jt.Var) or jt.runtime.backend_fallback != 'error'
             or torch.cuda.device_count() != 1):
         raise ValueError('Invalid decoder experiment')
-    first = model.language_model.model.layers[0]
+    decoder = model.language_model.model
+    if len(decoder.layers) != 36:
+        raise ValueError('Unexpected video decoder depth')
+    for index, layer in enumerate(decoder.layers):
+        install_block(layer, index, torch)
+    install_sum(decoder.norm, torch)
+
+
+def install_block(first, index, torch):
     norm = first.input_layernorm
     rope = first.self_attn.rotary_emb
     if norm.variance_epsilon != 1e-6 or tuple(norm.weight.shape) != (2048,):
@@ -54,9 +62,13 @@ def enable(model, node):
             return run(lib.rotate, (x,pos), y, 2716, width, 0)
         return apply(query,2048),apply(key,256)
 
-    norm.forward = normalized
+    if index == 0:
+        norm.forward = normalized
+    else:
+        install_sum(norm, torch)
     rope.forward = rotate
 
+    install_sum(first.post_attention_layernorm, torch)
     attention = first.self_attn.attn
     if (attention.attn_backend.forward_includes_kv_cache_update
             or attention.kv_sharing_target_layer_name is not None):
@@ -94,3 +106,34 @@ def load_attention():
     op.argtypes = [ct.c_void_p]*6 + [ct.c_int]*2
     op.restype = ct.c_int
     return op
+
+
+def load_norm8():
+    op = ct.CDLL(str(Path(__file__).with_name('post.so'))).norm8
+    op.argtypes = [ct.c_void_p]*3 + [ct.c_int]
+    op.restype = ct.c_int
+    return op
+
+
+def install_sum(post, torch):
+    norm8 = load_norm8()
+    if post.variance_epsilon != 1e-6 or tuple(post.weight.shape) != (2048,):
+        raise ValueError('Unexpected post-attention RMSNorm')
+    def normalize_sum(x, residual):
+        if (tuple(x.shape) != (2716,2048) or tuple(x.shape) != tuple(residual.shape)
+                or x.dtype != torch.bfloat16 or residual.dtype != x.dtype or post.weight.dtype != x.dtype):
+            raise ValueError('Unexpected post-attention residual')
+        value = (x + residual).contiguous()
+        y = torch.empty_like(value)
+        args = [value, post.weight.contiguous(), y]
+        if not all(t.is_cuda and t.device == x.device for t in args):
+            raise ValueError('Unexpected sum device')
+        ptrs = [t.data_ptr() for t in args]
+        torch.cuda.synchronize()
+        rc = norm8(*ptrs, 2716)
+        if rc:
+            raise RuntimeError(f'Norm status {rc}')
+        torch.cuda.synchronize()
+        print('VIDEO_NORM8',tuple(y.shape),flush=True)
+        return y, value
+    post.forward = normalize_sum
