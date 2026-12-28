@@ -1,0 +1,5 @@
+# DeepSeek-R1-Distill-Qwen-7B tool request
+
+This isolated inference profile applies to test_tool.py only. It expects Swift ff512877, model revision 5b24680990be454d51e057f1b0019ae86352d15f and Transformers 4.56.2. In a fresh process set SRC to the Swift tree, MODEL to the verified snapshot, BASE to the working directory and SIDE to native or candidate. pre.py first reproduces the missing tool mapping and checks that all input IDs match the unmodified tokenizer rendering. Keep both ID files. run.py requires an empty OUT and one Slurm-isolated RTX 4090 visible as device zero. Run paired.py on the native and candidate result directories in that order.
+
+The adapter uses Swift's function schema wrapper and the snapshot's Jinja template for this single request. The tokenizer accepts tools but does not serialize their definitions separately. The official example already supplies the call and the tool result. The check covers the final response only. It does not establish tool selection, invocation or numerical agreement.
