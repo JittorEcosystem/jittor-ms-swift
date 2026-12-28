@@ -9577,6 +9577,34 @@ Run boundary: 314868.0 · cscg-qh04 · 1 × RTX 4090 · ZhipuAI/GLM-4.1V-9B-Thin
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra3-glm41-template-native-314982"></a>
+
+### Independent PyTorch · astra3-glm41-template-native-314982
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_glm4_1v`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$DIR/runner.py"
+```
+
+Original task launcher: `astra3 GLM-4.1V native single-GPU template wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 314982.0 ran GLM-4.1V-9B-Thinking with Transformers 5.13.0 on one RTX 4090 on cscg-qh04. The guard restricted the requested devices 0,1,2,3 to the allocated device 0. All 10,292,777,472 BF16 parameters were on cuda:0. Swift and Jinja produced identical nonempty text for the same two images at the original 128-token limit. The assertion compares template outputs only. Answer completeness, semantic accuracy, multi-GPU execution and Jittor remain unverified. SHA-256 (JUnit) cf521140f12818f6cf3bda4e075ccb48699d8bde37bc709846a15f26af29be29. SHA-256 (UTF-8) da783cbbfd12b306e81de2d9ce058b1f96d7d61f44d0169a6aecc5fef454cefc.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
