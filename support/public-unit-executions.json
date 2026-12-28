@@ -6390,6 +6390,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-offload-native-315125"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-offload-native-315247",
+      "nodes": [
+        "tests/test_align/test_vllm_vlm.py::test_kimi_vl"
+      ],
+      "command": "$P -BSu worker.py",
+      "launcher": "astra2 single-node multimodal single-GPU native deployment",
+      "command_status": "Original pytest node with vLLM CPU weight offloading. Slurm 0:0.",
+      "level_note": {
+        "zh": "315247.0 · cscg-qh10 · 1 × RTX 4090 · moonshotai/Kimi-VL-A3B-Instruct · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=23.0 · gpu_memory_utilization=0.6 · max_model_len=4096. 原生端使用 vLLM 内置路由专家权重暂存（实际 23.38 GiB），按官方原例执行，输入 808 个词元，输出 64 个词元，达到长度上限。该节点仅打印回答，没有文本断言。单独核对了非空输出。仅登记修复配置的原生执行。 JUnit SHA-256 8993a6bedb1593f7c46622975c6bd01cde8dd4ae5b80f32920e270d245b14856.",
+        "en": "315247.0 · cscg-qh10 · 1 × RTX 4090 · moonshotai/Kimi-VL-A3B-Instruct · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=23.0 · gpu_memory_utilization=0.6 · max_model_len=4096. Native execution used vLLM weight offloading for routed experts (23.38 GiB measured). The original node prints the response without a text assertion. A separate check confirmed a nonempty response with 808 input tokens and 64 generated tokens at the length limit. This records only adapted native execution. JUnit SHA-256 8993a6bedb1593f7c46622975c6bd01cde8dd4ae5b80f32920e270d245b14856."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_vllm_vlm.py::test_kimi_vl",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-offload-native-315247"
     }
   ],
   "performance": [

@@ -9633,6 +9633,34 @@ Run boundary: 315125.0 · cscg-qh04 · 1 × RTX 4090 · ZhipuAI/glm-4v-9b · vLL
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra2-offload-native-315247"></a>
+
+### Independent PyTorch · astra2-offload-native-315247
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_kimi_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+$P -BSu worker.py
+```
+
+Original task launcher: `astra2 single-node multimodal single-GPU native deployment`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with vLLM CPU weight offloading. Slurm 0:0..
+
+Run boundary: 315247.0 · cscg-qh10 · 1 × RTX 4090 · moonshotai/Kimi-VL-A3B-Instruct · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=23.0 · gpu_memory_utilization=0.6 · max_model_len=4096. Native execution used vLLM weight offloading for routed experts (23.38 GiB measured). The original node prints the response without a text assertion. A separate check confirmed a nonempty response with 808 input tokens and 64 generated tokens at the length limit. This records only adapted native execution. JUnit SHA-256 8993a6bedb1593f7c46622975c6bd01cde8dd4ae5b80f32920e270d245b14856.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
