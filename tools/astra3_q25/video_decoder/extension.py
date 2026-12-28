@@ -3,6 +3,11 @@ from jittor_vllm.worker import RuntimeEvidenceExtension
 class VideoExtension(RuntimeEvidenceExtension):
     def install_video_prefill(self):
         from decoder_profile import enable
+        import jittor as jt
+        from decode_ops import install_single
+        from decode_cache import install_cache
+        if jt.flags.auto_graph_replay != 0:
+            raise RuntimeError("Video worker requires graph replay disabled")
         model = self.get_model()
         decoder = model.language_model.model
         saved = {}
@@ -23,6 +28,10 @@ class VideoExtension(RuntimeEvidenceExtension):
                 for obj, forward in saved.values():
                     obj.forward = forward
                 decoder.forward = original
+                for block in decoder.layers:
+                    install_single(block)
+                    install_cache(block)
+                print('VIDEO_DECODE_READY',len(decoder.layers),jt.flags.auto_graph_replay,flush=True)
                 print('VIDEO_PREFILL_RESTORED',len(saved),flush=True)
         decoder.forward = first_forward
         return len(decoder.layers)
