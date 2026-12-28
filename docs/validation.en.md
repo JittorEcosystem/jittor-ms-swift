@@ -9500,6 +9500,34 @@ Run boundary: 314248.0 · cscg-qh04 · 1 × RTX 4090 · Qwen/Qwen2.5-Omni-7B · 
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra2-offload-native-314545"></a>
+
+### Independent PyTorch · astra2-offload-native-314545
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_minicpmv_2_5`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+$P -BSu worker.py
+```
+
+Original task launcher: `astra2 single-node multimodal single-GPU native deployment`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with checkpoint BPE and vLLM CPU weight offloading. Slurm 0:0..
+
+Run boundary: 314545.0 · cscg-qh06 · 1 × RTX 4090 · OpenBMB/MiniCPM-Llama3-V-2_5 · vLLM 0.29.0 · float16 · cpu_offload_gb=7.0 · gpu_memory_utilization=0.6 · max_model_len=4096. Native run passed with the original tokenizer.json restoring BPE merges and line breaks (19 prompt tokens before image expansion), built-in vLLM language-layer weight offloading and the original inputs and assertions. This records only the adapted native run. Fixed-version and cross-framework numerical acceptance remain open. JUnit SHA-256 6169869767d50bd22035d41cb90347219364951a6962f21ffc70936fbd675713.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
