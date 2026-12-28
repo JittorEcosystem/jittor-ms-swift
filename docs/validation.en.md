@@ -26,6 +26,12 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [December 13 rerun status](validation-status-20261213.en.md)
 
+<a id="vl-deploy-314030"></a>
+
+### Qwen2-VL deployment with fixes
+
+[`test_vllm_vlm`](../support/evidence/cuda-unit-314030.en.md) passed on one RTX 4090 per step (313761.0 and 314030.0). Streaming diverged at token 7. This functional result is excluded from L2 and pinned totals.
+
 <a id="astra3-repaired-templates"></a>
 
 ### Repaired CUDA templates

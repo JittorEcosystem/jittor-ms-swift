@@ -1,0 +1,80 @@
+{
+  "node_id": "tests/deploy/test_logprobs.py::test_vllm_vlm",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "profile": "216105a51a8ef769a1ef8c15f3666c16095abca8",
+  "baseline_accepted": false,
+  "l2_passed": false,
+  "model": "Qwen/Qwen2-VL-7B-Instruct",
+  "source_sha256": "83bdb395a9dfe64b6cd4c54beb1c12bb5896f3d4a9541d235e25f22a5acf4c93",
+  "model_manifest_sha256": "201e9738b13e30d5d2455943bd4e3276ee44bdccf234c1eacb17c2c35603205c",
+  "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "native": {
+    "step_id": "313761.0",
+    "allocated_gpu_count": 1,
+    "device": "RTX 4090",
+    "host": "cscg-qh04",
+    "pytest_exit": 0,
+    "prompt_tokens": 1504,
+    "generated": [
+      26,
+      29
+    ],
+    "hashes": {
+      "raw.log": "d531cf847f3f8c7fc615c8447d7501ac3c89aebfcefcaa49d92d7c1efd3ebcb7",
+      "official-original.xml": "65247bcd78ffc88df8a2f44c62a8f6db996aec38697e1637a5f78c7f71d92a61",
+      "step-full.txt": "d580a06f0870d1f0a01a3997a5bcf83954506a4c91df1457c2bac56d5373e2d0",
+      "gpu-monitor.csv": "3ccba8d46a4e5c141c533206965e3eefa1045cf7bd9029c2b369ebfbcd14b2d1",
+      "pytest-end.json": "e941adc719cc8719418e87e7352272f5e0ca9ee598a18d6e0612ef3ff11b8582"
+    }
+  },
+  "jittor": {
+    "step_id": "314030.0",
+    "allocated_gpu_count": 1,
+    "device": "RTX 4090",
+    "host": "cscg-qh04",
+    "pytest_exit": 0,
+    "prompt_tokens": 1504,
+    "generated": [
+      26,
+      27
+    ],
+    "hashes": {
+      "raw.log": "ad29519eda19b77bd0a9145e3fa34afaafb5f9d57af17d59b641700dd8ea72ce",
+      "official-original.xml": "4000658f61874e96ca2e88808c00c5d6aee85ef6498b398cb6dc97a38dd189fa",
+      "step-full.txt": "c015fd2ecd8bdddc487ef217979ea20e75231743fae90ba1fe6d0ad3aee9b3aa",
+      "gpu-monitor.csv": "2c8a4e0e5bdb3ba1b6c7e8026f13229a68a76f97913310f7042a8f3609927c66",
+      "pytest-end.json": "201d813786fdb5a51852d6b5ddf98c5a12b61b139e514910d2c5d18a4e56c8ad"
+    },
+    "versions": {
+      "jittor": "2.0.2",
+      "jittor-compat": "2.0.2",
+      "jittor-vllm": "2.0.0.dev6",
+      "vllm": "0.29.0",
+      "transformers": "5.13.0"
+    },
+    "worker_bootstrap_checks": [
+      5,
+      5
+    ],
+    "parent_fallback_after": 0,
+    "kv_tokens": 47296,
+    "config": {
+      "model": "Qwen/Qwen2-VL-7B-Instruct",
+      "infer_backend": "vllm",
+      "verbose": false,
+      "vllm_enforce_eager": true,
+      "vllm_engine_kwargs": {
+        "compilation_config": {
+          "mode": 0
+        },
+        "attention_config": {
+          "backend": "TRITON_ATTN"
+        },
+        "async_scheduling": false,
+        "worker_extension_cls": "jittor_vllm.worker.RuntimeEvidenceExtension"
+      },
+      "port": 8000
+    }
+  },
+  "stream_first_different_token_1based": 7
+}

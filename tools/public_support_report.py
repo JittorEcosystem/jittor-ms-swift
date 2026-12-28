@@ -515,6 +515,8 @@ def support(registry,titles,lock,english):
     profile_label = (f'CUDA with fixes · {count} functional passes, including {paired} L2 passes (separate)' if english
                      else f'CUDA 修复配置功能通过 {count} 项，其中 L2 通过 {paired} 项（单列）')
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
+    vl_label = 'Qwen2-VL deployment with fixes · functional pass' if english else 'Qwen2-VL 部署修复配置 · 功能通过'
+    cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     guard_label = 'Guard last-token L2 (2 repaired)' if english else 'Guard 末位 L2（修复配置 2 项）'
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
     sft_pair_label = 'SFT shared-weight logits' if english else 'SFT 共享权重末位对照'
@@ -860,6 +862,14 @@ def unit_lines(registry,lock,english):
     total['cpu_host']+=reviewed_c['selected_cpu_host_count']
     batches=load_records()['batches']
     lines=accepted_unit_lines(lock, total, english)
+    vl_suffix = '.en' if english else ''
+    vl_link = f'../support/evidence/cuda-unit-314030{vl_suffix}.md'
+    lines += ['<a id="vl-deploy-314030"></a>', '',
+              '### ' + ('Qwen2-VL deployment with fixes' if english else 'Qwen2-VL 部署修复配置'), '',
+              (f'[`test_vllm_vlm`]({vl_link}) passed on one RTX 4090 per step (313761.0 and 314030.0). '
+               'Streaming diverged at token 7. This functional result is excluded from L2 and pinned totals.'
+               if english else f'[`test_vllm_vlm`]({vl_link}) 在 313761.0 和 314030.0 各使用一张 RTX 4090，功能通过。'
+               '流式回复从第 7 个词元开始不同。未计入 L2 或固定版通过数。'), '']
     lines += ['<a id="astra3-repaired-templates"></a>', '',
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
               ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'

@@ -26,6 +26,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [12 月 13 日复测进度](validation-status-20261213.md)
 
+<a id="vl-deploy-314030"></a>
+
+### Qwen2-VL 部署修复配置
+
+[`test_vllm_vlm`](../support/evidence/cuda-unit-314030.md) 在 313761.0 和 314030.0 各使用一张 RTX 4090，功能通过。流式回复从第 7 个词元开始不同。未计入 L2 或固定版通过数。
+
 <a id="astra3-repaired-templates"></a>
 
 ### CUDA 模板修复配置
