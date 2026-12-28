@@ -9262,6 +9262,64 @@ fallback 数值为原父进程探针；工作器内张量驻留须另核原始 t
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
+<a id="execution-astra2-valley-native-312834"></a>
+
+### 独立 PyTorch · astra2-valley-native-312834
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_vision.py::test_valley`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+原任务启动脚本：`astra2 Valley single-GPU native wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：312834.0 · qh08 · 1 × RTX 4090 · Valley-Eagle-7B 4817fd0 · Transformers 4.55.2 · Swift ff512877 · Valley 17e564d. 原始 pytest 节点通过，包含两轮问答，无回复断言。独立配置的两端 1187 项状态、输入、8 和 7 个生成词元及回复一致。两轮分别有 1,040,978 和 957,279 个分数不相等，最大绝对差为 0.1875 和 0.25。L2 未通过，不计入完整验收。 JUnit SHA-256 6c25ca5fb78a647de04ced44050c68c6a08028e1776fde9f5325d75b2d90dea3.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-astra2-valley-candidate-312909"></a>
+
+### Jittor · astra2-valley-candidate-312909
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_vision.py::test_valley`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -Bu "$BASE/run2.py"
+```
+
+原任务启动脚本：`astra2 Valley single-GPU candidate wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：312909.0 · qh15 · 1 × RTX 4090 · Valley-Eagle-7B 4817fd0 · Transformers 4.55.2 · Swift ff512877 · Valley 17e564d. 原始 pytest 节点通过，包含两轮问答，无回复断言。独立配置的两端 1187 项状态、输入、8 和 7 个生成词元及回复一致。两轮分别有 1,040,978 和 957,279 个分数不相等，最大绝对差为 0.1875 和 0.25。L2 未通过，不计入完整验收。 候选使用 FP32 旋转频率计算和 BF16 视觉注意力层，零回退。首次候选作业 312835 超时。 JUnit SHA-256 0376930cb3206a4565a952baae2a629bbda13ae95963e799b622eb474a13e8ee.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
 <a id="execution-performance-companions"></a>
 
 ### 配套性能测量（非官方 pytest）

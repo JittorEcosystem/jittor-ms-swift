@@ -5874,6 +5874,92 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-codegeex4-candidate-312409"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.5.1+cu124",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-valley-native-312834",
+      "nodes": [
+        "tests/test_align/test_template/test_vision.py::test_valley"
+      ],
+      "command": "\"$P\" -Bu \"$BASE/run.py\"",
+      "launcher": "astra2 Valley single-GPU native wrapper",
+      "command_status": "Private wrapper with the scoped Valley loader and score capture. Original pytest node. Slurm 0:0.",
+      "level_note": {
+        "zh": "312834.0 · qh08 · 1 × RTX 4090 · Valley-Eagle-7B 4817fd0 · Transformers 4.55.2 · Swift ff512877 · Valley 17e564d. 原始 pytest 节点通过，包含两轮问答，无回复断言。独立配置的两端 1187 项状态、输入、8 和 7 个生成词元及回复一致。两轮分别有 1,040,978 和 957,279 个分数不相等，最大绝对差为 0.1875 和 0.25。L2 未通过，不计入完整验收。 JUnit SHA-256 6c25ca5fb78a647de04ced44050c68c6a08028e1776fde9f5325d75b2d90dea3.",
+        "en": "312834.0 · qh08 · 1 × RTX 4090 · Valley-Eagle-7B 4817fd0 · Transformers 4.55.2 · Swift ff512877 · Valley 17e564d. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 1187 state entries, inputs, 8 and 7 generated tokens and replies. The two rounds had 1,040,978 and 957,279 unequal scores with maximum absolute differences of 0.1875 and 0.25. L2 failed. Full acceptance remains open. JUnit SHA-256 6c25ca5fb78a647de04ced44050c68c6a08028e1776fde9f5325d75b2d90dea3."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_vision.py::test_valley",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-valley-native-312834"
+    },
+    {
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "d043d7ae3c8a65c776ee024a3deae3e41a64449f",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-valley-candidate-312909",
+      "nodes": [
+        "tests/test_align/test_template/test_vision.py::test_valley"
+      ],
+      "command": "\"$P\" -Bu \"$BASE/run2.py\"",
+      "launcher": "astra2 Valley single-GPU candidate wrapper",
+      "command_status": "Private wrapper with the scoped Valley loader and score capture. Original pytest node. Slurm 0:0.",
+      "level_note": {
+        "zh": "312909.0 · qh15 · 1 × RTX 4090 · Valley-Eagle-7B 4817fd0 · Transformers 4.55.2 · Swift ff512877 · Valley 17e564d. 原始 pytest 节点通过，包含两轮问答，无回复断言。独立配置的两端 1187 项状态、输入、8 和 7 个生成词元及回复一致。两轮分别有 1,040,978 和 957,279 个分数不相等，最大绝对差为 0.1875 和 0.25。L2 未通过，不计入完整验收。 候选使用 FP32 旋转频率计算和 BF16 视觉注意力层，零回退。首次候选作业 312835 超时。 JUnit SHA-256 0376930cb3206a4565a952baae2a629bbda13ae95963e799b622eb474a13e8ee.",
+        "en": "312909.0 · qh15 · 1 × RTX 4090 · Valley-Eagle-7B 4817fd0 · Transformers 4.55.2 · Swift ff512877 · Valley 17e564d. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 1187 state entries, inputs, 8 and 7 generated tokens and replies. The two rounds had 1,040,978 and 957,279 unequal scores with maximum absolute differences of 0.1875 and 0.25. L2 failed. Full acceptance remains open. The candidate used FP32 rotary frequencies and BF16 vision attention parameters with zero fallback. The first candidate job 312835 timed out. JUnit SHA-256 0376930cb3206a4565a952baae2a629bbda13ae95963e799b622eb474a13e8ee."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_vision.py::test_valley",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-valley-candidate-312909"
     }
   ],
   "performance": [

@@ -9262,6 +9262,64 @@ Run boundary: 312409.0 · qh04 · 1 × RTX 4090 · ZhipuAI/codegeex4-all-9b · T
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra2-valley-native-312834"></a>
+
+### Independent PyTorch · astra2-valley-native-312834
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_valley`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+Original task launcher: `astra2 Valley single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with the scoped Valley loader and score capture. Original pytest node. Slurm 0:0..
+
+Run boundary: 312834.0 · qh08 · 1 × RTX 4090 · Valley-Eagle-7B 4817fd0 · Transformers 4.55.2 · Swift ff512877 · Valley 17e564d. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 1187 state entries, inputs, 8 and 7 generated tokens and replies. The two rounds had 1,040,978 and 957,279 unequal scores with maximum absolute differences of 0.1875 and 0.25. L2 failed. Full acceptance remains open. JUnit SHA-256 6c25ca5fb78a647de04ced44050c68c6a08028e1776fde9f5325d75b2d90dea3.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-valley-candidate-312909"></a>
+
+### Jittor · astra2-valley-candidate-312909
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_valley`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run2.py"
+```
+
+Original task launcher: `astra2 Valley single-GPU candidate wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with the scoped Valley loader and score capture. Original pytest node. Slurm 0:0..
+
+Run boundary: 312909.0 · qh15 · 1 × RTX 4090 · Valley-Eagle-7B 4817fd0 · Transformers 4.55.2 · Swift ff512877 · Valley 17e564d. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 1187 state entries, inputs, 8 and 7 generated tokens and replies. The two rounds had 1,040,978 and 957,279 unequal scores with maximum absolute differences of 0.1875 and 0.25. L2 failed. Full acceptance remains open. The candidate used FP32 rotary frequencies and BF16 vision attention parameters with zero fallback. The first candidate job 312835 timed out. JUnit SHA-256 0376930cb3206a4565a952baae2a629bbda13ae95963e799b622eb474a13e8ee.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
