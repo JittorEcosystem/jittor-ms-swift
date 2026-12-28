@@ -1,3 +1,5 @@
 This candidate-only hook targets the Transformers 4.56.2 MXFP4 source identified by its SHA-256. Call pair_load.install() once before loading GPT-OSS on one device. Compatibility tensors may have allocated storage before receiving checkpoint data. The hook tracks actual arrivals per projection instead of inferring arrival from the device. Packing, scales and arithmetic stay upstream.
 
 Run python -B repro.py with the Jittor torch compatibility layer and the offline triton_kernels package. Tracing stops at the start of packing. The test checks both arrival orders and cannot establish CUDA output equivalence. Run paired.py with the native and candidate evidence directories only after both original tests pass.
+
+device_attribute.install() exposes the real CUDA driver opt-in shared-memory limit for single-device launches. prop_test.py uses a test double for the transport test only. yarn64_v3.install() uses a separate CPU SLEEF xpowf library named standalone.so beside the script and rounds the GPT-OSS YaRN initialization in FP32. The tested shared object had SHA-256 c755c916df66b42878df348378d8a01732aed13086b8b73ae8e583fe768b0343. Its binary is not distributed here.
