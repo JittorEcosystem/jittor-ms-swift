@@ -1,0 +1,36 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen3",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "original": "a-astra2-qwen3-4b-profile-20261219",
+  "scope": "Repaired profile only. Supplemental rotary check only.",
+  "step": "313154.0",
+  "host": "cscg-qh17",
+  "gpu_count": 1,
+  "elapsed": "00:06:31",
+  "raw_sha256": "fb67eaf16982efe166a6d9973420d8f1ce678d1a18bfb82a9ef1fec5bddd3889",
+  "rotary": {
+    "positions": 103,
+    "before": "237f29de846b16695ef069c176083c78546463c52700a6b1f24102ccc2ff93b2",
+    "after": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+    "fallback": 0,
+    "cos": {
+      "values": 13184,
+      "sha256": "63f056c5689fc5ad31b511361f247582a1402a3ca4ff99cdf899b822dc0f62e4",
+      "different": 0
+    },
+    "sin": {
+      "values": 13184,
+      "sha256": "af8f6f6fe89147691c5a0715352347d163f2fdd089e16db49257d3f6bad21b3c",
+      "different": 0
+    }
+  },
+  "verified_finite_bf16": 23398144,
+  "sha256": {
+    "candidate.sha256": "a8554bf0bcb0038687622467a8394a08f69e06e0d50d0b8495a5830d36eeb1c9",
+    "audit.py": "977ca7288d010c352803050034b1ada7ff63487276d3049f7393397ce35fe722",
+    "finite.py": "40a27bffb200874976783751734ce801df13e9a43a3a85f45e303cef7beafd5d",
+    "frequency.py": "89310764cd921643f860fc7173b555292262ec3aa07985201bb9b86404e625d2",
+    "rotary.py": "f53812317c48c79c2562320bf464d6359c03e22e990c8fa183c83e93a2b252fc",
+    "evidence.json": "a442f17146568c84ef1a8fd27428da2040dbd57a16b4de824590f022727cd36a"
+  }
+}

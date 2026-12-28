@@ -718,6 +718,7 @@ def repaired_l2_steps(lock):
     steps = {}
     for _, _, step, stem in repaired_templates(lock):
         if stem not in {
+            'a-astra2-qwen3-4b-profile-20261219',
             'f-astra3-internvl25-mpo-image-profile-20261219',
             'f-astra3-mini-internvl4b-phi3-profile-20261220',
             'f-astra3-got-ocr-l2-profile-20261220',
@@ -725,8 +726,21 @@ def repaired_l2_steps(lock):
         }:
             continue
         data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
-        native, comparison = data['native'], data['comparison']
-        if stem.startswith('f-astra3-mini-internvl4b-'):
+        native, comparison = data['native'], data.get('comparison')
+        if stem == 'a-astra2-qwen3-4b-profile-20261219':
+            audit = json.loads((ROOT / 'support/evidence/cuda-unit-313154.json').read_text())
+            rotary = audit['rotary']
+            counts = [r['compared_same_prefix_forwards'] for r in data['trajectory']]
+            ok = (audit['nodeid'] == data['node_id'] and audit['original'] == stem
+                  and audit['upstream'] == lock['commit'] and audit['step'] == '313154.0'
+                  and audit['gpu_count'] == 1 and rotary['fallback'] == 0
+                  and rotary['positions'] == 103 and rotary['before'] != rotary['after']
+                  and all(rotary[k]['values'] == 13184 and rotary[k]['different'] == 0
+                          for k in ('sin', 'cos'))
+                  and data['strict_different'] == 0 and data['all_three_sequences_exact'] is True
+                  and counts == [10, 67, 10, 67]
+                  and audit['verified_finite_bf16'] == sum(counts) * data['bf16_logits_per_step'])
+        elif stem.startswith('f-astra3-mini-internvl4b-'):
             # Only the successful native phase of 269091.0 is reused.
             ok = (native['native_pytest_exit'] == native['native_control_exit'] == 0
                   and comparison['weight_digest_match'] is True
@@ -859,6 +873,9 @@ def unit_lines(registry,lock,english):
             native, candidate = paired_steps[stem]
             result = f'{passed} · `{native}` → `{candidate}`'
 
+        if stem == 'a-astra2-qwen3-4b-profile-20261219':
+            suffix = '.en' if english else ''
+            result += f' · [RoPE 313154.0](../support/evidence/cuda-unit-313154{suffix}.md)'
         functional = passed
         if stem == 'e-astra3-minicpm4-profile-20261217':
             data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
