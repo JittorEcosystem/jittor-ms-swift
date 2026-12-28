@@ -6175,6 +6175,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra3-full-aligner-native-20261228"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-offload-native-314248",
+      "nodes": [
+        "tests/test_align/test_vllm_vlm.py::test_qwen2_5_omni"
+      ],
+      "command": "$P -BSu worker.py",
+      "launcher": "astra2 single-node multimodal single-GPU native deployment",
+      "command_status": "Original pytest node with vLLM CPU weight offloading. Slurm 0:0.",
+      "level_note": {
+        "zh": "314248.0 · cscg-qh04 · 1 × RTX 4090 · Qwen/Qwen2.5-Omni-7B · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=9.0 · gpu_memory_utilization=0.6 · max_model_len=8192. 原生端采用 vLLM 内置权重暂存，保留官方输入和断言，单卡执行通过。仅登记修复配置的原生执行，固定版及跨框架数值验收未计入。 JUnit SHA-256 74e2681cd2e24f0a1ad41157c9e5fca6aeae5bd135238c48f5b5f971f94b06d5.",
+        "en": "314248.0 · cscg-qh04 · 1 × RTX 4090 · Qwen/Qwen2.5-Omni-7B · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=9.0 · gpu_memory_utilization=0.6 · max_model_len=8192. Native run passed with built-in vLLM weight offloading and the original inputs and assertions. This records only the adapted native run. Fixed-version and cross-framework numerical acceptance remain open. JUnit SHA-256 74e2681cd2e24f0a1ad41157c9e5fca6aeae5bd135238c48f5b5f971f94b06d5."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_vllm_vlm.py::test_qwen2_5_omni",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-offload-native-314248"
     }
   ],
   "performance": [
