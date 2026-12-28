@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 296 | 188 | 108 | 227 | 126 | 7 | 33 |
+| 634 | 297 | 189 | 108 | 227 | 127 | 7 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -180,7 +180,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="omni-text-component"></a>
 
-[分段复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 分段复现的 9 个文本预测和 25 个图文预测均与原生逐值相同。独立 CUDA 核函数已复现默认初始化的 12 个滤波系数、64 个逆频率值和 12 个组合求和结果。292863.0 使用外部初始化函数写入 Jittor CUDA 张量，滤波器、逆频率、混合和与 FP32 和 BF16 全表均逐位一致。292886.0 分块读取输出层与词嵌入权重，两份摘要均与存档一致。官方 L2 仍待验证。
+[分段复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 分段复现的 9 个文本预测和 25 个图文预测均与原生逐值相同。独立 CUDA 核函数已复现默认初始化的 12 个滤波系数、64 个逆频率值和 12 个组合求和结果。292863.0 使用外部初始化函数写入 Jittor CUDA 张量，滤波器、逆频率、混合和与 FP32 和 BF16 全表均逐位一致。292886.0 分块读取输出层与词嵌入权重，两份摘要均与存档一致。[官方 L2](../support/evidence/b-omni-vision-313090.md) 已在 313090.0 通过，68 个预测向量全部相同。
 
 <a id="sft-paired-logits"></a>
 
@@ -505,6 +505,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/train/test_sft.py::test_resume_from_checkpoint` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-306843.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen3_guard` · CUDA L2 · [双侧复核证据](../support/evidence/qwen3guard-complete-l2-307370.md)
 - `tests/test_align/test_template/test_llm.py::test_yufeng_xguard` · CUDA L2 · [双侧复核证据](../support/evidence/yufeng-complete-l2-307423.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · CUDA L2 · [双侧复核证据](../support/evidence/b-omni-vision-313090.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [同卡推理测量](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [同卡推理测量](../support/evidence/f-astra2-minicpmo-image-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [同卡推理测量](../support/evidence/b-astra3-internvl3-9b-l4-20261221.md)
@@ -752,7 +753,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 227, L2 126, L3 7, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 227, L2 127, L3 7, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
@@ -848,7 +849,7 @@ Qwen3 K RMSNorm的Native256662.0／Jittor256672.0实际中间值均通过原参�
 
 Omni 构造dtype15项、数学委托放置12项和cat放置13项组件已通过，均单RTX4090、零跳过/回退；257912.4与258313.4原图原例仍因不同设备边界失败，原断言保留，不增官方或完整节点计数。见[组件验收及原例边界](../support/evidence/b-omni-placement-components-20261212.md)。
 
-Omni 258356.4 原图原例 L1 已通过（1张RTX4090、1passed/0skip、零回退），默认/jinja共四个输入与生成序列均逐token匹配Native256447.0。原dtype、audio/talker/token2wav、配置与断言保留，仅补候选L1；独立logits L2、默认安装与完整节点仍缺。见[原例L1证据](../support/evidence/b-omni-vision-original-l1-20261212.md)。
+Omni 258356.4 原图原例 L1 已通过（1张RTX4090、1passed/0skip、零回退），默认/jinja共四个输入与生成序列均逐token匹配Native256447.0。原dtype、audio/talker/token2wav、配置与断言保留，此处记录历史 L1。313090.0 已补齐 L2 并完成该配置验收，默认安装未验证。见[原例L1证据](../support/evidence/b-omni-vision-original-l1-20261212.md)。
 
 12月12日首错定位：cuDNN支持查询RNG副作用已修复并通过4条CUDA回归；无观察器真实训练三次控制仍有梯度重复差异。Qwen3首差缩到SDPA的3个BF16值，Native12次布局控制全复现自身，排除布局单独解释。分类及Qwen3 L2仍未通过；完整42／剩余66不变。见[分阶段证据](../support/evidence/a-operator-localization-20261212.md)。
 

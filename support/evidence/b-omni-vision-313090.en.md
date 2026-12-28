@@ -1,0 +1,9 @@
+# Qwen2.5-Omni-7B · CUDA L2 · 313090.0
+
+[`tests/test_align/test_template/test_vision.py::test_qwen2_5_omni`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py#L112) · [L1](b-omni-vision-original-l1-20261212.en.md) · [JSON](b-omni-vision-313090.json) · [Jittor](https://github.com/JittorEcosystem/jittor-ms-swift/tree/13661119a7eaded838e13ab7f6dfe95b74271bfa/tools/unit_cuda_mac2/omni)
+
+The archived PyTorch step 258540.1 on qh10 and Jittor step 313090.0 on qh06 each used one RTX 4090 and exited 0:0. Each JUnit report recorded one pass and no skips. The candidate took 11 min 24 s with zero fallback. The earlier candidate comparison in job 258540 failed. Only its native step was reused. The existing L1 from 258356.4 is retained. Count this node once for full acceptance. The original test has no training or performance assertion, so L3 and L4 do not apply.
+
+Both runs used revision 966424e7, Transformers 4.56.2, the original image, audio output modules and all weights. The default and Jinja templates each ran a text turn and an image turn. The original reply equality assertion passed. Input lengths were 20, 771, 20 and 771. Greedy generation produced 9, 25, 9 and 25 tokens. All 2,447 parameters and 275 buffers matched in shape, dtype and value. The actual inputs and generated tokens matched. Across 68 steps of 152,064 scores, all 10,340,352 values matched with maximum absolute difference zero at atol and rtol of 0.01. The four paired arrays were byte-identical.
+
+The isolated candidate used fused RMSNorm, prebuilt FlashAttention and nonpersistent buffers calculated offline from model settings. After 312962.0 failed, dtype conversion preserved meta placement. After a device mismatch in 312985.0, both position helpers placed implicit ranges on the embedding device. The default installation remains unverified.

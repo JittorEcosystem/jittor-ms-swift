@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 296 | 188 | 108 | 227 | 126 | 7 | 33 |
+| 634 | 297 | 189 | 108 | 227 | 127 | 7 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -180,7 +180,7 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 <a id="omni-text-component"></a>
 
-[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. Standalone CUDA kernels matched all 12 filter coefficients, 64 inverse frequencies and 12 diagnostic sums under default initialization. In 292863.0, Jittor CUDA tensors with external initialization matched the native filter, inverse frequencies, mixed sums and full FP32 and BF16 position tables. In 292886.0, blockwise reads matched both archived weight digests for the output head and token embeddings. Official L2 remains open.
+[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. Standalone CUDA kernels matched all 12 filter coefficients, 64 inverse frequencies and 12 diagnostic sums under default initialization. In 292863.0, Jittor CUDA tensors with external initialization matched the native filter, inverse frequencies, mixed sums and full FP32 and BF16 position tables. In 292886.0, blockwise reads matched both archived weight digests for the output head and token embeddings. [Official L2](../support/evidence/b-omni-vision-313090.en.md) passed in 313090.0 with all 68 prediction vectors identical.
 
 <a id="sft-paired-logits"></a>
 
@@ -505,6 +505,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/train/test_sft.py::test_resume_from_checkpoint` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-306843.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen3_guard` · CUDA L2 · [Reviewed paired evidence](../support/evidence/qwen3guard-complete-l2-307370.en.md)
 - `tests/test_align/test_template/test_llm.py::test_yufeng_xguard` · CUDA L2 · [Reviewed paired evidence](../support/evidence/yufeng-complete-l2-307423.en.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-omni-vision-313090.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmo-image-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [Paired inference measurements](../support/evidence/b-astra3-internvl3-9b-l4-20261221.en.md)
@@ -752,7 +753,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 227, L2 126, L3 7, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 227, L2 127, L3 7, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -848,7 +849,7 @@ Qwen3K RMSNormNative256662.0/Jittor256672.0actual internals pass original gates:
 
 Omni passed 15 construction-dtype, 12 delegate-placement, and 13 cat-placement component cases, each on one RTX 4090 with zero skips/fallbacks. Original image cases 257912.4 and 258313.4 still fail at distinct device boundaries, with assertions retained and no official or complete-node count increase. See [component acceptance and original-case boundary](../support/evidence/b-omni-placement-components-20261212.en.md).
 
-Omni Step 258356.4 passed original image-case L1 (one RTX 4090, 1 passed / 0 skips, zero fallbacks). All four default/jinja input and generated sequences match Native 256447.0 token by token. Original dtypes, audio/talker/token2wav, configuration and assertions remain intact. Only candidate L1 increases; independent logit L2, default installation and complete-node acceptance remain open. See [original-case L1 evidence](../support/evidence/b-omni-vision-original-l1-20261212.en.md).
+Omni Step 258356.4 passed original image-case L1 (one RTX 4090, 1 passed / 0 skips, zero fallbacks). All four default/jinja input and generated sequences match Native 256447.0 token by token. Original dtypes, audio/talker/token2wav, configuration and assertions remain intact. This historical L1 was followed by L2 and full acceptance for the isolated configuration in 313090.0. The default installation remains unverified. See [original-case L1 evidence](../support/evidence/b-omni-vision-original-l1-20261212.en.md).
 
 December12 localization: cuDNN support-probe RNG side effects are repaired with four CUDA regressions passed; three unprofiled real-training controls still show gradient repeat differences. Qwen3 first difference is three BF16 SDPA values; all12 Native layout controls reproduce Native, excluding layout alone. Classification/Qwen3 L2 remain open, complete42/remaining66 unchanged. See [staged evidence](../support/evidence/a-operator-localization-20261212.en.md).
 
