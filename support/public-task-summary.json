@@ -697,6 +697,10 @@
       {
         "nodeid": "tests/train/test_freeze.py::test_full_aligner",
         "evidence": "support/evidence/cuda-unit-314548.md"
+      },
+      {
+        "nodeid": "tests/train/test_freeze.py::test_lora_aligner",
+        "evidence": "support/evidence/cuda-unit-314575.md"
       }
     ],
     "additional_cuda_l2": [
