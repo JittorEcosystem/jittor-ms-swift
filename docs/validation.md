@@ -9444,6 +9444,34 @@ $P -BSu frame_worker.py
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
+<a id="execution-astra3-full-aligner-native-20261228"></a>
+
+### 独立 PyTorch · astra3-full-aligner-native-20261228
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_freeze.py::test_full_aligner`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_freeze.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -B -u "$M/run.py"
+```
+
+原任务启动脚本：`astra3 full aligner native single-GPU wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：314071.0 在 cscg-qh04 单张 RTX 4090 上训练 Qwen2-VL-7B-Instruct。原例请求 0,1，设备保护将可见范围保持在分配的 0。原生对照完成 5 步，视觉和语言主干冻结，仅对齐层 44,575,744 个参数可训练。未覆盖双卡拓扑、Jittor 或数值验收。 SHA-256 (JUnit) 8ef3e9ee61a8eeaf3d1352974d2cd045e91687350670def71a5e3a187ffbc3bf.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
 <a id="execution-performance-companions"></a>
 
 ### 配套性能测量（非官方 pytest）

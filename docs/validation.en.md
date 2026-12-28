@@ -9444,6 +9444,34 @@ Run boundary: 313761.0 · qh04 · 1 × RTX 4090 · Qwen2-VL-7B-Instruct · vLLM 
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra3-full-aligner-native-20261228"></a>
+
+### Independent PyTorch · astra3-full-aligner-native-20261228
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_freeze.py::test_full_aligner`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_freeze.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -B -u "$M/run.py"
+```
+
+Original task launcher: `astra3 full aligner native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 314071.0 trained Qwen2-VL-7B-Instruct on one RTX 4090 on cscg-qh04. The original test requested devices 0,1. The guard retained the assigned device 0. The native run completed five steps with the language and vision backbones frozen and 44,575,744 trainable aligner parameters. Two-GPU topology, Jittor and numerical agreement remain unverified. SHA-256 (JUnit) 8ef3e9ee61a8eeaf3d1352974d2cd045e91687350670def71a5e3a187ffbc3bf.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)

@@ -6132,6 +6132,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-vl-rows-native-313761"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra3-full-aligner-native-20261228",
+      "nodes": [
+        "tests/train/test_freeze.py::test_full_aligner"
+      ],
+      "command": "\"$P\" -B -u \"$M/run.py\"",
+      "launcher": "astra3 full aligner native single-GPU wrapper",
+      "command_status": "Private wrapper, original pytest node, Slurm 0:0.",
+      "level_note": {
+        "zh": "314071.0 在 cscg-qh04 单张 RTX 4090 上训练 Qwen2-VL-7B-Instruct。原例请求 0,1，设备保护将可见范围保持在分配的 0。原生对照完成 5 步，视觉和语言主干冻结，仅对齐层 44,575,744 个参数可训练。未覆盖双卡拓扑、Jittor 或数值验收。 SHA-256 (JUnit) 8ef3e9ee61a8eeaf3d1352974d2cd045e91687350670def71a5e3a187ffbc3bf.",
+        "en": "314071.0 trained Qwen2-VL-7B-Instruct on one RTX 4090 on cscg-qh04. The original test requested devices 0,1. The guard retained the assigned device 0. The native run completed five steps with the language and vision backbones frozen and 44,575,744 trainable aligner parameters. Two-GPU topology, Jittor and numerical agreement remain unverified. SHA-256 (JUnit) 8ef3e9ee61a8eeaf3d1352974d2cd045e91687350670def71a5e3a187ffbc3bf."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_freeze.py::test_full_aligner",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra3-full-aligner-native-20261228"
     }
   ],
   "performance": [
