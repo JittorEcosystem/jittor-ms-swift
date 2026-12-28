@@ -1,0 +1,3 @@
+This candidate-only hook targets the Transformers 4.56.2 MXFP4 source identified by its SHA-256. Call pair_load.install() once before loading GPT-OSS on one device. Compatibility tensors may have allocated storage before receiving checkpoint data. The hook tracks actual arrivals per projection instead of inferring arrival from the device. Packing, scales and arithmetic stay upstream.
+
+Run python -B repro.py with the Jittor torch compatibility layer and the offline triton_kernels package. Tracing stops at the start of packing. The test checks both arrival orders and cannot establish CUDA output equivalence. Run paired.py with the native and candidate evidence directories only after both original tests pass.
