@@ -9605,6 +9605,34 @@ $P -BSu worker.py
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
+<a id="execution-astra2-offload-native-315125"></a>
+
+### 独立 PyTorch · astra2-offload-native-315125
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_vllm_vlm.py::test_glm4v`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+$P -BSu worker.py
+```
+
+原任务启动脚本：`astra2 single-node multimodal single-GPU native deployment`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：315125.0 · cscg-qh04 · 1 × RTX 4090 · ZhipuAI/glm-4v-9b · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=16.0 · gpu_memory_utilization=0.6 · max_model_len=4096. 原生端使用 vLLM 内置语言层 MLP 和注意力投影权重暂存，按官方原例执行，输入 1612 个词元，输出 64 个词元，达到长度上限。该节点仅打印回答，没有文本断言。单独核对了非空输出。仅登记修复配置的原生执行。 JUnit SHA-256 4b4b6e8dcb2637580a2ecb5f791e79b9efc0e9a015ef18927c2df1754c321669.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
 <a id="execution-performance-companions"></a>
 
 ### 配套性能测量（非官方 pytest）
