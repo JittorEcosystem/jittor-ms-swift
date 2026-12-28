@@ -5960,6 +5960,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-valley-candidate-312909"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-moe-native-312933",
+      "nodes": [
+        "tests/train/test_sft.py::test_moe"
+      ],
+      "command": "\"$P\" -Bu \"$BASE/run.py\"",
+      "launcher": "astra2 MoE single-GPU native wrapper",
+      "command_status": "Original pytest node with offline model and dataset paths and training observations. Slurm 0:0.",
+      "level_note": {
+        "zh": "312933.0 · qh06 · 1 × RTX 4090 · Qwen1.5-MoE-A2.7B-Chat-GPTQ-Int4 · Transformers 4.55.2. 原生 pytest 通过。中英文 Alpaca 各取 100 条，训练 25 步，保存适配器后推理 2 条。99 个训练微批次和 5 个评估批次的损失均有限。第 1 步梯度范数为 NaN，第 5、10、15、20、25 步记录均有限。仅登记原生执行，不授予跨框架验收。 JUnit SHA-256 44dacfac3cb52e55d1e51b844d4a6cc29f0e060a414bc607441ee70a23952267.",
+        "en": "312933.0 · qh06 · 1 × RTX 4090 · Qwen1.5-MoE-A2.7B-Chat-GPTQ-Int4 · Transformers 4.55.2. Native pytest passed. The run used 100 examples each from Chinese and English Alpaca, trained for 25 steps, saved the adapter and ran inference on two examples. All 99 training microbatches and five evaluation batches had finite losses. The gradient norm was NaN at step 1 and finite at logged steps 5, 10, 15, 20 and 25. Native execution only. Cross-framework acceptance remains open. JUnit SHA-256 44dacfac3cb52e55d1e51b844d4a6cc29f0e060a414bc607441ee70a23952267."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sft.py::test_moe",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-moe-native-312933"
     }
   ],
   "performance": [
