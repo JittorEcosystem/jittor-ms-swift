@@ -1,0 +1,5 @@
+# First visual block QKV projection
+
+Use only with the private Jittor CUDA profile for tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl. Stage the image merger first with stage_merger.py, then copy visual_rms.py and image_qkv_profile.py from this folder into that private profile. Build the adjacent image_qkv.so with nvcc -O3 -std=c++17 -arch=sm_89 -shared -Xcompiler -fPIC image_qkv.cu -lcublasLt -o image_qkv.so. The adapter checks the image grid, tensor dimensions and placement, and cuBLASLt version. Only block zero installs this QKV projection.
+
+Step 313078.0 reproduced the 311559.0 first block digest and found 5525 QKV differences after identical normalization. Step 313139.0 compared fused, rounded BF16 and FP32 bias addition over seven algorithm candidates per mode. Fused candidates zero and one both matched the original 11197440 values. The integration uses the first fused candidate with algorithm ID 30 and zero requested workspace. Step 313160.0 verified 37 image digests against steps 309468.0 and 307233.0, including all 32 visual block outputs. No reference values are supplied to the operator.
