@@ -6046,6 +6046,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-gpt-oss-native-313435"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-streaming-native-ce128-313664",
+      "nodes": [
+        "tests/train/test_sft.py::test_llm_streaming"
+      ],
+      "command": "\"$P\" -Bu \"$BASE/run.py\"",
+      "launcher": "astra2 streaming CE128 single-GPU native wrapper",
+      "command_status": "Original pytest node with offline data and weights, tiled FP32 loss and a scripted stdin exchange. Slurm 0:0.",
+      "level_note": {
+        "zh": "313664.0 · qh04 · 1 × RTX 4090 · Qwen2-7B-Instruct · Transformers 4.56.2. 原生修复配置通过。保留原例参数与 96 片 Chinese-C4 数据，按 128 个词元分块计算 FP32 交叉熵及反向梯度，按全批次归约。16 步、64 个微批次的损失均有限。保存并合并 LoRA 后通过标准输入发送“你好”，收到非空回复。仅登记此配置的原生执行。未授予固定配置或跨框架验收。 JUnit SHA-256 92f49aa4dc9a72a90e31582825a863e9638ec833f72820c996d22cf354b76a11.",
+        "en": "313664.0 · qh04 · 1 × RTX 4090 · Qwen2-7B-Instruct · Transformers 4.56.2. Native execution passed with an adaptation. The original test arguments and 96 Chinese-C4 shards were retained. FP32 cross-entropy and its backward pass used 128-token tiles with a global reduction. Losses were finite across 64 microbatches in 16 steps. After saving and merging LoRA, a greeting supplied on stdin received a nonempty reply. Neither unmodified execution nor cross-framework acceptance is claimed. JUnit SHA-256 92f49aa4dc9a72a90e31582825a863e9638ec833f72820c996d22cf354b76a11."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sft.py::test_llm_streaming",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-streaming-native-ce128-313664"
     }
   ],
   "performance": [
