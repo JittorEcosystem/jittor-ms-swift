@@ -517,6 +517,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
     vl_label = 'Qwen2-VL deployment with fixes · functional pass' if english else 'Qwen2-VL 部署修复配置 · 功能通过'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
+    offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass' if english else 'MiniCPM-V 2.5 · 修复配置功能通过'
+    cuda_cell += f'<br>[{offload_label_314602}]({validation}#offload-314602)'
     guard_label = 'Guard last-token L2 (2 repaired)' if english else 'Guard 末位 L2（修复配置 2 项）'
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
     sft_pair_label = 'SFT shared-weight logits' if english else 'SFT 共享权重末位对照'
@@ -863,6 +865,10 @@ def unit_lines(registry,lock,english):
     batches=load_records()['batches']
     lines=accepted_unit_lines(lock, total, english)
     vl_suffix = '.en' if english else ''
+    offload_link_314602 = f'../support/evidence/cuda-unit-314602{vl_suffix}.md'
+    lines += ['<a id="offload-314602"></a>', '', '### MiniCPM-V 2.5', '',
+              (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. L2 and pinned acceptance remain open.'
+               if english else f'[`test_minicpmv_2_5`]({offload_link_314602}) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，未计入 L2 或固定版验收。'), '']
     vl_link = f'../support/evidence/cuda-unit-314030{vl_suffix}.md'
     lines += ['<a id="vl-deploy-314030"></a>', '',
               '### ' + ('Qwen2-VL deployment with fixes' if english else 'Qwen2-VL 部署修复配置'), '',
