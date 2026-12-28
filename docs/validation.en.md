@@ -32,6 +32,12 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.en.md) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. L2 and pinned acceptance remain open.
 
+<a id="candidate-314744"></a>
+
+### Keye-VL-8B-Preview
+
+[`test_keye_vl`](../support/evidence/cuda-unit-314744.en.md) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. Paired and L2 acceptance remain open.
+
 <a id="vl-deploy-314030"></a>
 
 ### Qwen2-VL deployment with fixes

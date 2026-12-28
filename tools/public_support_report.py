@@ -519,6 +519,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass' if english else 'MiniCPM-V 2.5 · 修复配置功能通过'
     cuda_cell += f'<br>[{offload_label_314602}]({validation}#offload-314602)'
+    candidate_label_314744 = 'Keye-VL-8B-Preview · candidate only' if english else 'Keye-VL-8B-Preview · 仅候选通过'
+    cuda_cell += f'<br>[{candidate_label_314744}]({validation}#candidate-314744)'
     guard_label = 'Guard last-token L2 (2 repaired)' if english else 'Guard 末位 L2（修复配置 2 项）'
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
     sft_pair_label = 'SFT shared-weight logits' if english else 'SFT 共享权重末位对照'
@@ -869,6 +871,10 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="offload-314602"></a>', '', '### MiniCPM-V 2.5', '',
               (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. L2 and pinned acceptance remain open.'
                if english else f'[`test_minicpmv_2_5`]({offload_link_314602}) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，未计入 L2 或固定版验收。'), '']
+    candidate_link_314744 = f'../support/evidence/cuda-unit-314744{vl_suffix}.md'
+    lines += ['<a id="candidate-314744"></a>', '', '### Keye-VL-8B-Preview', '',
+              (f'[`test_keye_vl`]({candidate_link_314744}) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. Paired and L2 acceptance remain open.'
+               if english else f'[`test_keye_vl`]({candidate_link_314744}) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败，未计双端或 L2 验收。'), '']
     vl_link = f'../support/evidence/cuda-unit-314030{vl_suffix}.md'
     lines += ['<a id="vl-deploy-314030"></a>', '',
               '### ' + ('Qwen2-VL deployment with fixes' if english else 'Qwen2-VL 部署修复配置'), '',
