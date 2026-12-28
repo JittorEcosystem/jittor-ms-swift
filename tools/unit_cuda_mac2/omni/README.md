@@ -9,3 +9,7 @@
 Use an isolated candidate process with revision 966424e7, Transformers 4.56.2 and Jittor compatibility. Before allocating a GPU, configure NumPy 1.x, MKL 2024.2, MKLDIR, the library search path and the SHA-256 checked SLEEF xpowf library. Run `python prepare_buffers.py <config.json>` here. Only configuration and numerical libraries supply values. Reference data is reserved for verification.
 
 Set SIDE=candidate and call `meta_fix.install()` and `init_buffers.install()` before construction. A dtype-only FP32 conversion preserves meta placement. Constructors handle 54 rotary frequencies, 218 filters with BF16 sinc and FP32 Kaiser windows, and one audio position table. The vision frequency uses its original constructor and the persistent DiT buffer comes from shard five. These checks do not establish CUDA parity.
+
+`placement.bind(model.thinker, model.thinker.model.embed_tokens.weight.device)` 将两处位置计算方法内未指定设备的 arange 放到词嵌入所在设备。仅当前实例的函数使用局部工厂，保留原方法字节码。771 个输入位置的三轴索引与独立构造的 27×27 网格相符，位置偏移为 -702。
+
+This call places implicit ranges on the embedding device in the two position helpers of the current thinker. It preserves the original function bytecode and limits the factory to the bound instance. All three axes for 771 input positions matched a separately constructed 27×27 grid with delta -702.
