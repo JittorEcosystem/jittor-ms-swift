@@ -1,0 +1,28 @@
+--- a/vllm/model_executor/models/qwen2_vl.py
++++ b/vllm/model_executor/models/qwen2_vl.py
+@@ -718,6 +718,25 @@
+         *,
+         encoder_metadata: dict[str, torch.Tensor] | None = None,
+     ) -> torch.Tensor:
++        # Preserve complete temporal patch groups, each a cu_seqlens interval.
++        if encoder_metadata is None and grid_thw is not None and x.shape[0] > 32768:
++            grids = grid_thw if isinstance(grid_thw, list) else grid_thw.tolist()
++            if any(t > 1 for t, h, w in grids):
++                print("Qwen2VL temporal batches", grids, x.shape[0], flush=True)
++                pieces = []
++                offset = 0
++                for t, h, w in grids:
++                    assert t > 0 and h > 0 and w > 0
++                    assert h % self.spatial_merge_size == w % self.spatial_merge_size == 0
++                    frames = max(1, 32768 // (h * w))
++                    for start in range(0, t, frames):
++                        n = min(t - start, frames)
++                        end = offset + n * h * w
++                        pieces.append(self.forward(x[offset:end], [[n, h, w]]))
++                        offset = end
++                assert offset == x.shape[0]
++                return torch.cat(pieces, dim=0)
++
+         # patchify
+         x = x.to(device=self.device, dtype=self.dtype)
+         x = self.patch_embed(x)
