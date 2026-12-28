@@ -1,0 +1,5 @@
+# Qwen2-VL deployment profile
+
+Use a private copy of vLLM 0.29.0 qwen2_vl.py (SHA-256 ccb2f276638582d6a117a0a522dbaf69cba8a21ddf2950ca02221f4367c64338) beside frame_guard.py. Apply vision.patch with patch -p1. Use the Jittor Torch shim, jittor-vllm runtime guard, spawn and JITTOR_TORCH_CUDA_EMPTY_CACHE=sync. The launcher requires an isolated Slurm step with one GPU, OUT pointing to a fresh evidence directory and S pointing to ff512877. Provide the local model at Qwen/Qwen2-VL-7B-Instruct and the official cat.png. Run frame_worker.py --device-preflight with B_ALLOCATED_UUID set to the assigned UUID, then supervise.py. The prepared profile uses eager mode, Triton decoder attention and the upstream QuickGELU expression. The test file stays unchanged.
+
+For offline checks import frame_guard, load the shim and install the runtime adapters before importing equivalent, quick, video_check and position_test. The checks compare grouped tensors and host buffer writes. They do not certify numerical alignment on GPU.

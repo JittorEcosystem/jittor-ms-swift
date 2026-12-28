@@ -1,0 +1,61 @@
+--- a/qwen2_vl.py
++++ b/qwen2_vl.py
+@@ -51 +51,6 @@
+-from vllm.model_executor.layers.activation import QuickGELU
++from vllm.model_executor.layers.activation import QuickGELU as UpstreamQuickGELU
++
++class QuickGELU(torch.nn.Module):
++    """Same upstream implementation on Jittor tensors without the libtorch C op."""
++    forward = UpstreamQuickGELU.forward_native
++
+@@ -270,0 +276,2 @@
++        if x.shape[0] > 8192:
++            return torch.cat([self.forward(part).sync() for part in x.split(8192, dim=0)], dim=0)
+@@ -371,6 +378,17 @@
+-        qk_concat = torch.cat([q, k], dim=0)
+-        qk_rotated = self.apply_rotary_emb(
+-            qk_concat,
+-            rotary_pos_emb_cos,
+-            rotary_pos_emb_sin,
+-        )
++        if q.shape[1] > 8192:
++            assert q.shape[1] == rotary_pos_emb_cos.shape[0] == rotary_pos_emb_sin.shape[0]
++            qk_rotated = q.new_empty((q.shape[0] * 2, *q.shape[1:]))
++            for start in range(0, q.shape[1], 8192):
++                rows = slice(start, start + 8192)
++                rotated = self.apply_rotary_emb(
++                    torch.cat([q[:, rows], k[:, rows]], dim=0),
++                    rotary_pos_emb_cos[rows],
++                    rotary_pos_emb_sin[rows],
++                )
++                qk_rotated[:, rows].copy_(rotated)
++                qk_rotated.sync()
++                del rotated
++        else:
++            qk_rotated = self.apply_rotary_emb(
++                torch.cat([q, k], dim=0), rotary_pos_emb_cos, rotary_pos_emb_sin,
++            )
+@@ -720,0 +739,19 @@
++        # Preserve complete temporal patch groups, each a cu_seqlens interval.
++        if encoder_metadata is None and grid_thw is not None and x.shape[0] > 32768:
++            grids = grid_thw if isinstance(grid_thw, list) else grid_thw.tolist()
++            if any(t > 1 for t, h, w in grids):
++                print("Qwen2VL temporal batches", grids, x.shape[0], flush=True)
++                pieces = []
++                offset = 0
++                for t, h, w in grids:
++                    assert t > 0 and h > 0 and w > 0
++                    assert h % self.spatial_merge_size == w % self.spatial_merge_size == 0
++                    frames = max(1, 32768 // (h * w))
++                    for start in range(0, t, frames):
++                        n = min(t - start, frames)
++                        end = offset + n * h * w
++                        pieces.append(self.forward(x[offset:end], [[n, h, w]]).sync())
++                        offset = end
++                assert offset == x.shape[0]
++                return torch.cat(pieces, dim=0)
++
+@@ -747,0 +785,3 @@
++            if x.shape[0] > 8192:
++                x.sync()
++
