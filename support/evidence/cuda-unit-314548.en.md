@@ -1,0 +1,27 @@
+# Qwen2-VL-7B-Instruct · Full · CUDA L1
+
+[`tests/train/test_freeze.py::test_full_aligner`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_freeze.py)
+
+Jittor 2.0.2 · Transformers 5.13.0 · Qwen/Qwen2-VL-7B-Instruct `ddf2be4`
+
+Single-GPU functional control. The native PyTorch reference is 314071.0. Jittor step 314548.0 used one RTX 4090 on cscg-qh04. Both job and step exited successfully. The test requested devices 0,1. The allocation guard kept device 0 visible. Two-GPU execution, numerical parity and performance remain unverified.
+
+The upstream test and assertions were unchanged. The run used local copies of the original model, COCO and Alpaca inputs and individually checked images. The Jittor entry point used tensorboardX for training logs and exposed existing gradient clipping functions under the public names required by Accelerate. All parameters were on cuda:0 during training. Both backbones were frozen. Only the 44,575,744 aligner parameters were trainable. The run used 38 training and two validation examples, completed five updates and saved a checkpoint. Backend fallback counts were zero before and after. JUnit recorded one pass in 806.666 seconds with no errors, failures or skips.
+
+SHA-256
+
+- raw.log `8cce8527f43d532a2f88b6bb968ae26160ecb1b3f02ad5d9952e2f44cb9166c7`
+- receipt.json `7437386894fa16a713fdfb51b614964c9ca25ee4201f0088c61488f6665c8ecd`
+- junit.xml `6c7eba5feb09720a4f969eafced73a4da5e97589922ef1421302f14bdf3213aa`
+- device `f1d663b973b1ac8722deaea83b5906428ee3ea90323ce67d22dcc547b1f59ccb`
+- sacct `bdf368ac92d0023b017f495a275c342bd895db6fc2ffae60e82788804cfa1c5b`
+- step `b7ddeea3d9bb907348ab0aae69ec29e9f6ccefda094b37f973d85b74661c0087`
+- test_freeze.py `5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36`
+- launcher manifest `233bb94a58f00cda19141be5f0d9a712175d5ce9bed729ebcfcc59eb72bc8bbe`
+- model-00001-of-00004.safetensors `57c566fc889d84bdcf417ef4c55e9c40838008c91b557359305962d7327097c8`
+- model-00002-of-00004.safetensors `f278e86aacba76e805e1166d99ddcc0ac47e1ca83d3e157e1b009bade61ca235`
+- model-00003-of-00004.safetensors `50d60789ca411774c169cf35960d605ea9a134cc1982cf4a89ffa3ed55d901fb`
+- model-00004-of-00004.safetensors `c7011994019686eb3d9401a8999babddab0dadb83e26e1392e35a788e49e1847`
+- trainer_state.json `7a4e56439c120871ecf0c9e91a0225f673635951387028700df1802875e805ee`
+- optimizer.pt `c04e8b5f17d3c63361812e4950f2643735b2c1628b5b6eb12ce394f8c8e41a30`
+- scheduler.pt `c8cbe1029ce58a9aa5bbe8ef1efcb936afcb4894e7eb9e4a4fb9d3eb38c64123`
