@@ -1,0 +1,60 @@
+{
+  "node_id": "tests/test_align/test_vllm_vlm.py::test_keye_vl",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "candidate_evidence": "cuda-unit-314744.json",
+  "candidate_step": "314744.0",
+  "previous_native": {
+    "step_id": "314626.0",
+    "pytest_exit": 1,
+    "host": "cscg-qh04",
+    "allocated_gpu_count": 1,
+    "junit_sha256": "a5833437a584e1a3e4af2c945708386fd84742267f49a53717b3c0edc13a04dd",
+    "log_sha256": "b3b44f410749ce882496b21b946b174ec4b31686aa8b889b97145c1fc3227cf5"
+  },
+  "native_step": "316921.0",
+  "host": "cscg-qh04",
+  "gpu_count": 1,
+  "gpu": "RTX 4090",
+  "status": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 219,
+  "pytest_seconds": 170.315,
+  "peak_mib": 14880,
+  "engine": {
+    "dtype": "bfloat16",
+    "model": "Kwai-Keye/Keye-VL-8B-Preview",
+    "offload": 9.0,
+    "params": [
+      "mlp.down_proj",
+      "mlp.gate_up_proj"
+    ],
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.6,
+    "limit_mm_per_prompt": {
+      "image": 5,
+      "video": 0
+    },
+    "enforce_eager": true
+  },
+  "runner": "V1",
+  "language_attention": "TRITON_ATTN",
+  "vision_attention": "FLASH_ATTN",
+  "async_scheduling": false,
+  "adapted_original_assertions_passed": true,
+  "l2_passed": false,
+  "baseline_accepted": false,
+  "hashes": {
+    "step-full.txt": "d86282e96e452ad4382c90018d968b765f8b695b1fdb8519ea0fb3ed1d911a91",
+    "official-original.xml": "b952de24420144a0c3dd3c386a569eacb95f875e51ca72b7fad453b664fd78e4",
+    "engine.json": "4cfa1c3b0b7eebc99373ff110c5f2ab484f5ae6ad85465eb79826f287076ed46",
+    "pytest-end.json": "479d89ba0a65847af675d5594cf2293b6e4615e8c0090c1dd07b3b4642f73c2a",
+    "identity.json": "aae353f1421f28dc0ee7e63b9013c75f96be65cb782a5b1ea8ed7450501c9df4",
+    "raw.log": "de864bca26b60c6b38ebf9da2ee8c4325808192fdef5dd931f49a42f911c4dac",
+    "source-check": "0719251ea3eb0b4300a9a7541598927277d903c40b1571cd1b1f5f2d3c8b5155",
+    "gpu-monitor.csv": "f6fec587cb510e0de8a166038a766c7b612e04e3233ae97380f76fbec5d27e6b",
+    "worker.py": "4514aea3ffa8ba8bce981d50ec06f55cb3e56027bd70c34770b025f98f9ddafc",
+    "launch.sh": "826e49643ad5c546e08561250c23da023f710341d8887a23deb66c65adcc13d5",
+    "env.sh": "c40871a6e88d1a89db14ff6e1dfd8f4f9d873537a4613d09194ad5072d4156ac"
+  }
+}
