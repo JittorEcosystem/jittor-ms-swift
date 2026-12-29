@@ -1117,6 +1117,15 @@ def unit_lines(registry,lock,english):
                '五项输入一致，词嵌入转 FP32 后相同。首个已记录的数值差异出现在视觉图块投影。'
                'Jittor 的三个旋转频率缓冲区均为零。原生词元 32 和 785 同为 20.25 分，Jittor 首位为 151644。'
                '本次只读对照在采样前结束，尚未确定分叉原因。'), '',
+              ('[Step-16 LoRA updates](../support/evidence/stream-adapter-comparison-20261230.json) differed in all 196 language projections. '
+               'The Frobenius norm of the difference divided by the native update norm was 1.490. This comparison covers only the adapter updates. '
+               'Neither adapter targeted the visual projection. In the merged Jittor checkpoint, 131 visual parameters stored in FP32 matched the '
+               'names of the Full Aligner precision differences. All three corrected frequency buffers from Full Aligner step 317239.0 matched '
+               'the native streaming hashes. The effect on streaming inference remains unverified.'
+               if english else '[第 16 步的 LoRA 更新](../support/evidence/stream-adapter-comparison-20261230.json)在 196 个语言投影上均有差异。'
+               '差值的 Frobenius 范数与原生更新范数之比为 1.490，该比值仅衡量适配器更新。两端适配器均未修改视觉投影。'
+               'Jittor 合并文件中以 FP32 保存的 131 个视觉参数与 Full Aligner 精度差异涉及的参数逐项同名。'
+               'Full Aligner 317239.0 修复后的三个旋转频率缓冲区摘要均与流式原生侧一致，对流式推理的影响仍待验证。'), '',
               ('[Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy '
                'of 50.68% on PyTorch and 4.063% on Jittor for both runs. A [read-only Full Aligner probe](../support/evidence/align-first-batch.json) '
                'recorded different first batches before the model ran. PyTorch received rows 34 and 26, Jittor rows 0 and 31. '

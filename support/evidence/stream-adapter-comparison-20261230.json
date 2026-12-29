@@ -1,0 +1,118 @@
+{
+  "node": "tests/train/test_sft.py::test_mllm_streaming",
+  "source_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+  "scope": "Read-only audit of retained step-16 adapters and earlier CUDA traces. No model execution or new acceptance.",
+  "adapter_sha256": [
+    "25ff10f36a957d4aa4331c4025f1c80e1e0f08fcdd241dec50144bd37e49f34e",
+    "b01c89908ecfa7d42e83e3b7f6e06f9eb359d797b6888e2077f7c4e37f57ac9d"
+  ],
+  "order": [
+    "native",
+    "Jittor"
+  ],
+  "per_adapter": {
+    "tensors": 392,
+    "fp32_elements": 20185088,
+    "rank": 8,
+    "alpha": 32,
+    "language_layers": 28,
+    "visual_projections": 0
+  },
+  "comparison": {
+    "projections": 196,
+    "equal_A": 0,
+    "equal_B": 0,
+    "nonzero_delta": 196,
+    "native_norm": 2.57393984198709,
+    "candidate_norm": 2.8423592823594057,
+    "relative": 1.4897491907757783,
+    "cosine": 4.047147547057028e-05,
+    "min_relative": 1.3775606447021553,
+    "max_relative": 1.722532235733598
+  },
+  "method": "For each projection compare 4 BA with 4 DC in FP64 via the Frobenius inner product 16 sum((B.T D) * (A C.T)). Check against direct multiplication for V in layers 0 and 27. Concatenate all updates for the norms, cosine and relative difference, using the native norm as denominator. These are adapter updates only.",
+  "audit_sha256": "558f06319b80d1c78cc3375ad952c3585f191c59a5bb3c795bd4abb841e808d4",
+  "streaming": {
+    "steps": [
+      "316775.0",
+      "316780.0"
+    ],
+    "merged_header_step": "316524.0",
+    "header_sha256": "1183bc6ff17965073c9ed876079ab23eb925b9b4f97add7c4d302ca240d50aa9",
+    "visual_parameters": 391,
+    "fp32_headers": {
+      "norm1": 64,
+      "norm2": 64,
+      "proj": 1,
+      "ln_q": 2
+    }
+  },
+  "full_aligner": {
+    "initial_steps": [
+      "315641.0",
+      "315641.1"
+    ],
+    "state_sha256": [
+      "1fed2c2a5f7a7eef781608dc5a1deac60de8fa59ef7fed66db9d9d5419c2b437",
+      "b5a18210337268461344f8c29b91e0f2e56ef38a86fcbc6b9a4b547178207136"
+    ],
+    "frequency_step": "317239.0",
+    "frequency_trace": {
+      "model.language_model.rotary_emb.inv_freq": {
+        "before": [
+          "torch.float32",
+          [
+            64
+          ],
+          "cuda:0",
+          "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+        ],
+        "after": [
+          "torch.float32",
+          [
+            64
+          ],
+          "cuda:0",
+          "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e"
+        ]
+      },
+      "model.language_model.rotary_emb.original_inv_freq": {
+        "before": [
+          "torch.float32",
+          [
+            64
+          ],
+          "cuda:0",
+          "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+        ],
+        "after": [
+          "torch.float32",
+          [
+            64
+          ],
+          "cuda:0",
+          "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e"
+        ]
+      },
+      "model.visual.rotary_pos_emb.inv_freq": {
+        "before": [
+          "torch.float32",
+          [
+            20
+          ],
+          "cuda:0",
+          "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8"
+        ],
+        "after": [
+          "torch.float32",
+          [
+            20
+          ],
+          "cuda:0",
+          "194399b5cacf219f84b836cc00101e45bdb5d6ee9da6ab5b1bc77c26a39d5b89"
+        ]
+      }
+    }
+  },
+  "interpretation": "The 131 visual FP32 header names coincide with Full Aligner cast differences. All three streaming frequency hashes match the respective Full Aligner initial states. The corrected Full Aligner frequencies match native streaming values. Header dtype does not prove live dtype. No cross-task causal attribution."
+}
