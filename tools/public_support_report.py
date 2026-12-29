@@ -2,6 +2,7 @@
 
 Raw run receipts and their machine identities are intentionally outside this source.
 """
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -690,7 +691,6 @@ def repaired_templates(lock):
             ('LLaVA-OneVision-1.5-4B-Instruct', 'f-astra3-llava-onevision-15-profile-20261218'),
             ('Phi-3.5-vision-instruct', 'f-astra3-phi35-vision-profile-20261218'),
             ('InternVL3-8B', 'b-astra2-internvl3-8b-profile-20261218'),
-            ('Qwen3-4B', 'a-astra2-qwen3-4b-profile-20261219'),
             ('Megrez-3B-Omni', 'f-astra3-megrez-omni-profile-20261218'),
             ('llava-v1.6-mistral-7b-hf', 'f-astra3-llava-hf-profile-20261218'),
             ('SenseNova-SI-1.1-InternVL3-8B', 'f-astra3-sensenova-si-profile-20261218'),
@@ -744,7 +744,6 @@ def repaired_l2_steps(lock):
     steps = {}
     for _, _, step, stem in repaired_templates(lock):
         if stem not in {
-            'a-astra2-qwen3-4b-profile-20261219',
             'f-astra3-internvl25-mpo-image-profile-20261219',
             'f-astra3-mini-internvl4b-phi3-profile-20261220',
             'f-astra3-got-ocr-l2-profile-20261220',
@@ -753,20 +752,7 @@ def repaired_l2_steps(lock):
             continue
         data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         native, comparison = data['native'], data.get('comparison')
-        if stem == 'a-astra2-qwen3-4b-profile-20261219':
-            audit = json.loads((ROOT / 'support/evidence/cuda-unit-313154.json').read_text())
-            rotary = audit['rotary']
-            counts = [r['compared_same_prefix_forwards'] for r in data['trajectory']]
-            ok = (audit['nodeid'] == data['node_id'] and audit['original'] == stem
-                  and audit['upstream'] == lock['commit'] and audit['step'] == '313154.0'
-                  and audit['gpu_count'] == 1 and rotary['fallback'] == 0
-                  and rotary['positions'] == 103 and rotary['before'] != rotary['after']
-                  and all(rotary[k]['values'] == 13184 and rotary[k]['different'] == 0
-                          for k in ('sin', 'cos'))
-                  and data['strict_different'] == 0 and data['all_three_sequences_exact'] is True
-                  and counts == [10, 67, 10, 67]
-                  and audit['verified_finite_bf16'] == sum(counts) * data['bf16_logits_per_step'])
-        elif stem.startswith('f-astra3-mini-internvl4b-'):
+        if stem.startswith('f-astra3-mini-internvl4b-'):
             # Only the successful native phase of 269091.0 is reused.
             ok = (native['native_pytest_exit'] == native['native_control_exit'] == 0
                   and comparison['weight_digest_match'] is True
@@ -798,8 +784,29 @@ def repaired_l2_steps(lock):
     return steps
 
 
+def verify_qwen3_pinned(lock, inventory):
+    node = 'tests/test_align/test_template/test_llm.py::test_qwen3'
+    source = ROOT / 'upstream/snapshot' / node.partition('::')[0]
+    pin = json.loads((ROOT / 'compatibility.json').read_text())
+    record = json.loads((ROOT / 'support/evidence/cuda-unit-317143.json').read_text())
+    if not (node in inventory['groups']['A']['cuda'] and record['nodeid'] == node
+            and record['upstream_commit'] == lock['commit']
+            and record['test_sha256'] == hashlib.sha256(source.read_bytes()).hexdigest()
+            and record['framework_source_commit'] == pin['framework_source_commit']
+            and record['transformers'] == pin['recipe_versions']['transformers']
+            and record['native_step'] == '257281.0' and record['candidate_step'] == '317143.0'
+            and record['gpu_count_per_step'] == 1 and record['fallback'] == 0
+            and record['original_assertions_passed'] is True
+            and record['parameters_exact'] == 399 and record['buffer_count'] == 1
+            and record['buffer_max_abs'] <= 1e-5 and record['matching_steps'] == [10, 67, 10, 67]
+            and record['exact_finite_bf16_scores'] == 154 * 151936
+            and record['L1'] is True and record['L2'] is True):
+        raise ValueError('Review pinned Qwen3-4B evidence')
+
+
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    verify_qwen3_pinned(lock, data)
     if data['upstream_commit'] != lock['commit'] or set(data['collected']) != set(data['groups']):
         raise ValueError('Complete unit inventory differs from its upstream revision or groups')
     sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
@@ -949,9 +956,6 @@ def unit_lines(registry,lock,english):
             native, candidate = paired_steps[stem]
             result = f'{passed} · `{native}` → `{candidate}`'
 
-        if stem == 'a-astra2-qwen3-4b-profile-20261219':
-            suffix = '.en' if english else ''
-            result += f' · [RoPE 313154.0](../support/evidence/cuda-unit-313154{suffix}.md)'
         if stem == 'a-gpt-oss-profile-313733':
             result = 'Failed · 313435.0 → 313733.0' if english else '未通过 · 313435.0 → 313733.0'
         if stem == 'a-r1-tool-profile-313336':
@@ -1308,6 +1312,12 @@ def unit_lines(registry,lock,english):
             evidence = evidence[:-3] + '.en.md'
         lines.append('- `' + record['nodeid'] + '` · CUDA L2 · ['
                      + ('Reviewed paired evidence' if english else '双侧复核证据') + '](../' + evidence + ')')
+        if record['nodeid'] == 'tests/test_align/test_template/test_llm.py::test_qwen3':
+            suffix = '.en' if english else ''
+            lines[-1] += (' · `257281.0` → `317143.0`'
+                          + (' · Previous profile' if english else ' · 历史修复配置')
+                          + f' [`257281.0` → `278082.0`](../support/evidence/a-astra2-qwen3-4b-profile-20261219{suffix}.md)'
+                          + f' · [RoPE 313154.0](../support/evidence/cuda-unit-313154{suffix}.md)')
     for record in unit['additional_cuda_l4']:
         evidence = record['evidence']
         if english:

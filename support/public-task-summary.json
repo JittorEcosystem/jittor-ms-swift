@@ -935,6 +935,10 @@
       {
         "nodeid": "tests/train/test_multilabel.py::test_reg_llm",
         "evidence": "support/evidence/cuda-unit-317142.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen3",
+        "evidence": "support/evidence/cuda-unit-317143.md"
       }
     ],
     "additional_cuda_l4": [

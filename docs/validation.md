@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 302 | 194 | 108 | 232 | 131 | 9 | 33 |
+| 634 | 303 | 195 | 108 | 232 | 132 | 9 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -111,7 +111,6 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [LLaVA-OneVision-1.5-4B-Instruct](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.md) | `test_llava_onevision1_5` | `276722.0` | 通过 | — |
 | [Phi-3.5-vision-instruct](../support/evidence/f-astra3-phi35-vision-profile-20261218.md) | `test_phi3_vision` | `276841.0` | 通过 | — |
 | [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.md) | `test_internvl3_8b` | `277208.0` | 通过 | — |
-| [Qwen3-4B](../support/evidence/a-astra2-qwen3-4b-profile-20261219.md) | `test_qwen3` | `278082.0` | 通过 | 通过 · `257281.0` → `278082.0` · [RoPE 313154.0](../support/evidence/cuda-unit-313154.md) |
 | [Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.md) | `test_megrez_omni` | `277131.0` | 通过 | — |
 | [llava-v1.6-mistral-7b-hf](../support/evidence/f-astra3-llava-hf-profile-20261218.md) | `test_llava_hf` | `277165.0` | 通过 | — |
 | [SenseNova-SI-1.1-InternVL3-8B](../support/evidence/f-astra3-sensenova-si-profile-20261218.md) | `test_sensenova_si` | `277333.0` | 通过 | — |
@@ -585,6 +584,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_audio.py::test_step_audio2_mini` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-315202.md)
 - `tests/train/test_multilabel.py::test_reg_mllm` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-316943.md)
 - `tests/train/test_multilabel.py::test_reg_llm` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-317142.md)
+- `tests/test_align/test_template/test_llm.py::test_qwen3` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-317143.md) · `257281.0` → `317143.0` · 历史修复配置 [`257281.0` → `278082.0`](../support/evidence/a-astra2-qwen3-4b-profile-20261219.md) · [RoPE 313154.0](../support/evidence/cuda-unit-313154.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [同卡推理测量](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [同卡推理测量](../support/evidence/f-astra2-minicpmo-image-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [同卡推理测量](../support/evidence/b-astra3-internvl3-9b-l4-20261221.md)
@@ -832,7 +832,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 232, L2 131, L3 9, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 232, L2 132, L3 9, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

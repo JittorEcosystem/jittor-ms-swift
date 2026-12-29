@@ -50,7 +50,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'tests/test_align/test_vllm_vlm.py::test_' + test in new_nodes
     l1 = 218 + len(new_nodes)
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': l1, 'L2': 131, 'L3': 9, 'L4': 33}
+        'cpu_host': 32, 'L1': l1, 'L2': 132, 'L3': 9, 'L4': 33}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -64,9 +64,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
         assert f'| NVIDIA / CUDA | {l1}' in first
-        assert f'L1 {l1}, L2 131, L3 9, L4 33' in first
+        assert f'L1 {l1}, L2 132, L3 9, L4 33' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
-        assert f'| 634 | 302 | 194 | 108 | {l1} | 131 | 9 | 33 |' in summary
+        assert f'| 634 | 303 | 195 | 108 | {l1} | 132 | 9 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -83,15 +83,17 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'test_deepseek_v4_flash_thinking' in first
         assert 'test_preserve_thinking' in first
         assert '303483.0' in first and 'host-unit-303483' in first
-        assert len(report.repaired_l2_steps(lock)) == 5
-        assert ('including 5 L2 passes' if english else '其中 L2 通过 5 项') in cuda_cell
+        assert len(report.repaired_l2_steps(lock)) == 4
+        assert ('including 4 L2 passes' if english else '其中 L2 通过 4 项') in cuda_cell
         assert 'cuda-unit-313154' in first
-        for left, right in [('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
+        assert 'cuda-unit-317143' in first
+        assert all(model != 'Qwen3-4B' for model, *_ in report.repaired_templates(lock))
+        for left, right in [('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '194/634' in cuda_cell
-        assert f'L1 {l1} · L2 131 · L3 9 · L4 33' in cuda_cell
-        assert '302/634' in cuda_cell
+        assert '195/634' in cuda_cell
+        assert f'L1 {l1} · L2 132 · L3 9 · L4 33' in cuda_cell
+        assert '303/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
