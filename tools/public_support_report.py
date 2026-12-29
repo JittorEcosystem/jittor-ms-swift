@@ -526,6 +526,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
     janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
     cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
+    mimo_label = 'MiMo-7B · BF16 functional pass, L2 failed' if english else 'MiMo-7B · BF16 功能通过，L2 未通过'
+    cuda_cell += f'<br>[{mimo_label}]({validation}#mimo-317410)'
     offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass, L2 failed' if english else 'MiniCPM-V 2.5 · 修复配置功能通过，L2 超差'
     cuda_cell += f'<br>[{offload_label_314602}]({validation}#offload-314602)'
     candidate_label_314744 = 'Keye-VL-8B-Preview · functional checks passed, L2 failed' if english else 'Keye-VL-8B-Preview · 双端功能通过，L2 超差'
@@ -910,6 +912,9 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="janus-316591"></a>', '', '### Janus-Pro-1B', '',
               (f'[`test_deepseek_janus_pro_gene`]({janus_link}) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.'
                if english else f'[`test_deepseek_janus_pro_gene`]({janus_link}) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。'), '']
+    lines += ['<a id="mimo-317410"></a>', '', '### MiMo-7B-RL-0530', '',
+              ('[Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.'
+               if english else '[候选 317410.0 和原生评分 317411.0](../support/evidence/mimo-scores-317410.json) 各用一张 RTX 4090。固定版 BF16 候选通过 Swift 与 Jinja 回答一致的原断言，零回退。复用原生 253602.0。451 个参数一致。两种模板的首轮 128 步分数均逐值相同。第二轮各有 12 步前缀相同，其中 1,820,160 个分数有 979,685 个超差，第 12 个生成词元分歧。L2 未通过。'), '']
     offload_link_314602 = f'../support/evidence/cuda-unit-314602{vl_suffix}.md'
     lines += ['<a id="offload-314602"></a>', '', '### MiniCPM-V 2.5', '',
               (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. L2 failed. No pinned credit.'

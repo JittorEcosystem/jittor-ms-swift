@@ -38,6 +38,12 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [`test_deepseek_janus_pro_gene`](../support/evidence/f-astra3-janus-profile-20261218.en.md) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.
 
+<a id="mimo-317410"></a>
+
+### MiMo-7B-RL-0530
+
+[Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
