@@ -19,3 +19,11 @@ Step `306565.0` completed on cscg-qh04 with one RTX 4090 and exit status `0:0`. 
 PyTorch 2.9.1+cu128, vLLM 0.14.1 and Transformers 4.57.3 were used for this control. The earlier Jittor run used vLLM 0.29.0 and Transformers 5.13.0. The official test prints the response without asserting its content. The native response stopped after 30 tokens. The Jittor response continued beyond that text. The parameter counts differ as well. After evidence collection, shutdown logged an NCCL cleanup warning and an engine exit error. Both the worker receipt and Slurm exit status were successful.
 
 [Control record and SHA-256 hashes](cuda-unit-301155-native.json). This adds no unit count, numerical alignment or performance credit.
+
+## Vision output and token divergence
+
+Native step `316013.0` on qh10 and Jittor step `316020.0` on qh17 each used one RTX 4090. The probes recorded the original 64-token limit and set the diagnostic generation limit to 30 tokens. The prompt, 743 expanded positions, pixels, grid and stopping settings matched. Both vision outputs had shape 1 × 2916 × 1152. The native output used BF16 and the Jittor output used FP32. Their value digests differed, as did the first logit vectors. The evidence does not isolate the effects of version, precision or kernel choice.
+
+The first 17 generated IDs matched. At token 18 the native model selected 821 and Jittor selected 22496. Both stopped on ID 2 after 30 and 27 tokens respectively. One additional score observation after the candidate stopped was excluded from the generated length. The candidate probe exited with `1:0` because the expected 29-token prefix did not hold. No candidate score exists at step 30. The official tests were not rerun. Numerical, performance and full acceptance counts remain unchanged.
+
+[Scores, placement and raw file digests](paddle-prefix-316020.json)
