@@ -91,6 +91,8 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert '#prefix-scores-312319' in cuda_cell and 'prefix-scores-312319.json' in first
         for counts in ('1,434,798 / 8,896,000', '5,317,579 / 23,793,664', '986,395 / 2,275,185'):
             assert counts in first
+        assert '#qvl-lmdeploy-311553' in cuda_cell and 'qvl-lmdeploy-311553.json' in first
+        assert '1,210,165 / 1,975,168' in first and '118,577' in first
         assert 'valley-image-318087.json' in first and '522,078' in first
         assert 'telechat2-l2-318178.json' in first and '678,243' in first
         assert '#telechat2-318125' in cuda_cell and 'telechat2-318125.json' in first

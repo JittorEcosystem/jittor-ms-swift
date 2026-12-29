@@ -530,6 +530,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{gemma_turns}]({validation}#gemma3-306559)'
     prefix_label = 'Yi-VL, CodeGeeX4 and Valley · score differences' if english else 'Yi-VL、CodeGeeX4 和 Valley · 分数差异'
     cuda_cell += f'<br>[{prefix_label}]({validation}#prefix-scores-312319)'
+    qvl_lm = 'Qwen-VL · LMDeploy score differences' if english else 'Qwen-VL · LMDeploy 分数差异'
+    cuda_cell += f'<br>[{qvl_lm}]({validation}#qvl-lmdeploy-311553)'
     valley_label = 'Valley image · matching replies, scores differ' if english else 'Valley 图像 · 回复一致，分数仍有差异'
     cuda_cell += f'<br>[{valley_label}]({validation}#valley-image-318087)'
     tele_label = 'TeleChat2 · adapted template passed, FP16 L2 failed' if english else 'TeleChat2 · 模板修复配置通过，FP16 L2 未通过'
@@ -972,6 +974,13 @@ def unit_lines(registry,lock,english):
               '| Valley-Eagle-7B | 312834.0 → 312909.0 | 986,395 / 2,275,185 |', '',
               ('The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 × abs(native)`. The Valley row precedes the separate image check below.'
                if english else 'FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` 的分数。表中的 Valley 结果来自下方图像补测之前的运行。'), '']
+    lines += ['<a id="qvl-lmdeploy-311553"></a>', '', '### Qwen-VL-Chat · LMDeploy', '',
+              ('[Archived scores](../support/evidence/qvl-lmdeploy-311553.json) for `test_lmdeploy_vlm.py::test_qwen_vl` come from native 311553.0 and candidate 311520.0, each on one RTX 4090. '
+               'The configurations differed. Swift input IDs and image ranges matched. The first 12 generated tokens agreed. Token 13 differed, so the comparison stops at that step. '
+               'The FP64 check above flagged 1,210,165 / 1,975,168 scores, including 118,577 at step 1. The pipeline inputs had 285 and 280 tokens and were excluded. Cross-backend L2 remains open.'
+               if english else '[归档分数](../support/evidence/qvl-lmdeploy-311553.json) 来自 `test_lmdeploy_vlm.py::test_qwen_vl` 的原生 311553.0 和候选 311520.0，各使用一张 RTX 4090。'
+               '两端配置不同。Swift 路径的输入词元和图像区间一致，前 12 个生成词元相同，第 13 个不同，因此只比较到第 13 步。'
+               '按上方 FP64 公式，超差分数为 1,210,165 / 1,975,168，首步即有 118,577 项超差。管线路径两端输入分别为 285 和 280 个词元，未纳入比较。跨框架 L2 仍未通过。'), '']
     lines += ['<a id="valley-image-318087"></a>', '', '### Valley-Eagle-7B', '',
               ('[Image scoring records](../support/evidence/valley-image-318087.json) reuse native 312834.0. Step 317952.0 captured the first reply before the vision kernel failed. '
                'Step 318087.0 reused that reply and ran only the image request with BF16 head templates 96 and 128. Each step used one RTX 4090. '

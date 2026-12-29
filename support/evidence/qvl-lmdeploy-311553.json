@@ -1,0 +1,40 @@
+{
+  "node": "tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl",
+  "model": "Qwen/Qwen-VL-Chat",
+  "scope": "Archived Swift requests only. The two configurations differ. No new CUDA run or acceptance.",
+  "native_step": "311553.0",
+  "candidate_step": "311520.0",
+  "device_per_step": "1 x RTX 4090 on qh10",
+  "input_tokens": 285,
+  "matching_generated_tokens_before_divergence": 12,
+  "first_unequal_step": 13,
+  "native_token": 448,
+  "candidate_token": 13,
+  "compared_steps": 13,
+  "vocabulary_size": 151936,
+  "excluded_pipeline_input_lengths": [
+    285,
+    280
+  ],
+  "native_score_array_sha256": "09392cdba977c40cfcb95236286ab16547077c1247af937d2a2955115078a17f",
+  "candidate_score_array_sha256": "be7e674d6d3bc276bd0a66c35c92208484f84f2c61c84374832cc76d2b26a12b",
+  "formula": "100 * abs(candidate - native) > 1 + abs(native), FP64 diagnostic",
+  "over_by_step": [
+    118577,
+    96189,
+    85053,
+    98347,
+    94801,
+    80863,
+    115549,
+    96453,
+    79969,
+    88344,
+    95342,
+    87951,
+    72727
+  ],
+  "compared": 1975168,
+  "over": 1210165,
+  "max_absolute_difference": 0.5155494213104248
+}

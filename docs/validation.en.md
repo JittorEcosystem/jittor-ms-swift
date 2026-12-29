@@ -60,6 +60,12 @@ Across backends the second replies differed. The archived observer recorded 14,4
 
 The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 × abs(native)`. The Valley row precedes the separate image check below.
 
+<a id="qvl-lmdeploy-311553"></a>
+
+### Qwen-VL-Chat · LMDeploy
+
+[Archived scores](../support/evidence/qvl-lmdeploy-311553.json) for `test_lmdeploy_vlm.py::test_qwen_vl` come from native 311553.0 and candidate 311520.0, each on one RTX 4090. The configurations differed. Swift input IDs and image ranges matched. The first 12 generated tokens agreed. Token 13 differed, so the comparison stops at that step. The FP64 check above flagged 1,210,165 / 1,975,168 scores, including 118,577 at step 1. The pipeline inputs had 285 and 280 tokens and were excluded. Cross-backend L2 remains open.
+
 <a id="valley-image-318087"></a>
 
 ### Valley-Eagle-7B
