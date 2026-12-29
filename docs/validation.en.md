@@ -50,6 +50,12 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [`test_glm4v`](../support/evidence/cuda-unit-315396.en.md) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. L2 and pinned acceptance remain open.
 
+<a id="offload-315450"></a>
+
+### Qwen2.5-Omni
+
+[`test_qwen2_5_omni`](../support/evidence/cuda-unit-315450.en.md) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. L2 and pinned acceptance remain open.
+
 <a id="vl-deploy-314030"></a>
 
 ### Qwen2-VL deployment with fixes

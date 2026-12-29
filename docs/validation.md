@@ -50,6 +50,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [`test_glm4v`](../support/evidence/cuda-unit-315396.md) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，未计入 L2 或固定版验收。
 
+<a id="offload-315450"></a>
+
+### Qwen2.5-Omni
+
+[`test_qwen2_5_omni`](../support/evidence/cuda-unit-315450.md) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，未计入 L2 或固定版验收。
+
 <a id="vl-deploy-314030"></a>
 
 ### Qwen2-VL 部署修复配置
