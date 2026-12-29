@@ -1,0 +1,135 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_chatglm4",
+  "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "scope": "adapted candidate scores only",
+  "new_official_acceptance": false,
+  "passed": false,
+  "native_step": "317621.0",
+  "candidate_step": "318770.0",
+  "gpu_count": 1,
+  "device": "RTX 4090",
+  "elapsed": "00:10:10",
+  "observed_peak_MiB": 18524,
+  "fallback_count": 0,
+  "output_equal": true,
+  "exact_rows": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "score_comparison": {
+    "steps": [
+      "317621.0",
+      "318770.0"
+    ],
+    "issues": [
+      [
+        0,
+        "scores"
+      ],
+      [
+        1,
+        "scores"
+      ],
+      [
+        2,
+        "scores"
+      ],
+      [
+        3,
+        "scores"
+      ]
+    ],
+    "scores": [
+      {
+        "request": 0,
+        "total": 2424832,
+        "bad": 1192019,
+        "max_abs": 0.2890625,
+        "first": [
+          0,
+          0
+        ]
+      },
+      {
+        "request": 1,
+        "total": 5910528,
+        "bad": 2628838,
+        "max_abs": 0.296875,
+        "first": [
+          0,
+          0
+        ]
+      },
+      {
+        "request": 2,
+        "total": 2424832,
+        "bad": 1192019,
+        "max_abs": 0.2890625,
+        "first": [
+          0,
+          0
+        ]
+      },
+      {
+        "request": 3,
+        "total": 5910528,
+        "bad": 2628838,
+        "max_abs": 0.296875,
+        "first": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "reference_sha256": "3938fceb1aad00e680f2cd5ccc48417cd284b8ea21db90ac3f1f088e860b402b",
+  "candidate_sha256": "abf8ef46cfb3ce25cf86998b93ca90691161ff69decfd8088235893906703beb",
+  "loaded_elf_sha256": {
+    "jittor_core.": "d796421cb1686e0bae713f0ed4b1ae42cfdcb2fc54de6d32eecb1a0d71e56557",
+    "jit_utils_core.": "32d92ac87465177ddfd43fd6bca8ea3b81d8a897456f671606aea161b8a699fe",
+    "flash_attn_2_cuda_jittor.": "4cab4e78b71d96e645a3b1c180eca5195703181556835e16d0987eb5afb7463a",
+    "flash_attn_2_cuda_jittor_packed.": "714831ca5b02bde911ed6690812c96603c2e127abcba8d65a75e9374a7a8d2c4"
+  },
+  "thresholds": [
+    {
+      "rtol": 0.016,
+      "atol": 1e-05
+    },
+    {
+      "atol": 0.01,
+      "rtol": 0.01
+    }
+  ],
+  "configuration": "CUDA 13.0, cuBLAS 13.1.0.3, BF16, lossless inv_freq storage normalization, 1024 threads, shared reduction 2, lazy execution disabled",
+  "matched_generated_tokens": [
+    16,
+    39,
+    16,
+    39
+  ],
+  "prior_functional_step": "317820.0",
+  "pytest_rerun": false,
+  "timing": {
+    "source": "File timestamps, overlapping intervals merged. Includes cold JIT. Not an inference benchmark.",
+    "products": 122,
+    "largest_intervals": [
+      {
+        "through_score": "1",
+        "duration_s": "355.1812",
+        "compile_window_s": "320.3689"
+      },
+      {
+        "through_score": "2",
+        "duration_s": "132.7535",
+        "compile_window_s": "132.0815"
+      },
+      {
+        "through_score": "17",
+        "duration_s": "57.9369",
+        "compile_window_s": "57.4799"
+      }
+    ]
+  }
+}

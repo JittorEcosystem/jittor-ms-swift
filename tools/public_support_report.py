@@ -538,7 +538,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{valley_label}]({validation}#valley-image-318087)'
     tele_label = 'TeleChat2 · adapted template passed, FP16 L2 failed' if english else 'TeleChat2 · 模板修复配置通过，FP16 L2 未通过'
     cuda_cell += f'<br>[{tele_label}]({validation}#telechat2-318125)'
-    glm_label = 'ChatGLM4 · adapted BF16 template passed, both L2 checks failed' if english else 'ChatGLM4 · BF16 模板修复配置通过，两项 L2 未通过'
+    glm_label = 'ChatGLM4 · template tokens match, both L2 checks failed' if english else 'ChatGLM4 · 模板词元一致，两项 L2 未通过'
     cuda_cell += f'<br>[{glm_label}]({validation}#chatglm4-317620)'
     mimo_label = 'MiMo-7B · BF16 passed, split scores matched' if english else 'MiMo-7B · BF16 功能通过，分轮分数一致'
     cuda_cell += f'<br>[{mimo_label}]({validation}#mimo-317410)'
@@ -1030,6 +1030,8 @@ def unit_lines(registry,lock,english):
                if english else '[BF16 模板补测](../support/evidence/chatglm4-317820.json) 在单张 RTX 4090 上通过原断言。'
                '317820.0 保留旋转缓存和 TorchScript 适配，使用 1024 线程、共享归约模式 2 并关闭延迟执行。Swift 与 Jinja 的 56 组分数逐值相同。'
                '与原生 317621.0 比较，第二轮第 32 个词元不同，共同前缀下 14,548,992 个分数中有 7,278,364 个超差。固定版和 L2 通过数不变。'), '']
+    lines += [('[CUDA 13 template comparison](../support/evidence/chatglm4-318770.json) · Candidate step 318770.0 reused native step 317621.0 and ran on one RTX 4090 without fallback. With cuBLAS 13.1.0.3 and lossless BF16 rotary buffer conversion, Swift and Jinja matched all 110 generated tokens and both replies. Of 16,670,720 scores, 7,641,714 exceeded tolerance (maximum absolute difference 0.296875). L2 remains open. The original test was not repeated.'
+               if english else '[CUDA 13 模板数值对照](../support/evidence/chatglm4-318770.json) · 候选 318770.0 复用原生 317621.0，单张 RTX 4090，零回退。使用 cuBLAS 13.1.0.3 和无损 BF16 旋转位置缓冲区转换后，Swift 与 Jinja 共 110 个生成词元及两轮回复均一致。16,670,720 个分数中有 7,641,714 个超差，最大绝对差 0.296875。L2 仍未通过，未重跑原例。'), '']
     lines += ['<a id="mimo-317410"></a>', '', '### MiMo-7B-RL-0530', '',
               ('[Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.'
                if english else '[候选 317410.0 和原生评分 317411.0](../support/evidence/mimo-scores-317410.json) 各用一张 RTX 4090。固定版 BF16 候选通过 Swift 与 Jinja 回答一致的原断言，零回退。复用原生 253602.0。451 个参数一致。两种模板的首轮 128 步分数均逐值相同。第二轮各有 12 步前缀相同，其中 1,820,160 个分数有 979,685 个超差，第 12 个生成词元分歧。L2 未通过。'), '']
