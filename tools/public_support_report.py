@@ -521,6 +521,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
     vl_label = 'Qwen2-VL deployment with fixes · functional pass' if english else 'Qwen2-VL 部署修复配置 · 功能通过'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
+    pt_split = 'Qwen2-7B pretraining · separate stages only' if english else 'Qwen2-7B 预训练 · 仅分阶段记录'
+    cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
     janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
     cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
     offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass, scores differ' if english else 'MiniCPM-V 2.5 · 修复配置功能通过，分数有差异'
@@ -894,6 +896,9 @@ def unit_lines(registry,lock,english):
     batches=load_records()['batches']
     lines=accepted_unit_lines(lock, total, english)
     vl_suffix = '.en' if english else ''
+    lines += ['<a id="pt-split-303481"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm', '',
+              ('[Separate CUDA stages](../support/evidence/pt-split-303481.json) on one RTX 4090 per step. Step 303214.0 used an adapted allocator and chunked cross-entropy. It processed 99 training samples in 50 microbatches, made 13 AdamW updates and evaluated at steps 5, 10 and 13. The job failed while saving merged weights. Step 303481.0 resumed from checkpoint 13 and completed the LoRA merge and inference with one nonempty response. All ten checkpoint files matched the preflight hashes. The output manifest lists four merged shards. The two steps lack a single complete pytest run with JUnit, receipt and worker evidence. No acceptance credit.'
+               if english else '[分阶段 CUDA 记录](../support/evidence/pt-split-303481.json)。两个步骤各使用一张 RTX 4090。303214.0 调整了显存分配器并分块计算交叉熵，处理 99 条训练样本、50 个微批次，完成 13 次 AdamW 更新，在第 5、10、13 步评估。作业在保存合并权重时失败。303481.0 从第 13 步检查点续跑，完成 LoRA 合并及推理，生成一条非空回复。检查点的 10 个文件均与续跑前的哈希一致，输出清单列出 4 个合并分片。缺少同一次完整 pytest 的 JUnit、回执和工作进程证据，不计入通过数。'), '']
     janus_link = f'../support/evidence/f-astra3-janus-profile-20261218{vl_suffix}.md'
     lines += ['<a id="janus-316591"></a>', '', '### Janus-Pro-1B', '',
               (f'[`test_deepseek_janus_pro_gene`]({janus_link}) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.'

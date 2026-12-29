@@ -1,0 +1,93 @@
+{
+  "node_id": "tests/train/test_pt.py::test_llm",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "81320cd2d64de5b004e3dcbe480ee94fde3ac2451ec2a0be56de77cc9817c872",
+  "acceptance": false,
+  "level": "split-phase evidence only",
+  "steps": [
+    {
+      "step": "303214.0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "status": "FAILED",
+      "exit_code": "1:0",
+      "elapsed": "00:28:15",
+      "peak_mib": 22304,
+      "sha256": {
+        "step.txt": "a7785fcbc6077607a0d6560d5684ef739efc882a23fa2be2f7e553f4ed250c7a",
+        "gpu.csv": "900ed46c3ad8f26f4853694e37c01106fde07d067f363f30b2509a88a8dcba9f",
+        "full-run.jsonl": "7d9999ea076e1ae5de9f9bc53b811428da41503006a7ced0208b73628462c44c",
+        "raw.log": "6d49e1e84f613d60e2f9158e1c29a59bfdffaa1fc0676097aa0540806b6420a6",
+        "usage.csv": "2dbbc75f99a9177703c72daf1c6f70894aba808362b158fae3b6082a9d7d0362",
+        "source-sha.txt": "e2805549f8ae40d8a818c3ab7312f15a4ce598d78bebd042acd85de0157b89b6",
+        "dataset-verified.txt": "7bfbe9544babda7808cbc7be1316df13bc409009c59d56554de0805d24037668",
+        "model-verified.txt": "0f2d015651f36f77aa46a1dce61d2d4580706b922ffd02cbfe7af26fc0f9a303"
+      }
+    },
+    {
+      "step": "303481.0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:24:21",
+      "peak_mib": 15272,
+      "sha256": {
+        "step.txt": "4ad867dd1429ceb875680c5d9bc12d6645a4e36e8f8d9cdd443497a48289b8c8",
+        "gpu.csv": "764b4bdd87655e643070bf822742d1656e4c360122959e3f066bcb43fad45575",
+        "full-run.jsonl": "4b0321ad903e70ef111f7e0c7b65e557d7cd817f511dfe8885dd762f8417ac05",
+        "raw.log": "98e3069255b04b3a6479b86e52e48bbe31b9053f6050a4d87b72eeb24c04d9c9",
+        "usage.csv": "39c590e2a4478f63960b59f6cfce2622a446fc685731ad5c01f1cbbdf130c7b0",
+        "source-sha.txt": "e2805549f8ae40d8a818c3ab7312f15a4ce598d78bebd042acd85de0157b89b6",
+        "dataset-verified.txt": "7bfbe9544babda7808cbc7be1316df13bc409009c59d56554de0805d24037668",
+        "model-verified.txt": "0f2d015651f36f77aa46a1dce61d2d4580706b922ffd02cbfe7af26fc0f9a303",
+        "phase-result.json": "8b7f169360a46e968e4647dedcbc71a27a8da681f4380551908a54b771fb6aaf",
+        "inference-result.json": "ba6383983e40baa00730aeb87242d568d7d0621ebe582c0f4e09fcf59dd2a9fa",
+        "output-manifest.json": "3d91a77eb4d3ef78bd8077cb1ea63cd9872408d95b72a7039fcbeebe5f63b3b1"
+      }
+    }
+  ],
+  "training_args": {
+    "per_device_train_batch_size": 2,
+    "save_steps": 5,
+    "gradient_accumulation_steps": 4,
+    "num_train_epochs": 1,
+    "model": "Qwen/Qwen2-7B-Instruct",
+    "dataset": [
+      "swift/sharegpt:all#100"
+    ],
+    "split_dataset_ratio": 0.01
+  },
+  "training_rows": 99,
+  "microbatches": 50,
+  "optimizer_steps": 13,
+  "evaluations": [
+    [
+      5,
+      1.6003097295761108
+    ],
+    [
+      10,
+      1.5775052309036255
+    ],
+    [
+      13,
+      1.5763678550720215
+    ]
+  ],
+  "checkpoint_file_count": 10,
+  "adapter_sha256": "feea8580dfdd9a182af149a7dc52afcf7bda0965ca28c5ffbc7899d112cb0e12",
+  "merged_shard_bytes_from_manifest": [
+    4877660771,
+    4932751020,
+    4330865195,
+    1089994878
+  ],
+  "nonempty_responses": 1,
+  "merge_fallback": 0,
+  "missing_receipts": [
+    "junit.xml",
+    "receipt.json",
+    "worker-evidence.json"
+  ]
+}
