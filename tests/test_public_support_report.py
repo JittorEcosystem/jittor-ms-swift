@@ -83,12 +83,13 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'test_deepseek_v4_flash_thinking' in first
         assert 'test_preserve_thinking' in first
         assert '303483.0' in first and 'host-unit-303483' in first
-        assert len(report.repaired_l2_steps(lock)) == 4
-        assert ('including 4 L2 passes' if english else '其中 L2 通过 4 项') in cuda_cell
+        assert len(report.repaired_l2_steps(lock)) == 5
+        assert ('including 5 L2 passes' if english else '其中 L2 通过 5 项') in cuda_cell
         assert 'cuda-unit-313154' in first
         assert 'cuda-unit-317143' in first
         assert all(model != 'Qwen3-4B' for model, *_ in report.repaired_templates(lock))
-        for left, right in [('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
+        assert 'r1-tool-l2-317722' in first
+        for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
         assert '195/634' in cuda_cell

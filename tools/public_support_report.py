@@ -747,6 +747,35 @@ def repaired_l2_steps(lock):
     """Keep numerical evidence within the exact repaired profile that produced it."""
     steps = {}
     for _, _, step, stem in repaired_templates(lock):
+        if stem == 'a-r1-tool-profile-313336':
+            evidence = ROOT / 'support/evidence'
+            old = json.loads((evidence / (stem + '.json')).read_text())
+            data = json.loads((evidence / 'r1-tool-l2-317722.json').read_text())
+            pin = json.loads((ROOT / 'compatibility.json').read_text())
+            native, jt, pair = data['native'], data['jittor'], data['comparison']
+            identity = ('node_id', 'upstream_commit', 'test_sha256', 'profile', 'model', 'revision', 'transformers')
+            ok = (all(data[k] == old[k] for k in identity)
+                  and data['node_id'] == pair['node'] == 'tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill'
+                  and data['upstream_commit'] == lock['commit']
+                  and data['sha256']['adapter.py'] == old['sha256']['adapter.py']
+                  and data['framework_source_commit'] == pin['framework_source_commit']
+                  and data['baseline_accepted'] is False and data['full_model_L2_pass'] is True
+                  and native == old['native'] and native['step'] == pair['native'] == '313335.0'
+                  and step == old['jittor']['step'] == '313336.0'
+                  and jt['step'] == pair['candidate'] == '317722.0'
+                  and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+                  and native['exit'] == jt['exit'] == '0:0'
+                  and jt['flash']['hits'] == 1064 and jt['fallback'] == 0
+                  and data['finite'] is True and data['prompt_tokens'] == 105
+                  and all(pair[k] is True for k in ('complete', 'same_inputs', 'same_tokens', 'same_text'))
+                  and pair['state_entries'] == 340 and pair['state_diff'] == []
+                  and pair['matched_prefix'] == 38 and pair['compared'] == 5778432
+                  and pair['over'] == pair['max_abs'] == 0
+                  and pair['native_sha'] == pair['candidate_sha'] == native['score_sha256'])
+            if not ok:
+                raise ValueError('Review paired numerical evidence: ' + stem)
+            steps[stem] = (native['step'], jt['step'])
+            continue
         if stem not in {
             'f-astra3-internvl25-mpo-image-profile-20261219',
             'f-astra3-mini-internvl4b-phi3-profile-20261220',
@@ -971,7 +1000,7 @@ def unit_lines(registry,lock,english):
         if stem == 'a-gpt-oss-profile-313733':
             result = 'Failed · 313435.0 → 313733.0' if english else '未通过 · 313435.0 → 313733.0'
         if stem == 'a-r1-tool-profile-313336':
-            result = 'Failed · 313335.0 → 313336.0' if english else '未通过 · 313335.0 → 313336.0'
+            result += f' · [FlashAttention](../support/evidence/r1-tool-l2-317722{suffix}.md)'
         functional = passed
         if stem == 'e-astra3-minicpm4-profile-20261217':
             data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
