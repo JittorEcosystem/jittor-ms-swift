@@ -98,6 +98,8 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.
 
+[Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.
+
 | Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md) | `test_deepseek_r1_distill` | `274291.0` | Passed | — |

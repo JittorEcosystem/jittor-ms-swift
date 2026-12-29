@@ -98,6 +98,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。
 
+[视觉模板词元对照](../support/evidence/vision-template-ids-20261229.md) · 34 个用例的已记录输入 ID 均一致，64 组生成序列有 46 组一致。未增加 L2 通过数。
+
 | 模型与证据 | 官方用例 | CUDA Step | 功能验收 | 数值对照 L2（原生 → Jittor） |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md) | `test_deepseek_r1_distill` | `274291.0` | 通过 | — |

@@ -955,6 +955,8 @@ def unit_lines(registry,lock,english):
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
               ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'
                if english else '下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。'), '']
+    lines += [('[Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.'
+               if english else '[视觉模板词元对照](../support/evidence/vision-template-ids-20261229.md) · 34 个用例的已记录输入 ID 均一致，64 组生成序列有 46 组一致。未增加 L2 通过数。'), '']
     lines += [('| Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |' if english else
                '| 模型与证据 | 官方用例 | CUDA Step | 功能验收 | 数值对照 L2（原生 → Jittor） |'), '|---|---|---|---|---|']
     suffix = '.en' if english else ''
