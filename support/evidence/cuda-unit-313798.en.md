@@ -24,3 +24,9 @@ SHA-256
 - receipt.json df5f36afd865f97760caaf0587dd7582ffa4a062abf1e0f6360bffb542fbf3c0
 - step 7ebb21992c1bace6867ab8105750758d70e82af4314af0ce11a033e0634baced
 - device 300c14a2a7c2170c63948b722fb14f1473b52618a61d3bd9c47f9d64120d0d0a
+
+## Isolated prefill profile
+
+Native step 307233.0 and Jittor step 316639.0 each used one RTX 4090 on qh08 with identical prompt IDs. The isolated prefill profile used verified normalization, fused QKV bias, rotary embedding and causal attention paths. From layer 5 onward it also used the verified reduction order for post-attention normalization.
+
+[All 72 digests across both returns of 36 layers](qwen25-image-prefill-316639.json) matched. Each tensor contained 754 × 2048 BF16 values hashed as contiguous FP32. Both first tokens were 785. The comparison excludes final normalization, full scores and subsequent decoding. The official acceptance level is unchanged.

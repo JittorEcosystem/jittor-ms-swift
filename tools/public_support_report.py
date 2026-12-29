@@ -1266,6 +1266,9 @@ def unit_lines(registry,lock,english):
             evidence = 'support/evidence/unit-review-20261206.en.md#nemotron'
         lines.append('- `' + record['nodeid'] + '` · ['
                      + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
+        if record['evidence'] == 'support/evidence/cuda-unit-313798.md':
+            lines[-1] += (' · 316639.0 matched 72 language block returns in prefill. Decoding remains under review.'
+                          if english else ' · 316639.0 预填充的 72 个语言层返回值摘要一致，解码仍待复核。')
         if record['evidence'] == 'support/evidence/cuda-unit-301155.md':
             control = json.loads((ROOT / 'support/evidence/cuda-unit-301155-native.json').read_text())
             if (control['nodeid'] != record['nodeid'] or control['exit_code'] != '0:0'

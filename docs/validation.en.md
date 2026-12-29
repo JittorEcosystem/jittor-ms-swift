@@ -515,7 +515,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/deploy/test_dataset.py::test_vllm` · [Reviewed evidence](../support/evidence/cuda-unit-306982.en.md)
 - `tests/test_align/test_template/test_llm.py::test_llama` · [Reviewed evidence](../support/evidence/cuda-unit-311527.en.md)
 - `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video` · [Reviewed evidence](../support/evidence/cuda-unit-312953.en.md)
-- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313798.en.md)
+- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313798.en.md) · 316639.0 matched 72 language block returns in prefill. Decoding remains under review.
 - `tests/test_align/test_template/test_vision.py::test_qwen_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313979.en.md)
 - `tests/train/test_freeze.py::test_full_aligner` · [Reviewed evidence](../support/evidence/cuda-unit-314548.en.md)
 - `tests/train/test_freeze.py::test_lora_aligner` · [Reviewed evidence](../support/evidence/cuda-unit-314575.en.md)
