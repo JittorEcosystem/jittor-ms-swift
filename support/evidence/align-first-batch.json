@@ -1,0 +1,218 @@
+{
+  "scope": "Full Aligner first microbatch only",
+  "runs": [
+    {
+      "step": "315641.0",
+      "backend": "native",
+      "observed": [
+        34,
+        26
+      ],
+      "replay": [
+        34,
+        26
+      ],
+      "same_first": true,
+      "issued_count": 6,
+      "loss": 0.5713046193122864,
+      "layers": 66,
+      "trainable": 44575744,
+      "updates": 0,
+      "parameters": 730,
+      "buffers": 3,
+      "batch_shapes": {
+        "input_ids": [
+          2,
+          160
+        ],
+        "labels": [
+          2,
+          18
+        ],
+        "mm_token_type_ids": [
+          2,
+          160
+        ],
+        "attention_mask": [
+          2,
+          160
+        ],
+        "pixel_values": [
+          948,
+          1176
+        ],
+        "image_grid_thw": [
+          2,
+          3
+        ],
+        "position_ids": [
+          3,
+          2,
+          160
+        ],
+        "text_position_ids": [
+          2,
+          160
+        ]
+      },
+      "sha256": {
+        "probe.log": "a853297de2f27d086e1f218da6c80f21daacf4341eeb4982cadc92bdf9ae7feb",
+        "progress.json": "2ae6d8bdf967f275e008760f952e2074ae201fd02da452bc8d7a9819ac1d6439",
+        "state.json": "1fed2c2a5f7a7eef781608dc5a1deac60de8fa59ef7fed66db9d9d5419c2b437",
+        "step": "89cf909fb3144e15e4b689b45e0181a0adf61d08430b82fa951f735c41ca70b8"
+      },
+      "host": "cscg-qh04",
+      "elapsed": "00:01:23",
+      "device": "1 \u00d7 RTX 4090",
+      "exit": "0:0"
+    },
+    {
+      "step": "315713.0",
+      "backend": "candidate",
+      "observed": [
+        0,
+        31
+      ],
+      "replay": [
+        0,
+        31
+      ],
+      "same_first": true,
+      "issued_count": 6,
+      "loss": 2.700000047683716,
+      "layers": 66,
+      "trainable": 44575744,
+      "updates": 0,
+      "parameters": 730,
+      "buffers": 3,
+      "batch_shapes": {
+        "input_ids": [
+          2,
+          464
+        ],
+        "labels": [
+          2,
+          437
+        ],
+        "mm_token_type_ids": [
+          2,
+          464
+        ],
+        "attention_mask": [
+          2,
+          464
+        ],
+        "pixel_values": [
+          468,
+          1176
+        ],
+        "image_grid_thw": [
+          1,
+          3
+        ],
+        "position_ids": [
+          3,
+          2,
+          464
+        ],
+        "text_position_ids": [
+          2,
+          464
+        ]
+      },
+      "sha256": {
+        "probe.log": "00d0e0daa56e28690ab39902f5ce3cff8fbe8af5dbc3d96a632f1fe3528f5fae",
+        "progress.json": "36b20d216c86815d1ae9209bbea9662743229f6496a1aaf11772b579c818383f",
+        "state.json": "b5a18210337268461344f8c29b91e0f2e56ef38a86fcbc6b9a4b547178207136",
+        "step": "dec0ae08a3829fd2adde77fcce07870656445499803b2ddf113e8fa7bc852abd"
+      },
+      "host": "cscg-qh04",
+      "elapsed": "00:09:05",
+      "device": "1 \u00d7 RTX 4090",
+      "exit": "0:0"
+    }
+  ],
+  "comparison": {
+    "first_issued": [
+      [
+        34,
+        26
+      ],
+      [
+        0,
+        31
+      ]
+    ],
+    "changed_rows": [
+      "input_ids",
+      "labels"
+    ],
+    "inputs": [
+      "attention_mask",
+      "image_grid_thw",
+      "input_ids",
+      "labels",
+      "logits_to_keep",
+      "mm_token_type_ids",
+      "pixel_values",
+      "position_ids",
+      "text_position_ids"
+    ],
+    "same_order": true,
+    "first_changed_module": "model.language_model.embed_tokens",
+    "call": 1,
+    "fields": [
+      "output"
+    ],
+    "target_missing": [],
+    "target_extra": [],
+    "loss": [
+      0.5713046193122864,
+      2.700000047683716
+    ],
+    "state_difference_count": 134
+  },
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "source_sha256": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "initial": {
+    "steps": [
+      "315641.0",
+      "315641.1"
+    ],
+    "scope": "Initial state and sampler before first loss",
+    "observed": {
+      "native": {
+        "first": [
+          34,
+          26
+        ],
+        "issued": 6,
+        "state_sha256": "1fed2c2a5f7a7eef781608dc5a1deac60de8fa59ef7fed66db9d9d5419c2b437"
+      },
+      "candidate": {
+        "first": [
+          0,
+          31
+        ],
+        "issued": 6,
+        "state_sha256": "b5a18210337268461344f8c29b91e0f2e56ef38a86fcbc6b9a4b547178207136"
+      }
+    },
+    "parameters": 730,
+    "types_changed": {
+      "norm1": 64,
+      "norm2": 64,
+      "ln_q": 2,
+      "proj": 1
+    },
+    "values_with_type_change": 1671680,
+    "buffer_differences": [
+      "b.model.language_model.rotary_emb.inv_freq",
+      "b.model.language_model.rotary_emb.original_inv_freq",
+      "b.model.visual.rotary_pos_emb.inv_freq"
+    ]
+  },
+  "earlier_attempt": "315641.1 cancelled at job time limit",
+  "candidate_fallbacks": 0,
+  "comparable_losses": false
+}

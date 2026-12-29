@@ -992,10 +992,17 @@ def unit_lines(registry,lock,english):
                '名称、类型、形状和转为 FP32 后的 SHA-256 摘要全部一致，数值均有限，Jittor 零回退。'
                '本次仅补修复配置的加载证据，固定配置验收数不变。'), '',
               ('[Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy '
-               'of 50.68% on PyTorch and 4.063% on Jittor for both runs. Only the printed sample was checked. '
-               'Both single-GPU controls remain at L1.'
+               'of 50.68% on PyTorch and 4.063% on Jittor for both runs. A [read-only Full Aligner probe](../support/evidence/align-first-batch.json) '
+               'recorded different first batches before the model ran. PyTorch received rows 34 and 26, Jittor rows 0 and 31. '
+               'Steps 315641.0 and 315713.0 each ran one forward pass on one RTX 4090 without updating parameters. '
+               'All 730 parameter digests matched after FP32 conversion. Storage types differed for 131 visual parameters '
+               'and three rotary frequency buffers differed in value. The losses cannot be compared across different inputs. '
+               'Both controls remain at L1.'
                if english else '[全量与 LoRA 对齐层训练日志](../support/evidence/align-first-sample.json)显示，两例首步词元准确率均为原生 '
-               '50.68%、Jittor 4.063%。只核对了日志打印的样本，两项单卡对照均保留在 L1。')]
+               '50.68%、Jittor 4.063%。[全量对齐层首批只读对照](../support/evidence/align-first-batch.json)发现，进入模型前，'
+               '原生首批索引为 34 和 26，Jittor 为 0 和 31。315641.0 和 315713.0 各在单张 RTX 4090 上执行一次前向，未更新参数。'
+               '730 个参数转为 FP32 后的摘要全部一致，其中 131 个视觉参数的存储类型不同，另有 3 个旋转频率缓冲区数值不同。'
+               '输入不同，两次损失不能直接比较。两项单卡对照均保留在 L1。')]
     lines += ['', ('[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.'
                    if english else '[GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。')]
     lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'
