@@ -30,3 +30,11 @@ up to and including the first divergent sample. The 0.01 absolute plus
 0.01 relative diagnostic uses native scores as reference. Review the
 allocation, source, model, preprocessing, backend and exit receipts separately.
 No acceptance level is assigned by this tool.
+
+For a native V2 runner use gn29v2/scores.py in place of gn29/scores.py,
+and on29v2/scores.py in place of on29/scores.py. V2 takes a separate sampler
+path. Only direct calls from GPUModelRunner.sample are recorded. Omni can
+span several prefill chunks. Use oc29b/scores.py in place of oc29/scores.py
+for the V1 candidate. The V1 discard mask and V2 emitted count distinguish
+a non-final prefill chunk from a generated token. The sampler itself is
+called exactly once in either case. Run filter_check.py from this directory.
