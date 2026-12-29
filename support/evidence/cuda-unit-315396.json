@@ -1,0 +1,101 @@
+{
+  "node_id": "tests/test_align/test_vllm_vlm.py::test_glm4v",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "profile": "903f08ca830e66df6522b9a3920bac345c09bbd7",
+  "baseline_accepted": false,
+  "l2_passed": false,
+  "native": {
+    "node": "tests/test_align/test_vllm_vlm.py::test_glm4v",
+    "side": "native",
+    "step": "315125.0",
+    "host": "cscg-qh04",
+    "gpu_count": 1,
+    "peak_mib": 14918,
+    "engine": {
+      "dtype": "bfloat16",
+      "model": "ZhipuAI/glm-4v-9b",
+      "offload": 16.0,
+      "params": [
+        "mlp.dense_4h_to_h",
+        "mlp.dense_h_to_4h",
+        "self_attention.dense",
+        "self_attention.query_key_value"
+      ],
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.6,
+      "limit_mm_per_prompt": {
+        "image": 5,
+        "video": 0
+      },
+      "enforce_eager": true
+    },
+    "hashes": {
+      "raw.log": "7e143e012c11ecb86d0e367eea7d179f63d57c2dac29ff2ce1795f03de6118bb",
+      "official-original.xml": "4b4b6e8dcb2637580a2ecb5f791e79b9efc0e9a015ef18927c2df1754c321669",
+      "step-full.txt": "470d6e92ec6ba23aef2ba04e2dbe139b8ee1d64a00b156ce08743790805f8546",
+      "gpu-monitor.csv": "0a835c451c3a2bafda3bb9c1973a1173e3f94a0cfd8389ce3585ed45d1005faa",
+      "pytest-end.json": "479d89ba0a65847af675d5594cf2293b6e4615e8c0090c1dd07b3b4642f73c2a",
+      "source-check": "16bb67f2bce602d0a9f045db600f1d585f1de2ce1a6e81c9737163372495947f",
+      "worker.py": "997ba331a7d6156cd0d72350b7e1602565559a803a019f1af8bcb6834c801cfa"
+    },
+    "response_sha256": "7c419dd6ec17bf55ca3ee9cc230da3ba4d4a5fa44282023772172e30e675d72e",
+    "usage": "UsageInfo(prompt_tokens=1612, completion_tokens=64, total_tokens=1676)",
+    "pytest_exit": 0,
+    "device": "RTX 4090",
+    "step_id": "315125.0",
+    "allocated_gpu_count": 1
+  },
+  "candidate": {
+    "node": "tests/test_align/test_vllm_vlm.py::test_glm4v",
+    "side": "candidate",
+    "step": "315396.0",
+    "host": "cscg-qh04",
+    "gpu_count": 1,
+    "peak_mib": 14020,
+    "engine": {
+      "dtype": "bfloat16",
+      "model": "ZhipuAI/glm-4v-9b",
+      "num_gpu_blocks_override": 512,
+      "block_size": 16,
+      "offload": 16.0,
+      "params": [
+        "mlp.dense_4h_to_h",
+        "mlp.dense_h_to_4h",
+        "self_attention.dense",
+        "self_attention.query_key_value"
+      ],
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.6,
+      "limit_mm_per_prompt": {
+        "image": 5,
+        "video": 0
+      },
+      "enforce_eager": true
+    },
+    "hashes": {
+      "raw.log": "0ab846524494b8dd392f2cd0bcb9a7913d97e948078b9f3c544dc4c2da09cf0d",
+      "official-original.xml": "1826f1834fcb770fe20c8b8eea7846c04c5c3997cc5d53ca1df46285468dbcbb",
+      "step-full.txt": "c053b1a4d692a89fbca712151d7feebe038ae5943aa8ec148d5fb352970aa92e",
+      "gpu-monitor.csv": "29ac07b9443673dae8b7cea09dbfdbab58c083483e87c5c3749c00a05e581cd7",
+      "pytest-end.json": "201d813786fdb5a51852d6b5ddf98c5a12b61b139e514910d2c5d18a4e56c8ad",
+      "source-check": "81b7692f54a3fa2e6cdd489cc7b9ad296c519ff06b2f724a2610ca8bd180e366",
+      "worker-3732083.json": "fba81c2f1d68373d3468f083493948c81df5ab0f7775321b343ef200e56c673a",
+      "worker-3734275.json": "2afa573f9f585071c82e8625b0aacd86a1dd90982ad130e999af9440f5917daa",
+      "worker.py": "b2910233dc7bff4b3eb3f052aea9a53d37e8d806d9f86d8ae236a87919c4a025",
+      "kv_boundary.py": "dabb18d29eb8cb37cd3af1af5bb66689cf1e67209d7a1217e56c30e5ab8ee60d",
+      "layout.py": "d9f3fc3b2327bd70ab8e282c803a783a4fea6fe68520d4c7498a931b1a7610fa"
+    },
+    "response_sha256": "5669364a4728900e0991aac0e9bfa539db9992aebf2b328a9cee348c3513d4cc",
+    "usage": "UsageInfo(prompt_tokens=1612, completion_tokens=64, total_tokens=1676)",
+    "kv_layout": "LBHNC",
+    "shutdown_warning": true,
+    "pytest_exit": 0,
+    "device": "RTX 4090",
+    "step_id": "315396.0",
+    "allocated_gpu_count": 1,
+    "parent_exit_fallback_count": 0,
+    "worker_exit_fallback_count": null
+  },
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "model_manifest_sha256": "7712e7519b99ac232a83eb70ecce846c480d5996bb95117e70a49f0807aadb0c"
+}

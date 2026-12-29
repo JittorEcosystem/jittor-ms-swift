@@ -44,6 +44,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.md) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 文本断言失败，未计双端或 L2 验收。
 
+<a id="offload-315396"></a>
+
+### GLM-4V-9B
+
+[`test_glm4v`](../support/evidence/cuda-unit-315396.md) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，未计入 L2 或固定版验收。
+
 <a id="vl-deploy-314030"></a>
 
 ### Qwen2-VL 部署修复配置
