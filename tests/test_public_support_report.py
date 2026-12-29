@@ -400,3 +400,24 @@ def test_minicpmv25_native_comparison_keeps_l2_open():
     totals = [sum(col) for col in list(zip(*rows))[1:]]
     assert totals == [3291, 1157251, 548, 7]
     assert totals == [audit[key] for key in audit['per_step_columns'][1:]]
+
+
+def test_gemma3_template_replay_is_separate_from_cross_backend_results():
+    import json
+
+    record = json.loads((ROOT / 'support/evidence/gemma3-turns-306559.json').read_text())
+    assert record['node'] == 'tests/test_align/test_template/test_llm.py::test_gemma3'
+    assert not record['accepted'] and record['exit_code'] == '1:0'
+    pair = record['native_pair']
+    rows = pair['first_turn_rows']
+    assert [r[0] for r in rows] == list(range(16))
+    assert sum(r[2] for r in rows) == pair['first_turn_outside'] == 1832069
+    assert all(r[4] == 0 for r in rows) and pair['second_turn_different'] == 0
+    cross = record['cross_framework']
+    assert [r['same_prefix_steps'] for r in cross] == [16, 38, 16, 38]
+    assert [r['reply_equal'] for r in cross] == [True, False] * 2
+    assert sum(r['scores'] for r in cross) == 28311552
+    assert sum(r['outside'] for r in cross) == 14491849
+    for suffix in ('', '.en'):
+        assert '#gemma3-306559' in (ROOT / 'docs' / f'support{suffix}.md').read_text()
+        assert 'gemma3-turns-306559.json' in (ROOT / 'docs' / f'validation{suffix}.md').read_text()

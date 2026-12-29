@@ -1,0 +1,214 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_gemma3",
+  "step": "306559.0",
+  "gpu": "RTX 4090",
+  "gpu_count": 1,
+  "exit_code": "1:0",
+  "accepted": false,
+  "scope": "Historical L2 observer using the two extracted upstream functions. No pytest credit. No model rerun.",
+  "upstream_source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "model_manifest_sha256": "b8830a5c922909030b15a1d35f1ce5d59f9499fcc7973199ee8e1f0a26ffa3d4",
+  "records": {
+    "native.json": "d714691dfb6e0b1620662101d106e8ced30facf99b8cc6d04d0870a85e1ba9c6",
+    "candidate.json": "cea970f28e73aef28d4ca80c00cc61ee415c0c5bd3ff6f726091b828a68f9f6e",
+    "native-state.json": "49af71571a9a75d0d16d75f647578a0f551583eab6e33f4746edc1821b5cfba3",
+    "candidate-state.json": "f5ffd70b0cc0f793ba3069635680c99af4036756a680a093d6fb8deb6b317021",
+    "comparison.json": "dfa27b65eebfbac17e68516c4e94562eaf87c6445cc1017aa9c642efdc525793"
+  },
+  "state_count": 343,
+  "state_differences": [
+    "buffer:model.rotary_emb.inv_freq",
+    "buffer:model.rotary_emb_local.inv_freq"
+  ],
+  "native_same_template_pair_inputs": true,
+  "native_different_score_hashes_per_turn": [
+    16,
+    0
+  ],
+  "candidate_same_template_pair_inputs": true,
+  "candidate_different_score_hashes_per_turn": [
+    16,
+    0
+  ],
+  "native_archive_sha256": "fc99535fd9386e9328640716e9239182b4e8b5fb9039ccf2305199de9c4ba7c8",
+  "native_pair": {
+    "method": "Compare Jinja against Swift after checking all 288 native array digests. Use FP64 and 100 * abs(delta) > 1 + abs(Swift).",
+    "argmax_changes": 0,
+    "first_turn_scores": 4194304,
+    "first_turn_outside": 1832069,
+    "first_turn_max_abs": 0.625,
+    "second_turn_scores": 33554432,
+    "second_turn_different": 0,
+    "per_step_columns": [
+      "zero_based_step",
+      "different",
+      "outside",
+      "max_abs",
+      "argmax_changed"
+    ],
+    "first_turn_rows": [
+      [
+        0,
+        224210,
+        133650,
+        0.625,
+        0
+      ],
+      [
+        1,
+        216990,
+        113556,
+        0.46875,
+        0
+      ],
+      [
+        2,
+        222262,
+        130100,
+        0.5625,
+        0
+      ],
+      [
+        3,
+        208040,
+        100068,
+        0.4375,
+        0
+      ],
+      [
+        4,
+        189816,
+        67352,
+        0.5,
+        0
+      ],
+      [
+        5,
+        224885,
+        111630,
+        0.625,
+        0
+      ],
+      [
+        6,
+        228123,
+        140808,
+        0.625,
+        0
+      ],
+      [
+        7,
+        210925,
+        100481,
+        0.4375,
+        0
+      ],
+      [
+        8,
+        196371,
+        72473,
+        0.5,
+        0
+      ],
+      [
+        9,
+        177874,
+        54306,
+        0.4375,
+        0
+      ],
+      [
+        10,
+        223382,
+        119522,
+        0.5,
+        0
+      ],
+      [
+        11,
+        206824,
+        87822,
+        0.5625,
+        0
+      ],
+      [
+        12,
+        231038,
+        146614,
+        0.5,
+        0
+      ],
+      [
+        13,
+        235939,
+        158021,
+        0.5625,
+        0
+      ],
+      [
+        14,
+        224487,
+        135231,
+        0.46875,
+        0
+      ],
+      [
+        15,
+        237251,
+        160435,
+        0.625,
+        0
+      ]
+    ]
+  },
+  "cross_framework_method": "Sum archived NumPy isclose failures at atol=rtol=0.01 only until the first different input in each request. Candidate arrays unavailable for independent recount.",
+  "cross_framework": [
+    {
+      "template": "swift",
+      "turn": 1,
+      "same_prefix_steps": 16,
+      "scores": 4194304,
+      "outside": 2329478,
+      "reply_equal": true
+    },
+    {
+      "template": "swift",
+      "turn": 2,
+      "same_prefix_steps": 38,
+      "scores": 9961472,
+      "outside": 4977536,
+      "reply_equal": false
+    },
+    {
+      "template": "jinja",
+      "turn": 1,
+      "same_prefix_steps": 16,
+      "scores": 4194304,
+      "outside": 2207299,
+      "reply_equal": true
+    },
+    {
+      "template": "jinja",
+      "turn": 2,
+      "same_prefix_steps": 38,
+      "scores": 9961472,
+      "outside": 4977536,
+      "reply_equal": false
+    }
+  ],
+  "cache_check": {
+    "scope": "Offline Transformers 4.56.2 StaticCache allocation only. No historical cache capture or causal attribution.",
+    "requested": [
+      143,
+      172,
+      143,
+      172
+    ],
+    "allocated": [
+      143,
+      172,
+      172,
+      172
+    ]
+  }
+}
