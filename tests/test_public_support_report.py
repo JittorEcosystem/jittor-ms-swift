@@ -421,3 +421,36 @@ def test_gemma3_template_replay_is_separate_from_cross_backend_results():
     for suffix in ('', '.en'):
         assert '#gemma3-306559' in (ROOT / 'docs' / f'support{suffix}.md').read_text()
         assert 'gemma3-turns-306559.json' in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_full_aligner_loss_reconstruction_keeps_the_original_gap():
+    import hashlib
+    import json
+    import struct
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'align-loss-grid-317239.json').read_text())
+    source = (evidence / 'align-label-counts-315641.json').read_bytes()
+    assert hashlib.sha256(source).hexdigest() == data['label_evidence_sha256']
+    assert data['node'] == json.loads(source)['node'] == 'tests/train/test_freeze.py::test_full_aligner'
+    assert data['diagnostic_only'] and not data['numerical_credit'] and not data['kernel_execution_verified']
+
+    def fp(x):
+        return struct.unpack('>f', struct.pack('>f', x))[0]
+
+    def scaled(total, count, group):
+        return fp(fp(total / count) * fp(count / group))
+
+    values = [struct.unpack('>f', struct.pack('>I', i << 16))[0] for i in range(0x7f80)]
+    rows = data['runs']
+    assert [r['step'] for r in rows] == ['315641.0', '315713.0', '316395.0', '316578.0', '317239.0']
+    for row in rows:
+        matches = [s for s in values if scaled(s, row['valid'], row['group']) == row['loss']]
+        assert matches == row['compatible_sums']
+    native, = data['native_compatible_fp32_sums']
+    assert 83.25 < native < 83.75 and native == fp(native)
+    assert scaled(native - 2**-17, 30, 146) < rows[0]['loss'] < scaled(native + 2**-17, 30, 146)
+    assert scaled(native, 30, 146) == rows[0]['loss']
+    assert scaled(83.5, 30, 146) < rows[-1]['loss'] == scaled(84, 30, 146)
+    for suffix in ('', '.en'):
+        assert 'align-loss-grid-317239.json' in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
