@@ -527,7 +527,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{candidate_label_314744}]({validation}#candidate-314744)'
     candidate_label_314748 = 'MiniCPM-V 2.6 · candidate only' if english else 'MiniCPM-V 2.6 · 仅候选通过'
     cuda_cell += f'<br>[{candidate_label_314748}]({validation}#candidate-314748)'
-    offload_label_315396 = 'GLM-4V-9B · adapted functional pass' if english else 'GLM-4V-9B · 修复配置功能通过'
+    offload_label_315396 = 'GLM-4V-9B · adapted functional pass, scores differ' if english else 'GLM-4V-9B · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_315396}]({validation}#offload-315396)'
     offload_label_315450 = 'Qwen2.5-Omni · adapted functional pass' if english else 'Qwen2.5-Omni · 修复配置功能通过'
     cuda_cell += f'<br>[{offload_label_315450}]({validation}#offload-315450)'
@@ -904,8 +904,8 @@ def unit_lines(registry,lock,english):
                if english else f'[`test_minicpmv_2_6`]({candidate_link_314748}) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 文本断言失败，未计双端或 L2 验收。'), '']
     offload_link_315396 = f'../support/evidence/cuda-unit-315396{vl_suffix}.md'
     lines += ['<a id="offload-315396"></a>', '', '### GLM-4V-9B', '',
-              (f'[`test_glm4v`]({offload_link_315396}) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. L2 and pinned acceptance remain open.'
-               if english else f'[`test_glm4v`]({offload_link_315396}) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，未计入 L2 或固定版验收。'), '']
+              (f'[`test_glm4v`]({offload_link_315396}) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. L2 and pinned acceptance remain open.'
+               if english else f'[`test_glm4v`]({offload_link_315396}) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，独立对照 316066.0 / 315929.0 在第 51 个词元首次分歧，未计入 L2 或固定版验收。'), '']
     offload_link_315450 = f'../support/evidence/cuda-unit-315450{vl_suffix}.md'
     lines += ['<a id="offload-315450"></a>', '', '### Qwen2.5-Omni', '',
               (f'[`test_qwen2_5_omni`]({offload_link_315450}) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. L2 and pinned acceptance remain open.'

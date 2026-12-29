@@ -48,7 +48,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 ### GLM-4V-9B
 
-[`test_glm4v`](../support/evidence/cuda-unit-315396.en.md) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. L2 and pinned acceptance remain open.
+[`test_glm4v`](../support/evidence/cuda-unit-315396.en.md) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. L2 and pinned acceptance remain open.
 
 <a id="offload-315450"></a>
 
