@@ -146,7 +146,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 <a id="ocr-aligner-review"></a>
 
-[Archived OCR arrays](../support/evidence/ocr-archive.json) contain 74,150,400 GOT-OCR and 79,049,728 OvisOCR2 values per backend. All were finite and byte-identical. The archive does not establish full parameter and buffer equality.
+[Archived OCR arrays](../support/evidence/ocr-archive.json) contain 74,150,400 GOT-OCR and 79,049,728 OvisOCR2 values per backend. All were finite and byte-identical. [Model state checks](../support/evidence/ocr-load-315536.json) matched all 471 parameters and 2 buffers for GOT-OCR (315536.0 / 315536.1) and 473 parameters and 3 buffers for OvisOCR2 (315538.0 / 315538.1). Each pair used one RTX 4090 on cscg-qh04 with Transformers 5.13.0. Names, types, shapes and SHA-256 digests of finite FP32 values matched. Jittor reported zero fallbacks. These load-only checks supplement the repaired profiles. The pinned configuration totals are unchanged.
 
 [Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy of 50.68% on PyTorch and 4.063% on Jittor for both runs. Only the printed sample was checked. Both single-GPU controls remain at L1.
 

@@ -1,0 +1,100 @@
+[
+  {
+    "node": "tests/test_align/test_template/test_vision.py::test_got_ocr_hf",
+    "model_revision": "ec631d1955d459df12aada5b64ae21fd846d058d",
+    "runs": [
+      {
+        "step": "315536.0",
+        "host": "cscg-qh04",
+        "elapsed": "00:00:21",
+        "gpu": "1 × RTX 4090",
+        "exit": "0:0",
+        "raw_sha256": "17220a6b8df08da3fc479029981ac081137d43ff22c3d61d861b8c28c701d701"
+      },
+      {
+        "step": "315536.1",
+        "host": "cscg-qh04",
+        "elapsed": "00:08:05",
+        "gpu": "1 × RTX 4090",
+        "exit": "0:0",
+        "raw_sha256": "50d0b73277d1e6ac6c8e2aa4a75300502a8c29eb283b08e1113233176d22872a"
+      }
+    ],
+    "entries": 473,
+    "state_manifest_sha256": "a0f1a11984421cdacc2457524a740858779c0908090d585eac85a4f565f7c3ad",
+    "prior": {
+      "steps": [
+        "279410.0",
+        "280049.0"
+      ],
+      "arrays": 145,
+      "finite_equal": 74150400,
+      "logits": 19438080,
+      "sha256": "58809a4efd39fa3e4dccdca491d9a22351f9dddc4266f48c6ddf120ee70e6866"
+    },
+    "parameter": {
+      "dtype": "torch.bfloat16",
+      "count": 471,
+      "values": 560528640
+    },
+    "buffer": {
+      "dtype": "torch.float32",
+      "count": 2,
+      "values": 64
+    },
+    "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "transformers": "5.13.0",
+    "candidate_fallback": 0,
+    "scope": "repaired profile, load only",
+    "comparison": "finite FP32 SHA-256 by name, dtype and shape"
+  },
+  {
+    "node": "tests/test_align/test_template/test_vision.py::test_ovis_ocr2",
+    "model_revision": "31d93d3981cc93eca8b1ccd05afead7a0ffd122d",
+    "runs": [
+      {
+        "step": "315538.0",
+        "host": "cscg-qh04",
+        "elapsed": "00:00:20",
+        "gpu": "1 × RTX 4090",
+        "exit": "0:0",
+        "raw_sha256": "bdfd7a6f2a1894f96efc15a1c63fb3dffdf019b92917de47d353257ad9c566f8"
+      },
+      {
+        "step": "315538.1",
+        "host": "cscg-qh04",
+        "elapsed": "00:08:19",
+        "gpu": "1 × RTX 4090",
+        "exit": "0:0",
+        "raw_sha256": "9a9ee4be8c975ff5e9fba42281790d1b4d6b1bfb17cfe0ed99f0b1f879c9ffbc"
+      }
+    ],
+    "entries": 476,
+    "state_manifest_sha256": "b3521a42da3e95f06b2eb7fe931a901c8cd46a594bf7421afa967d365f3a6baa",
+    "prior": {
+      "steps": [
+        "280243.0",
+        "280810.0"
+      ],
+      "arrays": 250,
+      "finite_equal": 79049728,
+      "logits": 56120320,
+      "sha256": "36f2a28241c78d3295c9bc3fac94630c8ce2c80cd58f3b231a8489baff5ec2bf"
+    },
+    "parameter": {
+      "dtype": "torch.bfloat16",
+      "count": 473,
+      "values": 852985920
+    },
+    "buffer": {
+      "dtype": "torch.float32",
+      "count": 3,
+      "values": 80
+    },
+    "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "transformers": "5.13.0",
+    "candidate_fallback": 0,
+    "scope": "repaired profile, load only",
+    "comparison": "finite FP32 SHA-256 by name, dtype and shape"
+  }
+]

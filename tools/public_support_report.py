@@ -515,7 +515,7 @@ def support(registry,titles,lock,english):
     profile_label = (f'CUDA with fixes · {count} functional passes, including {paired} L2 passes (separate)' if english
                      else f'CUDA 修复配置功能通过 {count} 项，其中 L2 通过 {paired} 项（单列）')
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
-    review_label = 'OCR archive checks and aligner loss differences' if english else 'OCR 数组复核与对齐层训练损失差异'
+    review_label = 'OCR model state and array checks, aligner loss differences' if english else 'OCR 模型状态、数组复核与对齐层训练损失差异'
     cuda_cell += f'<br>[{review_label}]({validation}#ocr-aligner-review)'
     audit_label = 'InternVL2.5 MPO image · state and logits review' if english else 'InternVL2.5 MPO 图像配置 · 模型状态与分数复核'
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
@@ -973,9 +973,18 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="ocr-aligner-review"></a>', '',
               ('[Archived OCR arrays](../support/evidence/ocr-archive.json) contain 74,150,400 GOT-OCR and '
                '79,049,728 OvisOCR2 values per backend. All were finite and byte-identical. '
-               'The archive does not establish full parameter and buffer equality.'
+               '[Model state checks](../support/evidence/ocr-load-315536.json) matched all 471 parameters and 2 buffers '
+               'for GOT-OCR (315536.0 / 315536.1) and 473 parameters and 3 buffers for OvisOCR2 (315538.0 / 315538.1). '
+               'Each pair used one RTX 4090 on cscg-qh04 with Transformers 5.13.0. Names, types, shapes and SHA-256 '
+               'digests of finite FP32 values matched. Jittor reported zero fallbacks. These load-only checks supplement '
+               'the repaired profiles. The pinned configuration totals are unchanged.'
                if english else '[原始 OCR 数组复核](../support/evidence/ocr-archive.json)覆盖每端 GOT-OCR 的 74,150,400 个值和 '
-               'OvisOCR2 的 79,049,728 个值，全部有限且逐字节相同。尚缺加载后全部参数和缓冲区的对照。'), '',
+               'OvisOCR2 的 79,049,728 个值，全部有限且逐字节相同。'
+               '[模型加载对照](../support/evidence/ocr-load-315536.json)核对了 GOT-OCR 的 471 个参数和 2 个缓冲区'
+               '（315536.0 / 315536.1），以及 OvisOCR2 的 473 个参数和 3 个缓冲区（315538.0 / 315538.1）。'
+               '每对步骤在 cscg-qh04 的同一张 RTX 4090 上使用 Transformers 5.13.0。'
+               '名称、类型、形状和转为 FP32 后的 SHA-256 摘要全部一致，数值均有限，Jittor 零回退。'
+               '本次仅补修复配置的加载证据，固定配置验收数不变。'), '',
               ('[Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy '
                'of 50.68% on PyTorch and 4.063% on Jittor for both runs. Only the printed sample was checked. '
                'Both single-GPU controls remain at L1.'
