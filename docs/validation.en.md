@@ -704,6 +704,8 @@ Native original reused; candidate original passes at251750.0 with170BF16 CUDA pa
 
 The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. [Evidence](../support/evidence/d-plain-full100-original-cuda-20261209.en.md)
 
+[Qwen2 deployment scores](../support/evidence/deploy-logprobs-274132.json) compare native 274132.0 with Jittor eager 306867.0 using retained logs. All 21 tokens including the end token matched in each mode. Selected log probabilities matched exactly at 6 positions without streaming and 2 with streaming. Maximum absolute differences were 0.031574 and 0.057778 respectively. The ordered top five matched at 19 positions in each mode. Both backends returned 28622 for 123 × 234. The correct result is 28782. The test did not assert arithmetic correctness. Direct server runs 274249.0 and 306856.0 did not print probabilities. Only functional results are credited.
+
 <a id="d-logprobs-original-cuda-20261209"></a>
 
 ### Group D: two original logprobs CUDA functions
@@ -9748,6 +9750,62 @@ Original task launcher: `astra2 single-node multimodal single-GPU native deploym
 Command provenance: Original pytest node with vLLM CPU weight offloading. Slurm 0:0..
 
 Run boundary: 315541.0 · cscg-qh04 · 1 × RTX 4090 · Qwen/Qwen2-Audio-7B-Instruct · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=9.0 · gpu_memory_utilization=0.6 · max_model_len=8192. Swift resampled the original weather.wav to 16 kHz with librosa. Default resampling previously failed the text assertion. Native run passed with built-in vLLM weight offloading and the original inputs and assertions. This records only the adapted native run. Fixed-version and cross-framework numerical acceptance remain open. JUnit SHA-256 60b46cf0fdc8a67ddaac908dfce68b4b29c972d040a8b933d2893bbda0d7f849.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-logprobs-vllm-native-20261229"></a>
+
+### Independent PyTorch · astra3-logprobs-vllm-native-20261229
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_logprobs.py::test_vllm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_logprobs.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$PN" -P -B "$LOCAL_WRAPPER/run_vllm.py" --out "$WORK/native"
+```
+
+Original task launcher: `astra1 logprobs vllm single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: 274132.0 passed the native deployment functional test on one RTX 4090 on qh04. Both regular and streaming requests returned HTTP 200. Both answers were 28622 instead of 28782. Numerical and performance checks remain open..
+
+Run boundary: 274132.0 passed the native deployment functional test on one RTX 4090 on qh04. Both regular and streaming requests returned HTTP 200. Both answers were 28622 instead of 28782. Numerical and performance checks remain open.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-logprobs-vllm-origin-native-20261229"></a>
+
+### Independent PyTorch · astra3-logprobs-vllm-origin-native-20261229
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_logprobs.py::test_vllm_origin`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_logprobs.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$PN" -P -B "$LOCAL_WRAPPER/run_vllm_origin.py" --out "$WORK/native"
+```
+
+Original task launcher: `astra1 logprobs vllm_origin single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: 274249.0 passed the native deployment functional test on one RTX 4090 on qh04. Both regular and streaming requests returned HTTP 200. Both answers were 28622 instead of 28782. Numerical and performance checks remain open..
+
+Run boundary: 274249.0 passed the native deployment functional test on one RTX 4090 on qh04. Both regular and streaming requests returned HTTP 200. Both answers were 28622 instead of 28782. Numerical and performance checks remain open.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
