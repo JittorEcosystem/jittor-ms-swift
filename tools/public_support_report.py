@@ -531,7 +531,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{offload_label_315396}]({validation}#offload-315396)'
     offload_label_315450 = 'Qwen2.5-Omni · adapted functional pass, scores differ' if english else 'Qwen2.5-Omni · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_315450}]({validation}#offload-315450)'
-    paddle_label = 'PaddleOCR-VL · token 18 differs in the probe' if english else 'PaddleOCR-VL · 对照第 18 个词元分歧'
+    paddle_label = 'PaddleOCR-VL · position interpolation and token 18 differ' if english else 'PaddleOCR-VL · 位置插值和第 18 个词元有差异'
     cuda_cell += f'<br>[{paddle_label}]({validation}#paddle-316020)'
     offload_label_315681 = 'Qwen2-Audio · adapted functional pass, scores differ' if english else 'Qwen2-Audio · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_315681}]({validation}#offload-315681)'
@@ -1252,9 +1252,14 @@ def unit_lines(registry,lock,english):
                     or pair['comparison']['matching_prefix'] != 17
                     or [r['exit_code'] for r in pair['steps']] != ['0:0', '1:0']):
                 raise ValueError('Review PaddleOCR-VL prefix diagnostics')
+            vision = json.loads((ROOT / 'support/evidence/paddle-vision-316278.json').read_text())
+            if (vision['nodeid'] != record['nodeid'] or vision['numerical_credit'] or vision['official_rerun']
+                    or vision['text_generation'] or vision['comparison']['reproduced'] != [True, True]
+                    or vision['comparison']['activations']['values'][0] != 'position'):
+                raise ValueError('Review PaddleOCR-VL visual diagnostics')
             lines[-1] = '<a id="paddle-316020"></a>\n\n' + lines[-1]
-            lines[-1] += (' · Probe 316013.0 / 316020.0 diverged at token 18. The candidate prefix check failed.'
-                          if english else ' · 对照 316013.0 / 316020.0 在第 18 个词元分歧，候选前缀检查失败。')
+            lines[-1] += (' · Probe 316013.0 / 316020.0 diverged at token 18. The candidate prefix check failed. In 316285.0 / 316278.0 the first visual difference was position interpolation.'
+                          if english else ' · 对照 316013.0 / 316020.0 在第 18 个词元分歧，候选前缀检查失败。316285.0 / 316278.0 的视觉首差在位置插值。')
     for record in unit['additional_cuda_l2']:
         evidence = record['evidence']
         if english and evidence.endswith('.md'):

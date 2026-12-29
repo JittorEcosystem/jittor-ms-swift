@@ -27,3 +27,11 @@ Native step `316013.0` on qh10 and Jittor step `316020.0` on qh17 each used one 
 The first 17 generated IDs matched. At token 18 the native model selected 821 and Jittor selected 22496. Both stopped on ID 2 after 30 and 27 tokens respectively. One additional score observation after the candidate stopped was excluded from the generated length. The candidate probe exited with `1:0` because the expected 29-token prefix did not hold. No candidate score exists at step 30. The official tests were not rerun. Numerical, performance and full acceptance counts remain unchanged.
 
 [Scores, placement and raw file digests](paddle-prefix-316020.json)
+
+## Visual position interpolation
+
+Native step `316285.0` on qh10 and Jittor step `316278.0` on qh04 each used one RTX 4090. Each run observed 196 tensors using the saved pixels and grid and reproduced its earlier visual output. All 329 shared parameters matched after conversion to FP32, with 110 storage dtype differences. Only the native model listed an additional packing position table.
+
+All 3,359,232 patch projection values matched. The first difference occurred in bilinear interpolation from 27 × 27 to 54 × 54. Native returned BF16 and Jittor returned FP32, with 3,130,356 differing values. Rounding the saved interpolation result to BF16 using nearest even and rounding again after adding the patch projection reproduced both native digests offline. Subsequent layers and generation still need verification. These probes generated no text and leave acceptance counts unchanged.
+
+[Device records, layer differences and tensor digests](paddle-vision-316278.json)
