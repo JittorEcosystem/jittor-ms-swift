@@ -526,6 +526,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
     janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
     cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
+    prefix_label = 'Yi-VL, CodeGeeX4 and Valley · score differences' if english else 'Yi-VL、CodeGeeX4 和 Valley · 分数差异'
+    cuda_cell += f'<br>[{prefix_label}]({validation}#prefix-scores-312319)'
     valley_label = 'Valley image · matching replies, scores differ' if english else 'Valley 图像 · 回复一致，分数仍有差异'
     cuda_cell += f'<br>[{valley_label}]({validation}#valley-image-318087)'
     tele_label = 'TeleChat2 · adapted template passed, FP16 L2 failed' if english else 'TeleChat2 · 模板修复配置通过，FP16 L2 未通过'
@@ -947,6 +949,21 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="janus-316591"></a>', '', '### Janus-Pro-1B', '',
               (f'[`test_deepseek_janus_pro_gene`]({janus_link}) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.'
                if english else f'[`test_deepseek_janus_pro_gene`]({janus_link}) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。'), '']
+    lines += ['<a id="prefix-scores-312319"></a>', '',
+              '### ' + ('Scores at matching prefixes' if english else '同一输入前缀下的分数对照'), '',
+              ('[Eight archived requests](../support/evidence/prefix-scores-312319.json) cover 311 generation steps with matching inputs. '
+               'Each of the six jobs used one RTX 4090. All eight requests showed differences beyond the diagnostic threshold at the first token. '
+               'Only the eighth token of the second CodeGeeX4 request had a different top prediction. Comparison stopped there for that request. '
+               'These results do not establish L2 parity.'
+               if english else '[八轮归档请求](../support/evidence/prefix-scores-312319.json) 共覆盖 311 个输入前缀一致的生成步骤。每个作业使用一张 RTX 4090。'
+               '八轮在生成首个词元时均有分数超出诊断阈值。仅 CodeGeeX4 第二轮的第 8 个词元出现最高分预测分歧，该轮对照止于此处。三项均未通过 L2。'), '',
+              ('| Model | Native → candidate | Scores above threshold / compared |' if english else '| 模型 | 原生 → 候选 | 超出诊断阈值的分数 / 可比分数 |'),
+              '|---|---|---:|',
+              '| Yi-VL-6B | 312050.0 → 312319.0 | 1,434,798 / 8,896,000 |',
+              '| CodeGeeX4 | 312408.0 → 312409.0 | 5,317,579 / 23,793,664 |',
+              '| Valley-Eagle-7B | 312834.0 → 312909.0 | 986,395 / 2,275,185 |', '',
+              ('The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 × abs(native)`. The Valley row precedes the separate image check below.'
+               if english else 'FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` 的分数。表中的 Valley 结果来自下方图像补测之前的运行。'), '']
     lines += ['<a id="valley-image-318087"></a>', '', '### Valley-Eagle-7B', '',
               ('[Image scoring records](../support/evidence/valley-image-318087.json) reuse native 312834.0. Step 317952.0 captured the first reply before the vision kernel failed. '
                'Step 318087.0 reused that reply and ran only the image request with BF16 head templates 96 and 128. Each step used one RTX 4090. '

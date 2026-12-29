@@ -88,6 +88,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'cuda-unit-313154' in first
         assert 'cuda-unit-317143' in first
         assert all(model != 'Qwen3-4B' for model, *_ in report.repaired_templates(lock))
+        assert '#prefix-scores-312319' in cuda_cell and 'prefix-scores-312319.json' in first
+        for counts in ('1,434,798 / 8,896,000', '5,317,579 / 23,793,664', '986,395 / 2,275,185'):
+            assert counts in first
         assert 'valley-image-318087.json' in first and '522,078' in first
         assert 'telechat2-l2-318178.json' in first and '678,243' in first
         assert '#telechat2-318125' in cuda_cell and 'telechat2-318125.json' in first

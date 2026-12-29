@@ -38,6 +38,20 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [`test_deepseek_janus_pro_gene`](../support/evidence/f-astra3-janus-profile-20261218.en.md) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.
 
+<a id="prefix-scores-312319"></a>
+
+### Scores at matching prefixes
+
+[Eight archived requests](../support/evidence/prefix-scores-312319.json) cover 311 generation steps with matching inputs. Each of the six jobs used one RTX 4090. All eight requests showed differences beyond the diagnostic threshold at the first token. Only the eighth token of the second CodeGeeX4 request had a different top prediction. Comparison stopped there for that request. These results do not establish L2 parity.
+
+| Model | Native → candidate | Scores above threshold / compared |
+|---|---|---:|
+| Yi-VL-6B | 312050.0 → 312319.0 | 1,434,798 / 8,896,000 |
+| CodeGeeX4 | 312408.0 → 312409.0 | 5,317,579 / 23,793,664 |
+| Valley-Eagle-7B | 312834.0 → 312909.0 | 986,395 / 2,275,185 |
+
+The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 × abs(native)`. The Valley row precedes the separate image check below.
+
 <a id="valley-image-318087"></a>
 
 ### Valley-Eagle-7B
