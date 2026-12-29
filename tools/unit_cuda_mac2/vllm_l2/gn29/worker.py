@@ -112,6 +112,7 @@ def bind(item):
     item.module.VllmEngine=engine
 
 def run():
+    import numpy as np
     import ctypes,uuid
     assert os.environ['CUDA_VISIBLE_DEVICES']=='0'
     driver=ctypes.CDLL('libcuda.so.1')
