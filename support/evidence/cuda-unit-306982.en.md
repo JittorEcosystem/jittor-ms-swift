@@ -20,3 +20,9 @@ SHA-256
 - step a6a55d524b259b92332bce1f1f6545d035607ffd0794a5fc75df1210179a8e42
 - devices.csv 973b7e3fc5dd3db570b771577fe8a90819da788c5c82753d8018474c5efdf230
 - archive-status.txt f60bb3f342a44a713f8e39e7d5b88a76fd1ef0efbdbe95f207f337ed52f2d992
+
+### Comparison with native step 306505.0
+
+[Swift InferStats totals](dataset-usage-306982.json) cover 1,000 completed requests per run across two native reporting windows and 30 Jittor windows. Each run reported 154,531 prompt tokens. Native generated 29,937 tokens and Jittor generated 29,098, a difference of 839. Equal prompt totals do not establish per-request input identity.
+
+Both runs used seed 42, temperature 0.8 and max_tokens 256. Native used FLASH_ATTN and FlashInfer sampling. Jittor used TRITON_ATTN with FlashInfer sampling disabled. Both set result_path=None and retained no individual replies. These records cannot establish the cause of the difference or assess answer quality.

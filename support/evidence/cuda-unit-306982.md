@@ -20,3 +20,9 @@ SHA-256
 - step a6a55d524b259b92332bce1f1f6545d035607ffd0794a5fc75df1210179a8e42
 - devices.csv 973b7e3fc5dd3db570b771577fe8a90819da788c5c82753d8018474c5efdf230
 - archive-status.txt f60bb3f342a44a713f8e39e7d5b88a76fd1ef0efbdbe95f207f337ed52f2d992
+
+### 与原生 306505.0 对照
+
+[Swift InferStats 汇总](dataset-usage-306982.json)覆盖两端各 1,000 个完成请求。原生记录 2 个统计窗口，Jittor 记录 30 个。两端的提示词元总数都是 154,531，生成词元总数分别是 29,937 和 29,098，相差 839。总数相同不能证明逐条输入相同。
+
+两端的请求参数均为 seed 42、temperature 0.8、max_tokens 256。原生使用 FLASH_ATTN 和 FlashInfer 采样，Jittor 使用 TRITON_ATTN 并关闭 FlashInfer 采样。两端均设置 result_path=None，未保存逐条回复。现有证据不足以确定差异源头或评价回答质量。

@@ -751,6 +751,8 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 
 [Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). Functional evidence only.
 
+[Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. Both reported 154,531 prompt tokens. Native 306505.0 reported 29,937 generated tokens and Jittor 306982.0 reported 29,098. The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.
+
 [Qwen2 deployment scores](../support/evidence/deploy-logprobs-274132.json) compare native 274132.0 with Jittor eager 306867.0 using retained logs. All 21 tokens including the end token matched in each mode. Selected log probabilities matched exactly at 6 positions without streaming and 2 with streaming. Maximum absolute differences were 0.031574 and 0.057778 respectively. The ordered top five matched at 19 positions in each mode. Both backends returned 28622 for 123 × 234. The correct result is 28782. The test did not assert arithmetic correctness. Direct server runs 274249.0 and 306856.0 did not print probabilities. Only functional results are credited.
 
 [Relative log probabilities](../support/evidence/deploy-logprob-gaps-306867.json) differed from the first token. In each mode, 19 of 21 positions ruled out a common additive shift followed by FP32 rounding. At position 17 both backends ranked the incorrect digit 6 first and the correct digit 7 third. The logs show different attention and sampling backends, but do not isolate the cause.

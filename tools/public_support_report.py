@@ -1521,6 +1521,11 @@ def unit_lines(registry,lock,english):
                'The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). Functional evidence only.'
                if english else '[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.md) 首轮回复和第二轮 303 个输入 ID 均一致。'
                '图片回复首个词元即分叉，原生 295410.0 为 43288，Jittor 299802.0 为 3838。仅计功能证据。'), '']
+    lines += [('[Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. '
+               'Both reported 154,531 prompt tokens. Native 306505.0 reported 29,937 generated tokens and Jittor 306982.0 reported 29,098. '
+               'The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.'
+               if english else '[Qwen2 数据集部署](../support/evidence/dataset-usage-306982.json)两端各完成 1,000 个请求，提示词元总数均为 154,531。'
+               '原生 306505.0 生成 29,937 个词元，Jittor 306982.0 生成 29,098 个。日志缺逐条回复，注意力和采样后端也不同。仅计功能证据。'), '']
     lines += [('[Qwen2 deployment scores](../support/evidence/deploy-logprobs-274132.json) compare native 274132.0 with Jittor eager 306867.0 using retained logs. All 21 tokens including the end token matched in each mode. Selected log probabilities matched exactly at 6 positions without streaming and 2 with streaming. Maximum absolute differences were 0.031574 and 0.057778 respectively. The ordered top five matched at 19 positions in each mode. Both backends returned 28622 for 123 × 234. The correct result is 28782. The test did not assert arithmetic correctness. Direct server runs 274249.0 and 306856.0 did not print probabilities. Only functional results are credited.' if english else '[Qwen2 部署概率对照](../support/evidence/deploy-logprobs-274132.json)复用原生 274132.0 与 Jittor eager 306867.0 的日志。普通和流式各 21 个词元（含结束符）均相同。所选词元的 logprob 分别有 6 个和 2 个完全一致，最大绝对差分别为 0.031574 和 0.057778。两种请求各有 19 个位置的前五候选顺序一致。两端都将 123 × 234 答成 28622，正确值为 28782。原例未断言算术结果。直接启动服务的 274249.0 和 306856.0 未打印概率。仅登记功能结果。'), '']
     lines += [('[Relative log probabilities](../support/evidence/deploy-logprob-gaps-306867.json) differed from the first token. '
                'In each mode, 19 of 21 positions ruled out a common additive shift followed by FP32 rounding. '

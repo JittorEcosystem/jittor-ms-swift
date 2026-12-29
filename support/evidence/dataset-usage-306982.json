@@ -1,0 +1,42 @@
+{
+  "node": "tests/deploy/test_dataset.py::test_vllm",
+  "source_sha256": "f163a546b336949f9147c82961a6289124ea1a8e357339eb9f3028ed9d2a82bc",
+  "model_revision": "39693e977abe9d530648468641ad032a02ba93f7",
+  "vllm": "0.29.0",
+  "request": {
+    "seed": 42,
+    "max_tokens": 256,
+    "temperature": 0.8
+  },
+  "native": {
+    "step": "306505.0",
+    "host": "qh06",
+    "gpus": 1,
+    "log_sha256": "9e401a5c37529476fe1b7effd7b5a42dd3d5299b513d11d8dac9a64dffd2f6a4",
+    "receipt_sha256": "f32b4b1c8aae95b4bacc684e13c2291f88dbc31aff83a3906dc84d9c35c40ec3",
+    "eager": false,
+    "attention": "FLASH_ATTN",
+    "flashinfer_sampling": true,
+    "stats_windows": 2,
+    "num_samples": 1000,
+    "num_prompt_tokens": 154531,
+    "num_generated_tokens": 29937
+  },
+  "jittor": {
+    "step": "306982.0",
+    "host": "qh04",
+    "gpus": 1,
+    "log_sha256": "a2dcadca638985291946cf60e623025e14aff324c2306b2628cccb6474371386",
+    "receipt_sha256": "e7ca102743bfc9ce4a76c57fbd905cadb60637d17ea08fcf7d1e76620377adf5",
+    "eager": true,
+    "attention": "TRITON_ATTN",
+    "flashinfer_sampling": false,
+    "stats_windows": 30,
+    "num_samples": 1000,
+    "num_prompt_tokens": 154531,
+    "num_generated_tokens": 29098
+  },
+  "generated_token_delta": -839,
+  "scope": "Sum of Swift InferStats windows for completed requests. No per-request ID or text comparison. No causal or performance inference.",
+  "numerical_credit": false
+}
