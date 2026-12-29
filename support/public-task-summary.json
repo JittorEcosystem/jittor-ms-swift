@@ -701,6 +701,10 @@
       {
         "nodeid": "tests/train/test_freeze.py::test_lora_aligner",
         "evidence": "support/evidence/cuda-unit-314575.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_audio.py::test_step_audio2_mini",
+        "evidence": "support/evidence/cuda-unit-315202.md"
       }
     ],
     "additional_cuda_l2": [
@@ -919,6 +923,10 @@
       {
         "nodeid": "tests/train/test_embedding.py::test_embedding",
         "evidence": "support/evidence/cuda-unit-314576.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_audio.py::test_step_audio2_mini",
+        "evidence": "support/evidence/cuda-unit-315202.md"
       }
     ],
     "additional_cuda_l4": [
