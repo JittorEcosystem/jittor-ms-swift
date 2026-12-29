@@ -38,3 +38,11 @@ span several prefill chunks. Use oc29b/scores.py in place of oc29/scores.py
 for the V1 candidate. The V1 discard mask and V2 emitted count distinguish
 a non-final prefill chunk from a generated token. The sampler itself is
 called exactly once in either case. Run filter_check.py from this directory.
+
+The final native variant for both models is native/scores.py. V2 kernel
+warmup also reaches the regular sampler, even without draft tokens.
+The driver writes engine.json in a fresh Step directory only after engine
+initialization returns. Calls before that marker pass through unchanged.
+The offline probe uses a fresh temporary output directory to exercise
+both sides of this boundary. The earlier variants above are retained to
+identify the failing traces.
