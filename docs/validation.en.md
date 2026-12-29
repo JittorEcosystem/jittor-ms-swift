@@ -130,6 +130,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [`test_vllm_vlm`](../support/evidence/cuda-unit-314030.en.md) passed on one RTX 4090 per step (313761.0 and 314030.0). Streaming diverged at token 7. This functional result is excluded from L2 and pinned totals.
 
+[V2 score comparison](../support/evidence/qwen2-vl-v2-318315.json) reused the native output. Candidate step 318315.0 used one RTX 4090. All 26 non-streaming tokens matched. Streaming diverged at token 7. Under the same reconstructed noise, the two leading tokens switched order after sampling because the score gaps (1.125 and 1.250) fell on opposite sides of 1.146924. Runtime draws were not recorded. Engine initialization took 301.66 s and the two requests took 5.82 s. L2 remains open.
+
 <a id="astra3-repaired-templates"></a>
 
 ### Repaired CUDA templates

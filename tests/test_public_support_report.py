@@ -454,3 +454,23 @@ def test_full_aligner_loss_reconstruction_keeps_the_original_gap():
     assert scaled(83.5, 30, 146) < rows[-1]['loss'] == scaled(84, 30, 146)
     for suffix in ('', '.en'):
         assert 'align-loss-grid-317239.json' in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_qwen2_vl_v2_score_review_keeps_streaming_failure():
+    import json
+    import math
+
+    name = 'qwen2-vl-v2-318315.json'
+    record = json.loads((ROOT / 'support/evidence' / name).read_text())
+    assert record['accepted'] is False and not record['official_test_repeated']
+    assert record['candidate_step'] == '318315.0' and record['fallback_count'] == 0
+    assert record['nonstream']['same_tokens'] and record['nonstream']['lengths'] == [26, 26]
+    stream = record['stream']
+    assert not stream['same_tokens'] and stream['compared'] == 7 and stream['lengths'] == [29, 24]
+    replay = record['shared_noise_replay']
+    a, b = (-math.log1p(-u) for u in replay['uniforms'])
+    boundary = replay['temperature'] * math.log(a / b)
+    assert math.isclose(boundary, replay['threshold'])
+    assert replay['gaps'][0] < boundary < replay['gaps'][1]
+    for suffix in ('', '.en'):
+        assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()

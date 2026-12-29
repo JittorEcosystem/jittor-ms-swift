@@ -1,0 +1,75 @@
+{
+  "node": "tests/deploy/test_logprobs.py::test_vllm_vlm",
+  "scope": "V2 score comparison only",
+  "accepted": false,
+  "native_step": "313761.0",
+  "previous_candidate_step": "314030.0",
+  "candidate_step": "318315.0",
+  "gpu": "RTX 4090",
+  "gpus_per_step": 1,
+  "runner": "V2",
+  "candidate_text_attention": "TRITON_ATTN",
+  "candidate_eager": true,
+  "candidate_exit": 0,
+  "fallback_count": 0,
+  "official_test_repeated": false,
+  "candidate_sha256": {
+    "raw.log": "20adabae39c736dfe1d98f40a222074cb576ae2ea523e015019fa6b1648b1470",
+    "config.json": "241f68fccc7ae657ba1bc4a140537e9b210a42f443a6a3048cd1acc8ca41da3d",
+    "step-full.txt": "7e971a4420d55014247f5e7b86cd3cde1af28c30a941d20d7991f773dd081453",
+    "gpu-monitor.csv": "3ef96346d795607bb3deee1deae64d84451f9c4d6a9d1227619e68e2cd047890",
+    "gpu.csv": "d3ffb3b2e431ded9138d362e81aaa7d07cf0520f0f6739943281addd898a2f08",
+    "scores-end.json": "a5af02a2e5cc0e544605383bff080cdbd12a3e3bdc79faf8da5616f886a4fc53",
+    "source-check": "3b4c61572326c5bd7448ae8e23cfde5fc596cafdbf987f677fc4eaa4c27f953e"
+  },
+  "native_log_sha256": "d531cf847f3f8c7fc615c8447d7501ac3c89aebfcefcaa49d92d7c1efd3ebcb7",
+  "candidate_timing": {
+    "elapsed_s": 415,
+    "engine_init_s": 301.66,
+    "requests_s": 5.816,
+    "peak_sample_mib": 22598,
+    "build_windows": 43,
+    "build_window_union_s": 182.8,
+    "note": "Build windows use file timestamps and overlap startup. They do not measure potential savings."
+  },
+  "stream": {
+    "lengths": [
+      29,
+      24
+    ],
+    "same_tokens": false,
+    "compared": 7,
+    "common": 32,
+    "peak": 0.24919509887695312,
+    "top1_diff": 0
+  },
+  "nonstream": {
+    "lengths": [
+      26,
+      26
+    ],
+    "same_tokens": true,
+    "compared": 26,
+    "common": 126,
+    "peak": 0.2550239562988281,
+    "top1_diff": 0
+  },
+  "shared_noise_replay": {
+    "scope": "Offline V2 reconstruction. Runtime draws were not captured.",
+    "step": 7,
+    "temperature": 0.8,
+    "position": 757,
+    "seed": 42,
+    "top_p": 0.8,
+    "top_k": 20,
+    "threshold": 1.1469237412028381,
+    "uniforms": [
+      0.643301248550415,
+      0.21791741251945496
+    ],
+    "gaps": [
+      1.1250000596046448,
+      1.2499999403953552
+    ]
+  }
+}

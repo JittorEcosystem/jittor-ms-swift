@@ -520,7 +520,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{review_label}]({validation}#ocr-aligner-review)'
     audit_label = 'InternVL2.5 MPO image · state and logits review' if english else 'InternVL2.5 MPO 图像配置 · 模型状态与分数复核'
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
-    vl_label = 'Qwen2-VL deployment with fixes · functional pass' if english else 'Qwen2-VL 部署修复配置 · 功能通过'
+    vl_label = 'Qwen2-VL deployment with fixes · functional pass, V2 scores differ' if english else 'Qwen2-VL 部署修复配置 · 功能通过，V2 分数有差异'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     pt_split = 'Qwen2-7B pretraining · separate stages only' if english else 'Qwen2-7B 预训练 · 仅分阶段记录'
     cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
@@ -1041,6 +1041,16 @@ def unit_lines(registry,lock,english):
                'Streaming diverged at token 7. This functional result is excluded from L2 and pinned totals.'
                if english else f'[`test_vllm_vlm`]({vl_link}) 在 313761.0 和 314030.0 各使用一张 RTX 4090，功能通过。'
                '流式回复从第 7 个词元开始不同。未计入 L2 或固定版通过数。'), '']
+    vl_scores = '../support/evidence/qwen2-vl-v2-318315.json'
+    lines += [(f'[V2 score comparison]({vl_scores}) reused the native output. Candidate step 318315.0 used one RTX 4090. '
+               'All 26 non-streaming tokens matched. Streaming diverged at token 7. Under the same reconstructed noise, '
+               'the two leading tokens switched order after sampling because the score gaps (1.125 and 1.250) fell on '
+               'opposite sides of 1.146924. Runtime draws were not recorded. Engine initialization took 301.66 s '
+               'and the two requests took 5.82 s. L2 remains open.'
+               if english else f'[V2 分数复核]({vl_scores}) 复用原生输出。候选 318315.0 使用一张 RTX 4090。'
+               '非流式 26 个词元一致，流式第 7 步分歧。离线回放使用相同噪声时，前两名分差 1.125 与 1.250 '
+               '分处采样分界 1.146924 两侧，选词随之改变。运行时随机数未采集。引擎初始化耗时 301.66 秒，'
+               '两次请求合计 5.82 秒。L2 仍未通过。'), '']
     lines += ['<a id="astra3-repaired-templates"></a>', '',
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
               ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'
