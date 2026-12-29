@@ -515,6 +515,8 @@ def support(registry,titles,lock,english):
     profile_label = (f'CUDA with fixes · {count} functional passes, including {paired} L2 passes (separate)' if english
                      else f'CUDA 修复配置功能通过 {count} 项，其中 L2 通过 {paired} 项（单列）')
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
+    audit_label = 'InternVL2.5 MPO image · state and logits review' if english else 'InternVL2.5 MPO 图像配置 · 模型状态与分数复核'
+    cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
     vl_label = 'Qwen2-VL deployment with fixes · functional pass' if english else 'Qwen2-VL 部署修复配置 · 功能通过'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass' if english else 'MiniCPM-V 2.5 · 修复配置功能通过'
@@ -758,7 +760,18 @@ def repaired_l2_steps(lock):
                   and comparison['exact_fp32_score_arrays'] == 274
                   and data['control']['fallback_before'] == data['control']['fallback_after'] == 0)
         elif stem.startswith('f-astra3-internvl25-mpo-image-'):
-            ok = (comparison['pass'] is True and not comparison['missing']
+            audit = json.loads((ROOT / 'support/evidence/mpo-image-audit-279267.json').read_text())
+            ok = (audit['nodeid'] == data['node_id'] and audit['source_sha256'] == data['source_sha256']
+                  and audit['steps'] == [native['step'], data['jittor']['step']]
+                  and audit['baseline_accepted'] is False and audit['check'] == 'finite-and-hashed'
+                  and audit['arrays'] == {'buffer': [25, 800], 'input': [269, 4304021],
+                                          'logits': [67, 10162158], 'vision': [1, 5248000]}
+                  and all(side['parameters'] == audit['parameters'] == 637
+                          and side['model_fp32_sha256'] == audit['weights']
+                          and side['hashes']['trace.jsonl'] == audit['trace']
+                          and side['hashes']['loaded-checkpoint-value-verification.json'] == audit['inventory_sha256']
+                          for side in (native, data['jittor']))
+                  and comparison['pass'] is True and not comparison['missing']
                   and not comparison['extra'] and not comparison['failures']
                   and sum(comparison['counts'].values()) == 362)
         else:
@@ -931,8 +944,16 @@ def unit_lines(registry,lock,english):
                    if english else '[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-l2-20261223.md) 在 281061.0 和 291034.0 通过限定配置 CUDA L2。调整单行 RMSNorm 后，两个模板各 128 个生成词元和合计 63,512,064 个分数全部一致。291215 同卡测量中 Swift 和 Jinja 的耗时比分别为 3.590 / 3.941，超过 L4 的 3 倍上限。复用缩放进程后，291439.0 和 291439.1 通过[同卡 L4](../support/evidence/f-astra2-minicpmv46-l4-20261223.md)。')]
     lines += ['', ('[InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) passed CUDA L2 for one Swift image request each. With isolated FP16 LayerNorm at width 4096, all 6,015,945 and 9,555,462 generation scores matched in 287339.0 and 287340.0 respectively.'
                    if english else '[InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 分别通过 Swift 单图请求的 CUDA L2。隔离配置对宽度 4096 的 FP16 输入使用 Welford LayerNorm 后，287339.0 和 287340.0 的 6,015,945 和 9,555,462 个生成分数分别逐值一致。')]
-    lines += ['', ('[InternVL2.5 image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed separately. All 362 records match exactly, including 67 logits arrays.'
-                   if english else '[InternVL2.5 图像配置另通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)，362 条记录全部一致，含 67 步 logits。')]
+    lines += ['', '<a id="mpo-image-audit-279267"></a>', '',
+              ('[InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) '
+               'passed for the repaired image configuration. The [archive review](../support/evidence/mpo-image-audit-279267.json) '
+               'verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays '
+               'were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Training and '
+               'performance do not apply to this inference check. No speed claim or change to pinned totals.'
+               if english else '[InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。'
+               '[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。'
+               '两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。'
+               '本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。')]
     lines += ['', ('[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly.'
                    if english else '[Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。')]
     lines += ['', ('[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.'
