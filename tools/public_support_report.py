@@ -526,7 +526,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
     janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
     cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
-    offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass, scores differ' if english else 'MiniCPM-V 2.5 · 修复配置功能通过，分数有差异'
+    offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass, L2 failed' if english else 'MiniCPM-V 2.5 · 修复配置功能通过，L2 超差'
     cuda_cell += f'<br>[{offload_label_314602}]({validation}#offload-314602)'
     candidate_label_314744 = 'Keye-VL-8B-Preview · functional checks passed, L2 failed' if english else 'Keye-VL-8B-Preview · 双端功能通过，L2 超差'
     cuda_cell += f'<br>[{candidate_label_314744}]({validation}#candidate-314744)'
@@ -912,8 +912,8 @@ def unit_lines(registry,lock,english):
                if english else f'[`test_deepseek_janus_pro_gene`]({janus_link}) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。'), '']
     offload_link_314602 = f'../support/evidence/cuda-unit-314602{vl_suffix}.md'
     lines += ['<a id="offload-314602"></a>', '', '### MiniCPM-V 2.5', '',
-              (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. L2 and pinned acceptance remain open.'
-               if english else f'[`test_minicpmv_2_5`]({offload_link_314602}) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，独立对照 316273.0 和 316274.0 的 64 个词元均一致，分数有差异，未计入 L2 或固定版验收。'), '']
+              (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. L2 failed. No pinned credit.'
+               if english else f'[`test_minicpmv_2_5`]({offload_link_314602}) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，独立对照 316273.0 和 316274.0 的 64 个词元均一致，分数有差异。[原生 317251.0](../support/evidence/minicpmv25-scores-317251.json) 与 316274.0 统一使用 V1、Triton 注意力和同步调度后，64 个词元仍一致，8,208,384 个分数中的超差项从 6,919 降至 3,409。L2 未通过，未计固定版验收。'), '']
     candidate_link_314744 = f'../support/evidence/cuda-unit-314744{vl_suffix}.md'
     lines += ['<a id="candidate-314744"></a>', '', '### Keye-VL-8B-Preview', '',
               (f'[`test_keye_vl`]({candidate_link_314744}) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The baseline remains unverified.'
