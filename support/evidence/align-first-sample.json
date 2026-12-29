@@ -1,0 +1,134 @@
+[
+  {
+    "step": "314071.0",
+    "node": "tests/train/test_freeze.py::test_full_aligner",
+    "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+    "transformers": "5.13.0",
+    "log_sha256": "b205519571465ea017f71d3dca30d937c360a3dc6de04308e63b229197baa241",
+    "INPUT_IDS": {
+      "length": 156,
+      "sha256": "d3cb39b94e3b384916a6883de6b3e7c3fcfc10e8774cc7cfe2eb257b0340a953"
+    },
+    "LABELS_IDS": {
+      "length": 156,
+      "sha256": "458dfc1e6cba2e4002b931e877b5201bf3a47a5eb0cad98491e551545a1d2cd7"
+    },
+    "metrics": [
+      {
+        "loss": 2.416,
+        "grad_norm": 1.516,
+        "token_acc": 0.5068,
+        "step": "1/5"
+      },
+      {
+        "loss": 1.017,
+        "grad_norm": 0.0,
+        "token_acc": 0.6965,
+        "step": "5/5"
+      },
+      {
+        "train_loss": 1.297,
+        "step": "5/5"
+      }
+    ]
+  },
+  {
+    "step": "314548.0",
+    "node": "tests/train/test_freeze.py::test_full_aligner",
+    "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+    "transformers": "5.13.0",
+    "log_sha256": "8cce8527f43d532a2f88b6bb968ae26160ecb1b3f02ad5d9952e2f44cb9166c7",
+    "INPUT_IDS": {
+      "length": 156,
+      "sha256": "d3cb39b94e3b384916a6883de6b3e7c3fcfc10e8774cc7cfe2eb257b0340a953"
+    },
+    "LABELS_IDS": {
+      "length": 156,
+      "sha256": "458dfc1e6cba2e4002b931e877b5201bf3a47a5eb0cad98491e551545a1d2cd7"
+    },
+    "metrics": [
+      {
+        "loss": 7.392,
+        "grad_norm": 1.766,
+        "token_acc": 0.04063,
+        "step": "1/5"
+      },
+      {
+        "loss": 7.666,
+        "grad_norm": 4.634,
+        "token_acc": 0.07279,
+        "step": "5/5"
+      },
+      {
+        "train_loss": 7.611,
+        "step": "5/5"
+      }
+    ]
+  },
+  {
+    "step": "299815.0",
+    "node": "tests/train/test_freeze.py::test_lora_aligner",
+    "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+    "transformers": "5.13.0",
+    "log_sha256": "1b7edb9e0bd1929807b3e2a2f88b8f1bfd410abf720738f9a2797472b9aa6c37",
+    "INPUT_IDS": {
+      "length": 156,
+      "sha256": "d3cb39b94e3b384916a6883de6b3e7c3fcfc10e8774cc7cfe2eb257b0340a953"
+    },
+    "LABELS_IDS": {
+      "length": 156,
+      "sha256": "458dfc1e6cba2e4002b931e877b5201bf3a47a5eb0cad98491e551545a1d2cd7"
+    },
+    "metrics": [
+      {
+        "loss": 2.416,
+        "grad_norm": 0.1573,
+        "token_acc": 0.5068,
+        "step": "1/5"
+      },
+      {
+        "loss": 1.017,
+        "grad_norm": 0.0,
+        "token_acc": 0.6962,
+        "step": "5/5"
+      },
+      {
+        "train_loss": 1.297,
+        "step": "5/5"
+      }
+    ]
+  },
+  {
+    "step": "314575.0",
+    "node": "tests/train/test_freeze.py::test_lora_aligner",
+    "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+    "transformers": "5.13.0",
+    "log_sha256": "e6dd3f8fe0346e116a6c4233534230c3df4bb07ade78383f8342ad2155e6f897",
+    "INPUT_IDS": {
+      "length": 156,
+      "sha256": "d3cb39b94e3b384916a6883de6b3e7c3fcfc10e8774cc7cfe2eb257b0340a953"
+    },
+    "LABELS_IDS": {
+      "length": 156,
+      "sha256": "458dfc1e6cba2e4002b931e877b5201bf3a47a5eb0cad98491e551545a1d2cd7"
+    },
+    "metrics": [
+      {
+        "loss": 7.394,
+        "grad_norm": 0.1388,
+        "token_acc": 0.04063,
+        "step": "1/5"
+      },
+      {
+        "loss": 7.676,
+        "grad_norm": 0.6963,
+        "token_acc": 0.07237,
+        "step": "5/5"
+      },
+      {
+        "train_loss": 7.619,
+        "step": "5/5"
+      }
+    ]
+  }
+]

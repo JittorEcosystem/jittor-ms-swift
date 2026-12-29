@@ -1,0 +1,22 @@
+{
+  "tests/test_align/test_template/test_vision.py::test_got_ocr_hf": {
+    "steps": [
+      "279410.0",
+      "280049.0"
+    ],
+    "arrays": 145,
+    "finite_equal": 74150400,
+    "logits": 19438080,
+    "sha256": "58809a4efd39fa3e4dccdca491d9a22351f9dddc4266f48c6ddf120ee70e6866"
+  },
+  "tests/test_align/test_template/test_vision.py::test_ovis_ocr2": {
+    "steps": [
+      "280243.0",
+      "280810.0"
+    ],
+    "arrays": 250,
+    "finite_equal": 79049728,
+    "logits": 56120320,
+    "sha256": "36f2a28241c78d3295c9bc3fac94630c8ce2c80cd58f3b231a8489baff5ec2bf"
+  }
+}

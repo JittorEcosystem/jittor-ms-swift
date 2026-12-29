@@ -138,6 +138,12 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly.
 
+<a id="ocr-aligner-review"></a>
+
+[Archived OCR arrays](../support/evidence/ocr-archive.json) contain 74,150,400 GOT-OCR and 79,049,728 OvisOCR2 values per backend. All were finite and byte-identical. The archive does not establish full parameter and buffer equality.
+
+[Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy of 50.68% on PyTorch and 4.063% on Jittor for both runs. Only the printed sample was checked. Both single-GPU controls remain at L1.
+
 [GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.
 
 [OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.

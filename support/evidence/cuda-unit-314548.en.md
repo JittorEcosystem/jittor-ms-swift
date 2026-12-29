@@ -8,6 +8,8 @@ Single-GPU functional control. The native PyTorch reference is 314071.0. Jittor 
 
 The upstream test and assertions were unchanged. The run used local copies of the original model, COCO and Alpaca inputs and individually checked images. The Jittor entry point used tensorboardX for training logs and exposed existing gradient clipping functions under the public names required by Accelerate. All parameters were on cuda:0 during training. Both backbones were frozen. Only the 44,575,744 aligner parameters were trainable. The run used 38 training and two validation examples, completed five updates and saved a checkpoint. Backend fallback counts were zero before and after. JUnit recorded one pass in 806.666 seconds with no errors, failures or skips.
 
+[Archived training logs](align-first-sample.json) show the same 156 input IDs and labels for the printed example under Transformers 5.13.0. The logs do not establish identical batches. First-step loss was 2.416 on PyTorch and 7.392 on Jittor. Token accuracy was 50.68% and 4.063%, respectively. The reported training losses were 1.297 and 7.611. Numerical parity remains unverified.
+
 SHA-256
 
 - raw.log `8cce8527f43d532a2f88b6bb968ae26160ecb1b3f02ad5d9952e2f44cb9166c7`

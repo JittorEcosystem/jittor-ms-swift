@@ -138,6 +138,12 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。
 
+<a id="ocr-aligner-review"></a>
+
+[原始 OCR 数组复核](../support/evidence/ocr-archive.json)覆盖每端 GOT-OCR 的 74,150,400 个值和 OvisOCR2 的 79,049,728 个值，全部有限且逐字节相同。尚缺加载后全部参数和缓冲区的对照。
+
+[全量与 LoRA 对齐层训练日志](../support/evidence/align-first-sample.json)显示，两例首步词元准确率均为原生 50.68%、Jittor 4.063%。只核对了日志打印的样本，两项单卡对照均保留在 L1。
+
 [GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。
 
 [OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 在 280810.0 通过，24 个语言层输出和 226 步 logits 全部逐位一致。

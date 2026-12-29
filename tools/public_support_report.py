@@ -515,6 +515,8 @@ def support(registry,titles,lock,english):
     profile_label = (f'CUDA with fixes · {count} functional passes, including {paired} L2 passes (separate)' if english
                      else f'CUDA 修复配置功能通过 {count} 项，其中 L2 通过 {paired} 项（单列）')
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
+    review_label = 'OCR archive checks and aligner loss differences' if english else 'OCR 数组复核与对齐层训练损失差异'
+    cuda_cell += f'<br>[{review_label}]({validation}#ocr-aligner-review)'
     audit_label = 'InternVL2.5 MPO image · state and logits review' if english else 'InternVL2.5 MPO 图像配置 · 模型状态与分数复核'
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
     vl_label = 'Qwen2-VL deployment with fixes · functional pass' if english else 'Qwen2-VL 部署修复配置 · 功能通过'
@@ -962,6 +964,17 @@ def unit_lines(registry,lock,english):
                '本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。')]
     lines += ['', ('[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly.'
                    if english else '[Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。')]
+    lines += ['', '<a id="ocr-aligner-review"></a>', '',
+              ('[Archived OCR arrays](../support/evidence/ocr-archive.json) contain 74,150,400 GOT-OCR and '
+               '79,049,728 OvisOCR2 values per backend. All were finite and byte-identical. '
+               'The archive does not establish full parameter and buffer equality.'
+               if english else '[原始 OCR 数组复核](../support/evidence/ocr-archive.json)覆盖每端 GOT-OCR 的 74,150,400 个值和 '
+               'OvisOCR2 的 79,049,728 个值，全部有限且逐字节相同。尚缺加载后全部参数和缓冲区的对照。'), '',
+              ('[Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy '
+               'of 50.68% on PyTorch and 4.063% on Jittor for both runs. Only the printed sample was checked. '
+               'Both single-GPU controls remain at L1.'
+               if english else '[全量与 LoRA 对齐层训练日志](../support/evidence/align-first-sample.json)显示，两例首步词元准确率均为原生 '
+               '50.68%、Jittor 4.063%。只核对了日志打印的样本，两项单卡对照均保留在 L1。')]
     lines += ['', ('[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.'
                    if english else '[GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。')]
     lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'
