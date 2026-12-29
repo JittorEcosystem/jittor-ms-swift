@@ -6433,6 +6433,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-offload-native-315247"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-offload-native-315541",
+      "nodes": [
+        "tests/test_align/test_vllm_vlm.py::test_qwen2_audio"
+      ],
+      "command": "SAMPLING_RATE=16000 SWIFT_AUDIO_LOAD_BACKEND=librosa $P -BSu worker.py",
+      "launcher": "astra2 single-node multimodal single-GPU native deployment",
+      "command_status": "Original pytest node with vLLM CPU weight offloading. Slurm 0:0.",
+      "level_note": {
+        "zh": "315541.0 · cscg-qh04 · 1 × RTX 4090 · Qwen/Qwen2-Audio-7B-Instruct · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=9.0 · gpu_memory_utilization=0.6 · max_model_len=8192. Swift 以 librosa 将原始 weather.wav 重采样至 16 kHz，默认重采样路径此前未通过文本断言。原生端采用 vLLM 内置权重暂存，保留官方输入和断言，单卡执行通过。仅登记修复配置的原生执行，固定版及跨框架数值验收未计入。 JUnit SHA-256 60b46cf0fdc8a67ddaac908dfce68b4b29c972d040a8b933d2893bbda0d7f849.",
+        "en": "315541.0 · cscg-qh04 · 1 × RTX 4090 · Qwen/Qwen2-Audio-7B-Instruct · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=9.0 · gpu_memory_utilization=0.6 · max_model_len=8192. Swift resampled the original weather.wav to 16 kHz with librosa. Default resampling previously failed the text assertion. Native run passed with built-in vLLM weight offloading and the original inputs and assertions. This records only the adapted native run. Fixed-version and cross-framework numerical acceptance remain open. JUnit SHA-256 60b46cf0fdc8a67ddaac908dfce68b4b29c972d040a8b933d2893bbda0d7f849."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_vllm_vlm.py::test_qwen2_audio",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-offload-native-315541"
     }
   ],
   "performance": [
