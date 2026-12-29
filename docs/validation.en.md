@@ -130,6 +130,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.
 
+[Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. These warnings do not establish the loaded values. Both DotsOCR logs warned about sliding window support in SDPA.
+
 | Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md) | `test_deepseek_r1_distill` | `274291.0` | Passed | — |
