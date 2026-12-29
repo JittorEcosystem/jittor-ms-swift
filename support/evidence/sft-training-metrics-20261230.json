@@ -1,0 +1,831 @@
+{
+  "scope": "Printed metrics only. Matching revision, example and training length do not establish equal batches or initial states. No new acceptance.",
+  "source_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+  "pairs": [
+    {
+      "node": "tests/train/test_sft.py::test_llm_awq",
+      "model": "Qwen/Qwen2-7B-Instruct-AWQ",
+      "revision": "7e2b21e4ac7b2f428a5ecd1c84a122e49a2d5dee",
+      "training_steps": 25,
+      "example": {
+        "INPUT_IDS": [
+          64,
+          "5c933677fea3b6fbaa668d62cd871239b4f3340be51d132e300068f871711215"
+        ],
+        "LABELS_IDS": [
+          64,
+          "92d1722f2c2b3309474e3c27444d23bf806f53a0a7877b544f6ffe1b7a83fd40"
+        ]
+      },
+      "settings": {
+        "bf16": "False",
+        "data_seed": "42",
+        "dataloader_drop_last": "False",
+        "dataloader_num_workers": "None",
+        "fp16": "True",
+        "gradient_accumulation_steps": "4",
+        "group_by_length": "False",
+        "per_device_train_batch_size": "2",
+        "seed": "42"
+      },
+      "host": "cscg-qh04",
+      "gpus_per_step": 1,
+      "device": "RTX 4090",
+      "native": {
+        "step": "279236.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "checkpoint control",
+        "raw_log_sha256": "cd9bf93b01faf2ae3b7245a23f0107f7289bc6368d6e074bb0e3b7d9b44ad97a",
+        "receipt_sha256": "e6596ba0267a9ecf93b49759b9264a7aa0074c5b8b4ce4cc68925c7f4a7a7df1",
+        "junit_sha256": null,
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.37221408,
+            "grad_norm": 1.02443397,
+            "learning_rate": 9.961e-05,
+            "token_acc": 0.64471243
+          },
+          {
+            "step": 5,
+            "loss": 1.33764338,
+            "grad_norm": 0.93007994,
+            "learning_rate": 9.045e-05,
+            "token_acc": 0.63897902
+          },
+          {
+            "step": 10,
+            "loss": 1.22280188,
+            "grad_norm": 0.62637264,
+            "learning_rate": 6.545e-05,
+            "token_acc": 0.65716768
+          },
+          {
+            "step": 15,
+            "loss": 1.14171724,
+            "grad_norm": 1.01313591,
+            "learning_rate": 3.455e-05,
+            "token_acc": 0.68362306
+          },
+          {
+            "step": 20,
+            "loss": 1.30529079,
+            "grad_norm": 1.25712276,
+            "learning_rate": 9.55e-06,
+            "token_acc": 0.64630718
+          },
+          {
+            "step": 25,
+            "loss": 1.13475723,
+            "grad_norm": 0.91359919,
+            "learning_rate": 0.0,
+            "token_acc": 0.68442077
+          }
+        ]
+      },
+      "candidate": {
+        "step": "275572.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "pytest",
+        "raw_log_sha256": "c9a1f58767423156fd7c18ba968c9cd7f3b0482f8dda3750156f1fd655ace498",
+        "receipt_sha256": "e13784bbda5e7354274773424fe603f4863b160473794ef1f5102a804674d3cf",
+        "junit_sha256": "821708bd00852222f0426ee88c019a858c7826abc0197db316508dc17e983ca0",
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.37230444,
+            "grad_norm": 1.0293541,
+            "learning_rate": 9.961e-05,
+            "token_acc": 0.64471243
+          },
+          {
+            "step": 5,
+            "loss": 1.33780718,
+            "grad_norm": 0.93266076,
+            "learning_rate": 9.045e-05,
+            "token_acc": 0.6385464
+          },
+          {
+            "step": 10,
+            "loss": 1.22257385,
+            "grad_norm": 0.62502563,
+            "learning_rate": 6.545e-05,
+            "token_acc": 0.65734144
+          },
+          {
+            "step": 15,
+            "loss": 1.14181805,
+            "grad_norm": 1.00741529,
+            "learning_rate": 3.455e-05,
+            "token_acc": 0.68325709
+          },
+          {
+            "step": 20,
+            "loss": 1.30526628,
+            "grad_norm": 1.25579083,
+            "learning_rate": 9.55e-06,
+            "token_acc": 0.64579606
+          },
+          {
+            "step": 25,
+            "loss": 1.13480215,
+            "grad_norm": 0.91580635,
+            "learning_rate": 0.0,
+            "token_acc": 0.68365988
+          }
+        ]
+      },
+      "same_physical_gpu": false
+    },
+    {
+      "node": "tests/train/test_sft.py::test_llm_bnb",
+      "model": "Qwen/Qwen2-7B-Instruct",
+      "revision": "39693e977abe9d530648468641ad032a02ba93f7",
+      "training_steps": 25,
+      "example": {
+        "INPUT_IDS": [
+          64,
+          "5c933677fea3b6fbaa668d62cd871239b4f3340be51d132e300068f871711215"
+        ],
+        "LABELS_IDS": [
+          64,
+          "92d1722f2c2b3309474e3c27444d23bf806f53a0a7877b544f6ffe1b7a83fd40"
+        ]
+      },
+      "settings": {
+        "bf16": "True",
+        "data_seed": "42",
+        "dataloader_drop_last": "False",
+        "dataloader_num_workers": "None",
+        "fp16": "False",
+        "gradient_accumulation_steps": "4",
+        "group_by_length": "False",
+        "per_device_train_batch_size": "2",
+        "seed": "42"
+      },
+      "host": "cscg-qh04",
+      "gpus_per_step": 1,
+      "device": "RTX 4090",
+      "native": {
+        "step": "279227.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "checkpoint control",
+        "raw_log_sha256": "4e67d2b42eb368de2db971b1d7d57e25ae002ce1b3785fe1e682272147b50480",
+        "receipt_sha256": "009d13f10e65a3ee14430793eff212c59024a35f8244330dc3d505b009f371b3",
+        "junit_sha256": null,
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.36227107,
+            "grad_norm": 1.08180404,
+            "learning_rate": 9.961e-05,
+            "token_acc": 0.63821892
+          },
+          {
+            "step": 5,
+            "loss": 1.31263793,
+            "grad_norm": 0.93856019,
+            "learning_rate": 9.045e-05,
+            "token_acc": 0.6407095
+          },
+          {
+            "step": 10,
+            "loss": 1.21696777,
+            "grad_norm": 0.56975645,
+            "learning_rate": 6.545e-05,
+            "token_acc": 0.65699392
+          },
+          {
+            "step": 15,
+            "loss": 1.14516716,
+            "grad_norm": 0.90746105,
+            "learning_rate": 3.455e-05,
+            "token_acc": 0.67849954
+          },
+          {
+            "step": 20,
+            "loss": 1.3042285,
+            "grad_norm": 1.183851,
+            "learning_rate": 9.55e-06,
+            "token_acc": 0.64732941
+          },
+          {
+            "step": 25,
+            "loss": 1.1406271,
+            "grad_norm": 0.80485171,
+            "learning_rate": 0.0,
+            "token_acc": 0.68765456
+          }
+        ]
+      },
+      "candidate": {
+        "step": "275501.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "pytest",
+        "raw_log_sha256": "3c50389b30ea73c9e522ca9ad902208c0c5ab790f12d37ab6821d36490a86b52",
+        "receipt_sha256": "f82d6b13f6ae50ceb994f6f8653f3f994ce567850e237d7d222cfe63c96a968e",
+        "junit_sha256": "3636f436a75bef51cf6bc88efa49b73c2dde5b72b00e3904020694db80d6830e",
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.36061716,
+            "grad_norm": 1.08650124,
+            "learning_rate": 9.961e-05,
+            "token_acc": 0.64007421
+          },
+          {
+            "step": 5,
+            "loss": 1.31269968,
+            "grad_norm": 0.94712621,
+            "learning_rate": 9.045e-05,
+            "token_acc": 0.64200735
+          },
+          {
+            "step": 10,
+            "loss": 1.21743002,
+            "grad_norm": 0.57427973,
+            "learning_rate": 6.545e-05,
+            "token_acc": 0.65595135
+          },
+          {
+            "step": 15,
+            "loss": 1.14559393,
+            "grad_norm": 0.90740353,
+            "learning_rate": 3.455e-05,
+            "token_acc": 0.67904849
+          },
+          {
+            "step": 20,
+            "loss": 1.3045764,
+            "grad_norm": 1.18483853,
+            "learning_rate": 9.55e-06,
+            "token_acc": 0.64707386
+          },
+          {
+            "step": 25,
+            "loss": 1.14036064,
+            "grad_norm": 0.80687642,
+            "learning_rate": 0.0,
+            "token_acc": 0.68727411
+          }
+        ]
+      },
+      "same_physical_gpu": false
+    },
+    {
+      "node": "tests/train/test_sft.py::test_llm_hqq",
+      "model": "Qwen/Qwen2-7B-Instruct",
+      "revision": "39693e977abe9d530648468641ad032a02ba93f7",
+      "training_steps": 25,
+      "example": {
+        "INPUT_IDS": [
+          64,
+          "5c933677fea3b6fbaa668d62cd871239b4f3340be51d132e300068f871711215"
+        ],
+        "LABELS_IDS": [
+          64,
+          "92d1722f2c2b3309474e3c27444d23bf806f53a0a7877b544f6ffe1b7a83fd40"
+        ]
+      },
+      "settings": {
+        "bf16": "True",
+        "data_seed": "42",
+        "dataloader_drop_last": "False",
+        "dataloader_num_workers": "None",
+        "fp16": "False",
+        "gradient_accumulation_steps": "4",
+        "group_by_length": "False",
+        "per_device_train_batch_size": "2",
+        "seed": "42"
+      },
+      "host": "cscg-qh04",
+      "gpus_per_step": 1,
+      "device": "RTX 4090",
+      "native": {
+        "step": "279229.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "checkpoint control",
+        "raw_log_sha256": "b3cc49f651ab122dccc134fdfc6fdc38a5c4b6c269d6d1117730d0faf39d5722",
+        "receipt_sha256": "cd4ee57133fae8f4207f2f33e769f23a8e475b3f886e7582444f5efc42e35e2e",
+        "junit_sha256": null,
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.3560524,
+            "grad_norm": 1.08789122,
+            "learning_rate": 9.961e-05,
+            "token_acc": 0.63543599
+          },
+          {
+            "step": 5,
+            "loss": 1.31541038,
+            "grad_norm": 0.93077564,
+            "learning_rate": 9.045e-05,
+            "token_acc": 0.64114212
+          },
+          {
+            "step": 10,
+            "loss": 1.20858574,
+            "grad_norm": 0.58796352,
+            "learning_rate": 6.545e-05,
+            "token_acc": 0.65977411
+          },
+          {
+            "step": 15,
+            "loss": 1.14713812,
+            "grad_norm": 0.9778896,
+            "learning_rate": 3.455e-05,
+            "token_acc": 0.68179323
+          },
+          {
+            "step": 20,
+            "loss": 1.30916834,
+            "grad_norm": 1.1985811,
+            "learning_rate": 9.55e-06,
+            "token_acc": 0.64758497
+          },
+          {
+            "step": 25,
+            "loss": 1.14464359,
+            "grad_norm": 0.84084916,
+            "learning_rate": 0.0,
+            "token_acc": 0.68860567
+          }
+        ]
+      },
+      "candidate": {
+        "step": "275405.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "pytest",
+        "raw_log_sha256": "6874e1da08b9d8be5e952d1d33e5beece9f04e859f392cac7e4c566bb5b4437c",
+        "receipt_sha256": "5358ec614ef5801fe82add4c2b69c7703c04c857b2ea5e79a523c12f2f780e45",
+        "junit_sha256": "f5664598134279b4f7ab0cc5d79517d518b794e4f41f852116b7c404f550e2de",
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.35465038,
+            "grad_norm": 1.08915341,
+            "learning_rate": 9.961e-05,
+            "token_acc": 0.64100186
+          },
+          {
+            "step": 5,
+            "loss": 1.31646359,
+            "grad_norm": 0.9426983,
+            "learning_rate": 9.045e-05,
+            "token_acc": 0.64243997
+          },
+          {
+            "step": 10,
+            "loss": 1.21010914,
+            "grad_norm": 0.58251822,
+            "learning_rate": 6.545e-05,
+            "token_acc": 0.65786273
+          },
+          {
+            "step": 15,
+            "loss": 1.14812012,
+            "grad_norm": 0.95987535,
+            "learning_rate": 3.455e-05,
+            "token_acc": 0.6799634
+          },
+          {
+            "step": 20,
+            "loss": 1.31131945,
+            "grad_norm": 1.17418015,
+            "learning_rate": 9.55e-06,
+            "token_acc": 0.649885
+          },
+          {
+            "step": 25,
+            "loss": 1.14476156,
+            "grad_norm": 0.84193325,
+            "learning_rate": 0.0,
+            "token_acc": 0.6838501
+          }
+        ]
+      },
+      "same_physical_gpu": false
+    },
+    {
+      "node": "tests/train/test_sft.py::test_llm_gptq",
+      "model": "Qwen/Qwen2-7B-Instruct-GPTQ-Int4",
+      "revision": "756560c42e47a9169163a06bbf88561a983a2c73",
+      "training_steps": 25,
+      "example": {
+        "INPUT_IDS": [
+          64,
+          "5c933677fea3b6fbaa668d62cd871239b4f3340be51d132e300068f871711215"
+        ],
+        "LABELS_IDS": [
+          64,
+          "92d1722f2c2b3309474e3c27444d23bf806f53a0a7877b544f6ffe1b7a83fd40"
+        ]
+      },
+      "settings": {
+        "bf16": "False",
+        "data_seed": "42",
+        "dataloader_drop_last": "False",
+        "dataloader_num_workers": "None",
+        "fp16": "True",
+        "gradient_accumulation_steps": "4",
+        "group_by_length": "False",
+        "per_device_train_batch_size": "2",
+        "seed": "42"
+      },
+      "host": "cscg-qh04",
+      "gpus_per_step": 1,
+      "device": "RTX 4090",
+      "native": {
+        "step": "275595.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "pytest",
+        "raw_log_sha256": "4da59eae5f69b3d034c33f4b95e7aaa1b79cf1dc06d5c4bc5717b475c975a659",
+        "receipt_sha256": "365eea6e1bae20aa35cfee04503ed541d1c2fd28f97a3f1e5cd0793def7d62d9",
+        "junit_sha256": "754d8673720c44a9287ab01cb5cbc36e641c67935cf737e4ca07f390d2856c0c",
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.35069704,
+            "grad_norm": 1.17093623,
+            "learning_rate": 9.961e-05,
+            "token_acc": 0.64378479
+          },
+          {
+            "step": 5,
+            "loss": 1.30821037,
+            "grad_norm": 0.97760046,
+            "learning_rate": 9.045e-05,
+            "token_acc": 0.64395414
+          },
+          {
+            "step": 10,
+            "loss": 1.20702438,
+            "grad_norm": 0.5682295,
+            "learning_rate": 6.545e-05,
+            "token_acc": 0.65977411
+          },
+          {
+            "step": 15,
+            "loss": 1.14060497,
+            "grad_norm": 0.98636913,
+            "learning_rate": 3.455e-05,
+            "token_acc": 0.6799634
+          },
+          {
+            "step": 20,
+            "loss": 1.3028574,
+            "grad_norm": 1.14209592,
+            "learning_rate": 9.55e-06,
+            "token_acc": 0.64196269
+          },
+          {
+            "step": 25,
+            "loss": 1.13889647,
+            "grad_norm": 0.81389058,
+            "learning_rate": 0.0,
+            "token_acc": 0.68917634
+          }
+        ]
+      },
+      "candidate": {
+        "step": "275787.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "pytest",
+        "raw_log_sha256": "fab066029dbd378dc512ff6745d0a59423175bb778389b155e93e694931f9da8",
+        "receipt_sha256": "abea330bef5dff7c203085c3c9eafd60d03cfe413c2ec62a9a675e7da21a320b",
+        "junit_sha256": "f6c99ead942b01d4675de3f0e5345d469ea2511a0419e628e97ed05eb4ed1bb7",
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.35058284,
+            "grad_norm": 1.16825271,
+            "learning_rate": 9.961e-05,
+            "token_acc": 0.64378479
+          },
+          {
+            "step": 5,
+            "loss": 1.30842912,
+            "grad_norm": 0.9775942,
+            "learning_rate": 9.045e-05,
+            "token_acc": 0.64417045
+          },
+          {
+            "step": 10,
+            "loss": 1.20707054,
+            "grad_norm": 0.5682891,
+            "learning_rate": 6.545e-05,
+            "token_acc": 0.66012163
+          },
+          {
+            "step": 15,
+            "loss": 1.14061527,
+            "grad_norm": 0.98954302,
+            "learning_rate": 3.455e-05,
+            "token_acc": 0.67959744
+          },
+          {
+            "step": 20,
+            "loss": 1.30295362,
+            "grad_norm": 1.14114845,
+            "learning_rate": 9.55e-06,
+            "token_acc": 0.64170713
+          },
+          {
+            "step": 25,
+            "loss": 1.13874578,
+            "grad_norm": 0.81756639,
+            "learning_rate": 0.0,
+            "token_acc": 0.68860567
+          }
+        ]
+      },
+      "same_physical_gpu": true
+    },
+    {
+      "node": "tests/train/test_sft.py::test_llm_transformers_4_33",
+      "model": "Qwen/Qwen-7B-Chat",
+      "revision": "963988d198f3c3fb622a0a0119056873b8ded3bb",
+      "training_steps": 25,
+      "example": {
+        "INPUT_IDS": [
+          64,
+          "5c933677fea3b6fbaa668d62cd871239b4f3340be51d132e300068f871711215"
+        ],
+        "LABELS_IDS": [
+          64,
+          "92d1722f2c2b3309474e3c27444d23bf806f53a0a7877b544f6ffe1b7a83fd40"
+        ]
+      },
+      "settings": {
+        "bf16": "True",
+        "data_seed": "42",
+        "dataloader_drop_last": "False",
+        "dataloader_num_workers": "None",
+        "fp16": "False",
+        "gradient_accumulation_steps": "4",
+        "group_by_length": "False",
+        "per_device_train_batch_size": "2",
+        "seed": "42"
+      },
+      "host": "cscg-qh06",
+      "gpus_per_step": 1,
+      "device": "RTX 4090",
+      "native": {
+        "step": "276880.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "pytest",
+        "raw_log_sha256": "573103117f189f01e662f4ddbfed74e9629a4a78104cd88586c1e168a743ba1d",
+        "receipt_sha256": "3bf04785c2c273c077bc9327fb327c4d8ede6a59dd7d95a07a1d349adabacb8a",
+        "junit_sha256": "6144a3bd245a24b86709cf7d7fdbb4bf0896202aebb5a332cc4c708864ca7f65",
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.25912035,
+            "grad_norm": 0.57757032,
+            "learning_rate": 9.961e-05,
+            "token_acc": 0.65213358
+          },
+          {
+            "step": 5,
+            "loss": 1.31183004,
+            "grad_norm": 0.75359905,
+            "learning_rate": 9.045e-05,
+            "token_acc": 0.65347177
+          },
+          {
+            "step": 10,
+            "loss": 1.22481785,
+            "grad_norm": 0.49300718,
+            "learning_rate": 6.545e-05,
+            "token_acc": 0.65768897
+          },
+          {
+            "step": 15,
+            "loss": 1.1497365,
+            "grad_norm": 0.72935474,
+            "learning_rate": 3.455e-05,
+            "token_acc": 0.6810613
+          },
+          {
+            "step": 20,
+            "loss": 1.31137886,
+            "grad_norm": 0.87382549,
+            "learning_rate": 9.55e-06,
+            "token_acc": 0.64528495
+          },
+          {
+            "step": 25,
+            "loss": 1.14046068,
+            "grad_norm": 0.63896245,
+            "learning_rate": 0.0,
+            "token_acc": 0.6821381
+          }
+        ]
+      },
+      "candidate": {
+        "step": "276986.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "pytest",
+        "raw_log_sha256": "6a07dcd202426cceedab79e1a0a339c715c0690c2f1a1fcad9a284b5da37e8ff",
+        "receipt_sha256": "e0f1e1004ab8ef52709f2a77138ad3824a7898e3a6256456e2987d1cb41f3151",
+        "junit_sha256": "f58f13f9a7f1b231abd07294109e458533f53da3a10ddcd1f28edf83fb7458e6",
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.25554645,
+            "grad_norm": 0.58673936,
+            "learning_rate": 9.961e-05,
+            "token_acc": 0.6567718
+          },
+          {
+            "step": 5,
+            "loss": 1.3170104,
+            "grad_norm": 0.76858139,
+            "learning_rate": 9.045e-05,
+            "token_acc": 0.65065974
+          },
+          {
+            "step": 10,
+            "loss": 1.23419199,
+            "grad_norm": 0.51209229,
+            "learning_rate": 6.545e-05,
+            "token_acc": 0.65664639
+          },
+          {
+            "step": 15,
+            "loss": 1.15289011,
+            "grad_norm": 0.71679747,
+            "learning_rate": 3.455e-05,
+            "token_acc": 0.68032937
+          },
+          {
+            "step": 20,
+            "loss": 1.32375698,
+            "grad_norm": 0.85150534,
+            "learning_rate": 9.55e-06,
+            "token_acc": 0.64324048
+          },
+          {
+            "step": 25,
+            "loss": 1.15089607,
+            "grad_norm": 0.65194994,
+            "learning_rate": 0.0,
+            "token_acc": 0.67966521
+          }
+        ]
+      },
+      "same_physical_gpu": false
+    },
+    {
+      "node": "tests/train/test_sft.py::test_predict_with_generate",
+      "model": "Qwen/Qwen2-7B-Instruct",
+      "revision": "39693e977abe9d530648468641ad032a02ba93f7",
+      "training_steps": 17,
+      "example": {
+        "INPUT_IDS": [
+          509,
+          "c1861e2565f38feb4896a6f44e60bcad9ac06784e89bb97ee16f8cc05666d62b"
+        ],
+        "LABELS_IDS": [
+          509,
+          "2b50667bd0929b46b421d822efb3bfa0450bafc668b881dbd54dfefd6189c6b0"
+        ]
+      },
+      "settings": {
+        "bf16": "True",
+        "data_seed": "42",
+        "dataloader_drop_last": "False",
+        "dataloader_num_workers": "None",
+        "fp16": "False",
+        "gradient_accumulation_steps": "4",
+        "group_by_length": "False",
+        "per_device_train_batch_size": "2",
+        "seed": "42"
+      },
+      "host": "cscg-qh04",
+      "gpus_per_step": 1,
+      "device": "RTX 4090",
+      "native": {
+        "step": "279225.0",
+        "slurm": [
+          "COMPLETED",
+          "0:0"
+        ],
+        "kind": "checkpoint control",
+        "raw_log_sha256": "4625d3c22cf42c704edf724bc11f3751d080d7819bfe1f157a460b274338d2b9",
+        "receipt_sha256": "72eadf4a02acfceafe2cef48d47019e5179a2efa671accd5e90814ed87096ace",
+        "junit_sha256": null,
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.09161806,
+            "grad_norm": 0.69394159,
+            "learning_rate": 9.915e-05,
+            "token_acc": 0.69319271
+          },
+          {
+            "step": 5,
+            "loss": 0.97802621,
+            "grad_norm": 0.43774611,
+            "learning_rate": 8.013e-05,
+            "token_acc": 0.71299071
+          },
+          {
+            "step": 10,
+            "loss": 1.03706684,
+            "grad_norm": 0.4143458,
+            "learning_rate": 3.632e-05,
+            "token_acc": 0.69336326
+          },
+          {
+            "step": 15,
+            "loss": 0.93420725,
+            "grad_norm": 0.43436563,
+            "learning_rate": 3.38e-06,
+            "token_acc": 0.72137645
+          }
+        ]
+      },
+      "candidate": {
+        "step": "275414.0",
+        "slurm": [
+          "FAILED",
+          "124:0"
+        ],
+        "kind": "pytest",
+        "raw_log_sha256": "a16cebebae7ab0cef3247cc4d9d397176613651465ca13ff4ff00ea2af99a143",
+        "receipt_sha256": "c8cf24949094c990ea98c8063bf8891cd0a48e8bdf758631a3624e19dd0c4d6c",
+        "junit_sha256": "a3eba0799cd53991c8d28f4194ea1f5d2a13367cb2bb2dcb7e05e050fdcfd845",
+        "metrics": [
+          {
+            "step": 1,
+            "loss": 1.09219098,
+            "grad_norm": 0.69750756,
+            "learning_rate": 9.915e-05,
+            "token_acc": 0.69479067
+          },
+          {
+            "step": 5,
+            "loss": 0.97782177,
+            "grad_norm": 0.43907315,
+            "learning_rate": 8.013e-05,
+            "token_acc": 0.71359005
+          },
+          {
+            "step": 10,
+            "loss": 1.03716354,
+            "grad_norm": 0.41393429,
+            "learning_rate": 3.632e-05,
+            "token_acc": 0.69246553
+          },
+          {
+            "step": 15,
+            "loss": 0.93402109,
+            "grad_norm": 0.43559414,
+            "learning_rate": 3.38e-06,
+            "token_acc": 0.7217539
+          }
+        ]
+      },
+      "same_physical_gpu": false
+    }
+  ],
+  "recorded_pairs": 34,
+  "exact_log_matches": {
+    "loss": 0,
+    "grad_norm": 0,
+    "token_acc": 2,
+    "learning_rate": 34
+  }
+}
