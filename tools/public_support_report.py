@@ -1011,6 +1011,14 @@ def unit_lines(registry,lock,english):
                if english else '[流式 SFT 短前缀对照 316524.0](../support/evidence/stream-prefix-316524.json)在单张 RTX 4090 上复用 Jittor 第 16 步适配器。'
                '前 32 个词元均未触发停止条件，探针要求全部抽样权重以 BF16 存储的检查失败。'
                '独立复算 FP32 合并结果，Q/V 抽样 21,504 项均与文件一致，按 BF16 取整后也均与加载值一致。完整生成尚未通过。'), '',
+              ('[Steps 316775.0 and 316780.0](../support/evidence/stream-first-316780.json) reused the respective step-16 checkpoints. '
+               'All five input fields matched. Token embeddings matched after FP32 conversion. The first recorded output to differ in value was the visual patch projection. '
+               'All three Jittor rotary frequency buffers were zero. Native IDs 32 and 785 tied at 20.25. Jittor ranked ID 151644 first. '
+               'This comparison stopped before sampling and does not establish the cause of the divergence.'
+               if english else '[316775.0 与 316780.0](../support/evidence/stream-first-316780.json)分别复用两端第 16 步检查点。'
+               '五项输入一致，词嵌入转 FP32 后相同。首个已记录的数值差异出现在视觉图块投影。'
+               'Jittor 的三个旋转频率缓冲区均为零。原生词元 32 和 785 同为 20.25 分，Jittor 首位为 151644。'
+               '本次只读对照在采样前结束，尚未确定分叉原因。'), '',
               ('[Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy '
                'of 50.68% on PyTorch and 4.063% on Jittor for both runs. A [read-only Full Aligner probe](../support/evidence/align-first-batch.json) '
                'recorded different first batches before the model ran. PyTorch received rows 34 and 26, Jittor rows 0 and 31. '
