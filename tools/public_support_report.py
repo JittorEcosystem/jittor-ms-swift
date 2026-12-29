@@ -528,7 +528,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
     gemma_turns = 'Gemma 3 1B · template score differences' if english else 'Gemma 3 1B · 模板分数差异'
     cuda_cell += f'<br>[{gemma_turns}]({validation}#gemma3-306559)'
-    prefix_label = 'Yi-VL, CodeGeeX4 and Valley · score differences' if english else 'Yi-VL、CodeGeeX4 和 Valley · 分数差异'
+    prefix_label = 'Yi-VL, CodeGeeX4 and Valley · score differences, CodeGeeX4 CUDA 13 comparison' if english else 'Yi-VL、CodeGeeX4 和 Valley · 分数差异及 CodeGeeX4 CUDA 13 对照'
     cuda_cell += f'<br>[{prefix_label}]({validation}#prefix-scores-312319)'
     mx_label = 'GPT-OSS · score differences and offline compilation' if english else 'GPT-OSS · 分数差异与离线编译'
     cuda_cell += f'<br>[{mx_label}]({validation}#gpt-oss-check-313733)'
@@ -976,6 +976,8 @@ def unit_lines(registry,lock,english):
               '| Valley-Eagle-7B | 312834.0 → 312909.0 | 986,395 / 2,275,185 |', '',
               ('The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 × abs(native)`. The Valley row precedes the separate image check below.'
                if english else 'FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` 的分数。表中的 Valley 结果来自下方图像补测之前的运行。'), '']
+    lines += [('[CodeGeeX4 on CUDA 13](../support/evidence/codegeex4-318809.json) · Step 318809.0 reused native step 312408.0. All 284 state entries and three of four responses matched. The second response first diverged at token 26 instead of token 8. On the same 157 steps, the count above the diagnostic threshold rose from 5,317,579 to 5,416,233 of 23,793,664. L2 remains open.'
+               if english else '[CodeGeeX4 的 CUDA 13 对照](../support/evidence/codegeex4-318809.json) · 318809.0 复用原生 312408.0。284 项模型状态和四次请求中的三次回复相同。第二次回复的首次分歧从第 8 个词元推迟到第 26 个。对照相同的 157 步，23,793,664 个分数中超出诊断阈值的数量从 5,317,579 增至 5,416,233。L2 仍未通过。'), '']
     lines += ['<a id="gpt-oss-check-313733"></a>', '', '### GPT-OSS-20B · MXFP4', '',
               ('[Native 313435.0 and candidate 313733.0](../support/evidence/a-gpt-oss-profile-313733.en.md) produced identical tokens across 128 steps. '
                'The original FP32 comparison flagged 9,916,611 of 25,739,264 scores. The FP64 check above placed 2,978 of them exactly at the tolerance boundary, leaving 9,913,633 above it. '

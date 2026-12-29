@@ -60,6 +60,8 @@ Across backends the second replies differed. The archived observer recorded 14,4
 
 The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 × abs(native)`. The Valley row precedes the separate image check below.
 
+[CodeGeeX4 on CUDA 13](../support/evidence/codegeex4-318809.json) · Step 318809.0 reused native step 312408.0. All 284 state entries and three of four responses matched. The second response first diverged at token 26 instead of token 8. On the same 157 steps, the count above the diagnostic threshold rose from 5,317,579 to 5,416,233 of 23,793,664. L2 remains open.
+
 <a id="gpt-oss-check-313733"></a>
 
 ### GPT-OSS-20B · MXFP4
