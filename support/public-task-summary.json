@@ -84,7 +84,7 @@
         "cuda": {
           "L1": 34,
           "L2": 33,
-          "L3": 7,
+          "L3": 8,
           "L4": 8
         }
       },
@@ -931,6 +931,10 @@
       {
         "nodeid": "tests/train/test_multilabel.py::test_reg_mllm",
         "evidence": "support/evidence/cuda-unit-316943.md"
+      },
+      {
+        "nodeid": "tests/train/test_multilabel.py::test_reg_llm",
+        "evidence": "support/evidence/cuda-unit-317142.md"
       }
     ],
     "additional_cuda_l4": [
