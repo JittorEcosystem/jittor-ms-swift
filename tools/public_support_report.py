@@ -529,7 +529,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{candidate_label_314748}]({validation}#candidate-314748)'
     offload_label_315396 = 'GLM-4V-9B · adapted functional pass, scores differ' if english else 'GLM-4V-9B · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_315396}]({validation}#offload-315396)'
-    offload_label_315450 = 'Qwen2.5-Omni · adapted functional pass' if english else 'Qwen2.5-Omni · 修复配置功能通过'
+    offload_label_315450 = 'Qwen2.5-Omni · adapted functional pass, scores differ' if english else 'Qwen2.5-Omni · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_315450}]({validation}#offload-315450)'
     offload_label_315681 = 'Qwen2-Audio · adapted functional pass' if english else 'Qwen2-Audio · 修复配置功能通过'
     cuda_cell += f'<br>[{offload_label_315681}]({validation}#offload-315681)'
@@ -908,8 +908,8 @@ def unit_lines(registry,lock,english):
                if english else f'[`test_glm4v`]({offload_link_315396}) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，独立对照 316066.0 / 315929.0 在第 51 个词元首次分歧，未计入 L2 或固定版验收。'), '']
     offload_link_315450 = f'../support/evidence/cuda-unit-315450{vl_suffix}.md'
     lines += ['<a id="offload-315450"></a>', '', '### Qwen2.5-Omni', '',
-              (f'[`test_qwen2_5_omni`]({offload_link_315450}) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. L2 and pinned acceptance remain open.'
-               if english else f'[`test_qwen2_5_omni`]({offload_link_315450}) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，未计入 L2 或固定版验收。'), '']
+              (f'[`test_qwen2_5_omni`]({offload_link_315450}) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. The first token mismatch in 316067.0 / 316017.0 was at position 13. L2 and pinned acceptance remain open.'
+               if english else f'[`test_qwen2_5_omni`]({offload_link_315450}) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，独立对照 316067.0 / 316017.0 在第 13 个词元首次分歧，未计入 L2 或固定版验收。'), '']
     offload_link_315681 = f'../support/evidence/cuda-unit-315681{vl_suffix}.md'
     lines += ['<a id="offload-315681"></a>', '', '### Qwen2-Audio', '',
               (f'[`test_qwen2_audio`]({offload_link_315681}) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. L2 and pinned acceptance remain open.'

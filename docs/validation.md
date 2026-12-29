@@ -54,7 +54,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 ### Qwen2.5-Omni
 
-[`test_qwen2_5_omni`](../support/evidence/cuda-unit-315450.md) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，未计入 L2 或固定版验收。
+[`test_qwen2_5_omni`](../support/evidence/cuda-unit-315450.md) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，独立对照 316067.0 / 316017.0 在第 13 个词元首次分歧，未计入 L2 或固定版验收。
 
 <a id="offload-315681"></a>
 
