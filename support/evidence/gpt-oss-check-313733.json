@@ -1,0 +1,152 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_gpt_oss",
+  "native_step": "313435.0",
+  "candidate_step": "313733.0",
+  "source": "a-gpt-oss-profile-313733.json",
+  "scope": "Archived logits and offline SM89 recompilation only. No new CUDA execution or acceptance.",
+  "steps": 128,
+  "vocabulary": 201088,
+  "original_fp32_over": 9916611,
+  "diagnostic_fp64_over": 9913633,
+  "fp64_rule": "100 * abs(candidate - native) > 1 + abs(native)",
+  "boundary_native_candidate_count": [
+    [
+      -11.5,
+      -11.375,
+      1652
+    ],
+    [
+      -11.5,
+      -11.625,
+      1252
+    ],
+    [
+      11.5,
+      11.625,
+      37
+    ],
+    [
+      11.5,
+      11.375,
+      37
+    ]
+  ],
+  "first_step_fp64_over": 164042,
+  "largest_delta_step": 80,
+  "largest_delta_index": 47383,
+  "native_value": 3.0,
+  "candidate_value": -1.859375,
+  "triton": "3.6.0",
+  "reproduced_binaries": [
+    {
+      "side": "native",
+      "name": "_matmul_ogs_NNT_bf16xbf16xmxfp4_16x256x128x5",
+      "ttir_sha256": "7c4a5914db17abb937901dcbbb08d89096e210d2f51e1ed28fc65cee2d02ba7b",
+      "cubin_sha256": "c468b14dddaf81f6536a9f1b9e7e1d42c5747a2450e7b6472f2a16e68f05d4ab",
+      "shared_bytes": 62464,
+      "async_copy_sites": 72,
+      "mma_sites": 64,
+      "global_load_sites": 14
+    },
+    {
+      "side": "native",
+      "name": "_matmul_ogs_NNT_bf16xbf16xmxfp4_16x256x128x1",
+      "ttir_sha256": "56708962a2eee68cae146e0267a7f347809aa031ff516b44f97e29051555ac8b",
+      "cubin_sha256": "74c002249107f08f2df926b520132c86c7163e6196f6462439bd81f9e3f275cb",
+      "shared_bytes": 62464,
+      "async_copy_sites": 72,
+      "mma_sites": 64,
+      "global_load_sites": 20
+    },
+    {
+      "side": "native",
+      "name": "_matmul_ogs_NNT_bf16xbf16xmxfp4_16x256x128x1_swiglu",
+      "ttir_sha256": "3429fcd3b7829bddf10113a2ac1c15cadb9750524fa2da3cf536e10066d0fd54",
+      "cubin_sha256": "c7d57e3554ac264ad65f5d33b7358084d18687cc7ef959da0ae7584f49ce3a02",
+      "shared_bytes": 62464,
+      "async_copy_sites": 72,
+      "mma_sites": 64,
+      "global_load_sites": 14
+    },
+    {
+      "side": "native",
+      "name": "_matmul_ogs_NNT_bf16xbf16xmxfp4_16x256x128x5",
+      "ttir_sha256": "7e6b0d49eef5e4b234f14b81524d84e38e016faea3e20af3d06503f51cdf707b",
+      "cubin_sha256": "0f61fef26207ddcbfcdf34459812a1eb9a9da8920e90febe6b89e46e9718f44c",
+      "shared_bytes": 62464,
+      "async_copy_sites": 72,
+      "mma_sites": 64,
+      "global_load_sites": 16
+    },
+    {
+      "side": "candidate",
+      "name": "_matmul_ogs_TTT_bf16xbf16xmxfp4_16x256x128x1_swiglu",
+      "ttir_sha256": "e87139ca24f339085e6642826fb33319bb758193590cc8657b0d487e3ee68a3e",
+      "cubin_sha256": "b8d5970b97c189a6711c7baa254018defb5c05093b6a69af806bd5601f155aa1",
+      "shared_bytes": 16384,
+      "async_copy_sites": 0,
+      "mma_sites": 64,
+      "global_load_sites": 158
+    },
+    {
+      "side": "candidate",
+      "name": "_matmul_ogs_TTT_bf16xbf16xmxfp4_16x256x128x5",
+      "ttir_sha256": "8056617f8fad967dec0018941e08f98d8c600681bbb3e6ada3982ece113358cc",
+      "cubin_sha256": "141c7f3631cd4c7a1813a75fc49dfba62c520799d93aff54562758e39a9fd216",
+      "shared_bytes": 16384,
+      "async_copy_sites": 0,
+      "mma_sites": 64,
+      "global_load_sites": 161
+    },
+    {
+      "side": "candidate",
+      "name": "_matmul_ogs_TTT_bf16xbf16xmxfp4_16x256x128x5",
+      "ttir_sha256": "89e425a5f0c62a1907d0d2206a36969e6ef491cacafb19692c25d52ceddac3f0",
+      "cubin_sha256": "5db3f0b4163701deb5e6abca87c6df9e3eb4e239a71186cf069cf06b59eef092",
+      "shared_bytes": 16384,
+      "async_copy_sites": 0,
+      "mma_sites": 64,
+      "global_load_sites": 158
+    },
+    {
+      "side": "candidate",
+      "name": "_matmul_ogs_TTT_bf16xbf16xmxfp4_16x256x128x1",
+      "ttir_sha256": "f723e54ee56934f56f6a81f4b39e18f69e9b0bc9b49f5e3664a765766655da32",
+      "cubin_sha256": "b52ed7199312c50bb0d17d59d6c92e615113526f4b5b9f263960ceaa63cc4c8d",
+      "shared_bytes": 16384,
+      "async_copy_sites": 0,
+      "mma_sites": 64,
+      "global_load_sites": 162
+    }
+  ],
+  "retained_divisibility_16": [
+    "K",
+    "X",
+    "stride_x_m",
+    "W",
+    "stride_w_e",
+    "stride_w_n"
+  ],
+  "async_copy_sites_per_native_kernel_with_six": 72,
+  "ablation_from_eight_attributes": {
+    "base": 72,
+    "omit_K": 0,
+    "omit_X": 64,
+    "omit_stride_x_m": 64,
+    "omit_W": 8,
+    "omit_stride_w_e": 8,
+    "omit_stride_w_n": 8,
+    "omit_XPtr": 72,
+    "omit_stride_x_z": 72
+  },
+  "eight_attributes": [
+    "K",
+    "X",
+    "stride_x_m",
+    "W",
+    "stride_w_e",
+    "stride_w_n",
+    "XPtr",
+    "stride_x_z"
+  ]
+}

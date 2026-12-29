@@ -60,6 +60,14 @@ Across backends the second replies differed. The archived observer recorded 14,4
 
 The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 × abs(native)`. The Valley row precedes the separate image check below.
 
+<a id="gpt-oss-check-313733"></a>
+
+### GPT-OSS-20B · MXFP4
+
+[Native 313435.0 and candidate 313733.0](../support/evidence/a-gpt-oss-profile-313733.en.md) produced identical tokens across 128 steps. The original FP32 comparison flagged 9,916,611 of 25,739,264 scores. The FP64 check above placed 2,978 of them exactly at the tolerance boundary, leaving 9,913,633 above it. The largest difference was 4.859375 at step 80. L2 still failed.
+
+[Offline recompilation](../support/evidence/gpt-oss-check-313733.json) reproduced all eight archived SM89 binaries byte for byte. Each native matrix kernel had 72 asynchronous copy instructions in PTX. The candidate kernels had none. Removing the divisibility information for the inner dimension K from a controlled set of eight native attributes also removed all 72 instructions. These static counts do not establish runtime cost or explain the score differences.
+
 <a id="qvl-lmdeploy-311553"></a>
 
 ### Qwen-VL-Chat · LMDeploy

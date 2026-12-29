@@ -530,6 +530,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{gemma_turns}]({validation}#gemma3-306559)'
     prefix_label = 'Yi-VL, CodeGeeX4 and Valley · score differences' if english else 'Yi-VL、CodeGeeX4 和 Valley · 分数差异'
     cuda_cell += f'<br>[{prefix_label}]({validation}#prefix-scores-312319)'
+    mx_label = 'GPT-OSS · score differences and offline compilation' if english else 'GPT-OSS · 分数差异与离线编译'
+    cuda_cell += f'<br>[{mx_label}]({validation}#gpt-oss-check-313733)'
     qvl_lm = 'Qwen-VL · LMDeploy score differences' if english else 'Qwen-VL · LMDeploy 分数差异'
     cuda_cell += f'<br>[{qvl_lm}]({validation}#qvl-lmdeploy-311553)'
     valley_label = 'Valley image · matching replies, scores differ' if english else 'Valley 图像 · 回复一致，分数仍有差异'
@@ -974,6 +976,18 @@ def unit_lines(registry,lock,english):
               '| Valley-Eagle-7B | 312834.0 → 312909.0 | 986,395 / 2,275,185 |', '',
               ('The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 × abs(native)`. The Valley row precedes the separate image check below.'
                if english else 'FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` 的分数。表中的 Valley 结果来自下方图像补测之前的运行。'), '']
+    lines += ['<a id="gpt-oss-check-313733"></a>', '', '### GPT-OSS-20B · MXFP4', '',
+              ('[Native 313435.0 and candidate 313733.0](../support/evidence/a-gpt-oss-profile-313733.en.md) produced identical tokens across 128 steps. '
+               'The original FP32 comparison flagged 9,916,611 of 25,739,264 scores. The FP64 check above placed 2,978 of them exactly at the tolerance boundary, leaving 9,913,633 above it. '
+               'The largest difference was 4.859375 at step 80. L2 still failed.'
+               if english else '[原生 313435.0 与候选 313733.0](../support/evidence/a-gpt-oss-profile-313733.md) 的 128 个生成词元均相同。'
+               '原 FP32 比较在 25,739,264 个分数中标出 9,916,611 项超差。按上方 FP64 公式复核，其中 2,978 项恰好位于容差边界，仍有 9,913,633 项超差。'
+               '最大绝对差为 4.859375，出现在第 80 步。L2 仍未通过。'), '',
+              ('[Offline recompilation](../support/evidence/gpt-oss-check-313733.json) reproduced all eight archived SM89 binaries byte for byte. Each native matrix kernel had 72 asynchronous copy instructions in PTX. '
+               'The candidate kernels had none. Removing the divisibility information for the inner dimension K from a controlled set of eight native attributes also removed all 72 instructions. '
+               'These static counts do not establish runtime cost or explain the score differences.'
+               if english else '[离线重编](../support/evidence/gpt-oss-check-313733.json) 逐字节复现了归档的 8 个 SM89 二进制文件。原生的四种矩阵乘内核各有 72 条 PTX 异步拷贝指令，候选均为 0 条。'
+               '在保留 8 项原生参数属性的对照中，仅移除内积维度 K 的整除信息，72 条指令就全部消失。静态指令数无法证明实际耗时或解释分数差异。'), '']
     lines += ['<a id="qvl-lmdeploy-311553"></a>', '', '### Qwen-VL-Chat · LMDeploy', '',
               ('[Archived scores](../support/evidence/qvl-lmdeploy-311553.json) for `test_lmdeploy_vlm.py::test_qwen_vl` come from native 311553.0 and candidate 311520.0, each on one RTX 4090. '
                'The configurations differed. Swift input IDs and image ranges matched. The first 12 generated tokens agreed. Token 13 differed, so the comparison stops at that step. '
