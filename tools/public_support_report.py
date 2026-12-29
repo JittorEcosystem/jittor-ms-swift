@@ -531,6 +531,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{offload_label_315396}]({validation}#offload-315396)'
     offload_label_315450 = 'Qwen2.5-Omni · adapted functional pass' if english else 'Qwen2.5-Omni · 修复配置功能通过'
     cuda_cell += f'<br>[{offload_label_315450}]({validation}#offload-315450)'
+    offload_label_315681 = 'Qwen2-Audio · adapted functional pass' if english else 'Qwen2-Audio · 修复配置功能通过'
+    cuda_cell += f'<br>[{offload_label_315681}]({validation}#offload-315681)'
     guard_label = 'Guard last-token L2 (2 repaired)' if english else 'Guard 末位 L2（修复配置 2 项）'
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
     sft_pair_label = 'SFT shared-weight logits' if english else 'SFT 共享权重末位对照'
@@ -908,6 +910,10 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="offload-315450"></a>', '', '### Qwen2.5-Omni', '',
               (f'[`test_qwen2_5_omni`]({offload_link_315450}) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. L2 and pinned acceptance remain open.'
                if english else f'[`test_qwen2_5_omni`]({offload_link_315450}) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，未计入 L2 或固定版验收。'), '']
+    offload_link_315681 = f'../support/evidence/cuda-unit-315681{vl_suffix}.md'
+    lines += ['<a id="offload-315681"></a>', '', '### Qwen2-Audio', '',
+              (f'[`test_qwen2_audio`]({offload_link_315681}) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. L2 and pinned acceptance remain open.'
+               if english else f'[`test_qwen2_audio`]({offload_link_315681}) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，未计入 L2 或固定版验收。'), '']
     vl_link = f'../support/evidence/cuda-unit-314030{vl_suffix}.md'
     lines += ['<a id="vl-deploy-314030"></a>', '',
               '### ' + ('Qwen2-VL deployment with fixes' if english else 'Qwen2-VL 部署修复配置'), '',
