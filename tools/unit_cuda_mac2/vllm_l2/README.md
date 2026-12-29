@@ -46,3 +46,12 @@ initialization returns. Calls before that marker pass through unchanged.
 The offline probe uses a fresh temporary output directory to exercise
 both sides of this boundary. The earlier variants above are retained to
 identify the failing traces.
+
+Qwen2-Audio uses an29v3 for the native V2 runner and ac29 for Jittor V1.
+Use the 16 kHz Swift setting SAMPLING_RATE=16000 and the pinned
+weather-https.wav. Keep the preflight metadata next to each Step directory.
+Run request.py with the corresponding audio-input29 reference from the
+offload tool, before allocation. The comparator verifies the 82-token
+prompt metadata and waveform digest. These are offline input checks.
+Use audio_review.py with the official source path and both Step paths to
+check the original full-string assertion separately from the score comparison.

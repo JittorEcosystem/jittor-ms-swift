@@ -26,6 +26,15 @@ def trace(path, candidate):
           and 0 < len(rows) <= 64 and len({r['pid'] for r in rows}) == 1, 'incomplete trace')
     if candidate:
         check(end['fallback'] == 0, 'driver fallback')
+    if end['node'] == 'test_qwen2_audio':
+        side = 'candidate' if candidate else 'native'
+        data = (path.parent / (side + '.json')).read_bytes()
+        check(hashlib.sha256(data).hexdigest() ==
+              '4f9362e8bcf91700127da3b8e493363619bc994817433d7613699bb072f0ef23', 'audio input digest')
+        check('PASS direct resample' in (path.parent / (side + '-request.log')).read_text(),
+              'missing 16 kHz preflight')
+        check(json.loads(data)['expanded'] == 82, 'expanded audio prompt')
+    elif candidate:
         marker = 'L2 input ' + MARKERS[end['node']]
         check(marker in (path / 'raw.log').read_text(errors='replace'), 'missing resize digest')
     arrays = []
