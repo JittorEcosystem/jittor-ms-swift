@@ -1117,6 +1117,11 @@ def unit_lines(registry,lock,english):
                '五项输入一致，词嵌入转 FP32 后相同。首个已记录的数值差异出现在视觉图块投影。'
                'Jittor 的三个旋转频率缓冲区均为零。原生词元 32 和 785 同为 20.25 分，Jittor 首位为 151644。'
                '本次只读对照在采样前结束，尚未确定分叉原因。'), '',
+              ('[Offline patch projection](../support/evidence/stream-patch-order-316780.json) reproduced the Jittor digest for all 1,766,400 outputs '
+               'using the original weights and FP32 fused multiply-add in channel, depth, height and width order. '
+               'Neither accumulation order tested with BF16 inputs reproduced the native digest. Generation remains unresolved.'
+               if english else '[离线图块投影复算](../support/evidence/stream-patch-order-316780.json)使用原权重，按通道、深度、高度、宽度顺序执行 FP32 融合乘加，'
+               '全部 1,766,400 个输出的摘要与 Jittor 一致。换用 BF16 输入后，两种累加顺序都未复现原生摘要。生成差异仍待解决。'), '',
               ('[Step-16 LoRA updates](../support/evidence/stream-adapter-comparison-20261230.json) differed in all 196 language projections. '
                'The Frobenius norm of the difference divided by the native update norm was 1.490. This comparison covers only the adapter updates. '
                'Neither adapter targeted the visual projection. In the merged Jittor checkpoint, 131 visual parameters stored in FP32 matched the '
