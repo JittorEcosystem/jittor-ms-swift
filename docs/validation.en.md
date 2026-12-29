@@ -38,6 +38,12 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [`test_deepseek_janus_pro_gene`](../support/evidence/f-astra3-janus-profile-20261218.en.md) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.
 
+<a id="chatglm4-317620"></a>
+
+### ChatGLM4
+
+[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.
+
 <a id="mimo-317410"></a>
 
 ### MiMo-7B-RL-0530

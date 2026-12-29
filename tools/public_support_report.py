@@ -526,6 +526,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
     janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
     cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
+    glm_label = 'ChatGLM4 · agent scores differ, template assertion failed' if english else 'ChatGLM4 · 工具调用分数超差，模板断言失败'
+    cuda_cell += f'<br>[{glm_label}]({validation}#chatglm4-317620)'
     mimo_label = 'MiMo-7B · BF16 functional pass, L2 failed' if english else 'MiMo-7B · BF16 功能通过，L2 未通过'
     cuda_cell += f'<br>[{mimo_label}]({validation}#mimo-317410)'
     offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass, L2 failed' if english else 'MiniCPM-V 2.5 · 修复配置功能通过，L2 超差'
@@ -912,6 +914,9 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="janus-316591"></a>', '', '### Janus-Pro-1B', '',
               (f'[`test_deepseek_janus_pro_gene`]({janus_link}) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.'
                if english else f'[`test_deepseek_janus_pro_gene`]({janus_link}) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。'), '']
+    lines += ['<a id="chatglm4-317620"></a>', '', '### ChatGLM4', '',
+              ('[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.'
+               if english else '[工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。'), '']
     lines += ['<a id="mimo-317410"></a>', '', '### MiMo-7B-RL-0530', '',
               ('[Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.'
                if english else '[候选 317410.0 和原生评分 317411.0](../support/evidence/mimo-scores-317410.json) 各用一张 RTX 4090。固定版 BF16 候选通过 Swift 与 Jinja 回答一致的原断言，零回退。复用原生 253602.0。451 个参数一致。两种模板的首轮 128 步分数均逐值相同。第二轮各有 12 步前缀相同，其中 1,820,160 个分数有 979,685 个超差，第 12 个生成词元分歧。L2 未通过。'), '']
