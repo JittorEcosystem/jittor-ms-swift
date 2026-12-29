@@ -9817,6 +9817,34 @@ Run boundary: 274249.0 passed the native deployment functional test on one RTX 4
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra3-ovis16-gemma-native-318115"></a>
+
+### Independent PyTorch · astra3-ovis16-gemma-native-318115
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_ovis1_6`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$DIR/runner.py"
+```
+
+Original task launcher: `astra3 Ovis1.6 Gemma2 native single-GPU template wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 318115.0 passed the native Ovis1.6-Gemma2-9B template test on one RTX 4090 on cscg-qh10. Transformers 4.51.3 loaded all 10,206,910,518 BF16 parameters on cuda:0. The guard restricted visibility from 0,1,2,3 to the allocated device 0. The original image and assertion were unchanged. Input IDs, generated IDs and replies matched across Swift and Jinja for both turns. This covers native single-GPU functionality only. Jittor, multi-GPU execution and performance remain unverified. SHA-256 (JUnit) 98ce81291bf6c0c7e63f83e71358c451a8de7d6cd669f5144667bac827b4ac06.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)

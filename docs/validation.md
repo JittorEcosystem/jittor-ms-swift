@@ -9817,6 +9817,34 @@ SAMPLING_RATE=16000 SWIFT_AUDIO_LOAD_BACKEND=librosa $P -BSu worker.py
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
+<a id="execution-astra3-ovis16-gemma-native-318115"></a>
+
+### 独立 PyTorch · astra3-ovis16-gemma-native-318115
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_vision.py::test_ovis1_6`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -Bu "$DIR/runner.py"
+```
+
+原任务启动脚本：`astra3 Ovis1.6 Gemma2 native single-GPU template wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：318115.0 在 cscg-qh10 单张 RTX 4090 上通过 Ovis1.6-Gemma2-9B 原生模板测试。Transformers 4.51.3，10,206,910,518 个 BF16 参数均在 cuda:0。可见设备从原文件请求的 0,1,2,3 限定到分配的 0。原图和原断言不变，Swift 与 Jinja 两轮输入 ID、生成 ID 和回复均一致。仅登记原生单卡功能，未验证 Jittor、多卡或性能。 SHA-256 (JUnit) 98ce81291bf6c0c7e63f83e71358c451a8de7d6cd669f5144667bac827b4ac06.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
 <a id="execution-performance-companions"></a>
 
 ### 配套性能测量（非官方 pytest）

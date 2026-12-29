@@ -6562,6 +6562,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra3-logprobs-vllm-origin-native-20261229"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra3-ovis16-gemma-native-318115",
+      "nodes": [
+        "tests/test_align/test_template/test_vision.py::test_ovis1_6"
+      ],
+      "command": "\"$P\" -Bu \"$DIR/runner.py\"",
+      "launcher": "astra3 Ovis1.6 Gemma2 native single-GPU template wrapper",
+      "command_status": "Private wrapper, original pytest node, Slurm 0:0.",
+      "level_note": {
+        "zh": "318115.0 在 cscg-qh10 单张 RTX 4090 上通过 Ovis1.6-Gemma2-9B 原生模板测试。Transformers 4.51.3，10,206,910,518 个 BF16 参数均在 cuda:0。可见设备从原文件请求的 0,1,2,3 限定到分配的 0。原图和原断言不变，Swift 与 Jinja 两轮输入 ID、生成 ID 和回复均一致。仅登记原生单卡功能，未验证 Jittor、多卡或性能。 SHA-256 (JUnit) 98ce81291bf6c0c7e63f83e71358c451a8de7d6cd669f5144667bac827b4ac06.",
+        "en": "318115.0 passed the native Ovis1.6-Gemma2-9B template test on one RTX 4090 on cscg-qh10. Transformers 4.51.3 loaded all 10,206,910,518 BF16 parameters on cuda:0. The guard restricted visibility from 0,1,2,3 to the allocated device 0. The original image and assertion were unchanged. Input IDs, generated IDs and replies matched across Swift and Jinja for both turns. This covers native single-GPU functionality only. Jittor, multi-GPU execution and performance remain unverified. SHA-256 (JUnit) 98ce81291bf6c0c7e63f83e71358c451a8de7d6cd669f5144667bac827b4ac06."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_vision.py::test_ovis1_6",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra3-ovis16-gemma-native-318115"
     }
   ],
   "performance": [
