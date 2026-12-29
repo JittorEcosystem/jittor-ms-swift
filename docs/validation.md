@@ -30,7 +30,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 ### MiniCPM-V 2.5
 
-[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.md) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，未计入 L2 或固定版验收。
+[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.md) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，独立对照 316273.0 和 316274.0 的 64 个词元均一致，分数有差异，未计入 L2 或固定版验收。
 
 <a id="candidate-314744"></a>
 

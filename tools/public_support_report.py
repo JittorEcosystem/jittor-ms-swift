@@ -521,7 +521,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
     vl_label = 'Qwen2-VL deployment with fixes · functional pass' if english else 'Qwen2-VL 部署修复配置 · 功能通过'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
-    offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass' if english else 'MiniCPM-V 2.5 · 修复配置功能通过'
+    offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass, scores differ' if english else 'MiniCPM-V 2.5 · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_314602}]({validation}#offload-314602)'
     candidate_label_314744 = 'Keye-VL-8B-Preview · candidate only' if english else 'Keye-VL-8B-Preview · 仅候选通过'
     cuda_cell += f'<br>[{candidate_label_314744}]({validation}#candidate-314744)'
@@ -894,8 +894,8 @@ def unit_lines(registry,lock,english):
     vl_suffix = '.en' if english else ''
     offload_link_314602 = f'../support/evidence/cuda-unit-314602{vl_suffix}.md'
     lines += ['<a id="offload-314602"></a>', '', '### MiniCPM-V 2.5', '',
-              (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. L2 and pinned acceptance remain open.'
-               if english else f'[`test_minicpmv_2_5`]({offload_link_314602}) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，未计入 L2 或固定版验收。'), '']
+              (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. L2 and pinned acceptance remain open.'
+               if english else f'[`test_minicpmv_2_5`]({offload_link_314602}) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，独立对照 316273.0 和 316274.0 的 64 个词元均一致，分数有差异，未计入 L2 或固定版验收。'), '']
     candidate_link_314744 = f'../support/evidence/cuda-unit-314744{vl_suffix}.md'
     lines += ['<a id="candidate-314744"></a>', '', '### Keye-VL-8B-Preview', '',
               (f'[`test_keye_vl`]({candidate_link_314744}) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. Paired and L2 acceptance remain open.'

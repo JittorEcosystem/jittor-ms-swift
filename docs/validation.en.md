@@ -30,7 +30,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 ### MiniCPM-V 2.5
 
-[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.en.md) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. L2 and pinned acceptance remain open.
+[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.en.md) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. L2 and pinned acceptance remain open.
 
 <a id="candidate-314744"></a>
 

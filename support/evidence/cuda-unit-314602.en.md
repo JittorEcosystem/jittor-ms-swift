@@ -9,3 +9,11 @@ Loading the checkpoint tokenizer.json directly restored BPE merges and line brea
 Native and candidate steps each passed the upstream assertion on one RTX 4090. Memory figures above are sampled peaks. The candidate parent reported zero fallbacks at exit. Worker checks cover startup only. Token scores were not collected. This functional result grants neither L2 nor pinned acceptance.
 
 [JSON](cuda-unit-314602.json) · [2d8cde5](https://github.com/JittorEcosystem/jittor-ms-swift/commit/2d8cde537a5b0e05148ee4cc5402e8a5237f5b65)
+
+## Separate score comparison
+
+Native 316273.0 and candidate 316274.0 each ran on one RTX 4090 for 146 and 129 seconds, respectively. Sampled peaks were 14,304 and 14,986 MiB. Both probes used the FP16 and offload settings above and called the upstream inference helper without rerunning pytest. Both exited zero. The candidate recorded zero fallbacks at every step.
+
+Both responses matched all 309 characters in the original assertion. The sampled and highest-scoring tokens agreed at all 64 steps. Using native scores as reference and diagnostic absolute and relative tolerances of 0.01 each, every step had some values outside tolerance. Across 8,208,384 scores, 6,919 exceeded tolerance. Maximum absolute error was 0.046875. L2 and pinned acceptance remain open.
+
+[Per-step data](vlm-score-316273.json) · [Probe and checks](https://github.com/JittorEcosystem/jittor-ms-swift/commit/c9cc671c517007d184db43ce2ddbbbdd1daca417)
