@@ -1,0 +1,52 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_telechat2",
+  "source_sha": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "model": "TeleAI/TeleChat2-7B-32K",
+  "revision": "5335ee830617f21421be28023f87d5f622c6b8da",
+  "loader_sha": "ae12c1e8cd9e3cbd49a214b34bb7966621853c3ec39970d36a9ff1e0702cf89c",
+  "transformers": "4.51.3",
+  "device": "NVIDIA GeForce RTX 4090",
+  "n": 1,
+  "params": 303,
+  "elements": 7617351680,
+  "step": "318125.0",
+  "outputs": [
+    "fc29a7437f22c50dd727e9d1a2ba1321a45fae6128d31c1a9b45a7c7350b1ea4",
+    "fc29a7437f22c50dd727e9d1a2ba1321a45fae6128d31c1a9b45a7c7350b1ea4"
+  ],
+  "fallback": 0,
+  "auto_graph_replay": 0,
+  "host": "cscg-qh17",
+  "elapsed": "00:12:20",
+  "peak_mib": 17350,
+  "pytest_seconds": 362.078,
+  "matched_279415": true,
+  "scope": "ff512877 template assertion only, adapted TeleChatLoader, no layer observers. No fixed-build, numerical or performance credit.",
+  "assets_verified": 13,
+  "weight_sha256": "01b889090c2b53a6f92fb724e9b91f05a8c793a07268b8fa02710ab0132f8837",
+  "files": {
+    "raw.log": "5eca9eeddec3ef41c25ea9ae8069bf10347a2f1ea47b6384273c451e47b6ad98",
+    "junit.xml": "129668aefabece6fa326c0cc44b6fe0ffbf072405f3b854ab441d8964e8efc92",
+    "receipt.json": "786c79d853918a0ee9ab8c163f2189501c51950d8d90ea639897fe3387c0528d",
+    "gpu.csv": "e9fe2161205c2a4694ba6d459c7309221ca97534bf05ad65d8d2935f5fc6d37a",
+    "gpu-monitor.csv": "134b25a2b4e2abb6faa60a151a255ccf3f3fe6274efaf0e3f8c05b3e23ad34fb",
+    "allocation.json": "cbd8d071f95280be05a03b5c97a0791dded388b7377e75d707fff86502db6911",
+    "step-full.txt": "678a8d8851aee870fe4d5481a882d4975915c14b40e9ac9c304c8971e3604049",
+    "received.json": "50f087f2497ef49e6ff3a68626917973a35fd88242a2c112661bc471b20cf5ed",
+    "cgroup.txt": "9a9e2dd6c506aef0e89e78e97fbba5dd9962b038872f30cf4a48449eb05c35e9"
+  },
+  "runner_sha256": "ab2dfc4d91ce59693a7826eedabe0988ce3f4d32e6b253841e036596bcd1937f",
+  "input_ids": {
+    "count": 21,
+    "both_equal": true,
+    "sha256": "5a682ae6063de6ff2fd417c279d6798763052a94899cc70c2f50eae19cdebcf7"
+  },
+  "generate_ids": {
+    "count": 9,
+    "both_equal": true,
+    "sha256": "71681f31425de32cf2aca4656ce600f653a9c61880954cc1a5b88934781dcb1c"
+  },
+  "precision": "FP16",
+  "layer_observers": false,
+  "core_compile_seconds": 285.638
+}

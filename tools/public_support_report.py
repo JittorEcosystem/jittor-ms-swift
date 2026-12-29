@@ -528,6 +528,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
     valley_label = 'Valley image · matching replies, scores differ' if english else 'Valley 图像 · 回复一致，分数仍有差异'
     cuda_cell += f'<br>[{valley_label}]({validation}#valley-image-318087)'
+    tele_label = 'TeleChat2 · adapted template passed without layer observers' if english else 'TeleChat2 · 无逐层观测的模板修复配置通过'
+    cuda_cell += f'<br>[{tele_label}]({validation}#telechat2-318125)'
     glm_label = 'ChatGLM4 · adapted BF16 template passed, both L2 checks failed' if english else 'ChatGLM4 · BF16 模板修复配置通过，两项 L2 未通过'
     cuda_cell += f'<br>[{glm_label}]({validation}#chatglm4-317620)'
     mimo_label = 'MiMo-7B · BF16 functional pass, L2 failed' if english else 'MiMo-7B · BF16 功能通过，L2 未通过'
@@ -953,6 +955,16 @@ def unit_lines(registry,lock,english):
                if english else '[图像评分记录](../support/evidence/valley-image-318087.json) 复用原生 312834.0。317952.0 采集首轮回复后因缺视觉内核失败。'
                '318087.0 复用首轮回复，加载 96 和 128 维 BF16 模板，仅运行图像请求。每步各用一张 RTX 4090。'
                '1,187 项状态和两轮回复均相同。按 FP64 诊断口径，两轮分别有 313,284 / 1,213,432 和 522,078 / 1,061,753 个分数超差。分步结果不计 L2 通过。'), '']
+    lines += ['<a id="telechat2-318125"></a>', '', '### TeleChat2-7B-32K', '',
+              ('[Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. '
+               'The FP16 loader adaptation disabled automatic graph replay during inference, without reading intermediate layers. '
+               'Swift and Jinja matched all 21 input and 9 generated tokens with zero backend fallbacks. '
+               'The replies matched observed run 279415.0. This does not establish that intermediate values are finite or that native scores match. '
+               'Fixed-build and performance totals are unchanged.'
+               if english else '[318125.0](../support/evidence/telechat2-318125.json) 在单张 RTX 4090 上通过原模板断言。'
+               '沿用加载器修复和 FP16，仅在推理时关闭自动图回放，无逐层观测。'
+               'Swift 与 Jinja 的 21 个输入词元、9 个生成词元逐项相同，后端回退为零。'
+               '回复与带观测的 279415.0 一致。中间值是否全部有限、分数是否与原生一致仍未验证。固定版和性能统计不变。'), '']
     lines += ['<a id="chatglm4-317620"></a>', '', '### ChatGLM4', '',
               ('[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.'
                if english else '[工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。'), '']
