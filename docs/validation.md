@@ -48,7 +48,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 ### Keye-VL-8B-Preview
 
-[`test_keye_vl`](../support/evidence/cuda-unit-314744.md) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败。[原生 316921.0](../support/evidence/cuda-unit-316921.json) 采用 V1、Triton 注意力和同步调度，在单张 RTX 4090 上通过原前 200 字符断言，显存峰值 14880 MiB。双端修复配置功能通过，未计 L2 或固定版验收。
+[`test_keye_vl`](../support/evidence/cuda-unit-314744.md) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败。[原生 316921.0](../support/evidence/cuda-unit-316921.json) 采用 V1、Triton 注意力和同步调度，在单张 RTX 4090 上通过原前 200 字符断言，显存峰值 14880 MiB。双端修复配置功能通过。[分数对照 317108.0 和 317109.0](../support/evidence/keye-scores-317108.json) 的 64 个生成词元均相同。从首步开始超差，9,723,904 个分数中有 4,002,253 个超出阈值，最大绝对差 0.75。L2 未通过，未计固定版验收。
 
 <a id="candidate-314748"></a>
 
