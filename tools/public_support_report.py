@@ -1036,7 +1036,7 @@ def unit_lines(registry,lock,english):
                '[Step 316578.0](../support/evidence/align-cast-316578.json) found a BF16 patch weight on disk but FP32 '
                'both before and after assignment in the loader. The BF16 projection matched. With 131 visual parameters '
                'aligned in memory, the first visual block still differed at its output. Loss was 1.808219 with zero updates. '
-               'Both controls remain at L1.'
+               '[Step 317239.0](../support/evidence/align-frequency-317239.json) restored the three zero rotary frequency buffers in memory for Full Aligner. All 148 FP32 values matched the native reference. With the same ten input fields and no updates, loss fell to 0.575342 versus 0.571305 on PyTorch. The first visual block still differed. Both controls remain at L1.'
                if english else '[全量与 LoRA 对齐层训练日志](../support/evidence/align-first-sample.json)显示，两例首步词元准确率均为原生 '
                '50.68%、Jittor 4.063%。[全量对齐层首批只读对照](../support/evidence/align-first-batch.json)发现，进入模型前，'
                '原生首批索引为 34 和 26，Jittor 为 0 和 31。315641.0 和 315713.0 各在单张 RTX 4090 上执行一次前向，未更新参数。'
@@ -1047,7 +1047,7 @@ def unit_lines(registry,lock,english):
                '原生为 BF16，Jittor 为 FP32。首批损失分别为 0.571305 和 1.794521。两端均未更新参数。'
                '[316578.0](../support/evidence/align-cast-316578.json) 确认磁盘投影权重为 BF16，加载器赋值前后均为 FP32。'
                'BF16 投影已逐位一致。在内存中对齐 131 个视觉参数的精度后，首个视觉块的输出仍有差异，'
-               '损失为 1.808219，未更新参数。两项单卡对照均保留在 L1。')]
+               '损失为 1.808219，未更新参数。[317239.0](../support/evidence/align-frequency-317239.json) 在全量对齐层首批前向前重新初始化三个全零旋转频率缓冲区，148 个 FP32 值均与原生一致。10 个输入字段相同，未更新参数。损失降至 0.575342，原生为 0.571305，首个视觉块输出仍不同。两项单卡对照均保留在 L1。')]
     lines += ['', ('[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.'
                    if english else '[GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。')]
     lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'

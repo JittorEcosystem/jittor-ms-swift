@@ -1,0 +1,117 @@
+{
+  "nodeid": "tests/train/test_freeze.py::test_full_aligner",
+  "step": "317239.0",
+  "native": "315641.0",
+  "baseline": "316578.0",
+  "host": "cscg-qh06",
+  "gpu": "RTX 4090",
+  "allocated_gpu_count": 1,
+  "exit_code": "0:0",
+  "elapsed_seconds": 733,
+  "profile": "Full Aligner first batch only, restored three FP32 rotary buffers using model initialization and SLEEF 3.6.1 AVX2 CPU power for language frequencies",
+  "official_rerun": false,
+  "numerical_credit": false,
+  "forward_count": 1,
+  "updates": 0,
+  "fallback_count": 0,
+  "buffers": {
+    "model.language_model.rotary_emb.inv_freq": {
+      "before": [
+        "torch.float32",
+        [
+          64
+        ],
+        "cuda:0",
+        "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+      ],
+      "after": [
+        "torch.float32",
+        [
+          64
+        ],
+        "cuda:0",
+        "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e"
+      ]
+    },
+    "model.language_model.rotary_emb.original_inv_freq": {
+      "before": [
+        "torch.float32",
+        [
+          64
+        ],
+        "cuda:0",
+        "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+      ],
+      "after": [
+        "torch.float32",
+        [
+          64
+        ],
+        "cuda:0",
+        "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e"
+      ]
+    },
+    "model.visual.rotary_pos_emb.inv_freq": {
+      "before": [
+        "torch.float32",
+        [
+          20
+        ],
+        "cuda:0",
+        "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8"
+      ],
+      "after": [
+        "torch.float32",
+        [
+          20
+        ],
+        "cuda:0",
+        "194399b5cacf219f84b836cc00101e45bdb5d6ee9da6ab5b1bc77c26a39d5b89"
+      ]
+    }
+  },
+  "observations": 66,
+  "matched_batch_fields": 10,
+  "previous_loss": 1.808219313621521,
+  "comparison": {
+    "first_issued": [
+      [
+        34,
+        26
+      ],
+      [
+        34,
+        26
+      ]
+    ],
+    "changed_rows": [],
+    "inputs": [],
+    "same_order": true,
+    "first_changed_module": "model.visual.blocks.0",
+    "call": 1,
+    "fields": [
+      "output"
+    ],
+    "target_missing": [],
+    "target_extra": [],
+    "loss": [
+      0.5713046193122864,
+      0.5753424763679504
+    ]
+  },
+  "sha256": {
+    "cgroup": "1a6a512609292a03fc3fb8ff8f2f8ec8188eeb672ccc9a53c88a3e5ef105fa0c",
+    "device": "5226396b354112db5436d2dc06870f8c038bce9fe2bafc4190320ae9be9f8c52",
+    "load-dtype.json": "dd0fedf6be8b24151e8ce31e9ae0396a82d45e589b4e1a286c8979bfa3b1e737",
+    "memory.csv": "8d5e39862edace0166a6698ef003fb4c30fe3596f67f46e21f6fec680e3f4c4e",
+    "probe.log": "850fd8912e3d1e63cbdaeb5f5a8dad0bf4a077436b01d869bc8c53a6f7d03520",
+    "progress.json": "2072437445aff03f34d354c514f2f2db9a14eaa5625155334c2e0fd855a5e92e",
+    "projection.json": "c7466c794aa049ce3180a2c39a48a4ebd980aa18cbb3242b6e2b1a1035fbf491",
+    "rotary-check.json": "000312a78f4402f47df6d9148e354d49d2da22ef040a0b5ab7a672621d5a59f6",
+    "slurm-config": "889b8c8615884d65208c405ad0bebab8ec4007e7726f6c0718eda2ea2c28a9d8",
+    "state.json": "b5a18210337268461344f8c29b91e0f2e56ef38a86fcbc6b9a4b547178207136",
+    "step": "bded25da0d6061d9e9c84ebc44bba0d9661059a8eedf7b16e5e633381be8c8db",
+    "visual-casts.json": "4cd72003ebdda63bd68968b9fdc5abbf0e7e7c34c0aea322542919befffcf3a2"
+  },
+  "manifest_sha256": "9142ea9067f3c380ccbd559d7038c54e4509d96035eb21333b893a70173c2c93"
+}
