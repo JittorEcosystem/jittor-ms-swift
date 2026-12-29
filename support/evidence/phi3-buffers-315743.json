@@ -1,0 +1,49 @@
+{
+  "runs": [
+    {
+      "step": "315743.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:00:22",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "389f532b0de15e320ed82eebda6ca9b99533b1f195c6540bae859fc65da6b753",
+      "state_sha256": "6db82a4ff459ec33711ad9e445e311da1ce528780fe9ca078c428459aa485ffd"
+    },
+    {
+      "step": "315743.1",
+      "host": "cscg-qh04",
+      "elapsed": "00:07:54",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "59382525d241db16bbc290ce3b9e73ba595cb5a750e2c63f048ffde6f690bee1",
+      "state_sha256": "6db82a4ff459ec33711ad9e445e311da1ce528780fe9ca078c428459aa485ffd"
+    }
+  ],
+  "parameters": 541,
+  "buffers": 0,
+  "unmaterialized_at_load": 32,
+  "values": 4146855936,
+  "inputs_sha256": "6f323fbb8f8193cfeb7dc0bd9ae0f607a04a624206efa0f97386c0d572a78a87",
+  "node": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+  "profile": "eager Phi3Attention",
+  "scope": "Construction only, before the first forward pass",
+  "prior": {
+    "steps": [
+      "269091.0",
+      "279445.0",
+      "279549.0"
+    ],
+    "native_phase_only": true,
+    "weights": 541,
+    "scores": 8773480,
+    "generated": [
+      21,
+      104,
+      21,
+      128
+    ]
+  },
+  "prior_sha256": "60a4e61d5946ec8d5d2092f639b9fdc16ac7656cfe493a5fa8282acdc0f5b92c",
+  "candidate_fallbacks": 0,
+  "asset_manifest_sha256": "10ade15c0ce6595e8dd5bf1ec0aee8fb0f89fac9971470ca538c75397da307c1"
+}

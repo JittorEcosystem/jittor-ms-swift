@@ -148,7 +148,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed for the repaired image configuration. The [archive review](../support/evidence/mpo-image-audit-279267.json) verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Training and performance do not apply to this inference check. No speed claim or change to pinned totals.
 
-[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly.
+[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly. [Load checks](../support/evidence/phi3-buffers-315743.json) 315743.0 and 315743.1 ran on the same RTX 4090. Neither process exposed named buffers at construction. All 32 rotary frequency tensors were still uninitialized. This check covers only the eager configuration before its first forward pass.
 
 <a id="ocr-aligner-review"></a>
 
