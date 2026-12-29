@@ -102,6 +102,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.
 
+[Second-turn comparison](../support/evidence/mimo-split-318738.json) · Step 318738.0 used one RTX 4090, CUDA 13.0 and cuBLAS 13.1.0.3 with zero fallbacks. Both templates reused the verified conversation and all 168 input tokens. All 38,830,080 second-turn BF16 scores matched native step 317411.0 exactly. Including the first turn from 317410.0, all 77,660,160 scores matched across 512 steps. The turns used different candidate configurations, so the pinned L2 count is unchanged.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5

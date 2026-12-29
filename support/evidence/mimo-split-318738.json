@@ -1,0 +1,86 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_mimo",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "transformers": "4.56.2",
+  "model": "XiaomiMiMo/MiMo-7B-RL-0530",
+  "verified_files": 18,
+  "parameters_equal": 451,
+  "scope": "Split numerical comparison. The second turn uses an adapted CUDA stack. No new pytest or single-configuration acceptance.",
+  "native_scores": "317411.0",
+  "original_functional_steps": [
+    "253602.0",
+    "317410.0"
+  ],
+  "original_evidence": "mimo-scores-317410.json",
+  "second_turn": {
+    "step": "318738.0",
+    "node": "qh04",
+    "gpu_count": 1,
+    "gpu": "RTX 4090",
+    "elapsed_seconds": 350,
+    "peak_mib": 15662,
+    "exit_code": 0,
+    "fallbacks": 0,
+    "cuda": "13.0.88",
+    "cublas": "13.1.0.3",
+    "prefill": "standard FlashAttention",
+    "decode": "packed FlashAttention",
+    "prior_link_failure": "318726.0",
+    "sha256": {
+      "cgroup.txt": "2c52b3d300549a0cbab0d6956b01261679ab29014dba9e74850afae9f1454e94",
+      "step-full.txt": "67c54d20259a6462664642b918dfbfc6ef548fa51bbdc2ba86ba0733d4702435",
+      "gpu-monitor.csv": "480081b36a646b222ae064b8707c86f6020accb176c74210a074da24fbe5d8a8",
+      "raw.log": "1b0baac3a87f55915cf27dbfd5043a11b6f9873a3380ef95b437bfa9835867e8",
+      "full-trajectory-result.json": "10cc969a1b2cfa295e3151bd0fffa8d63187ec7c4d941f2a0fc89af2539fbba3",
+      "loaded.json": "256e49c9b5cc01880d0c5f3bd7e839f8171501233550760a9d8a71d32e262015",
+      "reused-context.json": "be80aa23230d4c7d14f3c59ee43ff4336a0baf45549cf401ae4a2149fec35158",
+      "responses.json": "6df442ea60241abb11e3f25c90ae985f9785b4b23ca8aa525913254c7dd43c54"
+    }
+  },
+  "comparison": [
+    {
+      "template": "swift",
+      "turn": 1,
+      "step": "317410.0",
+      "prompt_tokens": 26,
+      "generated": 128,
+      "score_count": 19415040,
+      "bf16_equal": true,
+      "scores_sha256": "85515ee749a8022b187ad2cc3dd1da9dcb0f2e9d6183fff0cc24f68c9fc71fa8"
+    },
+    {
+      "template": "swift",
+      "turn": 2,
+      "step": "318738.0",
+      "prompt_tokens": 168,
+      "generated": 128,
+      "score_count": 19415040,
+      "bf16_equal": true,
+      "scores_sha256": "558ec098c4a7d15912ec4ba94646067f1f6213c041a5237b965914978fc4bfc2"
+    },
+    {
+      "template": "jinja",
+      "turn": 1,
+      "step": "317410.0",
+      "prompt_tokens": 26,
+      "generated": 128,
+      "score_count": 19415040,
+      "bf16_equal": true,
+      "scores_sha256": "85515ee749a8022b187ad2cc3dd1da9dcb0f2e9d6183fff0cc24f68c9fc71fa8"
+    },
+    {
+      "template": "jinja",
+      "turn": 2,
+      "step": "318738.0",
+      "prompt_tokens": 168,
+      "generated": 128,
+      "score_count": 19415040,
+      "bf16_equal": true,
+      "scores_sha256": "558ec098c4a7d15912ec4ba94646067f1f6213c041a5237b965914978fc4bfc2"
+    }
+  ],
+  "exact_count": 77660160,
+  "pinned_acceptance": false
+}
