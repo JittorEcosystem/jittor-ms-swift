@@ -10,6 +10,10 @@ On 2026-12-28, independent diagnostic step 313979.0 exited 0:0 on one RTX 4090 o
 
 Both second turns returned “What is the purpose of the Python programming language?” This answer is unrelated to the image. The original test exercises inference without checking answer correctness. Functional L1 only. The two exit statuses remain separate. Semantic accuracy, numerical agreement and performance remain unverified.
 
+Native step 295410.0 ran on one RTX 4090 on qh04 with PyTorch 2.11.0+cu130 and Transformers 4.48.3. JUnit passed and Slurm reported 0:0. Earlier collection attempts 295031.0 and 295348.0 retain their separate 1:0 exits.
+
+The [two-turn comparison](qwen-vl-turns-295410.json) shows that 295410.0 and 299802.0 matched on all 20 prompt IDs, all 8 generated IDs and the decoded first reply. All 303 second-turn input IDs matched. The first generated ID differed immediately, 43288 on native and 3838 on Jittor. The outputs contained 35 and 11 IDs respectively, including end token 151645. Native and diagnostic step 313979.0 used the same image file. Matching file and token hashes leave visual embeddings and loaded model state unverified.
+
 Qwen/Qwen-VL-Chat · SHA-256
 
 - test_vision.py dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0

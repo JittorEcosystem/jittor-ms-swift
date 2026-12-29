@@ -1,0 +1,97 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_qwen_vl",
+  "native": {
+    "inputs": [
+      {
+        "count": 20,
+        "digest": "3fee5ce9cb72a9b13f92319b6f5156e2583a5d8ad6cdf5b3cff0752d7a0faea0",
+        "first": 151644,
+        "last": 198
+      },
+      {
+        "count": 303,
+        "digest": "f07a48d9d2bc943401d2eef4f0125c76be38e36ff8eebce86edc174d6cff2cee",
+        "first": 151644,
+        "last": 198
+      }
+    ],
+    "outputs": [
+      {
+        "count": 8,
+        "digest": "a4b8972479cf36d3212891b490a55a587e62b47440caba8b96554fc736cb3caf",
+        "first": 108386,
+        "last": 151645
+      },
+      {
+        "count": 35,
+        "digest": "7aa7ccc9f42760d9e2530bd843e4ca7a722f4ee28930da22ff4b26d156dc7a31",
+        "first": 43288,
+        "last": 151645
+      }
+    ],
+    "answers": [
+      "489b4ffc2183a26ff5243d7ef4d878e572cae97701a9caba629f913a8a501f20",
+      "43a8b2d45007cc8de1174ba60e17d56dde85cb1ed4fb60ba2fc9078b2ac29899"
+    ],
+    "files": {
+      "raw.log": "41b442b5510f96e6c47201ca7da91462365681916a89ac4d2de66f2c3ffdd970",
+      "receipt.json": "1a8a39e7cfe017c4a2276c4ebf662fe9f587187fa6df63d2ff5c29911d3f0172",
+      "junit.xml": "216c05cb886225b947affebc4eb606e2a75325de243d242f83f970c758dea03d"
+    },
+    "step": "295410.0",
+    "slurm_exit": "0:0",
+    "pytest_exit": 0,
+    "gpu_count": 1
+  },
+  "candidate": {
+    "inputs": [
+      {
+        "count": 20,
+        "digest": "3fee5ce9cb72a9b13f92319b6f5156e2583a5d8ad6cdf5b3cff0752d7a0faea0",
+        "first": 151644,
+        "last": 198
+      },
+      {
+        "count": 303,
+        "digest": "f07a48d9d2bc943401d2eef4f0125c76be38e36ff8eebce86edc174d6cff2cee",
+        "first": 151644,
+        "last": 198
+      }
+    ],
+    "outputs": [
+      {
+        "count": 8,
+        "digest": "a4b8972479cf36d3212891b490a55a587e62b47440caba8b96554fc736cb3caf",
+        "first": 108386,
+        "last": 151645
+      },
+      {
+        "count": 11,
+        "digest": "16b60c37b7e2dd1240a9d2fb6bacb537f36978b945bed8dd4fa8da30e86b4054",
+        "first": 3838,
+        "last": 151645
+      }
+    ],
+    "answers": [
+      "489b4ffc2183a26ff5243d7ef4d878e572cae97701a9caba629f913a8a501f20",
+      "79873a27b24d303ac77a39f55f07f77c24f3be0e202829996dcf10daf82b9600"
+    ],
+    "files": {
+      "raw.log": "8c031b1dffb7d5727df56b2c49f7e20159c5c57134b22f079285a744c42a31c4",
+      "receipt.json": "475f46636a31823137260e6758c9c7fd7252906c29b9b73970f8305b5d26da3b",
+      "junit.xml": "ff5466c913734aae00793400f3519c37b7c1043b99eef3f756bcb4d251cf9759"
+    },
+    "step": "299802.0",
+    "slurm_exit": "1:0",
+    "pytest_exit": 0,
+    "gpu_count": 1
+  },
+  "diagnostic_image_step": "313979.0",
+  "sequence_hash": "SHA-256 of compact JSON integer arrays",
+  "answers_hash": "SHA-256 of UTF-8 text per turn",
+  "first_different_generation": {
+    "turn": 2,
+    "token": 1
+  },
+  "numerical_credit": false
+}
