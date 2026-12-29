@@ -300,6 +300,9 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 [Six SFT training comparisons](../support/evidence/sft-training-metrics-20261230.json) cover AWQ, BNB, HQQ, GPTQ, `test_llm_transformers_4_33` and prediction with generation. Each pair used the same model revision and training length. All 34 logged learning rates matched. Loss and gradient norm differed at every recorded point, starting at step 1. Each run used one RTX 4090. Only the GPTQ pair used the same physical card. Four native runs were checkpoint controls and two ran pytest. Candidate 275414.0 passed pytest but the wrapper exited with code 124. Matching printed examples do not establish batch order or initialization. These comparisons use the precision of the logs and leave acceptance levels unchanged.
 
 
+[SFT token counts](../support/evidence/sft-label-windows-20261230.json) from an offline Qwen2 replay are consistent with 88 printed training accuracies across seven tests. For five tests with 25 training steps each, 12 of 25 paired evaluations imply equal numbers of correct tokens out of 205. All 25 validation losses differ. The replay cannot establish historical batch order or prediction equality. Acceptance levels are unchanged.
+
+
 [Generation evaluation during SFT](../support/evidence/sft-prediction-evaluation-20261230.json) compares native control 279225.0 with candidate 275414.0. Both selected step 5 by ROUGE-L and neither reloaded the best checkpoint at the end. At steps 5, 10 and 15, respectively 2, 3 and 4 of four replies matched. All four reported scores matched at step 15 despite differences in 392 adapter tensors. At step 17 all four scores differed again (ROUGE-L 50.716973 vs 51.608008). Only aggregate scores were compared at step 17. Candidate replies and final weights remain unverified. The outer exit code remains 124.
 
 

@@ -474,3 +474,57 @@ def test_qwen2_vl_v2_score_review_keeps_streaming_failure():
     assert replay['gaps'][0] < boundary < replay['gaps'][1]
     for suffix in ('', '.en'):
         assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_sft_supervision_windows_are_conditional():
+    import hashlib
+    import json
+    from fractions import Fraction
+
+    name = 'sft-label-windows-20261230.json'
+    root = ROOT / 'support/evidence'
+    record = json.loads((root / name).read_bytes())
+    metrics = (root / record['training_report']).read_bytes()
+    assert hashlib.sha256(metrics).hexdigest() == record['training_report_sha256']
+    reference = json.loads(metrics)
+    replay = record['replay']
+    assert replay['source'] == reference['source_sha256']
+    assert record['numerical_credit'] is False and replay['offline']
+    assert replay['windows'] == [1078, 4623, 5755, 5465, 3913, 5257]
+    assert replay['val_labels'] == 205 and sum(record['rows_per_window']) == 198
+
+    def verify(correct, count, logged):
+        assert 0 <= correct <= count < 100000000
+        assert abs(Fraction(correct, count) - Fraction(str(logged))) < Fraction(1, 200000000)
+
+    indexed = {p['node']: p for p in reference['pairs'] if p['training_steps'] == 25}
+    assert len(record['pairs']) == len(indexed) == 5
+    total = ties = 0
+    for pair in record['pairs']:
+        ref = indexed.pop(pair['node'])
+        for role in ('native', 'candidate'):
+            r = pair[role]
+            assert r['step'] == ref[role]['step']
+            for hits, n, m in zip(r['training_correct'], replay['windows'], ref[role]['metrics'], strict=True):
+                verify(hits, n, m['token_acc'])
+                total += 1
+            assert [int(x['step']) for x in r['validation']] == [5, 10, 15, 20, 25]
+            for row in r['validation']:
+                verify(row['correct'], 205, row['accuracy'])
+        for a, b in zip(pair['native']['validation'], pair['candidate']['validation'], strict=True):
+            ties += a['correct'] == b['correct']
+            assert a['loss'] != b['loss']
+    assert ties == 12 and total == 60
+    assert set(record['additional']) == {'epoch', 'eval_strategy'}
+    for key, case in record['additional'].items():
+        assert [r['planned'] for r in case['runs']] == ([36, 39] if key == 'epoch' else [25, 25])
+        for run in case['runs']:
+            prev = 0
+            for end, acc, hits in run['training']:
+                assert prev < end <= run['planned']
+                verify(hits, sum(case['groups'][prev:end]), acc)
+                prev = end
+                total += 1
+    assert total == 88
+    for suffix in ('', '.en'):
+        assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
