@@ -499,7 +499,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_vllm_vlm.py::test_deepseek_ocr` · [复核证据](../support/evidence/cuda-unit-300951.md)
 <a id="paddle-316020"></a>
 
-- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [复核证据](../support/evidence/cuda-unit-301155.md) · 原生功能对照，文本有差异 `306565.0` · 对照 316013.0 / 316020.0 在第 18 个词元分歧，候选前缀检查失败。316285.0 / 316278.0 的视觉首差在位置插值。
+- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [复核证据](../support/evidence/cuda-unit-301155.md) · 原生功能对照，文本有差异 `306565.0` · 对照 316013.0 / 316020.0 在第 18 个词元分歧，候选前缀检查失败。316285.0 / 316278.0 的视觉首差在位置插值。316452.0 嵌入已对齐，首个 LayerNorm 仍有差异。
 - `tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2` · [复核证据](../support/evidence/cuda-unit-304709.md)
 - `tests/app/test_app.py::test_lora` · [复核证据](../support/evidence/cuda-unit-306572.md)
 - `tests/deploy/test_logprobs.py::test_vllm_origin` · [复核证据](../support/evidence/cuda-unit-306856.md)

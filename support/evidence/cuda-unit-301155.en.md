@@ -35,3 +35,9 @@ Native step `316285.0` on qh10 and Jittor step `316278.0` on qh04 each used one 
 All 3,359,232 patch projection values matched. The first difference occurred in bilinear interpolation from 27 × 27 to 54 × 54. Native returned BF16 and Jittor returned FP32, with 3,130,356 differing values. Rounding the saved interpolation result to BF16 using nearest even and rounding again after adding the patch projection reproduced both native digests offline. Subsequent layers and generation still need verification. These probes generated no text and leave acceptance counts unchanged.
 
 [Device records, layer differences and tensor digests](paddle-vision-316278.json)
+
+## Interpolation output precision
+
+[Isolated step 316452.0](paddle-position-316452.json) used one RTX 4090 on qh11. Only the interpolation result was cast back to the BF16 dtype of the position table. The value before casting matched 316278.0. All 3,359,232 values in each of the patch projection, position and combined embedding tensors matched 316285.0.
+
+The first difference moved to the first LayerNorm of block 0, with 1,551 unequal values and maximum absolute error 0.00390625. All 27 visual block outputs differed. The final output returned to BF16 but still differed numerically. This run generated no text and leaves full acceptance counts unchanged.
