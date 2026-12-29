@@ -1,0 +1,32 @@
+# GLM-4V and Qwen2.5-Omni score probes
+
+These launch modules collect a separate trace of the pinned Swift helper on
+ff512877. They do not rerun pytest or change its recorded result. Use gn29
+(native) and gc29 (Jittor) for GLM, on29 and oc29 for Omni. Each directory
+is the working directory of its own process. Supply the corresponding
+vllm_offload environment, offline model cache, local cat.png or baby.mp4,
+S (source root), SIDE (native or candidate), OUT (empty output directory),
+B_ALLOCATED_UUID and B_NATIVE_TORCH_ROOT for the native process.
+Use one Slurm-visible CUDA device, with UVA offloading disabled. Do not use
+Python optimization flags that disable assertions.
+
+For gc29 export the pinned upstream implementation into the working directory
+before the offline check. The adapter verifies the digest before loading it.
+
+```sh
+git -C "$JITTOR_SRC" show b3b191f3fdf21aa094749e6fae1058ea70c934e4:python/jittor/nn/functional/interpolation.py > upstream_interpolation.py
+```
+
+GLM uses fixed-point rounding on both axes. Omni keeps FP32 through both
+passes and rounds only after the final pass. Compare the complete offline
+input arrays with the native reference before collecting CUDA traces.
+The candidate uses eager execution and Triton attention. Both sides retain
+the model-specific offload setting. These are scoped runs.
+
+Run `python check_compare.py` for synthetic integrity tests, then
+`python compare.py NATIVE_STEP_DIR CANDIDATE_STEP_DIR` for a matched pair.
+The tool verifies all rows, including the unused tail, and compares logits
+up to and including the first divergent sample. The 0.01 absolute plus
+0.01 relative diagnostic uses native scores as reference. Review the
+allocation, source, model, preprocessing, backend and exit receipts separately.
+No acceptance level is assigned by this tool.
