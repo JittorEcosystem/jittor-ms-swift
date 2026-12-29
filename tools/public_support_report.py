@@ -1117,6 +1117,14 @@ def unit_lines(registry,lock,english):
                if english else '[流式 SFT 短前缀对照 316524.0](../support/evidence/stream-prefix-316524.json)在单张 RTX 4090 上复用 Jittor 第 16 步适配器。'
                '前 32 个词元均未触发停止条件，探针要求全部抽样权重以 BF16 存储的检查失败。'
                '独立复算 FP32 合并结果，Q/V 抽样 21,504 项均与文件一致，按 BF16 取整后也均与加载值一致。完整生成尚未通过。'), '',
+              ('[Streaming training inputs](../support/evidence/stream-training-inputs-314485.json) were reconstructed offline with native Transformers 4.56.2 and 5.13.0 and Jittor with 5.13.0. '
+               'All three runs encoded the same first 128 examples, all from Alpaca. The loader opened 1,000 COCO images during preprocessing. None appeared in these examples. '
+               'The first row matched both training logs. With 989 supervised tokens in the reconstructed first step, the logged accuracies correspond to 674 correct tokens on native and 40 on Jittor. '
+               'The gap predates adapter merging. Historical logs do not establish the identity of every row. Both original Slurm failures remain recorded.'
+               if english else '[流式训练输入复核](../support/evidence/stream-training-inputs-314485.json)使用原生 Transformers 4.56.2、5.13.0 及 Jittor 配合 5.13.0 离线重建。'
+               '三路前 128 条输入和标签均相同，全部来自 Alpaca。加载器预处理时读取了 1,000 张 COCO 图片，这 128 条样本中没有图片。'
+               '首行与两份训练日志匹配。按重建首步的 989 个有效标签折算，原生日志对应 674 个预测正确，Jittor 对应 40 个。'
+               '准确率在适配器合并前已出现差距。历史日志不足以逐条核实实际训练顺序，两次 Slurm 失败状态均保留。'), '',
               ('[Steps 316775.0 and 316780.0](../support/evidence/stream-first-316780.json) reused the respective step-16 checkpoints. '
                'All five input fields matched. Token embeddings matched after FP32 conversion. The first recorded output to differ in value was the visual patch projection. '
                'All three Jittor rotary frequency buffers were zero. Native IDs 32 and 785 tied at 20.25. Jittor ranked ID 151644 first. '
