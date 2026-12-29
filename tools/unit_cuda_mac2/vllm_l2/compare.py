@@ -34,6 +34,20 @@ def trace(path, candidate):
         check('PASS direct resample' in (path.parent / (side + '-request.log')).read_text(),
               'missing 16 kHz preflight')
         check(json.loads(data)['expanded'] == 82, 'expanded audio prompt')
+    elif end['node'] == 'test_minicpmv_2_5':
+        side = 'candidate' if candidate else 'native'
+        preflight = (path.parent / (side + '-check.log')).read_text()
+        check('PASS BPE 19' in preflight, 'missing checkpoint BPE preflight')
+        check('encoded [128000, 128006, 882, 128007, 271, 7, 128010, 1761, 128011, 340, '
+              '12612, 279, 2217, 13, 128009, 128006, 78191, 128007, 271]' in preflight,
+              'unexpected prompt')
+        check('slice hashes 5 9d26f0f6c737cdfa4f7541757147588a10700df9d47eb0e131ee2854e2551c24'
+              in preflight, 'invalid image slices')
+        engine = json.loads((path / 'engine.json').read_text())
+        check(engine == dict(dtype='float16', model='OpenBMB/MiniCPM-Llama3-V-2_5',
+              offload=7.0, params=['mlp.down_proj', 'mlp.gate_up_proj'], max_model_len=4096,
+              gpu_memory_utilization=0.6, limit_mm_per_prompt=dict(image=5, video=0),
+              enforce_eager=True), 'unexpected MiniCPM-V engine')
     elif candidate:
         marker = 'L2 input ' + MARKERS[end['node']]
         check(marker in (path / 'raw.log').read_text(errors='replace'), 'missing resize digest')

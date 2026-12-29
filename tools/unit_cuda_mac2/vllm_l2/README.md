@@ -55,3 +55,11 @@ offload tool, before allocation. The comparator verifies the 82-token
 prompt metadata and waveform digest. These are offline input checks.
 Use audio_review.py with the official source path and both Step paths to
 check the original full-string assertion separately from the score comparison.
+
+MiniCPM-V 2.5 uses mn29 for the native V2 runner and mc29 for the V1
+candidate. Use the original local checkpoint and cat.png. Run worker.py
+with --offline and then prompt_probe.py before requesting a GPU. Record
+both outputs in the side-specific check log. The comparator checks all
+19 prompt IDs, the five-slice digest and the recorded engine settings.
+Use mini_review.py to verify each decoded response against the unmodified
+string in the pinned test module.
