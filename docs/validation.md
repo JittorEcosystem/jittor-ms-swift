@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 299 | 191 | 108 | 232 | 129 | 7 | 33 |
+| 634 | 300 | 192 | 108 | 232 | 129 | 7 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -536,7 +536,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L2 · [双侧复核证据](../support/evidence/qwen2-5-state-309572.md)
 - `tests/infer/test_main.py::test_dataset` · CUDA L2 · [双侧复核证据](../support/evidence/g-dataset-stream-20261217.md)
 - `tests/models/test_llm.py::test_llama3` · CUDA L2 · [双侧复核证据](../support/evidence/a-llama3-20261218.md)
-- `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L2 · [双侧复核证据](../support/evidence/b-astra2-internvl3-9b-l2-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L2 · [双侧复核证据](../support/evidence/internvl3-9b-state-315688.md)
 - `tests/eval/test_eval.py::test_eval_native` · CUDA L2 · [双侧复核证据](../support/evidence/a-arc-20261219.md)
 - `tests/train/test_sample.py::test_sampling` · CUDA L2 · [双侧复核证据](../support/evidence/a-sampling-20261218.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L2 · [双侧复核证据](../support/evidence/minicpmo-state-310598.md)
