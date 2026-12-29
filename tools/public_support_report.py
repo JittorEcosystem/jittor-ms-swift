@@ -1587,9 +1587,9 @@ def unit_lines(registry,lock,english):
     d_full_file = 'd-plain-full100-original-cuda-20261209.en.md' if english else 'd-plain-full100-original-cuda-20261209.md'
     lines += ['<a id="d-plain-full100-original-cuda-20261209"></a>', '', '### ' + ('Group D: original full100-request CUDA inference' if english else 'D 组：完整100请求原官方CUDA推理'), '', ('The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. ' if english else '原函数在251668.3通过：100条有效物化回复，339个BF16参数/logits在CUDA，fallback0。新增一项L1，独立数值对齐未测。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_full_file + ')', '']
     lines += [('[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. '
-               'The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). Functional evidence only.'
+               'The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). An offline CPU control found that nested indexing left the Jittor parent tensor unchanged. The CUDA write remains unverified.'
                if english else '[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.md) 首轮回复和第二轮 303 个输入 ID 均一致。'
-               '图片回复首个词元即分叉，原生 295410.0 为 43288，Jittor 299802.0 为 3838。仅计功能证据。'), '']
+               '图片回复首个词元即分叉，原生 295410.0 为 43288，Jittor 299802.0 为 3838。离线 CPU 对照中，嵌套索引赋值未改变 Jittor 原张量。CUDA 写入仍待验证。'), '']
     lines += [('[Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. '
                'Both reported 154,531 prompt tokens. Native 306505.0 reported 29,937 generated tokens and Jittor 306982.0 reported 29,098. '
                'The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.'

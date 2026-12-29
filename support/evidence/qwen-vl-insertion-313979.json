@@ -1,0 +1,262 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_qwen_vl",
+  "receipt": "8b9b05fcfd57f6cfe3b7a33427a05ef98010840ac9ddb3bb8c74c570eef489e7",
+  "steps": [
+    "295410.0",
+    "299802.0",
+    "313979.0"
+  ],
+  "input_sha": "f07a48d9d2bc943401d2eef4f0125c76be38e36ff8eebce86edc174d6cff2cee",
+  "offline": true,
+  "credit": false,
+  "layout": {
+    "index": "ccbcb3ca63c3db298ec0203c543127e1b6f03bf4e4bb986e3348839854cdaa77",
+    "nbytes": {
+      "language": 15442649088,
+      "vision": 3871221248
+    },
+    "all": {
+      "count": 853,
+      "sha": "6051390e834ebc86fbbdeeb9563c312f16c8be6d1374a48fb23619ff2c305e4a",
+      "types": {
+        "torch.bfloat16": 853
+      }
+    },
+    "visual": {
+      "count": 594,
+      "sha": "59b2d018574f0aeaab6e35101cb5f57cf41f867e71f5fee804a44bbcb64222ee",
+      "types": {
+        "torch.bfloat16": 594
+      }
+    },
+    "layers": 48,
+    "shards": 10,
+    "position": [
+      256,
+      1664
+    ],
+    "projection": [
+      4096,
+      4096
+    ],
+    "live_weights": false
+  },
+  "pixels": {
+    "data": [
+      {
+        "side": "native",
+        "sha": {
+          "resize": "cc97e6a64812c08c291c2c90a240426d21bc232c5dcef643bb57765b5ea8dc23",
+          "tensor": "1c8c43994e80e853029aa4e6a611680a9a089617614b0aedada73e692924e73e",
+          "norm": "e6316454e820c0179a0f9ad4eb7af77a201018c9964cd479bf19048ee05a0697",
+          "bf16": "d455120587b17a9886780444d8f4efe77322eb1e32d36899f812f4598a1cd9ce"
+        },
+        "reported_vision_version": "0.26.0+cu130"
+      },
+      {
+        "side": "candidate",
+        "sha": {
+          "resize": "cc97e6a64812c08c291c2c90a240426d21bc232c5dcef643bb57765b5ea8dc23",
+          "tensor": "1c8c43994e80e853029aa4e6a611680a9a089617614b0aedada73e692924e73e",
+          "norm": "e6316454e820c0179a0f9ad4eb7af77a201018c9964cd479bf19048ee05a0697",
+          "bf16": "d455120587b17a9886780444d8f4efe77322eb1e32d36899f812f4598a1cd9ce"
+        },
+        "reported_vision_version": "2.11.0"
+      }
+    ],
+    "script": "13945a2e11f675397d9f804219a4fb0ed84996ddadd3d36ac798a4558369ad7b",
+    "log": "a02355f85f843281980b9c83639a6c3f7a045690315a27656275cfcbb9a39e83"
+  },
+  "position": {
+    "data": [
+      {
+        "side": "native",
+        "tables": {
+          "positional_embedding": {
+            "source": "73153d57244a37f9158a23ab132643fb383e3b590255a8aff92dc7712403b332",
+            "out": "19f1f4e922816bc244d73fdcf54b373f4a00460683ba4fff74043ab95aeaae5f",
+            "n": 1703936
+          },
+          "attn_pool.pos_embed": {
+            "source": "d85179ef0998fe6956ae41d37da3b8a1a3ee7d812ea0675888d23b8ca2063770",
+            "out": "17e7d3aca9f2824aac490479e813caba7e185e468df4900f3493dd3a7fb21d87",
+            "n": 4194304
+          }
+        }
+      },
+      {
+        "side": "candidate",
+        "tables": {
+          "positional_embedding": {
+            "source": "73153d57244a37f9158a23ab132643fb383e3b590255a8aff92dc7712403b332",
+            "out": "bf4039ed5f246bec5803203f30e7d87a6260429327990de03c1f720c1358339b",
+            "n": 1703936,
+            "changed": 6,
+            "peak": 1.52587890625e-05
+          },
+          "attn_pool.pos_embed": {
+            "source": "d85179ef0998fe6956ae41d37da3b8a1a3ee7d812ea0675888d23b8ca2063770",
+            "out": "17e7d3aca9f2824aac490479e813caba7e185e468df4900f3493dd3a7fb21d87",
+            "n": 4194304,
+            "changed": 0,
+            "peak": 0.0
+          }
+        }
+      }
+    ],
+    "script": "99b88dcb546a9ed97c61507df4790fe58ee9d6f40ad616cac66e486ee32a57cd",
+    "log": "6f6be29853fd1f0a65cbab8dce4d041e339149f881d77474f4686ad3f9be7c0e"
+  },
+  "insert": {
+    "data": [
+      {
+        "side": "native",
+        "version": "2.11.0+cu130",
+        "interval": [
+          38,
+          294
+        ],
+        "fixture_only": true,
+        "tests": [
+          {
+            "dtype": "torch.bfloat16",
+            "inserted": 1048576,
+            "outside": 0,
+            "digest": "da6c7e8efaf491ece2b1b5fccccedc6cdb4d298a58392601c0c68b0e85b87908",
+            "expected": "da6c7e8efaf491ece2b1b5fccccedc6cdb4d298a58392601c0c68b0e85b87908"
+          },
+          {
+            "dtype": "torch.float32",
+            "inserted": 1048576,
+            "outside": 0,
+            "digest": "da6c7e8efaf491ece2b1b5fccccedc6cdb4d298a58392601c0c68b0e85b87908",
+            "expected": "da6c7e8efaf491ece2b1b5fccccedc6cdb4d298a58392601c0c68b0e85b87908"
+          }
+        ]
+      },
+      {
+        "side": "candidate",
+        "version": "2.0.2",
+        "interval": [
+          38,
+          294
+        ],
+        "fixture_only": true,
+        "tests": [
+          {
+            "dtype": "torch.bfloat16",
+            "inserted": 0,
+            "outside": 0,
+            "digest": "9d0f9150d093c9d68a22b0a3ff132d5006c459a7da45780a06dda1a7ecd4399c",
+            "expected": "da6c7e8efaf491ece2b1b5fccccedc6cdb4d298a58392601c0c68b0e85b87908"
+          },
+          {
+            "dtype": "torch.float32",
+            "inserted": 0,
+            "outside": 0,
+            "digest": "9d0f9150d093c9d68a22b0a3ff132d5006c459a7da45780a06dda1a7ecd4399c",
+            "expected": "da6c7e8efaf491ece2b1b5fccccedc6cdb4d298a58392601c0c68b0e85b87908"
+          }
+        ]
+      }
+    ],
+    "script": "f6565161981532adaa27eb91d4923b06b715aebb948351863052a01b6e36f7be",
+    "log": "a7542652ebb8da27e85304aee1cb07eab4ad2c3c55b9ec7bec6ba642e90fbede"
+  },
+  "clone": {
+    "data": [
+      {
+        "side": "native",
+        "version": "2.11.0+cu130",
+        "interval": [
+          38,
+          294
+        ],
+        "fixture_only": true,
+        "tests": [
+          {
+            "form": "model",
+            "view": true,
+            "ndim": 0,
+            "inserted": 1048576,
+            "outside": 0,
+            "digest": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918",
+            "expected": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918"
+          },
+          {
+            "form": "int_batch",
+            "view": true,
+            "ndim": 0,
+            "inserted": 1048576,
+            "outside": 0,
+            "digest": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918",
+            "expected": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918"
+          },
+          {
+            "form": "joint",
+            "view": true,
+            "ndim": 0,
+            "inserted": 1048576,
+            "outside": 0,
+            "digest": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918",
+            "expected": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918"
+          }
+        ],
+        "left": "d2cbbe95b4dfebaf5fce7bfeafde49ff3084f9422d5810f88e5d53eddcd1ccf9"
+      },
+      {
+        "side": "candidate",
+        "version": "2.0.2",
+        "interval": [
+          38,
+          294
+        ],
+        "fixture_only": true,
+        "tests": [
+          {
+            "form": "model",
+            "view": false,
+            "ndim": 0,
+            "inserted": 0,
+            "outside": 0,
+            "digest": "d2cbbe95b4dfebaf5fce7bfeafde49ff3084f9422d5810f88e5d53eddcd1ccf9",
+            "expected": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918"
+          },
+          {
+            "form": "int_batch",
+            "view": false,
+            "ndim": 0,
+            "inserted": 1048576,
+            "outside": 0,
+            "digest": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918",
+            "expected": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918"
+          },
+          {
+            "form": "joint",
+            "view": false,
+            "ndim": 0,
+            "inserted": 1048576,
+            "outside": 0,
+            "digest": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918",
+            "expected": "abcde3661e40e86a6ba7a2bea92c7ace0ea10ead12c6b50c3fb0037b61e12918"
+          }
+        ],
+        "left": "d2cbbe95b4dfebaf5fce7bfeafde49ff3084f9422d5810f88e5d53eddcd1ccf9"
+      }
+    ],
+    "script": "ecd0a24e887b5c40844442ce1a2d43286713b2221c8b31f1dd53690ed610ab9b",
+    "log": "cdaea3d6d06e15e42c8729f3495a13db5d0fbc861c62dbb96c683ac1fc7c4019"
+  },
+  "device": "CPU",
+  "scope": "Offline controls only. Synthetic visual values (flat index modulo 251 plus one), original 303 text embedding rows, batch 1. No generation, no CUDA replay.",
+  "versions": {
+    "transformers": "4.48.3",
+    "jittor_core": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb"
+  },
+  "collection": "Both Python reports reached their final marker in all four controls. The local shell failed when assigning its read-only status variable. SSH exit codes were not retained.",
+  "forms": {
+    "model": "hidden_states[i][a+1:b]",
+    "int_batch": "hidden_states[int(i.item())][a+1:b]",
+    "joint": "hidden_states[i,a+1:b]"
+  }
+}

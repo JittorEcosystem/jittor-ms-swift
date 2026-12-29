@@ -14,6 +14,10 @@ Native step 295410.0 ran on one RTX 4090 on qh04 with PyTorch 2.11.0+cu130 and T
 
 The [two-turn comparison](qwen-vl-turns-295410.json) shows that 295410.0 and 299802.0 matched on all 20 prompt IDs, all 8 generated IDs and the decoded first reply. All 303 second-turn input IDs matched. The first generated ID differed immediately, 43288 on native and 3838 on Jittor. The outputs contained 35 and 11 IDs respectively, including end token 151645. Native and diagnostic step 313979.0 used the same image file. Matching file and token hashes leave visual embeddings and loaded model state unverified.
 
+The [offline second-turn controls](qwen-vl-insertion-313979.json) used the original image, all 303 input IDs and their text embeddings from the checkpoint. Resizing, tensor conversion, normalization and BF16 input hashes matched. Interpolation differed at 6 of 1,703,936 vision input positions. All 4,194,304 pooling position values matched.
+
+The write test kept the Swift clone hook and the model clone and used sentinel values for the visual vectors. With a scalar integer tensor `i`, assigning to `hidden_states[i][a+1:b]` wrote all 1,048,576 entries in [38, 294) on native and left the Jittor parent tensor unchanged. A single index operation or an integer batch index wrote every entry on both sides without changing any other positions. Both final reports were captured for all four controls. The local wrapper then failed on a read-only shell variable, leaving SSH exit codes unavailable. This CPU reproduction leaves the CUDA write and its effect on the answer unverified.
+
 Qwen/Qwen-VL-Chat · SHA-256
 
 - test_vision.py dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0

@@ -784,7 +784,7 @@ Native original reused; candidate original passes at251750.0 with170BF16 CUDA pa
 
 The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. [Evidence](../support/evidence/d-plain-full100-original-cuda-20261209.en.md)
 
-[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). Functional evidence only.
+[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). An offline CPU control found that nested indexing left the Jittor parent tensor unchanged. The CUDA write remains unverified.
 
 [Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. Both reported 154,531 prompt tokens. Native 306505.0 reported 29,937 generated tokens and Jittor 306982.0 reported 29,098. The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.
 

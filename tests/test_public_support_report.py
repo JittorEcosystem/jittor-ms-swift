@@ -567,3 +567,23 @@ def test_embedding_review_covers_native_samples_only():
     assert not expected
     for suffix in ('', '.en'):
         assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_qwen_vl_insertion_control_stays_offline():
+    import json
+    evidence = ROOT / 'support/evidence'
+    pair = json.loads((evidence / 'qwen-vl-turns-295410.json').read_text())
+    ctrl = json.loads((evidence / 'qwen-vl-insertion-313979.json').read_text())
+    assert ctrl['node'] == pair['node']
+    assert ctrl['input_sha'] == pair['native']['inputs'][1]['digest'] == pair['candidate']['inputs'][1]['digest']
+    assert ctrl['offline'] and ctrl['device'] == 'CPU' and not ctrl['credit']
+    assert ctrl['pixels']['data'][0]['sha'] == ctrl['pixels']['data'][1]['sha']
+    a, b = ctrl['clone']['data']
+    assert a['left'] == b['left'] == b['tests'][0]['digest']
+    assert [x['form'] for x in b['tests']] == ['model', 'int_batch', 'joint']
+    for row in (a, b):
+        assert row['interval'] == [38, 294] and row['fixture_only']
+        for test in row['tests']:
+            full = row is a or test['form'] != 'model'
+            assert test['outside'] == 0 and test['inserted'] == (256 * 4096 if full else 0)
+            assert (test['digest'] == a['tests'][0]['expected']) == full
