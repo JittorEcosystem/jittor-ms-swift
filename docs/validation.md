@@ -26,6 +26,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [12 月 13 日复测进度](validation-status-20261213.md)
 
+<a id="janus-316591"></a>
+
+### Janus-Pro-1B
+
+[`test_deepseek_janus_pro_gene`](../support/evidence/f-astra3-janus-profile-20261218.md) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
@@ -42,7 +48,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 ### MiniCPM-V 2.6
 
-[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.md) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 文本断言失败，未计双端或 L2 验收。
+[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.md) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败，未计双端或 L2 验收。
 
 <a id="offload-315396"></a>
 

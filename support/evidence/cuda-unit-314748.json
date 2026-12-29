@@ -56,5 +56,29 @@
     "worker_exit_fallback_count": null
   },
   "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
-  "model_manifest_sha256": "2407702bba4de604f56a1ac60b0cefe73179518f24dfe2ae92272f2b2dd15e95"
+  "model_manifest_sha256": "2407702bba4de604f56a1ac60b0cefe73179518f24dfe2ae92272f2b2dd15e95",
+  "native_matched_backend": {
+    "step": "316492.0",
+    "node": "cscg-qh06",
+    "gpu_count": 1,
+    "status": "FAILED",
+    "exit_code": "1:0",
+    "elapsed": "00:02:08",
+    "model_runner": "V1",
+    "attention": "TRITON_ATTN",
+    "vision": "FLASH_ATTN",
+    "async_scheduling": false,
+    "first_character": 137,
+    "first_reencoded_token": 31,
+    "token_ids": [
+      35396,
+      18241
+    ],
+    "sha256": {
+      "raw.log": "60bb43826c790b0b17e347f60ef82f452f805cefc63bb203cd7d894a41511fc9",
+      "official-original.xml": "71c14104410248111f8ab90bcd1aeabd951db72c49ff85fdc46631d5735ce304",
+      "step-full.txt": "d72132c1bb68cdddcd1b5f7fbe02c59e410059606b4bc254e2c7994f4d791c1d",
+      "engine.json": "bfc0678d278c15502a28ae1d6a38f079eb92a1210b7489f6001a48623f8529c2"
+    }
+  }
 }

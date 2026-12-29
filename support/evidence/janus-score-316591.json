@@ -1,0 +1,139 @@
+{
+  "devices": [
+    {
+      "step": "316432.0",
+      "node": "cscg-qh06",
+      "gpus": 1,
+      "peak_mib": 4670,
+      "sha256": {
+        "raw.log": "bee67308be6e1a935180aeddb33c43dad002ce84ba6b2e2ee950201426e453a2",
+        "scores.json": "1a13f86a05520b32181c97e8ac9444b96d5ea56981d2f70a5b286107abf2d7ab",
+        "step.txt": "b50ebfc4522bbfc81d22c2d013d7cb8c448f41313eb0e85354f512dc4db3ebd9",
+        "gpu.csv": "db3f47fe78fd6941784514586824f18a83b55ac513ed1016694ea36b6b36b2b6",
+        "gpu-monitor.csv": "5c56b75702897628c3f3769c0072dab85c4c5f7dbff98748e98f86ebfd8a1f3d",
+        "source-check": "41f4250c256534f711de1f501ebca36e2a55c9053bfb5c890fc903f2057dbedd"
+      },
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:08"
+    },
+    {
+      "step": "316437.0",
+      "node": "cscg-qh04",
+      "gpus": 1,
+      "peak_mib": 4700,
+      "sha256": {
+        "raw.log": "eb7ecb2ee9868a9e658b42ada9fec66a5c46c73ec8e065b3d4047e16db61ad92",
+        "scores.json": "2c35f11cedc0af638bb6bb92de0261fd56458b9e9b7e0121224532476475b17c",
+        "step.txt": "928a2f8de21399681137f6fc3c206ab5a2fc1a747622b4d9753e632a0744f2f5",
+        "gpu.csv": "3e3688905023b74c7ecc07691de93716d11730ba8f63e6fa9324702d0bfa6984",
+        "gpu-monitor.csv": "045d031ec2d52a51715aa8f3b57e62f41f752d8016a99b4ffe392e99867e8a5e",
+        "source-check": "0aea5f82bda7866e3296dd8f9145012d925b31de9a4fbdea667e172e1cf7c1a9"
+      },
+      "status": "CANCELLED",
+      "exit_code": "0:15",
+      "elapsed": "00:12:23"
+    },
+    {
+      "step": "316591.0",
+      "node": "cscg-qh04",
+      "gpus": 1,
+      "peak_mib": 4700,
+      "sha256": {
+        "raw.log": "8277969a445247cf96199c5159d0a2556d90c8e976b0abb41c4ef14de18c0c32",
+        "scores.json": "b5e0a5aec010b8c79904b3a0ed3e4b80440ceca36f6d190524e5278820fa6cc6",
+        "step.txt": "f2dfe228fb82ebc0410bbc1a876fe5a1873c2b1d574c31edae7094d9721a89a3",
+        "gpu.csv": "3e3688905023b74c7ecc07691de93716d11730ba8f63e6fa9324702d0bfa6984",
+        "gpu-monitor.csv": "293d98aa20e28e3ac040c97f51ac8887aa1f1493c0e5159275657dbebb289ad8",
+        "source-check": "cbf1b29b168f0e7f795ce1d07633710df59a7becee890e62409e265ebc90d5e3"
+      },
+      "status": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:02:23"
+    }
+  ],
+  "comparison": [
+    {
+      "step": 1,
+      "token": 39453,
+      "size": 102400,
+      "outside": 0,
+      "max_abs": 0.5,
+      "max_ratio": 0.9852216748768474,
+      "native_sha256": "8716d8dea83f0658c2de30298cee5c872fe1323bcd3bd6ace87637ffd96dbbf1",
+      "candidate_sha256": "b9138a0e7f942e2492a23f67858964a4b0e14978a7f9483fda22ade35d614562"
+    },
+    {
+      "step": 2,
+      "token": 100001,
+      "size": 102400,
+      "outside": 41,
+      "max_abs": 0.5,
+      "max_ratio": 1.1494252873563218,
+      "native_sha256": "080bb46f2b1e7bca250a2be52e236254d0eaa8d7890e8e65f6667cfa9446cf59",
+      "candidate_sha256": "0c63c71f3d8fb15e1513fb011eceb81e05fdd8510ce4f5d9f180f4bbf7a57b0b"
+    }
+  ],
+  "node_id": "tests/test_align/test_template/test_gene.py::test_deepseek_janus_pro_gene",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "pinned_acceptance": false,
+  "l2": false,
+  "framework": "083b8b71634227671d3f375f8284a753a0362a2e",
+  "fallback_after": 0,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "reference": "torch",
+  "comparison_dtype": "float64",
+  "rounding": {
+    "fp32": 44,
+    "fp64": 41,
+    "boundary": [
+      [
+        31376,
+        49.0,
+        49.5,
+        0.4999999701976776
+      ],
+      [
+        32302,
+        49.0,
+        49.5,
+        0.4999999701976776
+      ],
+      [
+        52737,
+        49.0,
+        49.5,
+        0.4999999701976776
+      ]
+    ],
+    "examples": [
+      [
+        8918,
+        48.75,
+        49.25
+      ],
+      [
+        18522,
+        45.25,
+        45.75
+      ],
+      [
+        20688,
+        47.75,
+        48.25
+      ],
+      [
+        28662,
+        47.0,
+        47.5
+      ],
+      [
+        30199,
+        46.0,
+        46.5
+      ]
+    ]
+  },
+  "historical_score_hashes_verified": true
+}

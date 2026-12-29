@@ -26,6 +26,12 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [December 13 rerun status](validation-status-20261213.en.md)
 
+<a id="janus-316591"></a>
+
+### Janus-Pro-1B
+
+[`test_deepseek_janus_pro_gene`](../support/evidence/f-astra3-janus-profile-20261218.en.md) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
@@ -42,7 +48,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 ### MiniCPM-V 2.6
 
-[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.en.md) passed on one RTX 4090 in adapted candidate step 314748.0. Native 314338.0 failed the text assertion. Paired and L2 acceptance remain open.
+[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.en.md) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Paired and L2 acceptance remain open.
 
 <a id="offload-315396"></a>
 

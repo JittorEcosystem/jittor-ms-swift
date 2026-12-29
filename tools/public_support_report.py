@@ -521,6 +521,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
     vl_label = 'Qwen2-VL deployment with fixes · functional pass' if english else 'Qwen2-VL 部署修复配置 · 功能通过'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
+    janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
+    cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
     offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass, scores differ' if english else 'MiniCPM-V 2.5 · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_314602}]({validation}#offload-314602)'
     candidate_label_314744 = 'Keye-VL-8B-Preview · candidate only' if english else 'Keye-VL-8B-Preview · 仅候选通过'
@@ -892,6 +894,10 @@ def unit_lines(registry,lock,english):
     batches=load_records()['batches']
     lines=accepted_unit_lines(lock, total, english)
     vl_suffix = '.en' if english else ''
+    janus_link = f'../support/evidence/f-astra3-janus-profile-20261218{vl_suffix}.md'
+    lines += ['<a id="janus-316591"></a>', '', '### Janus-Pro-1B', '',
+              (f'[`test_deepseek_janus_pro_gene`]({janus_link}) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.'
+               if english else f'[`test_deepseek_janus_pro_gene`]({janus_link}) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。'), '']
     offload_link_314602 = f'../support/evidence/cuda-unit-314602{vl_suffix}.md'
     lines += ['<a id="offload-314602"></a>', '', '### MiniCPM-V 2.5', '',
               (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. L2 and pinned acceptance remain open.'
@@ -902,8 +908,8 @@ def unit_lines(registry,lock,english):
                if english else f'[`test_keye_vl`]({candidate_link_314744}) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败，未计双端或 L2 验收。'), '']
     candidate_link_314748 = f'../support/evidence/cuda-unit-314748{vl_suffix}.md'
     lines += ['<a id="candidate-314748"></a>', '', '### MiniCPM-V 2.6', '',
-              (f'[`test_minicpmv_2_6`]({candidate_link_314748}) passed on one RTX 4090 in adapted candidate step 314748.0. Native 314338.0 failed the text assertion. Paired and L2 acceptance remain open.'
-               if english else f'[`test_minicpmv_2_6`]({candidate_link_314748}) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 文本断言失败，未计双端或 L2 验收。'), '']
+              (f'[`test_minicpmv_2_6`]({candidate_link_314748}) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Paired and L2 acceptance remain open.'
+               if english else f'[`test_minicpmv_2_6`]({candidate_link_314748}) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败，未计双端或 L2 验收。'), '']
     offload_link_315396 = f'../support/evidence/cuda-unit-315396{vl_suffix}.md'
     lines += ['<a id="offload-315396"></a>', '', '### GLM-4V-9B', '',
               (f'[`test_glm4v`]({offload_link_315396}) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. L2 and pinned acceptance remain open.'
