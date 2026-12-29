@@ -60,7 +60,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 ### Qwen2-Audio
 
-[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.en.md) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. L2 and pinned acceptance remain open.
+[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.en.md) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. L2 and pinned acceptance remain open.
 
 <a id="vl-deploy-314030"></a>
 

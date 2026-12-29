@@ -9,3 +9,11 @@ Swift resampled the original weather.wav to 16 kHz with librosa for the upstream
 Native and candidate steps each passed the upstream assertion on one RTX 4090. Memory figures above are sampled peaks. The candidate parent reported zero fallbacks at exit. Worker checks cover startup only. Token scores were not collected. This functional result grants neither L2 nor pinned acceptance.
 
 [JSON](cuda-unit-315681.json) · [8f3a06f](https://github.com/JittorEcosystem/jittor-ms-swift/commit/8f3a06f108d8a385b4e4e76397a5a9da1dbc55f7)
+
+## Separate score comparison
+
+Native 316111.0 and candidate 316112.0 retained their respective offload settings above. Each exited zero on one RTX 4090. Sampled peaks were 14,730 and 15,580 MiB. The probes called the original inference helper without rerunning pytest. Both responses matched all 57 characters in the upstream assertion. The candidate recorded zero fallbacks at every sample.
+
+Both sides selected identical tokens over 17 steps through EOS 151645. The native trace includes one additional post-EOS sample, ID 198, retained separately from the response. With native scores as reference and diagnostic absolute and relative tolerances of 0.01 each, differences exceeded tolerance from the first step. Across the 17 steps, 1,271,185 of 2,652,544 scores exceeded tolerance. Maximum absolute error was 0.625. L2 and pinned acceptance remain open.
+
+[Per-step data](vlm-score-316111.json) · [Probe and checks](https://github.com/JittorEcosystem/jittor-ms-swift/commit/62c5aeff86b91e5a6177c9dbb3cbd2e3588188fa)

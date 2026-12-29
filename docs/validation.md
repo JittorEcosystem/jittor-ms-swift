@@ -60,7 +60,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 ### Qwen2-Audio
 
-[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.md) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，未计入 L2 或固定版验收。
+[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.md) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，独立对照 316111.0 和 316112.0 的 17 个词元一致，分数有差异，未计入 L2 或固定版验收。
 
 <a id="vl-deploy-314030"></a>
 
