@@ -41,3 +41,9 @@ All 3,359,232 patch projection values matched. The first difference occurred in 
 [Isolated step 316452.0](paddle-position-316452.json) used one RTX 4090 on qh11. Only the interpolation result was cast back to the BF16 dtype of the position table. The value before casting matched 316278.0. All 3,359,232 values in each of the patch projection, position and combined embedding tensors matched 316285.0.
 
 The first difference moved to the first LayerNorm of block 0, with 1,551 unequal values and maximum absolute error 0.00390625. All 27 visual block outputs differed. The final output returned to BF16 but still differed numerically. This run generated no text and leaves full acceptance counts unchanged.
+
+## Vision normalization and attention
+
+[Reduction probe 317127.0 and vision pass 317167.0](paddle-layernorm-317167.json) ran on qh06 and qh04 respectively, each with one RTX 4090. Both retained the BF16 interpolation profile from 316452.0. Of 36 reduction orders, only mode 1 matched the first LayerNorm output from native step 316285.0 bit for bit.
+
+In the vision pass, all 3,359,232 first LayerNorm values and 10,077,696 QKV projection values matched. Among 196 observation points, the first mismatch occurred at the attention output of block 0. All 27 block outputs and the final vision features differed. The backend recorded zero fallbacks. These probes generated no text, did not rerun the official test and receive no full acceptance credit.

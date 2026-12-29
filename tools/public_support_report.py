@@ -1300,8 +1300,8 @@ def unit_lines(registry,lock,english):
                     or vision['comparison']['activations']['values'][0] != 'position'):
                 raise ValueError('Review PaddleOCR-VL visual diagnostics')
             lines[-1] = '<a id="paddle-316020"></a>\n\n' + lines[-1]
-            lines[-1] += (' · Probe 316013.0 / 316020.0 diverged at token 18. The candidate prefix check failed. In 316285.0 / 316278.0 the first visual difference was position interpolation. In 316452.0 embeddings matched and the first LayerNorm differed.'
-                          if english else ' · 对照 316013.0 / 316020.0 在第 18 个词元分歧，候选前缀检查失败。316285.0 / 316278.0 的视觉首差在位置插值。316452.0 嵌入已对齐，首个 LayerNorm 仍有差异。')
+            lines[-1] += (' · Probe 316013.0 / 316020.0 diverged at token 18. The candidate prefix check failed. In 316285.0 / 316278.0 the first visual difference was position interpolation. In 316452.0 embeddings matched and the first LayerNorm differed. In 317167.0 normalization and QKV matched. The first mismatch was the attention output.'
+                          if english else ' · 对照 316013.0 / 316020.0 在第 18 个词元分歧，候选前缀检查失败。316285.0 / 316278.0 的视觉首差在位置插值。316452.0 嵌入已对齐，首个 LayerNorm 仍有差异。317167.0 归一化和 QKV 已对齐，首差移至注意力输出。')
     for record in unit['additional_cuda_l2']:
         evidence = record['evidence']
         if english and evidence.endswith('.md'):
