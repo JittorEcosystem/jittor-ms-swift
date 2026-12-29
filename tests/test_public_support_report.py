@@ -380,3 +380,23 @@ def test_historical_device_pairs_reject_duplicates_drift_and_unowned_scripts(mon
         monkeypatch.setattr(Path, 'read_bytes', lambda path: raw if path == source else original(path))
         with pytest.raises(ValueError):
             report.load_history(current, titles, lock)
+
+
+def test_minicpmv25_native_comparison_keeps_l2_open():
+    import json
+
+    evidence = ROOT / 'support' / 'evidence'
+    record = json.loads((evidence / 'minicpmv25-scores-317251.json').read_text())
+    audit = record['native_cross_check']
+    old = json.loads((evidence / audit['prior_evidence']).read_text())
+    assert not record['l2_passed'] and not record['baseline_accepted']
+    assert audit['reference_steps'] == [old['native']['step'], record['native']['step']]
+    assert audit['candidate_step'] == old['candidate']['step'] == record['candidate']['step']
+    rows = audit['per_step']
+    assert [row[0] for row in rows] == list(range(64))
+    for i, _, same, both, failed in rows:
+        assert 0 <= failed <= min(same, both)
+        assert both <= min(old['comparison']['rows'][i]['outside_001'], record['rows'][i]['outside_001'])
+    totals = [sum(col) for col in list(zip(*rows))[1:]]
+    assert totals == [3291, 1157251, 548, 7]
+    assert totals == [audit[key] for key in audit['per_step_columns'][1:]]
