@@ -1,0 +1,134 @@
+{
+  "nodeid": "tests/train/test_freeze.py::test_full_aligner",
+  "profile": "First batch aligned, frozen patch projection checked before in-memory precision alignment of 131 visual parameters",
+  "official_rerun": false,
+  "numerical_credit": false,
+  "step": "316578.0",
+  "reference": "315641.0",
+  "prior_candidate": "316395.0",
+  "gpu": "RTX 4090",
+  "allocated_gpu_count": 1,
+  "host": "cscg-qh04",
+  "elapsed_seconds": 380,
+  "forward_count": 1,
+  "updates": 0,
+  "fallback": 0,
+  "sampler": "isolated-mt19937-forward-shuffle",
+  "issued": [
+    [
+      34,
+      26
+    ],
+    [
+      18,
+      22
+    ],
+    [
+      28,
+      37
+    ],
+    [
+      0,
+      24
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      7,
+      33
+    ]
+  ],
+  "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "loading": {
+    "key": "model.visual.patch_embed.proj.weight",
+    "disk": "BF16",
+    "before": "torch.float32",
+    "incoming": "torch.float32",
+    "after": "torch.float32"
+  },
+  "operator": {
+    "disk": "BF16",
+    "live": "torch.float32",
+    "input": [
+      "torch.bfloat16",
+      [
+        948,
+        1176
+      ],
+      "cuda:0",
+      "f9d197abb6d07188c0c962db3b7c42421430beeff3735e775ec7945a92b448a1"
+    ],
+    "conv3d": [
+      "torch.bfloat16",
+      [
+        948,
+        1280
+      ],
+      "cuda:0",
+      "f5b6b40053cc767c22ba62b6e8197051b346510293a045e837968095a0300bc5"
+    ]
+  },
+  "reference_block": {
+    "module": "model.visual.blocks.0",
+    "input": [
+      "torch.bfloat16",
+      [
+        948,
+        1280
+      ],
+      "cuda:0",
+      "f5b6b40053cc767c22ba62b6e8197051b346510293a045e837968095a0300bc5"
+    ],
+    "positions": null,
+    "output": [
+      "torch.bfloat16",
+      [
+        948,
+        1280
+      ],
+      "cuda:0",
+      "297965a9d31312a640ad0469e5e0bf15c4f5406c9b0867c0afb8558fbb6a8fc7"
+    ]
+  },
+  "candidate_block": {
+    "module": "model.visual.blocks.0",
+    "input": [
+      "torch.bfloat16",
+      [
+        948,
+        1280
+      ],
+      "cuda:0",
+      "f5b6b40053cc767c22ba62b6e8197051b346510293a045e837968095a0300bc5"
+    ],
+    "positions": null,
+    "output": [
+      "torch.bfloat16",
+      [
+        948,
+        1280
+      ],
+      "cuda:0",
+      "668efa44cd783c6ecf2b9cac14fca87a25d3ef1d1da644bb5625080651e9fc26"
+    ]
+  },
+  "losses": [
+    0.5713046193122864,
+    1.808219313621521
+  ],
+  "different_layer_records": 64,
+  "sha256": {
+    "state.json": "b5a18210337268461344f8c29b91e0f2e56ef38a86fcbc6b9a4b547178207136",
+    "load-dtype.json": "dd0fedf6be8b24151e8ce31e9ae0396a82d45e589b4e1a286c8979bfa3b1e737",
+    "projection.json": "c7466c794aa049ce3180a2c39a48a4ebd980aa18cbb3242b6e2b1a1035fbf491",
+    "progress.json": "6e3b828b2c08f9a7cb8560b3cdc36972a46d04809e63e1b4f5221fe85f886a68",
+    "step": "5ecb8e403a063d80ef6fa72be549706d03467a49669fc30877b09e70cfbb7ce6",
+    "device": "43e7382684dc7163c9b82d39fae8b65c9b76a7f5d35ec17188bb26e6e347fe93",
+    "cgroup": "18805aae3122a929e0eddfed2ecf09b519a9425b876e723611c81a38588339ae",
+    "probe.log": "bd27189ffd5c60deec0d161fdfc70db2fceff5565dea2b068098792184042e81",
+    "visual-casts.json": "4cd72003ebdda63bd68968b9fdc5abbf0e7e7c34c0aea322542919befffcf3a2",
+    "cast_probe.py": "67325682ba61603420735dbd8823f0c430461c97e15e48acc0bac03c7d66d33d"
+  }
+}
