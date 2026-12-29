@@ -148,6 +148,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. These warnings do not establish the loaded values. Both DotsOCR logs warned about sliding window support in SDPA.
 
+[Embedding checks](../support/evidence/vision-template-lookups-20261230.json) · For GLM-OCR, PaddleOCR-VL-1.5 and PaliGemma2, checkpoint rows selected by the recorded tokens reproduced all 30 sampled native CUDA embedding hashes. PaddleOCR-VL-1.5 processed the full prefix at each sample. The other two models used a single token after prefill. All 1,845 named parameter tensors matched across offline loads. PaliGemma2 rotary frequencies differed, but BF16 sine and cosine values matched at all 1,028 prompt positions. Jittor CUDA logits remain unverified.
+
 | Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md) | `test_deepseek_r1_distill` | `274291.0` | Passed | — |

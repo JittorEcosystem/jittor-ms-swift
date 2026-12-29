@@ -530,3 +530,38 @@ def test_sft_supervision_windows_are_conditional():
     assert total == 88
     for suffix in ('', '.en'):
         assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_embedding_review_covers_native_samples_only():
+    import json
+    root = ROOT / 'support' / 'evidence'
+    name = 'vision-template-lookups-20261230.json'
+    data = json.loads((root / name).read_text())
+    assert data['offline_load'] and not data['cuda_load_verified'] and not data['new_acceptance']
+    expected = {'281890.0': (1092, 510, 220), '281891.0': (1093, 608, 228), '281911.0': (1028, 727, 61)}
+    assert len(data['tests']) == 3
+    for row in data['tests']:
+        profile = json.loads((root / row['profile']).read_text())
+        trace = row['native_trace']
+        assert row['node_id'] == profile['node_id']
+        assert trace['step'] == profile['native']['step'] and trace['other'] == profile['jittor']['step']
+        assert trace['trace'] == profile['native']['hashes']['layers.jsonl']
+        prompt, count, steps = expected.pop(trace['step'])
+        assert row['params']['dtypes'] == {'torch.bfloat16': count}
+        indices = [0, 1, 6, 7, 8, 9, 10, 55, 56, 57]
+        assert [i for i, h in trace['lookups'] if re.fullmatch('[a-f0-9]{64}', h)] == indices
+        assert trace['sampled_only'] and row['score_review']['steps'] == steps
+        if prompt == 1093:
+            assert trace['cache_setting'] is False and trace['visual_identical_at_all_samples']
+            assert trace['rows'] == [prompt + i for i in indices] and trace['visual_records'] == [30] * 10
+        else:
+            assert trace['rows'] == [prompt] + [1] * 9 and not any(trace['visual_records'][1:])
+        if prompt == 1028:
+            assert trace['softcap'] == 30 and not any(trace['head_matches'])
+            a, b = (row['offline_rotary'][side] for side in ('native', 'jittor'))
+            assert a['freq'] != b['freq'] and a['cos'] == b['cos'] and a['sin'] == b['sin']
+        else:
+            assert row['buffers']['native'] == row['buffers']['jittor'] and all(trace['head_matches'])
+    assert not expected
+    for suffix in ('', '.en'):
+        assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()

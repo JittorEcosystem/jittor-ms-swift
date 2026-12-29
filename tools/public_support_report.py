@@ -1074,6 +1074,16 @@ def unit_lines(registry,lock,english):
                '65 个 Step 的 11,552 条显存采样与分配设备及记录峰值一致，另 3 个 Step 仅核对运行时峰值。'
                '两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。'
                'DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。'), '']
+    lines += [('[Embedding checks](../support/evidence/vision-template-lookups-20261230.json) · For GLM-OCR, PaddleOCR-VL-1.5 and PaliGemma2, '
+               'checkpoint rows selected by the recorded tokens reproduced all 30 sampled native CUDA embedding hashes. '
+               'PaddleOCR-VL-1.5 processed the full prefix at each sample. The other two models used a single token after prefill. '
+               'All 1,845 named parameter tensors matched across offline loads. PaliGemma2 rotary frequencies differed, '
+               'but BF16 sine and cosine values matched at all 1,028 prompt positions. Jittor CUDA logits remain unverified.'
+               if english else '[词嵌入核对](../support/evidence/vision-template-lookups-20261230.json) · GLM-OCR、PaddleOCR-VL-1.5 和 PaliGemma2 '
+               '按记录的词元读取原权重，复现了原生 CUDA 的全部 30 个采样点的词嵌入摘要。'
+               'PaddleOCR-VL-1.5 每次处理完整前缀，另两项在预填充后的采样点只处理一个词元。'
+               '双端离线加载的 1,845 个具名参数张量一致。PaliGemma2 旋转频率存在差异，'
+               '但 1,028 个提示位置的 BF16 正余弦值均一致。仍需核对 Jittor CUDA 的 logits。'), '']
     lines += [('| Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |' if english else
                '| 模型与证据 | 官方用例 | CUDA Step | 功能验收 | 数值对照 L2（原生 → Jittor） |'), '|---|---|---|---|---|']
     suffix = '.en' if english else ''
