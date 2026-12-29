@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 303 | 195 | 108 | 232 | 132 | 9 | 33 |
+| 634 | 304 | 196 | 108 | 232 | 133 | 9 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -635,6 +635,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/train/test_multilabel.py::test_reg_mllm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-316943.en.md)
 - `tests/train/test_multilabel.py::test_reg_llm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-317142.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-317143.en.md) · `257281.0` → `317143.0` · Previous profile [`257281.0` → `278082.0`](../support/evidence/a-astra2-qwen3-4b-profile-20261219.en.md) · [RoPE 313154.0](../support/evidence/cuda-unit-313154.en.md)
+- `tests/train/test_sft.py::test_template` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-318391.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmo-image-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [Paired inference measurements](../support/evidence/b-astra3-internvl3-9b-l4-20261221.en.md)
@@ -884,7 +885,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 232, L2 132, L3 9, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 232, L2 133, L3 9, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

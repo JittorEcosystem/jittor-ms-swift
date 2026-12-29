@@ -80,7 +80,8 @@
         "tests/test_align/test_template/test_llm.py::test_qwen2_5",
         "tests/test_align/test_template/test_llm.py::test_skywork_o1",
         "tests/train/test_embedding.py::test_embedding",
-        "tests/test_align/test_template/test_llm.py::test_qwen3"
+        "tests/test_align/test_template/test_llm.py::test_qwen3",
+        "tests/train/test_sft.py::test_template"
       ]
     },
     "B": {
