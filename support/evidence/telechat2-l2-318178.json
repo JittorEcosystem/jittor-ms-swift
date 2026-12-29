@@ -1,0 +1,123 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_telechat2",
+  "source_sha": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "functional_steps": [
+    "254126.0",
+    "318125.0"
+  ],
+  "native_flash": "2.8.3.post2",
+  "scope": "Independent FP16 score capture only. Adapted loader. Automatic graph replay disabled on candidate. Native FlashAttention version differs from historical functional run.",
+  "steps": [
+    {
+      "side": "native",
+      "step": "318177.0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "peak_mib": 18110,
+      "elapsed": "00:00:51",
+      "identical_template_scores": true,
+      "matches_318125": [
+        true,
+        true
+      ],
+      "sha256": {
+        "receipt.json": "68d48d2b3eb37f6d2e1a071634274e09cf25ae7dffd9d9652ea6a50333f03ba0",
+        "state.json": "a92bca1f70f7b09c061b312757dab770da51979419374f4f806da160311e7bba",
+        "raw.log": "74dcc7ae84da67e4a4d19ee588a2761199dd69d41d8721f158ad239a2dae1bf6",
+        "step-full.txt": "0bd7daadaedfeb78f9a1cadb890928edbbee51ad3bb6c09a48ab3356150d5583",
+        "gpu.csv": "435a54a0a32dd128421a0d3c0bf8598be93c385eb6cdfdef76a568a668a6965e",
+        "gpu-monitor.csv": "80da79ff5ec49cd90d0c4f654b1e6715ca8d4a75f24cb035e3cb3140ff415eb9",
+        "logits-0.npy": "72c0710b4bdc0f461e4999eabfa3699dbb4852a5bde9d7b872577fc798dee46b",
+        "logits-1.npy": "72c0710b4bdc0f461e4999eabfa3699dbb4852a5bde9d7b872577fc798dee46b"
+      }
+    },
+    {
+      "side": "candidate",
+      "step": "318178.0",
+      "host": "cscg-qh06",
+      "gpu_count": 1,
+      "peak_mib": 17350,
+      "elapsed": "00:03:15",
+      "identical_template_scores": true,
+      "matches_318125": [
+        true,
+        true
+      ],
+      "sha256": {
+        "receipt.json": "8ae940ade5646250ec353bd2b58d7b576c4f47ecb5380df09042abb412b64a27",
+        "state.json": "a92bca1f70f7b09c061b312757dab770da51979419374f4f806da160311e7bba",
+        "raw.log": "d6081cf6ed7cabdb8a4aa7162945d7c7500df818f5aae66f44ef411dfa6061ea",
+        "step-full.txt": "20f2311876823b4b40f84c279a1d5e38cdca7fcd388ee3f2e9beb3ef1000ec2d",
+        "gpu.csv": "e545417b25e2ea2929f77f8cea5ee4d544fee17cb5b2b7ffc1dfa426e107754d",
+        "gpu-monitor.csv": "bc032e84bea4cc9a5b28ae87d6f3a83c23f6be104993be587a56f025f206e2c4",
+        "logits-0.npy": "0d5fd30deb91d6b88aacb61a4a28f6c553a7bf936c228fd4741332f3e10085f2",
+        "logits-1.npy": "0d5fd30deb91d6b88aacb61a4a28f6c553a7bf936c228fd4741332f3e10085f2"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "shared_prefix_steps": 9,
+      "same_tokens": true,
+      "same_reply": true,
+      "total": 1179648,
+      "over": 678243,
+      "over_by_step": [
+        104727,
+        62419,
+        81632,
+        70277,
+        58672,
+        64542,
+        73064,
+        81160,
+        81750
+      ],
+      "max_abs": 0.03125,
+      "same_argmax": true
+    },
+    {
+      "shared_prefix_steps": 9,
+      "same_tokens": true,
+      "same_reply": true,
+      "total": 1179648,
+      "over": 678243,
+      "over_by_step": [
+        104727,
+        62419,
+        81632,
+        70277,
+        58672,
+        64542,
+        73064,
+        81160,
+        81750
+      ],
+      "max_abs": 0.03125,
+      "same_argmax": true
+    }
+  ],
+  "parameters_equal": 303,
+  "parameters_different": [],
+  "thresholds": [
+    {
+      "rtol": 0.001,
+      "atol": 1e-05
+    },
+    {
+      "rtol": 0.01,
+      "atol": 0.01
+    }
+  ],
+  "archive": {
+    "elements": 7617351680,
+    "nonfinite32": 0,
+    "nonfinite16": 0,
+    "max_abs": 3.3891916275024414
+  },
+  "archive_to_fp16_matches_both": true,
+  "candidate_fallback": 0,
+  "all_logits_finite": true,
+  "score_runner_sha256": "301803eaaa0041038e09ebf80688684f5ee6c817107908b4aa9a4243c2096f97",
+  "result": "FP16 L2 failed. A cast overflow warning was recorded during candidate loading. Intermediate activations were not inspected."
+}

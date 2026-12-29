@@ -89,6 +89,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'cuda-unit-317143' in first
         assert all(model != 'Qwen3-4B' for model, *_ in report.repaired_templates(lock))
         assert 'valley-image-318087.json' in first and '522,078' in first
+        assert 'telechat2-l2-318178.json' in first and '678,243' in first
         assert '#telechat2-318125' in cuda_cell and 'telechat2-318125.json' in first
         assert 'chatglm4-317820.json' in first and '7,278,364' in first
         assert 'r1-tool-l2-317722' in first

@@ -50,6 +50,8 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. The FP16 loader adaptation disabled automatic graph replay during inference, without reading intermediate layers. Swift and Jinja matched all 21 input and 9 generated tokens with zero backend fallbacks. The replies matched observed run 279415.0. This does not establish that intermediate values are finite or that native scores match. Fixed-build and performance totals are unchanged.
 
+[FP16 score comparison](../support/evidence/telechat2-l2-318178.json) failed L2. Native 318177.0 used FlashAttention 2.8.3.post2 instead of the earlier 2.8.4. Each step used one RTX 4090. All 303 parameters matched the converted checkpoint on both sides. Candidate 318178.0 logged a cast overflow warning, but all collected logits were finite. Both templates matched all nine generated tokens. In each template, 678,243 of 1,179,648 scores exceeded tolerance starting at the first token. The largest absolute difference was 0.03125.
+
 <a id="chatglm4-317620"></a>
 
 ### ChatGLM4
