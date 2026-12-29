@@ -1289,8 +1289,8 @@ def unit_lines(registry,lock,english):
         lines.append('- `' + record['nodeid'] + '` · ['
                      + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
         if record['evidence'] == 'support/evidence/cuda-unit-313798.md':
-            lines[-1] += (' · 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. Scores diverged at the first decode step.'
-                          if english else ' · 316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。')
+            lines[-1] += (' · 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.'
+                          if english else ' · 316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。独立配置 317529.0 的第 0 层 15 个测点一致。')
         if record['evidence'] == 'support/evidence/cuda-unit-301155.md':
             control = json.loads((ROOT / 'support/evidence/cuda-unit-301155-native.json').read_text())
             if (control['nodeid'] != record['nodeid'] or control['exit_code'] != '0:0'

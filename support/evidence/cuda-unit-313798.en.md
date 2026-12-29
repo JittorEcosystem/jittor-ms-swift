@@ -36,3 +36,9 @@ Native step 307233.0 and Jittor step 316639.0 each used one RTX 4090 on qh08 wit
 [Step 316714.0](qwen25-image-decode-316714.json) ran on one RTX 4090 on qh15 and reused native step 307233.0. All 26 unexpanded prompt IDs and the first 15 naturally generated tokens matched. All 74 prefill digests matched, including the final normalized output and all 151,936 scores.
 
 The probe restored the original candidate decoding path after prefill. At the first decode step, the two outputs of layer 0 differed at 1,731 and 1,373 of 2,048 elements respectively. The step had 140,980 differing scores with maximum absolute error 0.25. All 1,036 digests across the 14 decode steps differed. This observation carries no numerical acceptance credit.
+
+## Image layer 0 at the first decode step
+
+The [operator comparison](qwen25-image-split-317529.json) reused native step 317133.0. Capture 317136.0 failed to reproduce the historical output and was excluded. Step 317429.0 read 755 positions across 48 blocks using the live block table. Both K and V matched the native digests, while 195 of 2,048 attention context elements differed. Step 317492.0 tested one through six splits on saved inputs. Only six matched exactly.
+
+Step 317529.0 kept cache writes and scheduling intact and used the six-split output only for layer 0 at the first decode step. All 15 measurements matched bitwise with zero Jittor fallbacks. The remaining 35 layers and scores are unverified for this profile. Acceptance is unchanged.
