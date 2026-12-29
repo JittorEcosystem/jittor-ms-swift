@@ -993,6 +993,13 @@ def unit_lines(registry,lock,english):
                '每对步骤在 cscg-qh04 的同一张 RTX 4090 上使用 Transformers 5.13.0。'
                '名称、类型、形状和转为 FP32 后的 SHA-256 摘要全部一致，数值均有限，Jittor 零回退。'
                '本次仅补修复配置的加载证据，固定配置验收数不变。'), '',
+              ('[Streaming SFT probe 316524.0](../support/evidence/stream-prefix-316524.json) reused the step-16 Jittor adapter on one RTX 4090. '
+               'The first 32 generated tokens contained no stop. The probe failed its all-BF16 storage check. '
+               'All 21,504 sampled Q/V values matched an independent FP32 merge and matched the loaded weights after BF16 rounding. '
+               'The full generation remains unverified.'
+               if english else '[流式 SFT 短前缀对照 316524.0](../support/evidence/stream-prefix-316524.json)在单张 RTX 4090 上复用 Jittor 第 16 步适配器。'
+               '前 32 个词元均未触发停止条件，探针要求全部抽样权重以 BF16 存储的检查失败。'
+               '独立复算 FP32 合并结果，Q/V 抽样 21,504 项均与文件一致，按 BF16 取整后也均与加载值一致。完整生成尚未通过。'), '',
               ('[Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy '
                'of 50.68% on PyTorch and 4.063% on Jittor for both runs. A [read-only Full Aligner probe](../support/evidence/align-first-batch.json) '
                'recorded different first batches before the model ran. PyTorch received rows 34 and 26, Jittor rows 0 and 31. '
