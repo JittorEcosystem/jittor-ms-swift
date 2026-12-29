@@ -521,7 +521,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/deploy/test_dataset.py::test_vllm` · [复核证据](../support/evidence/cuda-unit-306982.md)
 - `tests/test_align/test_template/test_llm.py::test_llama` · [复核证据](../support/evidence/cuda-unit-311527.md)
 - `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video` · [复核证据](../support/evidence/cuda-unit-312953.md)
-- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [复核证据](../support/evidence/cuda-unit-313798.md) · 316639.0 预填充的 72 个语言层返回值摘要一致，解码仍待复核。
+- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [复核证据](../support/evidence/cuda-unit-313798.md) · 316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。
 - `tests/test_align/test_template/test_vision.py::test_qwen_vl` · [复核证据](../support/evidence/cuda-unit-313979.md)
 - `tests/train/test_freeze.py::test_full_aligner` · [复核证据](../support/evidence/cuda-unit-314548.md)
 - `tests/train/test_freeze.py::test_lora_aligner` · [复核证据](../support/evidence/cuda-unit-314575.md)

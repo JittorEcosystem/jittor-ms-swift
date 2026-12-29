@@ -30,3 +30,9 @@ SHA-256
 Native step 307233.0 and Jittor step 316639.0 each used one RTX 4090 on qh08 with identical prompt IDs. The isolated prefill profile used verified normalization, fused QKV bias, rotary embedding and causal attention paths. From layer 5 onward it also used the verified reduction order for post-attention normalization.
 
 [All 72 digests across both returns of 36 layers](qwen25-image-prefill-316639.json) matched. Each tensor contained 754 × 2048 BF16 values hashed as contiguous FP32. Both first tokens were 785. The comparison excludes final normalization, full scores and subsequent decoding. The official acceptance level is unchanged.
+
+## First decode comparison
+
+[Step 316714.0](qwen25-image-decode-316714.json) ran on one RTX 4090 on qh15 and reused native step 307233.0. All 26 unexpanded prompt IDs and the first 15 naturally generated tokens matched. All 74 prefill digests matched, including the final normalized output and all 151,936 scores.
+
+The probe restored the original candidate decoding path after prefill. At the first decode step, the two outputs of layer 0 differed at 1,731 and 1,373 of 2,048 elements respectively. The step had 140,980 differing scores with maximum absolute error 0.25. All 1,036 digests across the 14 decode steps differed. This observation carries no numerical acceptance credit.

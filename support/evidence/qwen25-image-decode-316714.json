@@ -1,0 +1,142 @@
+{
+  "nodeid": "tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl",
+  "scope": "Image only, 15 natural greedy tokens. Prefill profile restored the original decoder after the first forward.",
+  "official_rerun": false,
+  "numerical_credit": false,
+  "reference": "307233.0",
+  "candidate": "316714.0",
+  "candidate_host": "cscg-qh15",
+  "candidate_gpu": "RTX 4090",
+  "candidate_gpu_count": 1,
+  "elapsed_seconds": 157,
+  "fallback": 0,
+  "matched_prompt_ids": 26,
+  "matched_token_ids": [
+    785,
+    2168,
+    61891,
+    264,
+    18838,
+    11,
+    67561,
+    76657,
+    448,
+    21239,
+    6303,
+    6414,
+    323,
+    264,
+    4158
+  ],
+  "matched_prefill": 74,
+  "matched_subsequent": 0,
+  "compared_subsequent": 1036,
+  "first_decode_and_logits": {
+    "language00.01.0": {
+      "total": 2048,
+      "different": 1731,
+      "max_abs": 0.0625
+    },
+    "language00.01.1": {
+      "total": 2048,
+      "different": 1373,
+      "max_abs": 0.015625
+    },
+    "decoder.01": {
+      "total": 2048,
+      "different": 1682,
+      "max_abs": 0.75
+    },
+    "logits.00": {
+      "total": 151936,
+      "different": 0,
+      "max_abs": 0.0
+    },
+    "logits.01": {
+      "total": 151936,
+      "different": 140980,
+      "max_abs": 0.25
+    },
+    "logits.02": {
+      "total": 151936,
+      "different": 127912,
+      "max_abs": 0.1875
+    },
+    "logits.03": {
+      "total": 151936,
+      "different": 142205,
+      "max_abs": 0.25
+    },
+    "logits.04": {
+      "total": 151936,
+      "different": 94685,
+      "max_abs": 0.1875
+    },
+    "logits.05": {
+      "total": 151936,
+      "different": 122170,
+      "max_abs": 0.140625
+    },
+    "logits.06": {
+      "total": 151936,
+      "different": 114318,
+      "max_abs": 0.1875
+    },
+    "logits.07": {
+      "total": 151936,
+      "different": 150353,
+      "max_abs": 0.220703125
+    },
+    "logits.08": {
+      "total": 151936,
+      "different": 130373,
+      "max_abs": 0.1875
+    },
+    "logits.09": {
+      "total": 151936,
+      "different": 141155,
+      "max_abs": 0.21875
+    },
+    "logits.10": {
+      "total": 151936,
+      "different": 141515,
+      "max_abs": 0.21875
+    },
+    "logits.11": {
+      "total": 151936,
+      "different": 147885,
+      "max_abs": 0.25
+    },
+    "logits.12": {
+      "total": 151936,
+      "different": 150223,
+      "max_abs": 0.25
+    },
+    "logits.13": {
+      "total": 151936,
+      "different": 140523,
+      "max_abs": 0.21875
+    },
+    "logits.14": {
+      "total": 151936,
+      "different": 140952,
+      "max_abs": 0.25
+    }
+  },
+  "sha256": {
+    "reference": {
+      "layers.jsonl": "6568988b53d2001d2a672e2635b3505b5cfb95f1042583aeb53a3f0f5af7703b",
+      "generation-trace.jsonl": "686600cbd1b62678c755d49ed181ede86b86080843968a22319d1144962b3e39",
+      "probe.json": "854ae0cd56b24be821d8a7a4b7ba1e40c7c2ace753a9499376ca59f41501bde0",
+      "step": "d2f0cdd12f0f4a56b609a0864e97b03d8ae8cf0101bce13fbc7990316d141061",
+      "device": "b690a57aa62aaf7ff94b46344d904452eb71c95b8fcf210b9f978d4d14b93c9e"
+    },
+    "candidate": {
+      "layers.jsonl": "aa72efa1aff4a3e09941aab435b11ffb4945f967c72e7f2c516acb416fae7754",
+      "generation-trace.jsonl": "e7f6bd61df23ab4f4f1706ae3dcea038210ce890040e35f5e31bf2a9db6ad209",
+      "probe.json": "efb710985bb914d2f1665db57403e865a0c8ac3b2d730ee8b2ca1f26876f477b",
+      "step": "d0e323526a8c9cb8ac516ac1c25576731bb854de9935e688082bbe0d42b574f1",
+      "device": "2e7ca47a7d586eb86da371f5fed8d3da999345180d04acb97974922d06e383a8"
+    }
+  }
+}
