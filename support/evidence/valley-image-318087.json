@@ -1,0 +1,133 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_valley",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "Valley-Eagle-7B",
+  "transformers": "4.55.2",
+  "native": "312834.0",
+  "original_candidate": "312909.0",
+  "candidate_core": "d043d7ae3c8a65c776ee024a3deae3e41a64449f",
+  "scope": "Scoring only. Separate candidate steps, no pytest rerun. The second request reused the first reply.",
+  "baseline_accepted": false,
+  "l2_passed": false,
+  "diagnostic_guard": "abs(candidate-native) > 0.01 + 0.01 * abs(native), FP64",
+  "matching_state_entries": 1187,
+  "before": [
+    {
+      "step": "312909.0",
+      "round": 1,
+      "matching_generated_ids": 8,
+      "same_inputs_prefixes_text": true,
+      "total": 1213432,
+      "changed": 1040978,
+      "over_diagnostic_guard": 450582,
+      "max_abs": 0.1875,
+      "sha256": "82d6bd7029a566eda2d1d3679fd6db713b23cded53b052a303201d50b30a28c6",
+      "native_sha256": "2b250700d97587bf054456d035fa2b84bd2d34aae16cfa0284d8ba4ef142bbd3"
+    },
+    {
+      "step": "312909.0",
+      "round": 2,
+      "matching_generated_ids": 7,
+      "same_inputs_prefixes_text": true,
+      "total": 1061753,
+      "changed": 957279,
+      "over_diagnostic_guard": 535813,
+      "max_abs": 0.25,
+      "sha256": "1728f20aa5a8ddf96a9bf2e170c9b37c3c8574de3cbe818959e0b2006cc7fea8",
+      "native_sha256": "d662bc922b7afda41022e4f17d8c55157a36e1e5c360dc04751e6e5207127872"
+    }
+  ],
+  "after": [
+    {
+      "step": "317952.0",
+      "round": 1,
+      "matching_generated_ids": 8,
+      "same_inputs_prefixes_text": true,
+      "total": 1213432,
+      "changed": 993965,
+      "over_diagnostic_guard": 313284,
+      "max_abs": 0.1875,
+      "sha256": "bfb32a17607340b1e69ab9ca9ec5d1049a1c4bf64a54c0dc89f3e5f101fdabed",
+      "native_sha256": "2b250700d97587bf054456d035fa2b84bd2d34aae16cfa0284d8ba4ef142bbd3"
+    },
+    {
+      "step": "318087.0",
+      "round": 2,
+      "matching_generated_ids": 7,
+      "same_inputs_prefixes_text": true,
+      "total": 1061753,
+      "changed": 956998,
+      "over_diagnostic_guard": 522078,
+      "max_abs": 0.21875,
+      "sha256": "9c2630a26009bb870aae8aeb90bedc60d5c29148b6cd5a11b4d3ba8978f2a3f8",
+      "native_sha256": "d662bc922b7afda41022e4f17d8c55157a36e1e5c360dc04751e6e5207127872"
+    }
+  ],
+  "steps": [
+    {
+      "step": "317892.0",
+      "status": "FAILED",
+      "exit": "1:0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "elapsed": "00:00:19",
+      "peak_mib": 410,
+      "note": "ece4bfbc0, non-leaf SigLIP parameters during freezing",
+      "sha256": {
+        "raw.log": "03d1a6c8950dfdf70dd71faac22cd5bcf33d994924a4029e701156a08bd519d3",
+        "gpu.csv": "435a54a0a32dd128421a0d3c0bf8598be93c385eb6cdfdef76a568a668a6965e",
+        "step-full.txt": "81df63532aa074af940e1679fbe39a6a0048f88298ec32d2121f79b6755d16bf",
+        "cgroup.txt": "395786b2e79128468b6848770d95352c8166de9eed251b4009d3f426e435cabc",
+        "receipt.json": "81b553ffc97270f9f6e375d5523a11a0cc3d893fccd69c8188699c493b633fbb"
+      }
+    },
+    {
+      "step": "317952.0",
+      "status": "FAILED",
+      "exit": "1:0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "elapsed": "00:01:31",
+      "peak_mib": 17836,
+      "note": "128 only, first response captured before missing vision kernel",
+      "sha256": {
+        "raw.log": "1b6514e2d66256c6bfc99aba303984cdd472a3d3ce967e0f485c4500c027fed9",
+        "gpu.csv": "da3f310bef37b58468e63e92034694c8e2a751bc1a676ab966783c3454398cfc",
+        "step-full.txt": "9c47ba0d61827480e75d10e4381fb29b622cc87bd99dae056136a198ee1b795f",
+        "cgroup.txt": "486c4371c4790092ffcc4911ea9b9c18d73e7c36579ac203adba985498918af1",
+        "receipt.json": "7f5ffe581c31f11c4c57d081782921bae3507d99ca2509e2ff68a1ca1b5cf419",
+        "state.json": "a922ddc81f2672e0b7c2da1b6a4f569de5469fa65278af8c4ba66e8e1e62c5e3"
+      }
+    },
+    {
+      "step": "318087.0",
+      "status": "COMPLETED",
+      "exit": "0:0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "elapsed": "00:01:17",
+      "peak_mib": 18992,
+      "note": "96 and 128, second request only",
+      "sha256": {
+        "raw.log": "9919c078df1c76d5a2e29b98ea17b441c2afed2343de6fe39482b24c1e708c0f",
+        "gpu.csv": "69e7b33a70494a416e1d84944eb521ca5878c6da1488c01556bcf1645bfffea4",
+        "step-full.txt": "a35732e86af5097e60b088d615ec8961e65f309baf8af0da17f565c65cffde3e",
+        "cgroup.txt": "18f27bb446a3ae5f2221fe5395d71242edc935724952b5922cdffc0ea9c757c6",
+        "receipt.json": "6602a563c439123a20621e32cf22795ccff2b1deec6948d741e0b1e19a42372d",
+        "state.json": "a922ddc81f2672e0b7c2da1b6a4f569de5469fa65278af8c4ba66e8e1e62c5e3",
+        "loaded.json": "320e03fafdf624e768f273c067bee328729dc5eeb7d08b838a06264a09db9628"
+      }
+    }
+  ],
+  "flash_second": {
+    "hits": 223,
+    "misses": {},
+    "casts": {},
+    "backend": "flashattn_jittor_official"
+  },
+  "fallback_second": 0,
+  "resume_sha256": "665fb00b0bd953c27225dae2bdfe5c646fa8411edf496deb3a561e52f10e1f99"
+}

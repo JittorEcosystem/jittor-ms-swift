@@ -88,6 +88,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'cuda-unit-313154' in first
         assert 'cuda-unit-317143' in first
         assert all(model != 'Qwen3-4B' for model, *_ in report.repaired_templates(lock))
+        assert 'valley-image-318087.json' in first and '522,078' in first
         assert 'chatglm4-317820.json' in first and '7,278,364' in first
         assert 'r1-tool-l2-317722' in first
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
