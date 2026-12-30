@@ -1,0 +1,230 @@
+{
+  "node": "tests/train/test_pt.py::test_mllm",
+  "source": "81320cd2d64de5b004e3dcbe480ee94fde3ac2451ec2a0be56de77cc9817c872",
+  "jittor": "2.0.2",
+  "transformers": "5.13.0",
+  "attention_impl": "sdpa",
+  "train": {
+    "tensors": 1122,
+    "parameters": 8311560704,
+    "trainable": 20185088,
+    "devices": [
+      "cuda:0"
+    ]
+  },
+  "rotary_frequency": [
+    "torch.float32",
+    [
+      20
+    ],
+    false,
+    "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8"
+  ],
+  "first_difference": "norm1",
+  "delta": {
+    "cos": {
+      "count": 0,
+      "size": 117760,
+      "max_abs": 0.0,
+      "digest_equal": true
+    },
+    "sin": {
+      "count": 0,
+      "size": 117760,
+      "max_abs": 0.0,
+      "digest_equal": true
+    },
+    "offsets": {
+      "count": 0,
+      "size": 2,
+      "max_abs": 0.0,
+      "digest_equal": true
+    },
+    "norm1": {
+      "count": 527756,
+      "size": 1884160,
+      "max_abs": 1.430511474609375e-06,
+      "digest_equal": false
+    },
+    "qkv": {
+      "count": 5171180,
+      "size": 5652480,
+      "max_abs": 7.62939453125e-06,
+      "digest_equal": false
+    },
+    "rotated_q": {
+      "count": 1660564,
+      "size": 1884160,
+      "max_abs": 7.152557373046875e-06,
+      "digest_equal": false
+    },
+    "rotated_k": {
+      "count": 1714274,
+      "size": 1884160,
+      "max_abs": 7.62939453125e-06,
+      "digest_equal": false
+    },
+    "context": {
+      "count": 1787544,
+      "size": 1884160,
+      "max_abs": 1.1026859283447266e-06,
+      "digest_equal": false
+    },
+    "projection": {
+      "count": 1695451,
+      "size": 1884160,
+      "max_abs": 1.6689300537109375e-06,
+      "digest_equal": false
+    },
+    "residual": {
+      "count": 1496002,
+      "size": 1884160,
+      "max_abs": 1.6689300537109375e-06,
+      "digest_equal": false
+    },
+    "norm2": {
+      "count": 1408567,
+      "size": 1884160,
+      "max_abs": 8.58306884765625e-06,
+      "digest_equal": false
+    },
+    "fc1": {
+      "count": 4986452,
+      "size": 7536640,
+      "max_abs": 3.337860107421875e-06,
+      "digest_equal": false
+    },
+    "activation": {
+      "count": 4659718,
+      "size": 7536640,
+      "max_abs": 2.86102294921875e-06,
+      "digest_equal": false
+    },
+    "fc2": {
+      "count": 1819043,
+      "size": 1884160,
+      "max_abs": 2.6702880859375e-05,
+      "digest_equal": false
+    },
+    "output": {
+      "count": 1805025,
+      "size": 1884160,
+      "max_abs": 2.6702880859375e-05,
+      "digest_equal": false
+    }
+  },
+  "diagnostic_only": true,
+  "updates": 0,
+  "step": "318038.0",
+  "host": "cscg-qh04",
+  "gpu_count": 1,
+  "official_pass": false,
+  "trial_count": 4,
+  "input_sha": "9e8ce580c3197e08e1dde223205aecf3a42c5ab88c13a4c4ffbf2fe5f517a1a8",
+  "dispatch_verified": false,
+  "hashes": {
+    "receipt.json": "a439778fefdec484cb30727814576f5cb078746f4259f31a00dd986195d5fca5",
+    "raw.log": "97ddbe8f6268ddd2859f626a7a35bf391f210317911a9edcfe16c162469a2ebd",
+    "device": "300c14a2a7c2170c63948b722fb14f1473b52618a61d3bd9c47f9d64120d0d0a",
+    "step": "4a06d9f0099f7582858a8c5bbcd54c61cee62e04dce0d510e737b8f21991227e",
+    "cgroup": "a94b8cf2946423c464126d71abc86b39af10d68ce9d9de080d94d25f031fffb5",
+    "slurm-config": "266ad9fa5763b4ca838f911a4b1573a52391ce3b80a9722540811f30006e10d0",
+    "memory.csv": "32cec39a7989ed7ee3ee901eeaac8712d44936c69e434f1ba0e5b711ccaf81a7"
+  },
+  "model": "Qwen/Qwen2-VL-7B-Instruct",
+  "gpu": "RTX 4090",
+  "samples": 109,
+  "peak_sample_MiB": 17070,
+  "scope": "First image block only. Compare Jittor with and without input gradients at the frozen patch projection, once per path with and once without intermediate observations. No backward pass or optimizer update.",
+  "trials_per_path": 2,
+  "reference_steps": {
+    "pt-314449.0": "8b945f1918bb135e3bbb5e5480599941c8a4eb78e75d190d17e5035cdcdd11b5",
+    "pt-317945.0": "f3e0f469f9677b53e6140add4cb0488f503bed318f60c7b0725b9402669e890d",
+    "pt-318038.0": "a439778fefdec484cb30727814576f5cb078746f4259f31a00dd986195d5fca5"
+  },
+  "kernel_metadata": {
+    "receipt_sha": "a439778fefdec484cb30727814576f5cb078746f4259f31a00dd986195d5fca5",
+    "runtime_verified": false,
+    "assumptions": [
+      "FP32 without AMP narrowing",
+      "metadata only; relay returns a label, no device dispatch"
+    ],
+    "files": {
+      "python/jittor/_core/flags.py": "72143b47b5bb438bf6be3eb9d798c6a0048cc8fe8accf068b94b5e8ff8850c39",
+      "backends/cuda/kernels/nn/layer_norm_training_cuda.py": "da88d1a2f46808eaeda006f3d95c9972abe1329e919090e0837e30be10bb2d40",
+      "backends/cuda/kernels/nn/layer_norm_cuda.py": "ca32f2e0cce2192a2ae11e84f0ba8e65678d7f48c131df9a60581a66f526b04b",
+      "blocks.py": "bed38ade81890db48272ee8928b2e634a24c72b2016eb8f1e0fe9c203c51fee3",
+      "modeling_qwen2_vl.py": "6c124dace35b8a649c34ce5041808e183c4989f90049c6ea9ba1d52aa8bbea99",
+      "python/jittor/nn/functional/normalization.py": "f484b0786f45f001e2a496ef6f36c9feb46b5e8cbccee46ccff330484f64aa75"
+    },
+    "cases": {
+      "original": {
+        "input_sha": "9e8ce580c3197e08e1dde223205aecf3a42c5ab88c13a4c4ffbf2fe5f517a1a8",
+        "grad": true,
+        "eligible": [
+          "training"
+        ],
+        "warp_row": false
+      },
+      "frozen": {
+        "input_sha": "9e8ce580c3197e08e1dde223205aecf3a42c5ab88c13a4c4ffbf2fe5f517a1a8",
+        "grad": false,
+        "eligible": [
+          "inference"
+        ],
+        "warp_row": false
+      }
+    },
+    "routes": {
+      "original": {
+        "enabled": "training",
+        "disabled": "inference",
+        "observed_output_grad": true
+      },
+      "frozen": {
+        "enabled": "inference",
+        "disabled": "inference",
+        "observed_output_grad": false
+      }
+    }
+  },
+  "sm89_cache": {
+    "receipt": "a439778fefdec484cb30727814576f5cb078746f4259f31a00dd986195d5fca5",
+    "actual_dispatch_verified": false,
+    "binaries": {
+      "861421ac9fda3f19": {
+        "sha": "a4818283b432cdb20032132342f4b418b2f20a56867a60bdba8eef772530eafb",
+        "src": "a2c58b2045d0fdd2a7f758ae725c9d12d7c1619c53afd6165ff8583b8171f08e",
+        "threads": 256,
+        "terms": 5,
+        "cache": true,
+        "fp32_tail": [
+          "FADD",
+          "FMUL",
+          "FMUL",
+          "FADD",
+          "STG.E"
+        ],
+        "shuffle_sites": 10,
+        "nonfinite_guards": 0
+      },
+      "f5b806c45b84d26c": {
+        "sha": "a3fc2e4a091d2b69302310bd1b3377a448a9bb43542bc80e68bffb626cf8b46d",
+        "src": "5ab072d8e1ff8c723d9b04e15ea4706cbe51d30a4bf2436e8efee516f3abb44d",
+        "threads": 128,
+        "terms": 10,
+        "cache": false,
+        "fp32_tail": [
+          "FADD",
+          "FMUL",
+          "FMUL",
+          "FADD",
+          "STG.E"
+        ],
+        "shuffle_sites": 61,
+        "nonfinite_guards": 2
+      }
+    }
+  },
+  "findings": "FP32 output tails in both binaries use separate multiply and add instructions. The per-thread accumulation lengths and reduction trees differ. Static instructions and metadata do not identify the live kernel or prove causation. All 20 visual rotary frequencies were zero on this run."
+}
