@@ -6605,6 +6605,92 @@
         }
       ],
       "public_summary_anchor": "execution-astra3-ovis16-gemma-native-318115"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra3-deepseek-ocr-native-20261230",
+      "nodes": [
+        "tests/test_align/test_vllm_vlm.py::test_deepseek_ocr"
+      ],
+      "command": "\"$P\" -B -u \"$R/runner/run.py\"",
+      "launcher": "astra3 DeepSeek-OCR native single-GPU wrapper",
+      "command_status": "Private wrapper, original pytest node, Slurm 0:0.",
+      "level_note": {
+        "zh": "318831.0，qh04 单张 RTX 4090，DeepSeek-OCR，vLLM 0.29.0，Transformers 5.13.0。原例只打印回复。与 300951.0 的文本重编码相比，第 21 个词元出现差异。 只登记原生功能结果，数值与性能待验证。 JUnit SHA-256 92e640c93de71797054a3a838ee95fe5588a7d6aae6563e79dedeef4c61f7374.",
+        "en": "318831.0 on one RTX 4090 on qh04 with DeepSeek-OCR, vLLM 0.29.0 and Transformers 5.13.0. The test prints the reply. The re-encoded response from 300951.0 differs at token 21. Native functionality only. Numerical parity and performance remain unverified. JUnit SHA-256 92e640c93de71797054a3a838ee95fe5588a7d6aae6563e79dedeef4c61f7374."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_vllm_vlm.py::test_deepseek_ocr",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra3-deepseek-ocr-native-20261230"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra3-deepseek-vl2-native-20261230",
+      "nodes": [
+        "tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2"
+      ],
+      "command": "\"$P\" -B -u \"$R/runner/run.py\"",
+      "launcher": "astra3 DeepSeek-VL2 Tiny native single-GPU wrapper",
+      "command_status": "Private wrapper, original pytest node, Slurm 0:0.",
+      "level_note": {
+        "zh": "318896.0，qh04 单张 RTX 4090，DeepSeek-VL2 Tiny，vLLM 0.29.0，Transformers 5.13.0。318832.0 在预热时误用候选端插值入口。改用原生 timm 插值后，原全文断言通过，回复与 304709.0 相同。退出时有引擎清理警告。 只登记原生功能结果，数值与性能待验证。 JUnit SHA-256 963be3fcc230d066dcf062d3bc39dc4e1bd2e868095f0069c216349825c47cd1.",
+        "en": "318896.0 on one RTX 4090 on qh04 with DeepSeek-VL2 Tiny, vLLM 0.29.0 and Transformers 5.13.0. Warmup in 318832.0 used a candidate-only interpolation helper. With native timm interpolation, the original text assertion passed and the reply matched 304709.0. Engine shutdown logged a cleanup warning. Native functionality only. Numerical parity and performance remain unverified. JUnit SHA-256 963be3fcc230d066dcf062d3bc39dc4e1bd2e868095f0069c216349825c47cd1."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra3-deepseek-vl2-native-20261230"
     }
   ],
   "performance": [

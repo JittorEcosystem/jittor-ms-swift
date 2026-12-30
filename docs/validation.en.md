@@ -164,6 +164,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. These warnings do not establish the loaded values. Both DotsOCR logs warned about sliding window support in SDPA.
 
+[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. Token scores remain unverified.
+
 [DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.
 
 [GLM-4.1V template inputs](../support/evidence/glm41v-template-inputs-20261230.json) · Both backends and both templates matched on all 1,747 IDs, positions, masks and image grids offline. The decoded RGB inputs matched. After resizing and patch layout, 2,013,898 of 8,128,512 values differed. This does not establish CUDA parity.
@@ -9938,6 +9940,62 @@ Original task launcher: `astra3 Ovis1.6 Gemma2 native single-GPU template wrappe
 Command provenance: Private wrapper, original pytest node, Slurm 0:0..
 
 Run boundary: 318115.0 passed the native Ovis1.6-Gemma2-9B template test on one RTX 4090 on cscg-qh10. Transformers 4.51.3 loaded all 10,206,910,518 BF16 parameters on cuda:0. The guard restricted visibility from 0,1,2,3 to the allocated device 0. The original image and assertion were unchanged. Input IDs, generated IDs and replies matched across Swift and Jinja for both turns. This covers native single-GPU functionality only. Jittor, multi-GPU execution and performance remain unverified. SHA-256 (JUnit) 98ce81291bf6c0c7e63f83e71358c451a8de7d6cd669f5144667bac827b4ac06.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-deepseek-ocr-native-20261230"></a>
+
+### Independent PyTorch · astra3-deepseek-ocr-native-20261230
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_deepseek_ocr`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -B -u "$R/runner/run.py"
+```
+
+Original task launcher: `astra3 DeepSeek-OCR native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 318831.0 on one RTX 4090 on qh04 with DeepSeek-OCR, vLLM 0.29.0 and Transformers 5.13.0. The test prints the reply. The re-encoded response from 300951.0 differs at token 21. Native functionality only. Numerical parity and performance remain unverified. JUnit SHA-256 92e640c93de71797054a3a838ee95fe5588a7d6aae6563e79dedeef4c61f7374.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-deepseek-vl2-native-20261230"></a>
+
+### Independent PyTorch · astra3-deepseek-vl2-native-20261230
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -B -u "$R/runner/run.py"
+```
+
+Original task launcher: `astra3 DeepSeek-VL2 Tiny native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 318896.0 on one RTX 4090 on qh04 with DeepSeek-VL2 Tiny, vLLM 0.29.0 and Transformers 5.13.0. Warmup in 318832.0 used a candidate-only interpolation helper. With native timm interpolation, the original text assertion passed and the reply matched 304709.0. Engine shutdown logged a cleanup warning. Native functionality only. Numerical parity and performance remain unverified. JUnit SHA-256 963be3fcc230d066dcf062d3bc39dc4e1bd2e868095f0069c216349825c47cd1.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 

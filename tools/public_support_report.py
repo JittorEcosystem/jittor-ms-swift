@@ -1102,6 +1102,10 @@ def unit_lines(registry,lock,english):
                '65 个 Step 的 11,552 条显存采样与分配设备及记录峰值一致，另 3 个 Step 仅核对运行时峰值。'
                '两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。'
                'DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。'), '']
+    lines += [('[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · '
+               'Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. Token scores remain unverified.'
+               if english else '[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.md) · '
+               '原生 318896.0 与 Jittor 304709.0 各用一张 RTX 4090 通过原全文断言，逐词元分数仍待验证。'), '']
     lines += [('[DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · '
                'Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. '
                'The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.'
