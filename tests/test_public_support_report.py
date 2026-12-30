@@ -820,3 +820,27 @@ def test_stream_rotary_initialization_is_a_separate_control():
             assert side['replaced'][name] and item['dtype'] == 'torch.float32'
             blank = hashlib.sha256(bytes(4 * item['shape'][0])).hexdigest()
             assert (item['sha'] == blank) == (side is candidate)
+
+
+def test_ovisocr2_offline_decode_matches_pinned_assertion():
+    import ast
+    import hashlib
+    import json
+
+    data = json.loads((ROOT / 'support/evidence/ovisocr2-template-inputs-20261230.json').read_bytes())
+    source = (ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py').read_bytes()
+    replay = data['output_replay']
+    assert data['baseline_accepted'] is False and data['gpu_count'] == 0
+    assert hashlib.sha256(source).hexdigest() == replay['test_sha256']
+    fn, = [n for n in ast.parse(source).body if getattr(n, 'name', None) == 'test_ovis_ocr2']
+    check, = [n.test for n in fn.body if isinstance(n, ast.Assert) and isinstance(n.test, ast.Compare)
+              and getattr(n.test.left, 'id', None) == 'response']
+    assert isinstance(check.ops[0], ast.Eq)
+    text = ast.literal_eval(check.comparators[0])
+    row = replay['sides']['native']
+    assert row == replay['sides']['candidate'] and row['exact'] and row['eos']
+    assert row['n'] == len(text) == 480 and row['answer'] == hashlib.sha256(text.encode()).hexdigest()
+    assert row['unmasked'] == 226 and row['hit'] == [226]
+    cases = data['keyword_control']['cases']
+    assert [c['shape'] for c in cases] == [None, [1, 933], [3, 1, 933], [4, 1, 933]]
+    assert all(c['preserved'] and not c['removed'] and c['added'] == ['stopping_criteria'] for c in cases)

@@ -1384,8 +1384,8 @@ def unit_lines(registry,lock,english):
                    '仅靠最后一次舍入无法解释差异。该计算未确定实际调用的内核，验收等级不变。')]
     lines += ['', ('[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.'
                    if english else '[GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。')]
-    lines += ['', ('[OvisOCR2 inputs](../support/evidence/ovisocr2-template-inputs-20261230.json) · With Swift `ff512877`, both processors reproduced the 933 prompt IDs recorded in 280243.0 and 280810.0. All 4,952,064 FP32 image values matched between the offline runs. The archived CUDA results remain specific to the repaired configuration.')
-               if english else '[OvisOCR2 输入](../support/evidence/ovisocr2-template-inputs-20261230.json) · 在 Swift `ff512877` 下，两端均复现了 280243.0 和 280810.0 记录的 933 个提示词元。离线重建的 4,952,064 个 FP32 图像值全部一致。历史 CUDA 结果仍仅适用于修复配置。']
+    lines += ['', ('[OvisOCR2 inputs](../support/evidence/ovisocr2-template-inputs-20261230.json) · With Swift `ff512877`, both processors reproduced the 933 prompt IDs recorded in 280243.0 and 280810.0. All 4,952,064 FP32 image values matched between the offline runs. Both decoders reproduced the 480-character assertion from the saved IDs and first matched the template stop condition at token 226. The archived CUDA results remain specific to the repaired configuration.')
+               if english else '[OvisOCR2 输入](../support/evidence/ovisocr2-template-inputs-20261230.json) · 在 Swift `ff512877` 下，两端均复现了 280243.0 和 280810.0 记录的 933 个提示词元。离线重建的 4,952,064 个 FP32 图像值全部一致。两端解码器从历史词元还原了断言中的 480 个字符，模板停止条件均在第 226 个词元首次命中。历史 CUDA 结果仍仅适用于修复配置。']
     lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'
                    if english else '[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 在 280810.0 通过，24 个语言层输出和 226 步 logits 全部逐位一致。')]
     lines += ['', '<a id="qwen-vl-replay"></a>', '',

@@ -51,5 +51,121 @@
   "jittor_log_sha256": "23c889a2750e4b65adead0cafeb0a0d5c14d4166572ae07396365290c4354376",
   "scope": "Offline processor and Swift template only. The official prompt and original image were used. All four reconstructions matched both historical input ID lists. Pixel digests cover reconstructed inputs only. These checks do not establish the full historical source tree, loaded model state or baseline CUDA generation.",
   "gpu_count": 0,
-  "baseline_accepted": false
+  "baseline_accepted": false,
+  "output_replay": {
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "sides": {
+      "native": {
+        "unmasked": 226,
+        "answer": "16167ca4fac07a074ecf090049d2968a46c69cb257e6cd88f3ffc4a39f6342d2",
+        "exact": true,
+        "n": 480,
+        "hit": [
+          226
+        ],
+        "output_sha": "a8e450ac192577e516c20ba2e797f7e7a6f6568320af0fbb4c094dbf60c93ffa",
+        "eos": true
+      },
+      "candidate": {
+        "unmasked": 226,
+        "answer": "16167ca4fac07a074ecf090049d2968a46c69cb257e6cd88f3ffc4a39f6342d2",
+        "exact": true,
+        "n": 480,
+        "hit": [
+          226
+        ],
+        "output_sha": "a8e450ac192577e516c20ba2e797f7e7a6f6568320af0fbb4c094dbf60c93ffa",
+        "eos": true
+      }
+    },
+    "method": "Replayed the 226 historical generated IDs with the pinned Swift decoder and tokenizer on each backend. Applied the padding filter and checked template stopping criteria for each prefix after 933 prompt IDs. The criterion used a GenerationConfig with max_new_tokens=4096 and template stop words. No model forward or generation.",
+    "digest_encoding": "SHA-256 of UTF-8 text and of JSON integer lists with comma-space separators"
+  },
+  "keyword_control": {
+    "native_variants": [
+      "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "5562a754f173e8fcae62299413b9e8fa0e249517",
+      "working directory inspected on 2026-12-30"
+    ],
+    "tree_digests": [
+      "3461816148ee991c1d6013faabcd6e8aa58c91b832ba9c27aff3b588da9089ff",
+      "bbbb7deec8a1ac3ac971a0457adb661c0284c9f0418fb3da215f2b6ed172ebf9",
+      "5277929d214a08ba885947e7278a523fa2698feb5af5ff44f7990751796ea7dd"
+    ],
+    "swift_files": 532,
+    "changed_files_in_second_revision": [
+      "swift/template/templates/qwen.py",
+      "swift/utils/hub_utils.py"
+    ],
+    "dispatch": [
+      "Template.prepare_generate_kwargs",
+      "Template.prepare_generate_kwargs",
+      "Qwen2VLTemplate.prepare_generate_kwargs"
+    ],
+    "template": "Qwen3_5Template",
+    "version": "v3",
+    "cases": [
+      {
+        "shape": null,
+        "removed": [],
+        "added": [
+          "stopping_criteria"
+        ],
+        "preserved": true,
+        "stopping": [
+          "StopWordsCriteria"
+        ]
+      },
+      {
+        "shape": [
+          1,
+          933
+        ],
+        "removed": [],
+        "added": [
+          "stopping_criteria"
+        ],
+        "preserved": true,
+        "stopping": [
+          "StopWordsCriteria"
+        ]
+      },
+      {
+        "shape": [
+          3,
+          1,
+          933
+        ],
+        "removed": [],
+        "added": [
+          "stopping_criteria"
+        ],
+        "preserved": true,
+        "stopping": [
+          "StopWordsCriteria"
+        ]
+      },
+      {
+        "shape": [
+          4,
+          1,
+          933
+        ],
+        "removed": [],
+        "added": [
+          "stopping_criteria"
+        ],
+        "preserved": true,
+        "stopping": [
+          "StopWordsCriteria"
+        ]
+      }
+    ],
+    "scope": "Synthetic position ID shapes on native Swift. Checked object preservation only. These are not historical runtime tensors."
+  },
+  "offline_script_sha256": {
+    "decode.py": "172349f6be73ae86e8ac7bb13afdf34379bd547b39d6d306020a48c5239bba98",
+    "prepare_control.py": "772cacbb8bed66a72c917c495235e49d22739d27c832bc10e7a6d64816f2bbf5",
+    "source_scope.py": "1fbcf115bb38f6dcc8fbffd8c3116c1b78f8d8f758fca2ea09bc2a43da02ac72"
+  }
 }
