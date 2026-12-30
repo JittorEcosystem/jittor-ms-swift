@@ -205,6 +205,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [V2 score comparison](../support/evidence/qwen2-vl-v2-318315.json) reused the native output. Candidate step 318315.0 used one RTX 4090. All 26 non-streaming tokens matched. Streaming diverged at token 7. Under the same reconstructed noise, the two leading tokens switched order after sampling because the score gaps (1.125 and 1.250) fell on opposite sides of 1.146924. Runtime draws were not recorded. Engine initialization took 301.66 s and the two requests took 5.82 s. L2 remains open.
 
+[Matched V2 settings](../support/evidence/qwen2-vl-v2-319644.json) · Native step 319644.0 reused candidate scores from 318315.0. Each step used one RTX 4090 with eager execution, Triton text attention and synchronous scheduling. All 26 non-streaming and 24 streaming tokens matched. Both selected “图片” at streaming step 7. The top-five sets differed at five of 50 positions. The largest absolute log-probability difference among 245 shared entries was 0.331790. The original pytest runs were retained. L2 remains open.
+
 <a id="astra3-repaired-templates"></a>
 
 ### Repaired CUDA templates

@@ -1090,3 +1090,39 @@ def test_gemma3_two_step_review_keeps_native_template_boundary():
         lo, hi = witness['native']
         gap = hi - lo - 2 * review['atol'] - (abs(lo) + abs(hi)) * review['rtol']
         assert gap > 0 and abs(gap - witness['gap']) < 1e-6
+
+
+def test_qwen2_vl_matched_v2_top_five_scope():
+    import json
+    import math
+
+    name = 'qwen2-vl-v2-319644.json'
+    root = ROOT / 'support/evidence'
+    data = json.loads((root / name).read_bytes())
+    old = json.loads((root / 'qwen2-vl-v2-318315.json').read_bytes())
+    assert data['node'] == old['node'] == 'tests/deploy/test_logprobs.py::test_vllm_vlm'
+    assert data['native_step'] == '319644.0' and data['gpus_per_step'] == 1
+    assert data['candidate_step'] == old['candidate_step'] == '318315.0'
+    assert data['candidate_log_sha256'] == old['candidate_sha256']['raw.log']
+    assert not data['accepted'] and not data['official_test_repeated']
+    assert data['runner'] == 'V2' and data['eager'] and not data['async_scheduling']
+    assert data['language_attention'] == 'TRITON_ATTN'
+    assert data['native_change_stream']['compared'] == 7
+    assert not data['native_change_stream']['same_tokens']
+    for key, count, shared in [('nonstream', 26, 128), ('stream', 24, 117)]:
+        q = data[key]
+        assert q['lengths'] == [count, count] and q['same_tokens']
+        assert [s['step'] for s in q['steps']] == list(range(1, count + 1))
+        assert all(s['same_choice'] and 0 <= s['exact'] <= s['shared'] <= 5 for s in q['steps'])
+        assert sum(s['shared'] for s in q['steps']) == shared
+        assert max(s['max_abs'] for s in q['steps']) == q['peak']
+    steps = data['stream']['steps'] + data['nonstream']['steps']
+    assert sum(s['shared'] < 5 for s in steps) == 5
+    assert round(max(s['max_abs'] for s in steps), 6) == 0.331790
+    assert data['stream_step_7']['selected_by_both'] == '图片'
+    for side in ('native', 'candidate'):
+        a, b = data['stream_step_7'][side]['logprobs']
+        assert math.isclose(a - b, data['stream_step_7'][side]['gap'])
+        assert round(a - b, 3) == 1.25
+    for suffix in ('', '.en'):
+        assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()

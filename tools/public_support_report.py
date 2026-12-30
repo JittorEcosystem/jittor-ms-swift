@@ -534,7 +534,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{review_label}]({validation}#ocr-aligner-review)'
     audit_label = 'InternVL2.5 MPO image · state and logits review' if english else 'InternVL2.5 MPO 图像配置 · 模型状态与分数复核'
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
-    vl_label = 'Qwen2-VL deployment with fixes · functional pass, V2 scores differ' if english else 'Qwen2-VL 部署修复配置 · 功能通过，V2 分数有差异'
+    vl_label = 'Qwen2-VL deployment with fixes · functional pass, matched V2 tokens agree but scores differ' if english else 'Qwen2-VL 部署修复配置 · 功能通过，V2 同配置词元一致，分数仍有差异'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     streaming_label = 'Qwen2 streaming SFT · separate stages, first loss differs' if english else 'Qwen2 流式训练 · 分阶段记录，首批损失有差异'
     cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
@@ -1180,6 +1180,17 @@ def unit_lines(registry,lock,english):
                '非流式 26 个词元一致，流式第 7 步分歧。离线回放使用相同噪声时，前两名分差 1.125 与 1.250 '
                '分处采样分界 1.146924 两侧，选词随之改变。运行时随机数未采集。引擎初始化耗时 301.66 秒，'
                '两次请求合计 5.82 秒。L2 仍未通过。'), '']
+    matched_vl = '../support/evidence/qwen2-vl-v2-319644.json'
+    lines += [(f'[Matched V2 settings]({matched_vl}) · Native step 319644.0 reused candidate scores from 318315.0. '
+               'Each step used one RTX 4090 with eager execution, Triton text attention and synchronous scheduling. '
+               'All 26 non-streaming and 24 streaming tokens matched. Both selected “图片” at streaming step 7. '
+               'The top-five sets differed at five of 50 positions. The largest absolute log-probability difference '
+               'among 245 shared entries was 0.331790. The original pytest runs were retained. L2 remains open.'
+               if english else f'[V2 同配置对照]({matched_vl}) · 原生 319644.0 复用候选 318315.0 的分数。'
+               '两端各用一张 RTX 4090，均采用 eager 模式、Triton 语言注意力和同步调度。'
+               '非流式 26 个词元和流式 24 个词元全部一致，流式第 7 步都选择“图片”。'
+               '50 个位置中有 5 个位置的前五项集合不同，245 个共有项的对数概率最大绝对差为 0.331790。'
+               '保留原始 pytest 结果，L2 仍未通过。'), '']
     lines += ['<a id="astra3-repaired-templates"></a>', '',
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
               ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'
