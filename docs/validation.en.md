@@ -10231,6 +10231,34 @@ Run boundary: Native pytest passed on one RTX 4090 on qh04 in 282726.0. Each pad
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra2-hf-dpo-native-321082"></a>
+
+### Independent PyTorch · astra2-hf-dpo-native-321082
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_rlhf.py::test_hf`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_rlhf.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$DIR/run.py"
+```
+
+Original task launcher: `astra2 HF DPO single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with offline asset paths and training observations. Slurm 0:0..
+
+Run boundary: 321082.0 · qh09 · 1 × RTX 4090 · Qwen2.5-3B-Instruct · Transformers 4.56.2. Native pytest passed with the offline model and original dataset. The launcher restored the single Slurm device after collection. DPO completed 100 updates and saved a LoRA adapter. Inputs, labels and positions matched the preprocessing digests for all 1,598 training microbatches. All training losses were finite. PyTorch warned once that no checkpoint input required gradients. All 21 logged gradient norms were finite and positive. Cross-framework acceptance remains open. JUnit SHA-256 683848656a4ebfbed66dc2504125754858886656528566242c4b4649440df742.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)

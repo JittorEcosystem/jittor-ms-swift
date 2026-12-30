@@ -6863,6 +6863,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra3-padding-mllm-native-282726"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra2-hf-dpo-native-321082",
+      "nodes": [
+        "tests/megatron/test_rlhf.py::test_hf"
+      ],
+      "command": "\"$P\" -Bu \"$DIR/run.py\"",
+      "launcher": "astra2 HF DPO single-GPU native wrapper",
+      "command_status": "Original pytest node with offline asset paths and training observations. Slurm 0:0.",
+      "level_note": {
+        "zh": "321082.0 · qh09 · 1 × RTX 4090 · Qwen2.5-3B-Instruct · Transformers 4.56.2. 原生 pytest 通过。使用离线模型和原数据集，收集后恢复 Slurm 分配的单卡。DPO 完成 100 次更新并保存 LoRA 适配器。1,598 个训练微批次的输入、标签和位置与预处理摘要一致，损失均有限。PyTorch 报告一次检查点输入不要求梯度的警告，21 次记录的梯度范数均为有限正值。仅登记原生结果，跨框架验收待完成。 JUnit SHA-256 683848656a4ebfbed66dc2504125754858886656528566242c4b4649440df742.",
+        "en": "321082.0 · qh09 · 1 × RTX 4090 · Qwen2.5-3B-Instruct · Transformers 4.56.2. Native pytest passed with the offline model and original dataset. The launcher restored the single Slurm device after collection. DPO completed 100 updates and saved a LoRA adapter. Inputs, labels and positions matched the preprocessing digests for all 1,598 training microbatches. All training losses were finite. PyTorch warned once that no checkpoint input required gradients. All 21 logged gradient norms were finite and positive. Cross-framework acceptance remains open. JUnit SHA-256 683848656a4ebfbed66dc2504125754858886656528566242c4b4649440df742."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_rlhf.py::test_hf",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra2-hf-dpo-native-321082"
     }
   ],
   "performance": [
