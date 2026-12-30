@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 309 | 201 | 108 | 236 | 138 | 10 | 33 |
+| 634 | 310 | 202 | 108 | 236 | 139 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -83,6 +83,8 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 [原生 313435.0 与候选 313733.0](../support/evidence/a-gpt-oss-profile-313733.md) 的 128 个生成词元均相同。原 FP32 比较在 25,739,264 个分数中标出 9,916,611 项超差。按上方 FP64 公式复核，其中 2,978 项恰好位于容差边界，仍有 9,913,633 项超差。最大绝对差为 4.859375，出现在第 80 步。L2 仍未通过。
 
 [离线重编](../support/evidence/gpt-oss-check-313733.json) 逐字节复现了归档的 8 个 SM89 二进制文件。原生的四种矩阵乘内核各有 72 条 PTX 异步拷贝指令，候选均为 0 条。在保留 8 项原生参数属性的对照中，仅移除内积维度 K 的整除信息，72 条指令就全部消失。静态指令数无法证明实际耗时或解释分数差异。
+
+[候选 319859.0](../support/evidence/gpt-oss-rms-319859.json) 在单张 RTX 4090 上调用 GPT-OSS 原有的 RMSNorm 前向方法。460 项模型状态和 128 个生成词元均与原生 313435.0 一致。按原 FP32 口径，25,739,264 个分数中超差项降至 9,268,067。FP64 复核仍有 9,265,725 项超差。最大绝对差增至 5.13427734375，出现在第 80 步。L2 仍未通过。
 
 <a id="qvl-lmdeploy-311553"></a>
 
@@ -197,6 +199,12 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 [`test_kimi_vl`](../support/evidence/cuda-unit-319377.md) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，未计入固定版验收。
 
+<a id="offload-320740"></a>
+
+### GLM-4.1V · vLLM
+
+[`test_glm4_1v`](../support/evidence/cuda-unit-320740.md) 修复配置 314868.0 与 320740.0 各用一张 RTX 4090 通过，完整回复及两个位置网格一致。统一 V1 后端的逐词元 L2 未通过，首次选词分歧在第 64 步。固定版仍未验收。
+
 <a id="vl-deploy-314030"></a>
 
 ### Qwen2-VL 部署修复配置
@@ -216,6 +224,8 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。
 
 [视觉模板词元对照](../support/evidence/vision-template-ids-20261229.md) · 34 个用例的已记录输入 ID 均一致，64 组生成序列有 46 组一致。未增加 L2 通过数。
+
+[Qwen3-VL-4B 图片解码](../support/evidence/qwen3-vl-decode-20261230.json) · 离线重建的 590 个提示 ID 和 3,538,944 个图像值均一致，两端均选择贪心解码。历史 Swift 和 Jinja 记录中，原生与 Jittor 在第 4 个词元分叉（31619 与 3265）。数值验收仍待完成。
 
 [设备和加载记录复核](../support/evidence/vision-template-devices-20261230.json) · 68 个 Step 各用一张 RTX 4090。65 个 Step 的 11,552 条显存采样与分配设备及记录峰值一致，另 3 个 Step 仅核对运行时峰值。两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。
 
@@ -282,7 +292,7 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 | [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.md) | `test_doc_owl2` | `278567.0` | 通过 | — |
 | [Ovis2-2B](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md) | `test_ovis2` | `278701.0` | 通过 | — |
 | [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.md) | `test_ovis1_6_llama3` | `278902.0` | 通过 | — |
-| [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.md) | `test_internvl2_5_mpo` | `278951.0` | 通过 | — |
+| [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.md) | `test_internvl2_5_mpo` | `278951.0` | 通过 | 通过 · `306550.0` → `319947.0` · [仅复用原生阶段 · 固定归约顺序的 softmax](../support/evidence/mpo-video-l2-319947.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md) | `test_internvl2_5_mpo` | `279267.0` | 通过 | 通过 · `274612.0` → `279267.0` |
 | [Mini-InternVL-Chat-4B-V1-5](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md) | `test_internvl2_phi3` | `279445.0` | 通过 | 通过 · `269091.0` → `279445.0` |
 | [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) | `test_got_ocr_hf` | `280049.0` | 通过 | 通过 · `279410.0` → `280049.0` |
@@ -318,7 +328,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="mpo-image-audit-279267"></a>
 
-[InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。两端归档的测试文件均与上游原件一致，包含模型类型别名修复的 25 项输入校验均通过。仅 Jittor 运行目录保留了步骤脚本，尚无法确认整个 Swift 源码目录与固定版一致。[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。
+[InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。两端归档的测试文件均与上游原件一致，包含模型类型别名修复的 25 项输入校验均通过。仅 Jittor 运行目录保留了步骤脚本，尚无法确认整个 Swift 源码目录与固定版一致。[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。两段回复独立解码后均符合原断言。图片第 28 步词元 100137 与结束符同为 23.125 分，两端均选 100137。第 38 步结束符领先 3.875 分，两端均停止。本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。
 
 [Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。[加载对照](../support/evidence/phi3-buffers-315743.json) 315743.0 和 315743.1 在同一张 RTX 4090 上完成。两端构造时均无具名缓冲区，32 层旋转频率均尚未初始化。此项检查仅覆盖 eager 配置首次前向前的状态。
 
@@ -344,9 +354,13 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [Full Aligner 标签计数](../support/evidence/align-label-counts-315641.json)使用训练模板离线重建了全部 38 条样本。两端最先发出的 4 个微批各含 8 条样本，仅 2 条重合。原生 315641.0 共 146 个有效标签，Jittor 315713.0 共 1,280 个。两端都只对首个微批执行前向，分别有 30 和 449 个有效标签，均与历史标签摘要一致。316395.0、316578.0 和 317239.0 已匹配原生的前 4 个微批顺序和首批标签。这些对照没有执行完整的参数更新步骤。
 
+[Full 和 LoRA Aligner 指标复核](../support/evidence/align-window-314575.json) · 离线重建的末步中，原生没有图像，Jittor 有 4 张图。两次原生训练的末步梯度范数均为零。末次训练准确率覆盖第 2 至 5 步。用相同的 26 个重建验证标签和日志准确率反推，原生两例各答对 15 个词元，Jittor Full 和 LoRA 分别答对 3 和 4 个。这些计数来自推算，数值验收仍待完成。
+
 [Full Aligner 损失复核](../support/evidence/align-loss-grid-317239.json)使用首个微批的 30 个标签和累积组的 146 个标签。按 FP32 先求均值再缩放，只有一个 FP32 总和能复现原生 315641.0 的损失，缩放前约为 83.410469。仅将总和舍入到 BF16 得到 83.5，对应损失 0.571918。同一假设下，317239.0 的损失 0.575342 对应总和 84。仅靠最后一次舍入无法解释差异。该计算未确定实际调用的内核，验收等级不变。
 
 [GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。
+
+[GOT-OCR 输入对照](../support/evidence/got-ocr-inputs-275719.json) · 使用 Swift `ff512877` 和 Transformers 5.13.0 离线复核，两端均复现 289 个提示词元，3,145,728 个 FP32 像素值全部一致。4.56.2 慢速处理器复现了 275774.0 的 BF16 输入。275774.0 与 275834.0 有 9,388 个像素值不同，涉及的 1,808 个图块与首个视觉块输入发生变化的位置完全重合。275834.0 与 279410.0 的像素相同，投影输出有 476 项不同，其中 1 项超出容差。修复配置 280049.0 的投影输出与 279410.0 完全一致。未新增 CUDA 通过项。
 
 [OvisOCR2 输入](../support/evidence/ovisocr2-template-inputs-20261230.json) · 在 Swift `ff512877` 下，两端均复现了 280243.0 和 280810.0 记录的 933 个提示词元。离线重建的 4,952,064 个 FP32 图像值全部一致。两端解码器从历史词元还原了断言中的 480 个字符，模板停止条件均在第 226 个词元首次命中。历史 CUDA 结果仍仅适用于修复配置。
 
@@ -449,7 +463,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="sft-state-readback"></a>
 
-278321.0 在独立进程重载 [epoch](../support/evidence/a-epoch-20261218.md) 和 [eval_strategy](../support/evidence/a-eval-strategy-20261218.md) 适配器，生成长度或措辞有变化。279186.0 和 279188.0 采用 Transformers 4.56.2 后分别与候选同为 39 和 25 步，末步适配器相对误差为 3.56% 和 2.98%。278353.0 和 278355.0 分别读回 [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.md) 的三份和 [Liger](../support/evidence/a-liger-sft-20261218.md) 的一份 AdamW 状态。各用单张 RTX 4090，未验证完整续训。Liger 回放 291564.0 共享适配器并固定前缀后，39 个位置的分数均与原生一致。292841.0 共享固定概率矩阵，39 次抽样及 40 个随机数状态均一致，自由生成仍待核验。279225.0 对照第 5、10、15 步，12 条生成回复有 9 条完全一致，其中第 15 步全部一致。
+278321.0 在独立进程重载 [epoch](../support/evidence/a-epoch-20261218.md) 和 [eval_strategy](../support/evidence/a-eval-strategy-20261218.md) 适配器，生成长度或措辞有变化。279186.0 和 279188.0 采用 Transformers 4.56.2 后分别与候选同为 39 和 25 步，末步适配器相对误差为 3.56% 和 2.98%。278353.0 和 278355.0 分别读回 [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.md) 的三份和 [Liger](../support/evidence/a-liger-sft-20261218.md) 的一份 AdamW 状态。各用单张 RTX 4090，未验证完整续训。Liger 回放 291564.0 共享适配器并固定前缀后，39 个位置的分数均与原生一致。292841.0 共享固定概率矩阵，39 次抽样及 40 个随机数状态均一致。[Liger 自由生成](../support/evidence/cuda-unit-320155.md) 320043.0 的 40 个词元和前 39 行分数一致，320155.0 修复后用相同前缀核对末行，逐值一致。279225.0 对照第 5、10、15 步，12 条生成回复有 9 条完全一致，其中第 15 步全部一致。
 
 <a id="guard-logits"></a>
 
@@ -789,6 +803,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/general/test_model.py::test_qwen2` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-319146.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-319199.md)
 - `tests/train/test_cls.py::test_llm` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-319537.md)
+- `tests/train/test_liger.py::test_sft` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-320155.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L3 · [训练与优化器状态](../support/evidence/cuda-unit-319199.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [同卡推理测量](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [同卡推理测量](../support/evidence/f-astra2-minicpmo-image-l4-20261221.md)
@@ -912,6 +927,10 @@ Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整
 [同一后端的普通与流式请求](../support/evidence/deploy-request-modes-306867.json)返回的 21 个词元均一致。原生 PyTorch 有 20 个位置、Jittor 有 18 个位置的相对分数无法用统一偏移和最终 FP32 舍入解释，均包含首位。流式请求还指定了 `top_k=20` 和 `top_p=0.8`，因此无法单独判断流式输出的影响。
 
 [Qwen2-VL 填充方式对照](../support/evidence/padding-mllm-282726.json)按原例顺序统计五组推理设置之间的回复一致数，每组 20 条。原生 282726.0 通过 pytest，一致数为 17、15、17、16、16。Jittor 283017.0 保存左填充检查点后在推理时崩溃。复用左右填充检查点的四次独立推理得到 16、18、18、16、18。这些计数衡量各后端内部的回复一致性。Jittor 完整 pytest 和跨后端数值对齐仍待验证。
+
+[填充方式与检查点对照](../support/evidence/padding-mllm-deltas-283471.json) · 四份第 124 步检查点的种子均为 42。合并比较 196 个 LoRA 权重增量，左右填充间的余弦相似度在 PyTorch 为 0.9753，在 Jittor 为 0.9750。固定填充方向跨后端比较，左右两组均为 0.0152。推理前保存的权重已出现差异。四次训练打印的 147 个词元及标签一致，未记录完整首批。两端独立 CPU 构造的 196 个初始 A 矩阵逐位一致，实际训练时的初始化仍待核对。
+
+[Qwen2-VL 初始化对照](../support/evidence/padding-mllm-meta-283471.json) · 加入模型结构后，PEFT 在两端按相同顺序创建了 196 个模块，但全部 LoRA A 初始矩阵均有差异。Jittor 单独在 CPU 构造视觉 Conv3d 就复现了构造完整模型结构后的随机状态和首个 A 矩阵。PyTorch 将该权重保留在 meta 设备，随机状态未变。这项离线对照无法确定推理崩溃的原因。
 
 <a id="d-logprobs-original-cuda-20261209"></a>
 
@@ -1055,7 +1074,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 236, L2 138, L3 10, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 236, L2 139, L3 10, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 309 | 201 | 108 | 236 | 138 | 10 | 33 |
+| 634 | 310 | 202 | 108 | 236 | 139 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -83,6 +83,8 @@ The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 
 [Native 313435.0 and candidate 313733.0](../support/evidence/a-gpt-oss-profile-313733.en.md) produced identical tokens across 128 steps. The original FP32 comparison flagged 9,916,611 of 25,739,264 scores. The FP64 check above placed 2,978 of them exactly at the tolerance boundary, leaving 9,913,633 above it. The largest difference was 4.859375 at step 80. L2 still failed.
 
 [Offline recompilation](../support/evidence/gpt-oss-check-313733.json) reproduced all eight archived SM89 binaries byte for byte. Each native matrix kernel had 72 asynchronous copy instructions in PTX. The candidate kernels had none. Removing the divisibility information for the inner dimension K from a controlled set of eight native attributes also removed all 72 instructions. These static counts do not establish runtime cost or explain the score differences.
+
+[Candidate 319859.0](../support/evidence/gpt-oss-rms-319859.json) used the original GPT-OSS RMSNorm forward method on one RTX 4090. All 460 state entries and 128 generated tokens matched native 313435.0. FP32 violations fell to 9,268,067 of 25,739,264. The FP64 check flagged 9,265,725 scores. The largest difference rose to 5.13427734375 at step 80. L2 still failed.
 
 <a id="qvl-lmdeploy-311553"></a>
 
@@ -197,6 +199,12 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [`test_kimi_vl`](../support/evidence/cuda-unit-319377.en.md) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. Pinned acceptance remains open.
 
+<a id="offload-320740"></a>
+
+### GLM-4.1V · vLLM
+
+[`test_glm4_1v`](../support/evidence/cuda-unit-320740.en.md) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. Pinned acceptance remains open.
+
 <a id="vl-deploy-314030"></a>
 
 ### Qwen2-VL deployment with fixes
@@ -216,6 +224,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.
 
 [Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.
+
+[Qwen3-VL-4B image decoding](../support/evidence/qwen3-vl-decode-20261230.json) · Offline reconstruction matched all 590 prompt IDs and 3,538,944 image values. Both configurations selected greedy decoding. The original Swift and Jinja traces diverged at token 4 across backends (31619 vs 3265). Numerical acceptance remains open.
 
 [Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. These warnings do not establish the loaded values. Both DotsOCR logs warned about sliding window support in SDPA.
 
@@ -282,7 +292,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.en.md) | `test_doc_owl2` | `278567.0` | Passed | — |
 | [Ovis2-2B](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.en.md) | `test_ovis2` | `278701.0` | Passed | — |
 | [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.en.md) | `test_ovis1_6_llama3` | `278902.0` | Passed | — |
-| [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.en.md) | `test_internvl2_5_mpo` | `278951.0` | Passed | — |
+| [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.en.md) | `test_internvl2_5_mpo` | `278951.0` | Passed | Passed · `306550.0` → `319947.0` · [Native phase only · ordered softmax](../support/evidence/mpo-video-l2-319947.en.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) | `test_internvl2_5_mpo` | `279267.0` | Passed | Passed · `274612.0` → `279267.0` |
 | [Mini-InternVL-Chat-4B-V1-5](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) | `test_internvl2_phi3` | `279445.0` | Passed | Passed · `269091.0` → `279445.0` |
 | [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) | `test_got_ocr_hf` | `280049.0` | Passed | Passed · `279410.0` → `280049.0` |
@@ -318,7 +328,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 <a id="mpo-image-audit-279267"></a>
 
-[InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed for the repaired image configuration. Both runs archived the exact upstream test file and passed 25 input checks, including the model type alias fix. Only the Jittor run retained its step script. The full Swift source tree remains unverified against the pinned version. The [archive review](../support/evidence/mpo-image-audit-279267.json) verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Training and performance do not apply to this inference check. No speed claim or change to pinned totals.
+[InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed for the repaired image configuration. Both runs archived the exact upstream test file and passed 25 input checks, including the model type alias fix. Only the Jittor run retained its step script. The full Swift source tree remains unverified against the pinned version. The [archive review](../support/evidence/mpo-image-audit-279267.json) verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Both decoded replies matched the assertions. At image step 28, token 100137 and EOS tied at 23.125. Both engines chose 100137 and stopped at step 38, when EOS led by 3.875. Training and performance do not apply to this inference check. No speed claim or change to pinned totals.
 
 [Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly. [Load checks](../support/evidence/phi3-buffers-315743.json) 315743.0 and 315743.1 ran on the same RTX 4090. Neither process exposed named buffers at construction. All 32 rotary frequency tensors were still uninitialized. This check covers only the eager configuration before its first forward pass.
 
@@ -344,9 +354,13 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [Full Aligner label counts](../support/evidence/align-label-counts-315641.json) were reconstructed offline with the training template for all 38 examples. The first four issued microbatches shared two of eight examples. They contained 146 supervised tokens on native (315641.0) and 1,280 on Jittor (315713.0). Only the first microbatch ran forward, with 30 and 449 supervised tokens respectively. Its label hashes matched the reconstruction on both sides. Steps 316395.0, 316578.0 and 317239.0 matched the native order for all four issued microbatches and the native labels for the first. These probes do not measure a full optimizer step.
 
+[Full and LoRA Aligner metric windows](../support/evidence/align-window-314575.json) · In the offline reconstruction, the last update used no images on native and four on Jittor. Both native runs logged zero final gradient norm. The final training accuracy covers steps 2–5. On the same 26 reconstructed evaluation labels, the rounded accuracies imply 15 correct on native for each run, 3 on Jittor Full and 4 on Jittor LoRA. These are inferred counts. Numerical acceptance remains open.
+
 [Full Aligner loss reconstruction](../support/evidence/align-loss-grid-317239.json) used the first 30 labels and the 146-label accumulation group. With FP32 division and rescaling, only one FP32 sum reproduces the native loss in 315641.0 (83.410469 before scaling). Rounding that sum to BF16 gives 83.5 and a loss of 0.571918. The loss in 317239.0 (0.575342) requires 84 under the same BF16 sum hypothesis. Final rounding alone cannot explain the gap. This calculation does not identify the executed kernel or change acceptance.
 
 [GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.
+
+[GOT-OCR input comparison](../support/evidence/got-ocr-inputs-275719.json) · Swift `ff512877` with Transformers 5.13.0 reproduced all 289 prompt IDs and identical 3,145,728 FP32 pixel values on both backends offline. The 4.56.2 slow processor reproduced the BF16 input of 275774.0. Between 275774.0 and 275834.0, 9,388 pixel values changed across the same 1,808 tiles that changed at the first vision block input. With identical pixels in 275834.0 and 279410.0, projection outputs differed at 476 elements, one outside tolerance. The repaired 280049.0 matched 279410.0 exactly at projection. No new CUDA pass.
 
 [OvisOCR2 inputs](../support/evidence/ovisocr2-template-inputs-20261230.json) · With Swift `ff512877`, both processors reproduced the 933 prompt IDs recorded in 280243.0 and 280810.0. All 4,952,064 FP32 image values matched between the offline runs. Both decoders reproduced the 480-character assertion from the saved IDs and first matched the template stop condition at token 226. The archived CUDA results remain specific to the repaired configuration.
 
@@ -449,7 +463,7 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 <a id="sft-state-readback"></a>
 
-Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [eval_strategy](../support/evidence/a-eval-strategy-20261218.en.md) adapters in separate processes. Generated length or wording changed. With Transformers 4.56.2, steps 279186.0 and 279188.0 matched the candidate step counts of 39 and 25, with final adapter relative errors of 3.56% and 2.98%. Steps 278353.0 and 278355.0 restored AdamW states from three [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.en.md) checkpoints and one [Liger](../support/evidence/a-liger-sft-20261218.en.md) checkpoint, respectively. Each check used one RTX 4090. Full training resume remains untested. Liger replay 291564.0 matched all 39 native score vectors using the same adapter and fixed prefix. In step 292841.0 all 39 draws and 40 RNG states matched on a shared probability matrix. Free generation remains unverified. Step 279225.0 matched 9 of 12 generated responses across steps 5, 10 and 15, including all four at step 15.
+Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [eval_strategy](../support/evidence/a-eval-strategy-20261218.en.md) adapters in separate processes. Generated length or wording changed. With Transformers 4.56.2, steps 279186.0 and 279188.0 matched the candidate step counts of 39 and 25, with final adapter relative errors of 3.56% and 2.98%. Steps 278353.0 and 278355.0 restored AdamW states from three [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.en.md) checkpoints and one [Liger](../support/evidence/a-liger-sft-20261218.en.md) checkpoint, respectively. Each check used one RTX 4090. Full training resume remains untested. Liger replay 291564.0 matched all 39 native score vectors using the same adapter and fixed prefix. In step 292841.0 all 39 draws and 40 RNG states matched on a shared probability matrix. [Liger generation](../support/evidence/cuda-unit-320155.en.md) matched all 40 tokens and the first 39 score vectors in 320043.0. The repaired final vector matched in prefix replay 320155.0. Step 279225.0 matched 9 of 12 generated responses across steps 5, 10 and 15, including all four at step 15.
 
 <a id="guard-logits"></a>
 
@@ -789,6 +803,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/general/test_model.py::test_qwen2` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-319146.en.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-319199.en.md)
 - `tests/train/test_cls.py::test_llm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-319537.en.md)
+- `tests/train/test_liger.py::test_sft` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-320155.en.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L3 · [Training and optimizer states](../support/evidence/cuda-unit-319199.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmo-image-l4-20261221.en.md)
@@ -912,6 +927,10 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 [Regular and streaming requests on each backend](../support/evidence/deploy-request-modes-306867.json) returned the same 21 tokens. Relative scores ruled out a common shift followed by FP32 rounding at 20 positions on native PyTorch and 18 on Jittor, including the first position on both. The streaming request also set `top_k=20` and `top_p=0.8`, so this comparison cannot isolate the effect of streaming.
 
 [Qwen2-VL padding comparison](../support/evidence/padding-mllm-282726.json) counts identical responses across five pairs of inference settings, each with 20 examples. Native pytest passed in 282726.0 with counts of 17, 15, 17, 16 and 16. Jittor 283017.0 crashed during inference after saving the left-padding checkpoint. Four separate runs using the left and right checkpoints yielded 16, 18, 18, 16 and 18 matches. These counts measure consistency within each backend. Jittor pytest and numerical alignment remain unverified.
+
+[Padding checkpoint comparison](../support/evidence/padding-mllm-deltas-283471.json) · All four step-124 adapters used seed 42. Across 196 LoRA updates, cosine similarity between left and right padding was 0.9753 for PyTorch and 0.9750 for Jittor. With padding matched across backends, it was 0.0152 for both sides. The saved weights differed before inference. The printed 147-token example and labels matched across runs. The full first batch was not recorded. Both isolated CPU constructors produced identical initial A matrices for all 196 modules. The original training-time initialization remains unverified.
+
+[Qwen2-VL initialization](../support/evidence/padding-mllm-meta-283471.json) · With the model structure included, PEFT created the same 196 modules in the same order, but every initial LoRA A matrix differed. On Jittor, constructing just the visual Conv3d on CPU reproduced the random state after model construction and the first A matrix. PyTorch kept this weight on meta and preserved the random state. This offline comparison does not establish the cause of the inference crash.
 
 <a id="d-logprobs-original-cuda-20261209"></a>
 
@@ -1055,7 +1074,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 236, L2 138, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 236, L2 139, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

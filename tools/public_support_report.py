@@ -578,6 +578,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{offload_label_315681}]({validation}#offload-315681)'
     offload_label_319377 = 'Kimi-VL-A3B-Instruct · adapted tokens match, L2 failed' if english else 'Kimi-VL-A3B-Instruct · 修复配置词元一致，L2 未通过'
     cuda_cell += f'<br>[{offload_label_319377}]({validation}#offload-319377)'
+    glm41_label = 'GLM-4.1V · adapted functional pass, L2 failed' if english else 'GLM-4.1V · 修复配置功能通过，L2 未通过'
+    cuda_cell += f'<br>[{glm41_label}]({validation}#offload-320740)'
     guard_label = 'Guard last-token L2 (2 repaired)' if english else 'Guard 末位 L2（修复配置 2 项）'
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
     sft_pair_label = 'SFT shared-weight logits' if english else 'SFT 共享权重末位对照'
@@ -785,6 +787,30 @@ def repaired_l2_steps(lock):
     """Keep numerical evidence within the exact repaired profile that produced it."""
     steps = {}
     for _, _, step, stem in repaired_templates(lock):
+        if stem == 'f-astra3-internvl25-mpo-video-profile-20261219':
+            evidence = ROOT / 'support/evidence'
+            old = json.loads((evidence / (stem + '.json')).read_text())
+            data = json.loads((evidence / 'mpo-video-l2-319947.json').read_text())
+            native, jt, pair = data['native'], data['jittor'], data['comparison']
+            identity = ('test_sha256', 'framework_source_commit', 'media_sha256', 'generated_ids_sha256', 'transformers')
+            ok = (all(data[k] == old['jittor'][k] for k in identity)
+                  and data['node_id'] == old['node_id'] and data['model'] == old['model']
+                  and data['upstream_commit'] == lock['commit'] and data['baseline_accepted'] is False
+                  and step == '278951.0' and native['step'] == '306550.0' and jt['step'] == '319947.0'
+                  and native['step_exit'] == '1:0' and native['phase_complete'] is True
+                  and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+                  and jt['step_exit'] == '0:0' and jt['original_assertion'] is True and jt['fallback'] == 0
+                  and jt['prefill_calls'] == 24 and jt['decode_calls'] == 1680
+                  and data['parameters_verified'] == 637 and data['assets_verified'] == 20
+                  and all(pair[k] is True for k in ('same_response', 'same_tokens', 'finite'))
+                  and pair['shape'] == [71, 151674] and pair['compared'] == 10768854
+                  and pair['atol'] == pair['rtol'] == 0.01 and pair['over'] == pair['different'] == pair['max_abs'] == 0
+                  and native['scores_sha256'] == jt['scores_sha256']
+                  == '53c594164d98a16c4db379694dc19d1faf0567ee4b2d675bd30f9b0effb22df0')
+            if not ok:
+                raise ValueError('Review video score evidence: ' + stem)
+            steps[stem] = (native['step'], jt['step'])
+            continue
         if stem == 'a-r1-tool-profile-313336':
             evidence = ROOT / 'support/evidence'
             old = json.loads((evidence / (stem + '.json')).read_text())
@@ -1043,6 +1069,12 @@ def unit_lines(registry,lock,english):
                'These static counts do not establish runtime cost or explain the score differences.'
                if english else '[离线重编](../support/evidence/gpt-oss-check-313733.json) 逐字节复现了归档的 8 个 SM89 二进制文件。原生的四种矩阵乘内核各有 72 条 PTX 异步拷贝指令，候选均为 0 条。'
                '在保留 8 项原生参数属性的对照中，仅移除内积维度 K 的整除信息，72 条指令就全部消失。静态指令数无法证明实际耗时或解释分数差异。'), '']
+    lines += [('[Candidate 319859.0](../support/evidence/gpt-oss-rms-319859.json) used the original GPT-OSS RMSNorm forward method on one RTX 4090. '
+               'All 460 state entries and 128 generated tokens matched native 313435.0. FP32 violations fell to 9,268,067 of 25,739,264. '
+               'The FP64 check flagged 9,265,725 scores. The largest difference rose to 5.13427734375 at step 80. L2 still failed.'
+               if english else '[候选 319859.0](../support/evidence/gpt-oss-rms-319859.json) 在单张 RTX 4090 上调用 GPT-OSS 原有的 RMSNorm 前向方法。'
+               '460 项模型状态和 128 个生成词元均与原生 313435.0 一致。按原 FP32 口径，25,739,264 个分数中超差项降至 9,268,067。'
+               'FP64 复核仍有 9,265,725 项超差。最大绝对差增至 5.13427734375，出现在第 80 步。L2 仍未通过。'), '']
     lines += ['<a id="qvl-lmdeploy-311553"></a>', '', '### Qwen-VL-Chat · LMDeploy', '',
               ('[Archived scores](../support/evidence/qvl-lmdeploy-311553.json) for `test_lmdeploy_vlm.py::test_qwen_vl` come from native 311553.0 and candidate 311520.0, each on one RTX 4090. '
                'The configurations differed. Swift input IDs and image ranges matched. The first 12 generated tokens agreed. Token 13 differed, so the comparison stops at that step. '
@@ -1163,6 +1195,10 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="offload-319377"></a>', '', '### Kimi-VL-A3B-Instruct', '',
               (f'[`test_kimi_vl`]({offload_link_319377}) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. Pinned acceptance remains open.'
                if english else f'[`test_kimi_vl`]({offload_link_319377}) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，未计入固定版验收。'), '']
+    glm41_link = f'../support/evidence/cuda-unit-320740{vl_suffix}.md'
+    lines += ['<a id="offload-320740"></a>', '', '### GLM-4.1V · vLLM', '',
+              (f'[`test_glm4_1v`]({glm41_link}) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. Pinned acceptance remains open.'
+               if english else f'[`test_glm4_1v`]({glm41_link}) 修复配置 314868.0 与 320740.0 各用一张 RTX 4090 通过，完整回复及两个位置网格一致。统一 V1 后端的逐词元 L2 未通过，首次选词分歧在第 64 步。固定版仍未验收。'), '']
     vl_link = f'../support/evidence/cuda-unit-314030{vl_suffix}.md'
     lines += ['<a id="vl-deploy-314030"></a>', '',
               '### ' + ('Qwen2-VL deployment with fixes' if english else 'Qwen2-VL 部署修复配置'), '',
@@ -1207,6 +1243,12 @@ def unit_lines(registry,lock,english):
                if english else '下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。'), '']
     lines += [('[Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.'
                if english else '[视觉模板词元对照](../support/evidence/vision-template-ids-20261229.md) · 34 个用例的已记录输入 ID 均一致，64 组生成序列有 46 组一致。未增加 L2 通过数。'), '']
+    lines += [('[Qwen3-VL-4B image decoding](../support/evidence/qwen3-vl-decode-20261230.json) · '
+               'Offline reconstruction matched all 590 prompt IDs and 3,538,944 image values. Both configurations selected greedy decoding. '
+               'The original Swift and Jinja traces diverged at token 4 across backends (31619 vs 3265). Numerical acceptance remains open.'
+               if english else '[Qwen3-VL-4B 图片解码](../support/evidence/qwen3-vl-decode-20261230.json) · '
+               '离线重建的 590 个提示 ID 和 3,538,944 个图像值均一致，两端均选择贪心解码。历史 Swift 和 Jinja 记录中，'
+               '原生与 Jittor 在第 4 个词元分叉（31619 与 3265）。数值验收仍待完成。'), '']
     lines += [('[Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. '
                'Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. '
                'Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. '
@@ -1266,6 +1308,9 @@ def unit_lines(registry,lock,english):
 
         if stem == 'a-gpt-oss-profile-313733':
             result = 'Failed · 313435.0 → 313733.0' if english else '未通过 · 313435.0 → 313733.0'
+        if stem == 'f-astra3-internvl25-mpo-video-profile-20261219':
+            label = 'Native phase only · ordered softmax' if english else '仅复用原生阶段 · 固定归约顺序的 softmax'
+            result += f' · [{label}](../support/evidence/mpo-video-l2-319947{suffix}.md)'
         if stem == 'a-r1-tool-profile-313336':
             result += f' · [FlashAttention](../support/evidence/r1-tool-l2-317722{suffix}.md)'
         functional = passed
@@ -1309,13 +1354,17 @@ def unit_lines(registry,lock,english):
                'passed 25 input checks, including the model type alias fix. Only the Jittor run retained its step script. '
                'The full Swift source tree remains unverified against the pinned version. The [archive review](../support/evidence/mpo-image-audit-279267.json) '
                'verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays '
-               'were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Training and '
+               'were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Both decoded replies matched the assertions. At image step 28, '
+               'token 100137 and EOS tied at 23.125. Both engines chose 100137 and stopped at step 38, '
+               'when EOS led by 3.875. Training and '
                'performance do not apply to this inference check. No speed claim or change to pinned totals.'
                if english else '[InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。'
                '两端归档的测试文件均与上游原件一致，包含模型类型别名修复的 25 项输入校验均通过。'
                '仅 Jittor 运行目录保留了步骤脚本，尚无法确认整个 Swift 源码目录与固定版一致。'
                '[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。'
                '两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。'
+               '两段回复独立解码后均符合原断言。图片第 28 步词元 100137 与结束符同为 23.125 分，两端均选 100137。'
+               '第 38 步结束符领先 3.875 分，两端均停止。'
                '本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。')]
     lines += ['', ('[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly. [Load checks](../support/evidence/phi3-buffers-315743.json) 315743.0 and 315743.1 ran on the same RTX 4090. Neither process exposed named buffers at construction. All 32 rotary frequency tensors were still uninitialized. This check covers only the eager configuration before its first forward pass.'
                    if english else '[Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。[加载对照](../support/evidence/phi3-buffers-315743.json) 315743.0 和 315743.1 在同一张 RTX 4090 上完成。两端构造时均无具名缓冲区，32 层旋转频率均尚未初始化。此项检查仅覆盖 eager 配置首次前向前的状态。')]
@@ -1419,6 +1468,15 @@ def unit_lines(registry,lock,english):
                    '两端最先发出的 4 个微批各含 8 条样本，仅 2 条重合。原生 315641.0 共 146 个有效标签，Jittor 315713.0 共 1,280 个。'
                    '两端都只对首个微批执行前向，分别有 30 和 449 个有效标签，均与历史标签摘要一致。'
                    '316395.0、316578.0 和 317239.0 已匹配原生的前 4 个微批顺序和首批标签。这些对照没有执行完整的参数更新步骤。')]
+    lines += ['', ('[Full and LoRA Aligner metric windows](../support/evidence/align-window-314575.json) · '
+                   'In the offline reconstruction, the last update used no images on native and four on Jittor. '
+                   'Both native runs logged zero final gradient norm. The final training accuracy covers steps 2–5. '
+                   'On the same 26 reconstructed evaluation labels, the rounded accuracies imply 15 correct on native for each run, '
+                   '3 on Jittor Full and 4 on Jittor LoRA. These are inferred counts. Numerical acceptance remains open.'
+                   if english else '[Full 和 LoRA Aligner 指标复核](../support/evidence/align-window-314575.json) · '
+                   '离线重建的末步中，原生没有图像，Jittor 有 4 张图。两次原生训练的末步梯度范数均为零。末次训练准确率覆盖第 2 至 5 步。'
+                   '用相同的 26 个重建验证标签和日志准确率反推，原生两例各答对 15 个词元，Jittor Full 和 LoRA 分别答对 3 和 4 个。'
+                   '这些计数来自推算，数值验收仍待完成。')]
     lines += ['', ('[Full Aligner loss reconstruction](../support/evidence/align-loss-grid-317239.json) used the first 30 labels and the 146-label accumulation group. '
                    'With FP32 division and rescaling, only one FP32 sum reproduces the native loss in 315641.0 (83.410469 before scaling). '
                    'Rounding that sum to BF16 gives 83.5 and a loss of 0.571918. The loss in 317239.0 (0.575342) requires 84 under the same BF16 sum hypothesis. '
@@ -1429,6 +1487,12 @@ def unit_lines(registry,lock,english):
                    '仅靠最后一次舍入无法解释差异。该计算未确定实际调用的内核，验收等级不变。')]
     lines += ['', ('[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.'
                    if english else '[GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。')]
+    lines += ['', ('[GOT-OCR input comparison](../support/evidence/got-ocr-inputs-275719.json) · Swift `ff512877` with Transformers 5.13.0 reproduced all 289 prompt IDs and identical 3,145,728 FP32 pixel values on both backends offline. '
+                   'The 4.56.2 slow processor reproduced the BF16 input of 275774.0. Between 275774.0 and 275834.0, 9,388 pixel values changed across the same 1,808 tiles that changed at the first vision block input. '
+                   'With identical pixels in 275834.0 and 279410.0, projection outputs differed at 476 elements, one outside tolerance. The repaired 280049.0 matched 279410.0 exactly at projection. No new CUDA pass.'
+                   if english else '[GOT-OCR 输入对照](../support/evidence/got-ocr-inputs-275719.json) · 使用 Swift `ff512877` 和 Transformers 5.13.0 离线复核，两端均复现 289 个提示词元，3,145,728 个 FP32 像素值全部一致。'
+                   '4.56.2 慢速处理器复现了 275774.0 的 BF16 输入。275774.0 与 275834.0 有 9,388 个像素值不同，涉及的 1,808 个图块与首个视觉块输入发生变化的位置完全重合。'
+                   '275834.0 与 279410.0 的像素相同，投影输出有 476 项不同，其中 1 项超出容差。修复配置 280049.0 的投影输出与 279410.0 完全一致。未新增 CUDA 通过项。')]
     lines += ['', ('[OvisOCR2 inputs](../support/evidence/ovisocr2-template-inputs-20261230.json) · With Swift `ff512877`, both processors reproduced the 933 prompt IDs recorded in 280243.0 and 280810.0. All 4,952,064 FP32 image values matched between the offline runs. Both decoders reproduced the 480-character assertion from the saved IDs and first matched the template stop condition at token 226. The archived CUDA results remain specific to the repaired configuration.')
                if english else '[OvisOCR2 输入](../support/evidence/ovisocr2-template-inputs-20261230.json) · 在 Swift `ff512877` 下，两端均复现了 280243.0 和 280810.0 记录的 933 个提示词元。离线重建的 4,952,064 个 FP32 图像值全部一致。两端解码器从历史词元还原了断言中的 480 个字符，模板停止条件均在第 226 个词元首次命中。历史 CUDA 结果仍仅适用于修复配置。']
     lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'
@@ -1517,9 +1581,9 @@ def unit_lines(registry,lock,english):
                if english else '[SFT 恢复和模板](../support/evidence/a-sft-originals-20261208.md) 在 278277.0 的同一张 RTX 4090 上通过两项共享权重推理对照，每项 151,936 个末位值全部相同。292458.0 恢复原生 CUDA 随机偏移后，续训首个微批的 144 处前向结果全部一致。279026.0 的模板前四个微批次 CUDA 随机计数均与原生一致，梯度相对误差从 24.06% 降至 2.95%，零值位置仍有 980 处差异。281320.0 与 281322.0 的归约对照中，误差降至 1.18%，零值位置相差 905 处。283220.0 回放冻结输出层的序列切片，前向结果与输入梯度均和原生逐位一致。283316.0 首个微批次的第 23 层 up_proj 与 q_proj 共六份 LoRA B 张量均逐位一致。训练 L2 仍待核验。')]
     lines += ['', '<a id="sft-state-readback"></a>', '',
               ('Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [eval_strategy](../support/evidence/a-eval-strategy-20261218.en.md) adapters in separate processes. Generated length or wording changed. With Transformers 4.56.2, steps 279186.0 and 279188.0 matched the candidate step counts of 39 and 25, with final adapter relative errors of 3.56% and 2.98%. '
-               'Steps 278353.0 and 278355.0 restored AdamW states from three [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.en.md) checkpoints and one [Liger](../support/evidence/a-liger-sft-20261218.en.md) checkpoint, respectively. Each check used one RTX 4090. Full training resume remains untested. Liger replay 291564.0 matched all 39 native score vectors using the same adapter and fixed prefix. In step 292841.0 all 39 draws and 40 RNG states matched on a shared probability matrix. Free generation remains unverified. Step 279225.0 matched 9 of 12 generated responses across steps 5, 10 and 15, including all four at step 15.'
+               'Steps 278353.0 and 278355.0 restored AdamW states from three [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.en.md) checkpoints and one [Liger](../support/evidence/a-liger-sft-20261218.en.md) checkpoint, respectively. Each check used one RTX 4090. Full training resume remains untested. Liger replay 291564.0 matched all 39 native score vectors using the same adapter and fixed prefix. In step 292841.0 all 39 draws and 40 RNG states matched on a shared probability matrix. [Liger generation](../support/evidence/cuda-unit-320155.en.md) matched all 40 tokens and the first 39 score vectors in 320043.0. The repaired final vector matched in prefix replay 320155.0. Step 279225.0 matched 9 of 12 generated responses across steps 5, 10 and 15, including all four at step 15.'
                if english else '278321.0 在独立进程重载 [epoch](../support/evidence/a-epoch-20261218.md) 和 [eval_strategy](../support/evidence/a-eval-strategy-20261218.md) 适配器，生成长度或措辞有变化。279186.0 和 279188.0 采用 Transformers 4.56.2 后分别与候选同为 39 和 25 步，末步适配器相对误差为 3.56% 和 2.98%。'
-               '278353.0 和 278355.0 分别读回 [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.md) 的三份和 [Liger](../support/evidence/a-liger-sft-20261218.md) 的一份 AdamW 状态。各用单张 RTX 4090，未验证完整续训。Liger 回放 291564.0 共享适配器并固定前缀后，39 个位置的分数均与原生一致。292841.0 共享固定概率矩阵，39 次抽样及 40 个随机数状态均一致，自由生成仍待核验。279225.0 对照第 5、10、15 步，12 条生成回复有 9 条完全一致，其中第 15 步全部一致。')]
+               '278353.0 和 278355.0 分别读回 [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.md) 的三份和 [Liger](../support/evidence/a-liger-sft-20261218.md) 的一份 AdamW 状态。各用单张 RTX 4090，未验证完整续训。Liger 回放 291564.0 共享适配器并固定前缀后，39 个位置的分数均与原生一致。292841.0 共享固定概率矩阵，39 次抽样及 40 个随机数状态均一致。[Liger 自由生成](../support/evidence/cuda-unit-320155.md) 320043.0 的 40 个词元和前 39 行分数一致，320155.0 修复后用相同前缀核对末行，逐值一致。279225.0 对照第 5、10、15 步，12 条生成回复有 9 条完全一致，其中第 15 步全部一致。')]
     lines += ['', '<a id="guard-logits"></a>', '', ('[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.en.md) passed L2 in 278107.0 on one RTX 4090 with the repaired configuration. All 151,936 last-token logits matched 241899.0 bit for bit. Earlier L1 and limited L4 records stand separately. Pinned counts are unchanged.'
                   if english else '[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.md) 的单卡修复配置在 278107.0 通过 L2。原提示末位的 151,936 个值与 241899.0 逐位一致。沿用既有 L1 和限定 L4，固定版计数不变。')]
     lines += ['', ('[YuFeng-XGuard](../support/evidence/a-yufeng-same-card-20261220.en.md) passed the original same-card L2 comparison in 280946.0. All 151,936 last-token logits matched 241928.0 exactly. The repaired profile leaves the pinned counts unchanged.'
@@ -1830,6 +1894,21 @@ def unit_lines(registry,lock,english):
                '原生 282726.0 通过 pytest，一致数为 17、15、17、16、16。Jittor 283017.0 保存左填充检查点后在推理时崩溃。'
                '复用左右填充检查点的四次独立推理得到 16、18、18、16、18。'
                '这些计数衡量各后端内部的回复一致性。Jittor 完整 pytest 和跨后端数值对齐仍待验证。'), '']
+    lines += [('[Padding checkpoint comparison](../support/evidence/padding-mllm-deltas-283471.json) · All four step-124 adapters used seed 42. '
+               'Across 196 LoRA updates, cosine similarity between left and right padding was 0.9753 for PyTorch and 0.9750 for Jittor. '
+               'With padding matched across backends, it was 0.0152 for both sides. '
+               'The saved weights differed before inference. The printed 147-token example and labels matched across runs. The full first batch was not recorded. '
+               'Both isolated CPU constructors produced identical initial A matrices for all 196 modules. The original training-time initialization remains unverified.'
+               if english else '[填充方式与检查点对照](../support/evidence/padding-mllm-deltas-283471.json) · 四份第 124 步检查点的种子均为 42。'
+               '合并比较 196 个 LoRA 权重增量，左右填充间的余弦相似度在 PyTorch 为 0.9753，在 Jittor 为 0.9750。'
+               '固定填充方向跨后端比较，左右两组均为 0.0152。推理前保存的权重已出现差异。四次训练打印的 147 个词元及标签一致，未记录完整首批。'
+               '两端独立 CPU 构造的 196 个初始 A 矩阵逐位一致，实际训练时的初始化仍待核对。'), '']
+    lines += [('[Qwen2-VL initialization](../support/evidence/padding-mllm-meta-283471.json) · With the model structure included, PEFT created the same 196 modules in the same order, but every initial LoRA A matrix differed. '
+               'On Jittor, constructing just the visual Conv3d on CPU reproduced the random state after model construction and the first A matrix. PyTorch kept this weight on meta and preserved the random state. '
+               'This offline comparison does not establish the cause of the inference crash.'
+               if english else '[Qwen2-VL 初始化对照](../support/evidence/padding-mllm-meta-283471.json) · 加入模型结构后，PEFT 在两端按相同顺序创建了 196 个模块，但全部 LoRA A 初始矩阵均有差异。'
+               'Jittor 单独在 CPU 构造视觉 Conv3d 就复现了构造完整模型结构后的随机状态和首个 A 矩阵。PyTorch 将该权重保留在 meta 设备，随机状态未变。'
+               '这项离线对照无法确定推理崩溃的原因。'), '']
     d_probability_file = 'd-logprobs-original-cuda-20261209.en.md' if english else 'd-logprobs-original-cuda-20261209.md'
     lines += ['<a id="d-logprobs-original-cuda-20261209"></a>', '', '### ' + ('Group D: two original logprobs CUDA functions' if english else 'D 组：两条 logprobs CUDA 原函数'), '', ('Both originals pass with native references reused;339BF16 candidate parameters/logits are CUDA, fallback0. All2067 returned probability scalars are finite with two top candidates per token. This adds two L1 nodes, without independent probability-parity or performance credit. ' if english else '复用原生参考，两条候选原函数通过；339个BF16参数/logits在CUDA，fallback0。返回2067个概率标量均有限，每token两个top候选。本批新增两项L1，不计独立概率数值对齐或性能通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_probability_file + ')', '']
     d_native_file = 'd-logprobs-native-cuda-20261208.en.md' if english else 'd-logprobs-native-cuda-20261208.md'

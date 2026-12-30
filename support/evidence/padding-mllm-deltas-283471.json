@@ -1,0 +1,441 @@
+{
+  "config": {
+    "learning_rate": 0.0001,
+    "weight_decay": 0.1,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.95,
+    "adam_epsilon": 1e-08,
+    "lr_scheduler_type": "cosine",
+    "warmup_steps": 0,
+    "warmup_ratio": 0.0,
+    "seed": 42,
+    "data_seed": 42,
+    "optim": "adamw_torch_fused",
+    "resume_from_checkpoint": null,
+    "lorap_lr_ratio": null,
+    "optimizer": null
+  },
+  "ideal_pair_limit": 0.027673967402098133,
+  "manifest": {
+    "native_left": {
+      "step": "282726.0",
+      "hashes": {
+        "args.json": "28dbc1cebdddd274fb61a0f00c01a6db810b1eba26d97e093b82aae56e480d3c",
+        "adapter_config.json": "8c642c926034d171c950936552fa4bb32492b1ffb824f6e4684e4f3b49a95239",
+        "adapter_model.safetensors": "8e26aea3b0ca7a60853e1fd5e7a84e6f684a76a6399fe3a8c19515229f97dd70"
+      },
+      "seed": 42,
+      "data_seed": 42,
+      "elements": 9232384
+    },
+    "native_right": {
+      "step": "282726.0",
+      "hashes": {
+        "args.json": "6f1219073c9b50562fe7d8a55fac1a6a59137f805ab641103bab9d1dcb2e2ec8",
+        "adapter_config.json": "8c642c926034d171c950936552fa4bb32492b1ffb824f6e4684e4f3b49a95239",
+        "adapter_model.safetensors": "fb3538e1103e3b1df6e9e1f2cc4455c950536004153390151f5b812931aa5ed7"
+      },
+      "seed": 42,
+      "data_seed": 42,
+      "elements": 9232384
+    },
+    "jittor_left": {
+      "step": "283017.0",
+      "hashes": {
+        "args.json": "3dc8b0d39265e9c19b1fee5c39ed583c37343c593da60f66db4e1a718a6e5555",
+        "adapter_config.json": "c6d45536369833960d673048882c81aa9da856e7c7bcebd21aa36d23d894dd3a",
+        "adapter_model.safetensors": "82a2b1e640061a9180bbf52c9e7ec689f651d0a7c32cdebb2e5e34af4048d766"
+      },
+      "seed": 42,
+      "data_seed": 42,
+      "elements": 9232384
+    },
+    "jittor_right": {
+      "step": "283471.0",
+      "hashes": {
+        "args.json": "6d2bf1234343c43f9baf796ee4d539dea49d3413f32d4f70110ba6fe6bfe18ec",
+        "adapter_config.json": "337ce593aa1969af6f41c0f60d99ab047ae968d2c6a8a92826396180df8aa914",
+        "adapter_model.safetensors": "85f8042f90e7996e169dcd5684e1b41018e2a035e388834ca39cb0c1cac76dfb"
+      },
+      "seed": 42,
+      "data_seed": 42,
+      "elements": 9232384
+    }
+  },
+  "checks": [
+    {
+      "above_003": [
+        352554,
+        0
+      ],
+      "max_abs_ab": [
+        0.05447650887072086,
+        0.00741503294557333
+      ],
+      "a_modules_above_003": 168,
+      "left": "native_left",
+      "right": "jittor_left",
+      "changed": 196,
+      "a_elements_different": 4071424,
+      "b_elements_different": 5160960,
+      "cosine": 0.01516150184294141,
+      "relative_frobenius": 1.4045558239042795,
+      "min_relative": 1.3175633155736055,
+      "max_relative": 1.474678892195137,
+      "max_module": "4.self_attn.v_proj",
+      "per_layer_relative": [
+        1.4123312356420312,
+        1.398599188020387,
+        1.3901687119073414,
+        1.4129589083880711,
+        1.4002033423579645,
+        1.3968811316856418,
+        1.4095317438135078,
+        1.4015251793757715,
+        1.411114129647341,
+        1.417851945754834,
+        1.4049055699004023,
+        1.396791649053263,
+        1.410228499677597,
+        1.406265214216738,
+        1.3985807125723744,
+        1.3975726260979657,
+        1.3913948039380515,
+        1.4197067613507455,
+        1.4059859246744237,
+        1.3950834766434599,
+        1.4085338314139086,
+        1.4067309667653431,
+        1.3860299215723542,
+        1.405418361046575,
+        1.4196754877394564,
+        1.434054303626731,
+        1.3849499002843066,
+        1.409052086059014
+      ]
+    },
+    {
+      "above_003": [
+        352522,
+        0
+      ],
+      "max_abs_ab": [
+        0.054923608899116516,
+        0.007466290378943086
+      ],
+      "a_modules_above_003": 168,
+      "left": "native_right",
+      "right": "jittor_right",
+      "changed": 196,
+      "a_elements_different": 4071424,
+      "b_elements_different": 5160960,
+      "cosine": 0.015198305864820169,
+      "relative_frobenius": 1.403846389243778,
+      "min_relative": 1.3229600449957368,
+      "max_relative": 1.4962718893827875,
+      "max_module": "21.self_attn.k_proj",
+      "per_layer_relative": [
+        1.4094254103168737,
+        1.39872178660817,
+        1.387832757165888,
+        1.4120621598859835,
+        1.3980588871692843,
+        1.3952409492264355,
+        1.4076638910785593,
+        1.4009590513842611,
+        1.4110227748807178,
+        1.4185820340804745,
+        1.4057391422201237,
+        1.3993492517912152,
+        1.4097336656162163,
+        1.4054665813751006,
+        1.3978813513313026,
+        1.3947256470062361,
+        1.3901029975986399,
+        1.4198200879690155,
+        1.4049485306542675,
+        1.3943118387645381,
+        1.4072715513073883,
+        1.4050524853683835,
+        1.388503805321102,
+        1.4061546024631124,
+        1.4200931353830193,
+        1.4320213276651803,
+        1.3844135478052721,
+        1.4084267255496465
+      ]
+    },
+    {
+      "above_003": [
+        0,
+        0
+      ],
+      "max_abs_ab": [
+        0.0028823474422097206,
+        0.002220730413682759
+      ],
+      "a_modules_above_003": 0,
+      "left": "native_left",
+      "right": "native_right",
+      "changed": 196,
+      "a_elements_different": 4071416,
+      "b_elements_different": 5160959,
+      "cosine": 0.9753036656357656,
+      "relative_frobenius": 0.22227777619355343,
+      "min_relative": 0.1322971307000263,
+      "max_relative": 0.31656392417368384,
+      "max_module": "27.self_attn.o_proj",
+      "per_layer_relative": [
+        0.187410631784379,
+        0.19517695524676854,
+        0.18654247937783267,
+        0.18890468017728482,
+        0.18720725308317948,
+        0.1967731882186695,
+        0.21013703965795025,
+        0.20830237860751188,
+        0.2280255265140368,
+        0.2320262395860337,
+        0.21936328119793425,
+        0.22758898797747412,
+        0.21336858142875997,
+        0.2127592918714364,
+        0.21190158019717534,
+        0.2197836077264629,
+        0.22552859132483583,
+        0.2383533060542428,
+        0.22021605823346058,
+        0.23193810072463036,
+        0.23803808757089648,
+        0.22493319342745546,
+        0.23706386496486156,
+        0.25222406970591094,
+        0.2662314873488323,
+        0.27471289419342265,
+        0.2307692564331813,
+        0.2714591371239273
+      ]
+    },
+    {
+      "above_003": [
+        0,
+        0
+      ],
+      "max_abs_ab": [
+        0.0024826680310070515,
+        0.0021544498158618808
+      ],
+      "a_modules_above_003": 0,
+      "left": "jittor_left",
+      "right": "jittor_right",
+      "changed": 196,
+      "a_elements_different": 4071418,
+      "b_elements_different": 5160960,
+      "cosine": 0.9749987126676682,
+      "relative_frobenius": 0.22353807509285092,
+      "min_relative": 0.12117595089774076,
+      "max_relative": 0.3281579431943134,
+      "max_module": "27.self_attn.o_proj",
+      "per_layer_relative": [
+        0.17790849872969078,
+        0.18049754129003537,
+        0.17811540479336951,
+        0.18371670272940488,
+        0.19193431782326645,
+        0.2137472342229083,
+        0.2024978566562277,
+        0.2178901958170329,
+        0.22473976648568167,
+        0.21870525409182767,
+        0.21918738326987994,
+        0.22554029682873927,
+        0.22287593125874375,
+        0.22841784513057348,
+        0.2099906280559836,
+        0.21550309291597755,
+        0.24156012069193414,
+        0.22255454340044153,
+        0.23116509105276276,
+        0.2349791978552113,
+        0.22897177617023412,
+        0.260514966510149,
+        0.23630347358487158,
+        0.2669125534539292,
+        0.24551792039988155,
+        0.283785207870268,
+        0.24990584391457182,
+        0.25741005529237704
+      ]
+    }
+  ],
+  "checkpoint": 124,
+  "modules": 196,
+  "gpu_run": false,
+  "nodeid": "tests/test_align/test_padding_side.py::test_mllm",
+  "source_sha256": "7214308dee0f4daec87f279149a1bae4bb9022e184cc2f00b0e60d866bff56f0",
+  "printed_example": {
+    "length": 147,
+    "ids_and_labels_sha256": "faad900ed7c638920a59536d8b4092cd7f050ab8d136c74b87e9123bc833c0ab",
+    "batch_verified": false
+  },
+  "printed_step_one": {
+    "native_left": {
+      "loss": "0.3988",
+      "grad_norm": "1.443",
+      "token_acc": "0.8893",
+      "learning_rate": "9.998e-05"
+    },
+    "native_right": {
+      "loss": "0.3989",
+      "grad_norm": "1.427",
+      "token_acc": "0.8881",
+      "learning_rate": "9.998e-05"
+    },
+    "jittor_left": {
+      "loss": "0.3989",
+      "grad_norm": "1.377",
+      "token_acc": "0.8893",
+      "learning_rate": "9.998e-05"
+    },
+    "jittor_right": {
+      "loss": "0.3983",
+      "grad_norm": "1.384",
+      "token_acc": "0.8893",
+      "learning_rate": "9.998e-05"
+    }
+  },
+  "method": "For each of 196 matrices compare the effective LoRA update 4BA using float64 Gram products. Relative Frobenius differences use the left argument as denominator. Two matrices per comparison were checked by direct multiplication in chunks. Cosines compare flattened concatenations. A and B coordinate counts are separate.",
+  "scope": "Checkpoint diagnostics only. A common initialization under ideal bias-corrected AdamW would give a coordinate difference at most twice the accumulated per-step bound. The controls use isolated CPU constructors, not recorded pre-training weights. They cannot identify an exact RNG or optimizer cause.",
+  "bound": "Each step t uses lr_max * sqrt(sum(p_i^2 / q_i)) with normalized moment weights p_i and q_i for beta1 and beta2. Nonnegative epsilon and identical contracting weight decay cannot increase the bound. The comparison uses 0.03 for pairs, 0.015 for single A factors versus a constructor. These are diagnostic margins, not acceptance thresholds.",
+  "baseline_accepted": false,
+  "training_rerun": false,
+  "constructors": {
+    "native": {
+      "version": "2.13.0+cu130",
+      "seed": 42,
+      "single_bound": 0.013836983701049067,
+      "constructor_control_only": true,
+      "native_left": {
+        "over": 0,
+        "compatible": 196,
+        "maximum": 0.0042535774409770966,
+        "first": [
+          0,
+          0.0033666472882032394,
+          0.99668466012075
+        ],
+        "cos_range": [
+          0.9767535809431518,
+          0.99894741706733
+        ]
+      },
+      "native_right": {
+        "over": 0,
+        "compatible": 196,
+        "maximum": 0.004183540120720863,
+        "first": [
+          0,
+          0.003339860588312149,
+          0.9967737110478158
+        ],
+        "cos_range": [
+          0.9765479941817671,
+          0.9989475019581844
+        ]
+      },
+      "jittor_left": {
+        "over": 1204270,
+        "compatible": 0,
+        "maximum": 0.053221337497234344,
+        "first": [
+          6144,
+          0.0516123753041029,
+          -0.012004864243735277
+        ],
+        "cos_range": [
+          -0.027781838081581155,
+          0.021223964459488227
+        ]
+      },
+      "jittor_right": {
+        "over": 1204054,
+        "compatible": 0,
+        "maximum": 0.05310077778995037,
+        "first": [
+          6145,
+          0.0515374056994915,
+          -0.011411587366112374
+        ],
+        "cos_range": [
+          -0.027757079599084536,
+          0.021218615094391494
+        ]
+      }
+    },
+    "jittor": {
+      "version": "2.0.2",
+      "seed": 42,
+      "single_bound": 0.013836983701049067,
+      "constructor_control_only": true,
+      "native_left": {
+        "over": 0,
+        "compatible": 196,
+        "maximum": 0.0042535774409770966,
+        "first": [
+          0,
+          0.0033666472882032394,
+          0.99668466012075
+        ],
+        "cos_range": [
+          0.9767535809431518,
+          0.99894741706733
+        ]
+      },
+      "native_right": {
+        "over": 0,
+        "compatible": 196,
+        "maximum": 0.004183540120720863,
+        "first": [
+          0,
+          0.003339860588312149,
+          0.9967737110478158
+        ],
+        "cos_range": [
+          0.9765479941817671,
+          0.9989475019581844
+        ]
+      },
+      "jittor_left": {
+        "over": 1204270,
+        "compatible": 0,
+        "maximum": 0.053221337497234344,
+        "first": [
+          6144,
+          0.0516123753041029,
+          -0.012004864243735277
+        ],
+        "cos_range": [
+          -0.027781838081581155,
+          0.021223964459488227
+        ]
+      },
+      "jittor_right": {
+        "over": 1204054,
+        "compatible": 0,
+        "maximum": 0.05310077778995037,
+        "first": [
+          6145,
+          0.0515374056994915,
+          -0.011411587366112374
+        ],
+        "cos_range": [
+          -0.027757079599084536,
+          0.021218615094391494
+        ]
+      }
+    },
+    "shared_fp32_a_hashes_sha256": "dfecff81635528e7556b09b5dbb5be080eb7a559da22bb601c13ec68322f2072",
+    "identical_a_tensors": 196,
+    "method": "CPU seed 42, 28 layers in q, k, v, o, gate, up, down order. Create two bias-free Linear layers, reset A with Kaiming uniform using sqrt(5), zero B. Hash each A as little-endian float32. No pretrained model was built."
+  }
+}

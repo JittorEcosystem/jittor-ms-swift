@@ -1,0 +1,163 @@
+{
+  "nodeid": "tests/test_align/test_padding_side.py::test_mllm",
+  "source_sha256": "7214308dee0f4daec87f279149a1bae4bb9022e184cc2f00b0e60d866bff56f0",
+  "archive": "padding-mllm-deltas-283471.json",
+  "seed": 42,
+  "transformers": "5.7.0",
+  "peft": "0.18.1",
+  "gpu_run": false,
+  "training_rerun": false,
+  "baseline_accepted": false,
+  "order_sha256": "e560c86f0d36e8bee1f7ba5267f3cff8e71ed3c9a717ab4e0e3a8e714c787590",
+  "constructors": {
+    "native": {
+      "controls": {
+        "empty": {
+          "before": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "after": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "first": "cab09ba9fdb3509e0c2dbf250776a6d80c9a41e3ec1956dd880abcff36bd6e7c",
+          "device": null,
+          "shape": null
+        },
+        "norm": {
+          "before": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "after": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "first": "cab09ba9fdb3509e0c2dbf250776a6d80c9a41e3ec1956dd880abcff36bd6e7c",
+          "device": "meta",
+          "shape": [
+            1280
+          ]
+        },
+        "patch": {
+          "before": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "after": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "first": "cab09ba9fdb3509e0c2dbf250776a6d80c9a41e3ec1956dd880abcff36bd6e7c",
+          "device": "meta",
+          "shape": [
+            1280,
+            3,
+            2,
+            14,
+            14
+          ]
+        },
+        "conv": {
+          "before": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "after": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "first": "cab09ba9fdb3509e0c2dbf250776a6d80c9a41e3ec1956dd880abcff36bd6e7c",
+          "device": "meta",
+          "shape": [
+            1280,
+            3,
+            2,
+            14,
+            14
+          ]
+        },
+        "source": {
+          "patch": "9bfd298122d3c7d9eb980f591963e47c22207cc9677a8bdca8dc8bb7d4343717",
+          "conv": "907a0c80e7b469b3940cb46df83850a9ac8d416b90e413ae8d9c9a15d6409c10",
+          "init": "85673c5340632d9d83e0bfd513a728a7f2a7347dacba87d412202471a24cc0e2"
+        }
+      },
+      "cpu_visual_parameters": 0,
+      "before": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+      "after_structure": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+      "a_sha256": "dfecff81635528e7556b09b5dbb5be080eb7a559da22bb601c13ec68322f2072",
+      "checkpoint_comparison": {
+        "native_left": {
+          "within_0015": 196,
+          "max_abs": 0.0042535774409770966
+        },
+        "native_right": {
+          "within_0015": 196,
+          "max_abs": 0.004183540120720863
+        },
+        "jittor_left": {
+          "within_0015": 0,
+          "max_abs": 0.053221337497234344
+        },
+        "jittor_right": {
+          "within_0015": 0,
+          "max_abs": 0.05310077778995037
+        }
+      }
+    },
+    "jittor": {
+      "controls": {
+        "empty": {
+          "before": "97aa4ee527ec2184167ae13b0b9e9ccc329df9f45feecd4443ce0e8b7fb63a7b",
+          "after": "97aa4ee527ec2184167ae13b0b9e9ccc329df9f45feecd4443ce0e8b7fb63a7b",
+          "first": "cab09ba9fdb3509e0c2dbf250776a6d80c9a41e3ec1956dd880abcff36bd6e7c",
+          "device": null,
+          "shape": null
+        },
+        "norm": {
+          "before": "97aa4ee527ec2184167ae13b0b9e9ccc329df9f45feecd4443ce0e8b7fb63a7b",
+          "after": "97aa4ee527ec2184167ae13b0b9e9ccc329df9f45feecd4443ce0e8b7fb63a7b",
+          "first": "cab09ba9fdb3509e0c2dbf250776a6d80c9a41e3ec1956dd880abcff36bd6e7c",
+          "device": "cpu",
+          "shape": [
+            1280
+          ]
+        },
+        "patch": {
+          "before": "97aa4ee527ec2184167ae13b0b9e9ccc329df9f45feecd4443ce0e8b7fb63a7b",
+          "after": "a3cbe736902bfc1598afdf3c071e948c0daa5757580d3ff3b73bd52564860595",
+          "first": "9dfc79ab1c942290052dcccb1bb2fd9f09b761756a7a059d78a54695060d34d0",
+          "device": "cpu",
+          "shape": [
+            1280,
+            3,
+            2,
+            14,
+            14
+          ]
+        },
+        "conv": {
+          "before": "97aa4ee527ec2184167ae13b0b9e9ccc329df9f45feecd4443ce0e8b7fb63a7b",
+          "after": "a3cbe736902bfc1598afdf3c071e948c0daa5757580d3ff3b73bd52564860595",
+          "first": "9dfc79ab1c942290052dcccb1bb2fd9f09b761756a7a059d78a54695060d34d0",
+          "device": "cpu",
+          "shape": [
+            1280,
+            3,
+            2,
+            14,
+            14
+          ]
+        },
+        "source": {
+          "patch": "9bfd298122d3c7d9eb980f591963e47c22207cc9677a8bdca8dc8bb7d4343717",
+          "conv": "c1d94a8c22802a658def2c9e954aba336d454c4f97c1f145879ebf1bfaa7aba2",
+          "init": "85673c5340632d9d83e0bfd513a728a7f2a7347dacba87d412202471a24cc0e2"
+        }
+      },
+      "cpu_visual_parameters": 131,
+      "before": "97aa4ee527ec2184167ae13b0b9e9ccc329df9f45feecd4443ce0e8b7fb63a7b",
+      "after_structure": "a3cbe736902bfc1598afdf3c071e948c0daa5757580d3ff3b73bd52564860595",
+      "a_sha256": "0c9db28356ff8fa3f180033ef36e39e81e6bf957c47ffc25eed6e9fa21fa81ff",
+      "checkpoint_comparison": {
+        "native_left": {
+          "within_0015": 0,
+          "max_abs": 0.05292903631925583
+        },
+        "native_right": {
+          "within_0015": 0,
+          "max_abs": 0.05314837954938412
+        },
+        "jittor_left": {
+          "within_0015": 196,
+          "max_abs": 0.004277150728739798
+        },
+        "jittor_right": {
+          "within_0015": 196,
+          "max_abs": 0.004215231980197132
+        }
+      }
+    }
+  },
+  "different_initial_A": 196,
+  "method": "Offline model structure using Qwen2VLForConditionalGeneration.get_init_context with BF16 and PEFT reset_lora_parameters. Captured CPU A tensors before adapter placement. No checkpoint weights loaded into the model, forward pass or optimizer update. Random state digests are compared only within each backend.",
+  "scope": "The isolated Conv3d reproduces the state after structure construction and the first A hash. The archived step-124 comparison uses the prior diagnostic margin of 0.015 per coordinate. The historical initial weights were not saved. This does not prove the cause of the inference crash or earn numerical credit."
+}
