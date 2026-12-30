@@ -25,5 +25,85 @@
   "first_step_previous_observer_outside": 173279,
   "jit_products": 182,
   "jit_window_union_s": 758.8584,
-  "core_build_s": 345.439
+  "core_build_s": 345.439,
+  "first_turn_prefix_review": {
+    "scope": "Two Swift candidate arrays from the interrupted job. Native Jinja is a sensitivity check only.",
+    "reference": "Native Swift",
+    "other_reference": "Native Jinja",
+    "rtol": 0.01,
+    "atol": 0.01,
+    "identical_native": "Same FP32 bits in both native template runs.",
+    "disjoint_groups": "Among identical native positions, group by candidate score and count groups whose native tolerance intervals have a gap greater than 0.0001.",
+    "rows": [
+      {
+        "ordinal": 1,
+        "size": 262144,
+        "first": 173279,
+        "other": 164957,
+        "both": 130766,
+        "below": 78118,
+        "above": 42400,
+        "between": 10248,
+        "identical_native": 37934,
+        "identical_native_outside": 19433,
+        "same_native_max_error": 0.75,
+        "disjoint_groups": 777,
+        "witness": {
+          "ids": [
+            103596,
+            178033
+          ],
+          "candidate": [
+            -5.125,
+            -5.125
+          ],
+          "native": [
+            -5.5625,
+            -4.46875
+          ],
+          "gap": 0.973437488079071
+        },
+        "top_tokens": {
+          "native_swift": 144626,
+          "native_jinja": 144626,
+          "candidate_swift": 144626
+        }
+      },
+      {
+        "ordinal": 2,
+        "size": 262144,
+        "first": 177709,
+        "other": 167785,
+        "both": 141476,
+        "below": 18751,
+        "above": 115499,
+        "between": 7226,
+        "identical_native": 45154,
+        "identical_native_outside": 24958,
+        "same_native_max_error": 0.6875,
+        "disjoint_groups": 899,
+        "witness": {
+          "ids": [
+            245104,
+            173563
+          ],
+          "candidate": [
+            -9.875,
+            -9.875
+          ],
+          "native": [
+            -10.5,
+            -9.4375
+          ],
+          "gap": 0.8431249856948853
+        },
+        "top_tokens": {
+          "native_swift": 237354,
+          "native_jinja": 237354,
+          "candidate_swift": 237354
+        }
+      }
+    ],
+    "additional_cuda_runs": 0
+  }
 }

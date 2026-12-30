@@ -1009,6 +1009,8 @@ def unit_lines(registry,lock,english):
                if english else '跨框架比较时，第二轮回复不同。历史记录中，输入前缀一致的 108 步共有 28,311,552 个分数，其中 14,491,849 个超差。候选数组未留存，无法独立重算超差数量。原因尚未确定，未计入验收。'), '']
     lines += [('[CUDA 13 candidate 318867.0](../support/evidence/gemma3-cuda13-318867.json) matched all 343 native state entries after FP32 SLEEF initialization. The job timed out after recording two score arrays. Both were byte-identical to the previous candidate. L2 remains incomplete.'
                if english else '[CUDA 13 候选 318867.0](../support/evidence/gemma3-cuda13-318867.json) 使用 FP32 SLEEF 初始化后，343 项状态均与原生一致。作业超时前只记录了两份分数数组，均与上次候选逐字节一致。L2 未完成。'), '']
+    lines += [('The two archived Swift steps reproduced 173,279 and 177,709 scores outside tolerance, respectively, out of 262,144 per step. Where native Swift and Jinja scores were bitwise identical, 19,433 and 24,958 candidate scores still exceeded tolerance. Both top tokens matched. The second native template is a diagnostic comparison only.'
+               if english else '复核首轮 Swift 前两步，每步 262,144 项，分别有 173,279 和 177,709 项超差。仅看原生 Swift 与 Jinja 分数逐位相同的位置，候选仍有 19,433 和 24,958 项超差。两步最高分词元均一致。原生 Jinja 仅用于分析模板差异。'), '']
     lines += ['<a id="janus-316591"></a>', '', '### Janus-Pro-1B', '',
               (f'[`test_deepseek_janus_pro_gene`]({janus_link}) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.'
                if english else f'[`test_deepseek_janus_pro_gene`]({janus_link}) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。'), '']

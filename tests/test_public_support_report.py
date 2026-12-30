@@ -1065,3 +1065,28 @@ def test_glm4v_v1_reference_with_fixed_blocks():
     assert totals['stable_native_outside'] == 171595
     for suffix in ('', '.en'):
         assert 'glm4v-v1-319512.json' in (evidence / f'cuda-unit-315396{suffix}.md').read_text()
+
+
+def test_gemma3_two_step_review_keeps_native_template_boundary():
+    import json
+
+    path = ROOT / 'support/evidence/gemma3-cuda13-318867.json'
+    report_data = json.loads(path.read_text())
+    assert report_data['job_state'] == 'TIMEOUT' and not report_data['accepted']
+    review = report_data['first_turn_prefix_review']
+    assert review['additional_cuda_runs'] == 0
+    assert (review['reference'], review['other_reference']) == ('Native Swift', 'Native Jinja')
+    assert review['rtol'] == review['atol'] == 0.01
+    rows = review['rows']
+    assert [r['first'] for r in rows] == [173279, 177709]
+    assert [r['identical_native_outside'] for r in rows] == [19433, 24958]
+    for row in rows:
+        assert len(set(row['top_tokens'].values())) == 1
+        assert row['both'] == row['below'] + row['above'] + row['between']
+        assert row['both'] <= min(row['first'], row['other']) <= row['size'] == 262144
+        assert row['identical_native_outside'] <= min(row['identical_native'], row['both'])
+        witness = row['witness']
+        assert len(set(witness['candidate'])) == 1
+        lo, hi = witness['native']
+        gap = hi - lo - 2 * review['atol'] - (abs(lo) + abs(hi)) * review['rtol']
+        assert gap > 0 and abs(gap - witness['gap']) < 1e-6

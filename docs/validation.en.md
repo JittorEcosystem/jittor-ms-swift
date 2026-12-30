@@ -52,6 +52,8 @@ Across backends the second replies differed. The archived observer recorded 14,4
 
 [CUDA 13 candidate 318867.0](../support/evidence/gemma3-cuda13-318867.json) matched all 343 native state entries after FP32 SLEEF initialization. The job timed out after recording two score arrays. Both were byte-identical to the previous candidate. L2 remains incomplete.
 
+The two archived Swift steps reproduced 173,279 and 177,709 scores outside tolerance, respectively, out of 262,144 per step. Where native Swift and Jinja scores were bitwise identical, 19,433 and 24,958 candidate scores still exceeded tolerance. Both top tokens matched. The second native template is a diagnostic comparison only.
+
 <a id="janus-316591"></a>
 
 ### Janus-Pro-1B
