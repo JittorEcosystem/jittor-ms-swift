@@ -546,6 +546,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{offload_label_314602}]({validation}#offload-314602)'
     candidate_label_314744 = 'Keye-VL-8B-Preview · functional checks passed, L2 failed' if english else 'Keye-VL-8B-Preview · 双端功能通过，L2 超差'
     cuda_cell += f'<br>[{candidate_label_314744}]({validation}#candidate-314744)'
+    video_label_314742 = 'MiniCPM-o 2.6 · both video replies failed the assertion' if english else 'MiniCPM-o 2.6 · 双端视频回复均未通过断言'
+    cuda_cell += f'<br>[{video_label_314742}]({validation}#minicpmo-video-314742)'
     candidate_label_314748 = 'MiniCPM-V 2.6 · candidate only' if english else 'MiniCPM-V 2.6 · 仅候选通过'
     cuda_cell += f'<br>[{candidate_label_314748}]({validation}#candidate-314748)'
     offload_label_315396 = 'GLM-4V-9B · adapted functional pass, scores differ' if english else 'GLM-4V-9B · 修复配置功能通过，分数有差异'
@@ -1060,6 +1062,13 @@ def unit_lines(registry,lock,english):
               (f'[`test_keye_vl`]({candidate_link_314744}) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The baseline remains unverified.'
                if english else f'[`test_keye_vl`]({candidate_link_314744}) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败。[原生 316921.0](../support/evidence/cuda-unit-316921.json) 采用 V1、Triton 注意力和同步调度，在单张 RTX 4090 上通过原前 200 字符断言，显存峰值 14880 MiB。双端修复配置功能通过。[分数对照 317108.0 和 317109.0](../support/evidence/keye-scores-317108.json) 的 64 个生成词元均相同。从首步开始超差，9,723,904 个分数中有 4,002,253 个超出阈值，最大绝对差 0.75。L2 未通过，未计固定版验收。'), '']
     candidate_link_314748 = f'../support/evidence/cuda-unit-314748{vl_suffix}.md'
+    lines += ['<a id="minicpmo-video-314742"></a>', '', '### MiniCPM-o 2.6 · test_minicpmo_2_6_video', '',
+              ('[Native 314741.0 and candidate 314742.0](../support/evidence/minicpmo-video-314742.json) each used one RTX 4090 and a 9 GiB weight offload budget. Both failed the original exact-text assertion. '
+               'Offline preprocessing matched across 83 prompt tokens, 10 frames and 30 image tiles. The expected text and both replies each re-encoded to 64 tokens. '
+               'The native reply first differed at re-encoded token 12 and the candidate at token 21. Both diverged before the length limit. The language attention backends differed, so the cause remains unresolved.'
+               if english else '[原生 314741.0 与候选 314742.0](../support/evidence/minicpmo-video-314742.json) 各使用一张 RTX 4090，权重暂存预算为 9 GiB。两端均未通过原文精确匹配断言。'
+               '离线预处理的 83 个提示词元、10 帧视频和 30 个图像切片全部一致。期望文本和两份回复重编码后均为 64 个词元。'
+               '原生从第 12 个重编码词元、候选从第 21 个开始偏离，均早于长度上限。两端语言注意力后端不同，差异原因仍待定位。'), '']
     lines += ['<a id="candidate-314748"></a>', '', '### MiniCPM-V 2.6', '',
               (f'[`test_minicpmv_2_6`]({candidate_link_314748}) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Paired and L2 acceptance remain open.'
                if english else f'[`test_minicpmv_2_6`]({candidate_link_314748}) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败，未计双端或 L2 验收。'), '']
