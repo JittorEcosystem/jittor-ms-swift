@@ -1401,3 +1401,37 @@ def test_padding_meta_constructor_control_does_not_add_cuda_credit():
         assert (controls['conv']['first'] == controls['empty']['first']) == reference
         for tag, comparison in item['checkpoint_comparison'].items():
             assert comparison['within_0015'] == (196 if tag.startswith(side) else 0)
+
+
+def test_audio_candidate_runtime_comparison():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    name = 'audio-runtime-320473.json'
+    data = json.loads((evidence / name).read_text())
+    prior = json.loads((evidence / data['earlier_comparison']).read_text())
+    assert data['node_id'] == prior['node_id']
+    assert data['native_step'] == prior['native']['step']
+    assert data['earlier_candidate_step'] == prior['candidate_step']
+    assert data['engine'] == prior['native']['engine']
+    assert data['candidate_step'] == '320473.0'
+    assert data['gpu_count'] == 1 and data['fallback'] == 0
+    assert not any(data[k] for k in ('pytest_rerun', 'l2_passed', 'pinned_acceptance'))
+    assert data['atol'] == data['rtol'] == 0.01
+    rows = data['transition']['rows']
+    assert data['same_response'] and len(rows) == data['matching_tokens_through_eos'] == 17
+    assert [row['position'] for row in rows] == list(range(1, 18))
+    assert data['score_count'] == len(rows) * 156032
+    assert max(row['max_abs_error'] for row in rows) == 0.5
+    for row in rows:
+        assert row['both'] + row['resolved'] == row['before']
+        assert row['both'] + row['added'] == row['after']
+        assert row['before'] + row['added'] <= 156032
+    totals = data['transition']['totals']
+    for key, value in totals.items():
+        assert sum(row[key] for row in rows) == value
+    assert totals['before'] == prior['comparison']['outside_001']
+    assert totals['after'] == 986040
+    for suffix in ('', '.en'):
+        assert name in (evidence / f'cuda-unit-315681{suffix}.md').read_text()
+        assert name in (ROOT / f'docs/validation{suffix}.md').read_text()
