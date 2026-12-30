@@ -1,0 +1,393 @@
+{
+  "step": "322391.0",
+  "gpu_count": 1,
+  "seconds": "00:01:14",
+  "sampled_peak_mib": 15642,
+  "fallback": 0,
+  "same_physical_gpu_as_318738": false,
+  "comparisons": [
+    {
+      "template": "swift",
+      "a": "317411.0",
+      "b": "317410.0",
+      "first_different_token": 12,
+      "compared": 12,
+      "changed_vectors": 12,
+      "first_vector": 1
+    },
+    {
+      "template": "swift",
+      "a": "317411.0",
+      "b": "318314.0",
+      "first_different_token": 50,
+      "compared": 50,
+      "changed_vectors": 50,
+      "first_vector": 1
+    },
+    {
+      "template": "swift",
+      "a": "317411.0",
+      "b": "318738.0",
+      "first_different_token": null,
+      "compared": 128,
+      "changed_vectors": 0,
+      "first_vector": null
+    },
+    {
+      "template": "swift",
+      "a": "317411.0",
+      "b": "322391.0",
+      "first_different_token": 12,
+      "compared": 12,
+      "changed_vectors": 12,
+      "first_vector": 1
+    },
+    {
+      "template": "swift",
+      "a": "317410.0",
+      "b": "322391.0",
+      "first_different_token": 21,
+      "compared": 21,
+      "changed_vectors": 21,
+      "first_vector": 1
+    },
+    {
+      "template": "swift",
+      "a": "318738.0",
+      "b": "322391.0",
+      "first_different_token": 12,
+      "compared": 12,
+      "changed_vectors": 12,
+      "first_vector": 1
+    },
+    {
+      "template": "jinja",
+      "a": "317411.0",
+      "b": "317410.0",
+      "first_different_token": 12,
+      "compared": 12,
+      "changed_vectors": 12,
+      "first_vector": 1
+    },
+    {
+      "template": "jinja",
+      "a": "317411.0",
+      "b": "318314.0",
+      "first_different_token": 50,
+      "compared": 50,
+      "changed_vectors": 50,
+      "first_vector": 1
+    },
+    {
+      "template": "jinja",
+      "a": "317411.0",
+      "b": "318738.0",
+      "first_different_token": null,
+      "compared": 128,
+      "changed_vectors": 0,
+      "first_vector": null
+    },
+    {
+      "template": "jinja",
+      "a": "317411.0",
+      "b": "322391.0",
+      "first_different_token": 12,
+      "compared": 12,
+      "changed_vectors": 12,
+      "first_vector": 1
+    },
+    {
+      "template": "jinja",
+      "a": "317410.0",
+      "b": "322391.0",
+      "first_different_token": 21,
+      "compared": 21,
+      "changed_vectors": 21,
+      "first_vector": 1
+    },
+    {
+      "template": "jinja",
+      "a": "318738.0",
+      "b": "322391.0",
+      "first_different_token": 12,
+      "compared": 12,
+      "changed_vectors": 12,
+      "first_vector": 1
+    }
+  ],
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_mimo",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "model": "XiaomiMiMo/MiMo-7B-RL-0530",
+  "transformers": "4.56.2",
+  "scope": "Second-turn numerical comparison only. CUDA 13 with the pinned direct packed adapter. No pytest rerun.",
+  "gpu": "RTX 4090",
+  "exit": "0:0",
+  "parameters_equal": 451,
+  "passed": false,
+  "libraries": {
+    "jittor_core.": "ed7a02d3175dbd04628e706c413427bdcceb1d517e733674c74ec4348276257f",
+    "jit_utils_core.": "32d92ac87465177ddfd43fd6bca8ea3b81d8a897456f671606aea161b8a699fe",
+    "flash_attn_2_cuda_jittor.": "4cab4e78b71d96e645a3b1c180eca5195703181556835e16d0987eb5afb7463a",
+    "flash_attn_2_cuda_jittor_packed.": "714831ca5b02bde911ed6690812c96603c2e127abcba8d65a75e9374a7a8d2c4"
+  },
+  "prior_scores": "317411.0",
+  "aligned_prefix_including_first_difference": 12,
+  "formal_bf16_outside_per_template": 933486,
+  "union_outside_per_template": 970814,
+  "score_details": {
+    "rules": [
+      {
+        "rtol": 0.016,
+        "atol": 1e-05
+      },
+      {
+        "atol": 0.01,
+        "rtol": 0.01,
+        "scope": "Additional diagnostic nonrelaxation guard only; previous0.01was a descriptive statistic,not a formal full-model budget."
+      }
+    ],
+    "templates_identical_metrics": true,
+    "per_template": [
+      {
+        "step": 1,
+        "native": 13708,
+        "candidate": 13708,
+        "top_native": [
+          40.0,
+          40.0
+        ],
+        "top_candidate": [
+          40.5,
+          40.5
+        ],
+        "count": [
+          94387,
+          93123
+        ],
+        "union": 100079,
+        "max_abs": 0.5
+      },
+      {
+        "step": 2,
+        "native": 766,
+        "candidate": 766,
+        "top_native": [
+          35.75,
+          35.75
+        ],
+        "top_candidate": [
+          35.5,
+          35.5
+        ],
+        "count": [
+          74503,
+          75440
+        ],
+        "union": 81181,
+        "max_abs": 0.25
+      },
+      {
+        "step": 3,
+        "native": 397,
+        "candidate": 397,
+        "top_native": [
+          20.125,
+          20.125
+        ],
+        "top_candidate": [
+          20.125,
+          20.125
+        ],
+        "count": [
+          22649,
+          270
+        ],
+        "union": 22649,
+        "max_abs": 0.0625
+      },
+      {
+        "step": 4,
+        "native": 99692,
+        "candidate": 99692,
+        "top_native": [
+          20.625,
+          20.625
+        ],
+        "top_candidate": [
+          20.625,
+          20.625
+        ],
+        "count": [
+          72000,
+          44515
+        ],
+        "union": 72657,
+        "max_abs": 0.125
+      },
+      {
+        "step": 5,
+        "native": 3837,
+        "candidate": 3837,
+        "top_native": [
+          36.0,
+          36.0
+        ],
+        "top_candidate": [
+          36.0,
+          36.0
+        ],
+        "count": [
+          71932,
+          72353
+        ],
+        "union": 78548,
+        "max_abs": 0.1875
+      },
+      {
+        "step": 6,
+        "native": 20002,
+        "candidate": 20002,
+        "top_native": [
+          21.875,
+          21.875
+        ],
+        "top_candidate": [
+          21.875,
+          21.875
+        ],
+        "count": [
+          73393,
+          42282
+        ],
+        "union": 73947,
+        "max_abs": 0.125
+      },
+      {
+        "step": 7,
+        "native": 28291,
+        "candidate": 28291,
+        "top_native": [
+          21.375,
+          21.375
+        ],
+        "top_candidate": [
+          21.375,
+          21.375
+        ],
+        "count": [
+          85126,
+          76585
+        ],
+        "union": 87803,
+        "max_abs": 0.15625
+      },
+      {
+        "step": 8,
+        "native": 104059,
+        "candidate": 104059,
+        "top_native": [
+          18.875,
+          18.875
+        ],
+        "top_candidate": [
+          18.75,
+          18.75
+        ],
+        "count": [
+          81114,
+          59176
+        ],
+        "union": 82294,
+        "max_abs": 0.125
+      },
+      {
+        "step": 9,
+        "native": 45930,
+        "candidate": 45930,
+        "top_native": [
+          22.5,
+          22.5
+        ],
+        "top_candidate": [
+          22.5,
+          22.5
+        ],
+        "count": [
+          112141,
+          113596
+        ],
+        "union": 117288,
+        "max_abs": 0.2421875
+      },
+      {
+        "step": 10,
+        "native": 3837,
+        "candidate": 3837,
+        "top_native": [
+          20.25,
+          20.25
+        ],
+        "top_candidate": [
+          20.25,
+          20.25
+        ],
+        "count": [
+          78991,
+          69115
+        ],
+        "union": 81991,
+        "max_abs": 0.171875
+      },
+      {
+        "step": 11,
+        "native": 56007,
+        "candidate": 56007,
+        "top_native": [
+          21.25,
+          21.25
+        ],
+        "top_candidate": [
+          21.25,
+          21.25
+        ],
+        "count": [
+          72335,
+          61006
+        ],
+        "union": 74857,
+        "max_abs": 0.15625
+      },
+      {
+        "step": 12,
+        "native": 2073,
+        "candidate": 100346,
+        "top_native": [
+          22.0,
+          22.0
+        ],
+        "top_candidate": [
+          21.875,
+          22.0
+        ],
+        "count": [
+          94915,
+          87832
+        ],
+        "union": 97520,
+        "max_abs": 0.15625
+      }
+    ]
+  },
+  "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "hashes": {
+    "full-trajectory-result.json": "17fa192d3530dbd2db7bb08663f2e0523fbe641f17e669f7eb7f7ed6c270bc3e",
+    "raw.log": "a873b72c8979c93555849abe3f7beb2742925ea84d3fe85aec30d8b974d5faef",
+    "gpu-monitor.csv": "64377dcdb970346d9f2dd7d862ce2e765069a830660126ee9b6fb1cc174e98ed",
+    "step-full.txt": "64cfaf282e49d90339a68636d636845ee7a5044149f7e04e27fff04834f233d2",
+    "cgroup.txt": "3b8ad011b0a9f1e8bc698a848ab067fdf391e00cc1c1133ba71ca95b4036ab0a",
+    "loaded.json": "256e49c9b5cc01880d0c5f3bd7e839f8171501233550760a9d8a71d32e262015",
+    "reused-context.json": "be80aa23230d4c7d14f3c59ee43ff4336a0baf45549cf401ae4a2149fec35158"
+  },
+  "adapter_sha256": "a42e37edadc5736512ef00ffcbddff3ae2d9f0c8c74fbf7fe91343ed64d8a319"
+}

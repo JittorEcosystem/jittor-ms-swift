@@ -132,6 +132,10 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [CUDA 13 comparison](../support/evidence/mimo-cu13-318948.json) · Steps 318948.0 and 318738.0 each used one RTX 4090. Both loaded the same four Jittor and FlashAttention libraries with zero fallbacks. The first reply matched the context used for the second turn. All 77,660,160 BF16 scores across both templates matched 317411.0 exactly. Native pytest 253602.0 moved two imports and logger initialization to module scope. The helper and test ASTs match the pinned source. These separate scoring runs do not change the earlier failure or the pinned count.
 
+[MiMo timing](../support/evidence/mimo-timing-322364.json) · Step 322364.0 ran both backends on the same RTX 4090. Each sample sums the synchronized two-turn Swift and Jinja calls, excluding loading. After two warmups, five samples gave medians of 12.3805 s for native and 19.5195 s for the candidate (1.577×). Peak memory sampled every 100 ms including loading was 15516 and 15658 MiB (1.009×). All 28 requests per backend matched the archived prompt and generation IDs. The candidate recorded zero fallbacks. The adapted CUDA 13 configuration met the 3× time and 2× memory limits. The pinned count is unchanged.
+
+[CUDA 13 direct packed adapter](../support/evidence/mimo-direct-322391.json) · Step 322391.0 on one RTX 4090 reused the 168-token second-turn prompt and native reference 317411.0. Both templates diverged at token 12. Each had 933,486 of 1,820,160 scores outside the BF16 tolerance through that step. The first step already had a maximum absolute difference of 0.5. The four loaded libraries matched 318738.0, but the physical GPUs differed. The earlier match applies only to the separate prefill and decode paths. No additional acceptance credit.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
@@ -258,7 +262,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md) | `test_deepseek_r1_distill` | `274291.0` | Passed | — |
-| [DeepSeek-R1-Distill-Qwen-7B (test_tool.py)](../support/evidence/a-r1-tool-profile-313336.en.md) | `test_deepseek_r1_distill` | `313336.0` | Passed | Passed · `313335.0` → `317722.0` · [FlashAttention](../support/evidence/r1-tool-l2-317722.en.md) |
+| [DeepSeek-R1-Distill-Qwen-7B (test_tool.py)](../support/evidence/a-r1-tool-profile-313336.en.md) | `test_deepseek_r1_distill` | `313336.0` | Passed | Passed · `313335.0` → `317722.0` · [FlashAttention](../support/evidence/r1-tool-l2-317722.en.md) · [Adapted timing](../support/evidence/r1-tool-timing-322338.en.md) |
 | [GPT-OSS-20B MXFP4](../support/evidence/a-gpt-oss-profile-313733.en.md) | `test_gpt_oss` | `313733.0` | Passed | Failed · 313435.0 → 313733.0 |
 | [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) | `test_minicpm` | `274291.1` | Passed · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed | — |

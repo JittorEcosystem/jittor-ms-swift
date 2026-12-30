@@ -132,6 +132,10 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 [CUDA 13 同配置对照](../support/evidence/mimo-cu13-318948.json) · 首轮 318948.0 与第二轮 318738.0 各用一张 RTX 4090，实际加载的四个 Jittor 与 FlashAttention 动态库一致，均无回退。首轮回复与第二轮使用的历史消息一致。两种模板共 77,660,160 个 BF16 分数与 317411.0 逐值一致。历史原生 253602.0 将两条导入和日志初始化移至模块作用域，辅助函数与测试函数的语法树均与固定版一致。保留此前的数值失败，分轮补测未改变固定版计数。
 
+[MiMo 同卡计时](../support/evidence/mimo-timing-322364.json) · 322364.0 在同一张 RTX 4090 上依次运行两端。每个样本合计 Swift 和 Jinja 两套模板的双轮同步耗时，排除加载。每端预热 2 次、计时 5 次，原生与候选中位数分别为 12.3805 秒和 19.5195 秒，耗时比 1.577。含加载期每 100 毫秒采样的显存峰值分别为 15516 和 15658 MiB，比值 1.009。每端 28 次请求的输入与生成词元均与归档一致，候选零回退。CUDA 13 修复配置满足 3 倍耗时、2 倍显存限值，固定版计数不变。
+
+[CUDA 13 默认 packed 入口](../support/evidence/mimo-direct-322391.json) · 322391.0 在一张 RTX 4090 上复用第二轮 168 个提示词元及原生 317411.0。两套模板均在第 12 步选词分歧。比较至该步，每套模板 1,820,160 个分数中有 933,486 个超出 BF16 容差，首步最大绝对差已达 0.5。实际加载的四个库与 318738.0 一致，物理卡不同。此前逐值一致的结论仅适用于预填充与解码分开分派的配置，验收计数不变。
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
@@ -258,7 +262,7 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 | 模型与证据 | 官方用例 | CUDA Step | 功能验收 | 数值对照 L2（原生 → Jittor） |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md) | `test_deepseek_r1_distill` | `274291.0` | 通过 | — |
-| [DeepSeek-R1-Distill-Qwen-7B (test_tool.py)](../support/evidence/a-r1-tool-profile-313336.md) | `test_deepseek_r1_distill` | `313336.0` | 通过 | 通过 · `313335.0` → `317722.0` · [FlashAttention](../support/evidence/r1-tool-l2-317722.md) |
+| [DeepSeek-R1-Distill-Qwen-7B (test_tool.py)](../support/evidence/a-r1-tool-profile-313336.md) | `test_deepseek_r1_distill` | `313336.0` | 通过 | 通过 · `313335.0` → `317722.0` · [FlashAttention](../support/evidence/r1-tool-l2-317722.md) · [修复配置计时](../support/evidence/r1-tool-timing-322338.md) |
 | [GPT-OSS-20B MXFP4](../support/evidence/a-gpt-oss-profile-313733.md) | `test_gpt_oss` | `313733.0` | 通过 | 未通过 · 313435.0 → 313733.0 |
 | [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.md) | `test_minicpm` | `274291.1` | 通过 · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.md) | `test_internlm3` | `274404.0` | 通过 | — |
