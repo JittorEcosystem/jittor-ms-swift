@@ -1,0 +1,221 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_glm4_1v",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model": "ZhipuAI/GLM-4.1V-9B-Thinking",
+  "offline_only": true,
+  "transformers": "5.13.0",
+  "jittor": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+  "field_format": "Shape and SHA256 of contiguous values. IDs, grids and masks use little-endian int64. Pixels use float32. tpl is native, jt is Jittor.",
+  "fields": {
+    "tpl-swift": {
+      "input_ids": [
+        [
+          1,
+          1747
+        ],
+        "6ad4e3021f6ed3f2cc1fef237e900cc230c69c0b056f79c872c567680d4862f1"
+      ],
+      "attention_mask": [
+        [
+          1,
+          1747
+        ],
+        "f13121b8dcae2cdf572467dace52e4b29df27379e14f1eff4f0c7bc26d22fc5b"
+      ],
+      "position_ids": [
+        [
+          4,
+          1,
+          1747
+        ],
+        "5ac747028601ea39fa8f7ed0b78668af206ea0048cdd8f19eff4abb327306221"
+      ],
+      "image_grid_thw": [
+        [
+          2,
+          3
+        ],
+        "e46f0567f4d86c4f80e06de7dbc09ab3b3858361f0bba11999da7caf19c0d3f1"
+      ],
+      "pixel_values": [
+        [
+          6912,
+          1176
+        ],
+        "b43e328d3f04f24577095e162b1d6f734bfc2f5187de3eb547c34a861843c630"
+      ]
+    },
+    "tpl-jinja": {
+      "input_ids": [
+        [
+          1,
+          1747
+        ],
+        "6ad4e3021f6ed3f2cc1fef237e900cc230c69c0b056f79c872c567680d4862f1"
+      ],
+      "attention_mask": [
+        [
+          1,
+          1747
+        ],
+        "f13121b8dcae2cdf572467dace52e4b29df27379e14f1eff4f0c7bc26d22fc5b"
+      ],
+      "position_ids": [
+        [
+          4,
+          1,
+          1747
+        ],
+        "5ac747028601ea39fa8f7ed0b78668af206ea0048cdd8f19eff4abb327306221"
+      ],
+      "image_grid_thw": [
+        [
+          2,
+          3
+        ],
+        "e46f0567f4d86c4f80e06de7dbc09ab3b3858361f0bba11999da7caf19c0d3f1"
+      ],
+      "pixel_values": [
+        [
+          6912,
+          1176
+        ],
+        "b43e328d3f04f24577095e162b1d6f734bfc2f5187de3eb547c34a861843c630"
+      ]
+    },
+    "jt-swift": {
+      "input_ids": [
+        [
+          1,
+          1747
+        ],
+        "6ad4e3021f6ed3f2cc1fef237e900cc230c69c0b056f79c872c567680d4862f1"
+      ],
+      "attention_mask": [
+        [
+          1,
+          1747
+        ],
+        "f13121b8dcae2cdf572467dace52e4b29df27379e14f1eff4f0c7bc26d22fc5b"
+      ],
+      "position_ids": [
+        [
+          4,
+          1,
+          1747
+        ],
+        "5ac747028601ea39fa8f7ed0b78668af206ea0048cdd8f19eff4abb327306221"
+      ],
+      "image_grid_thw": [
+        [
+          2,
+          3
+        ],
+        "e46f0567f4d86c4f80e06de7dbc09ab3b3858361f0bba11999da7caf19c0d3f1"
+      ],
+      "pixel_values": [
+        [
+          6912,
+          1176
+        ],
+        "c4966d35a077f2a5feaddb10b3a5172e67681e3227497e3bc754e0b4da7d93e9"
+      ]
+    },
+    "jt-jinja": {
+      "input_ids": [
+        [
+          1,
+          1747
+        ],
+        "6ad4e3021f6ed3f2cc1fef237e900cc230c69c0b056f79c872c567680d4862f1"
+      ],
+      "attention_mask": [
+        [
+          1,
+          1747
+        ],
+        "f13121b8dcae2cdf572467dace52e4b29df27379e14f1eff4f0c7bc26d22fc5b"
+      ],
+      "position_ids": [
+        [
+          4,
+          1,
+          1747
+        ],
+        "5ac747028601ea39fa8f7ed0b78668af206ea0048cdd8f19eff4abb327306221"
+      ],
+      "image_grid_thw": [
+        [
+          2,
+          3
+        ],
+        "e46f0567f4d86c4f80e06de7dbc09ab3b3858361f0bba11999da7caf19c0d3f1"
+      ],
+      "pixel_values": [
+        [
+          6912,
+          1176
+        ],
+        "c4966d35a077f2a5feaddb10b3a5172e67681e3227497e3bc754e0b4da7d93e9"
+      ]
+    }
+  },
+  "comparison": "Native followed by Jittor. Resize and rescale include patch layout. BF16 mismatch counts use round-to-nearest-even after conversion from float32. Repeated frames are included.",
+  "pixel_stages": {
+    "input0": {
+      "size": 1769472,
+      "different": 0,
+      "max": 0,
+      "bf16": 0,
+      "sha": [
+        "13178a537611c58f705f63b6a79dc67524f718c0ba7bdc643794ae52e684547d",
+        "13178a537611c58f705f63b6a79dc67524f718c0ba7bdc643794ae52e684547d"
+      ]
+    },
+    "input1": {
+      "size": 2359296,
+      "different": 0,
+      "max": 0,
+      "bf16": 0,
+      "sha": [
+        "73ce93c87a338241a7df62bc1480ba55d4e70867dda114adda6d3ae7ec65d526",
+        "73ce93c87a338241a7df62bc1480ba55d4e70867dda114adda6d3ae7ec65d526"
+      ]
+    },
+    "resize": {
+      "size": 8128512,
+      "different": 2013898,
+      "max": 20,
+      "bf16": 2013898,
+      "sha": [
+        "f090c8bfbb3d7ec0ea78fa0a7e8da38714e5217addc4136e4b05ee979ecf6d29",
+        "da4b0333336cdb6d377b8270e4540d5e17e8cf8c925ef3443cecd0fd6704acb7"
+      ],
+      "non_integer": [
+        0,
+        0
+      ]
+    },
+    "rescale": {
+      "size": 8128512,
+      "different": 2013898,
+      "max": 0.07843136787414551,
+      "bf16": 2013898,
+      "sha": [
+        "d1d9c88963fe077d7131c4d49dbd6cac53fbc90f6a0ce0af837d76c416645765",
+        "e7ccbbb5e509fdc00958d278f6c684d32853836b84eeec8733696e4e1daec1dc"
+      ]
+    },
+    "full": {
+      "size": 8128512,
+      "different": 2013898,
+      "max": 0.30015528202056885,
+      "bf16": 2013158,
+      "sha": [
+        "b43e328d3f04f24577095e162b1d6f734bfc2f5187de3eb547c34a861843c630",
+        "c4966d35a077f2a5feaddb10b3a5172e67681e3227497e3bc754e0b4da7d93e9"
+      ]
+    }
+  },
+  "candidate_cuda_verified": false
+}

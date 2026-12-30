@@ -166,6 +166,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.
 
+[GLM-4.1V template inputs](../support/evidence/glm41v-template-inputs-20261230.json) · Both backends and both templates matched on all 1,747 IDs, positions, masks and image grids offline. The decoded RGB inputs matched. After resizing and patch layout, 2,013,898 of 8,128,512 values differed. This does not establish CUDA parity.
+
 [Offline position checks](../support/evidence/vision-position-controls-20261230.json) · For each of DeepSeek-OCR and Unlimited-OCR, both loaders agreed on 2,710 parameters, 13 buffers and all 257 position IDs. Local position interpolation still differed at 385 and 346 values respectively. An independent calculation reproduced the native tables. In the isolated DocOwl2 rotary module, 10 of 511,744 FP16 prompt values differed on pages 1 and 3. All 44 rows added beyond position 2,047 matched. These checks establish no CUDA score parity.
 
 [Embedding checks](../support/evidence/vision-template-lookups-20261230.json) · For GLM-OCR, PaddleOCR-VL-1.5 and PaliGemma2, checkpoint rows selected by the recorded tokens reproduced all 30 sampled native CUDA embedding hashes. PaddleOCR-VL-1.5 processed the full prefix at each sample. The other two models used a single token after prefill. All 1,845 named parameter tensors matched across offline loads. PaliGemma2 rotary frequencies differed, but BF16 sine and cosine values matched at all 1,028 prompt positions. Jittor CUDA logits remain unverified.
@@ -799,6 +801,8 @@ Native original reused; candidate original passes at251750.0 with170BF16 CUDA pa
 The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. [Evidence](../support/evidence/d-plain-full100-original-cuda-20261209.en.md)
 
 [Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). An offline CPU control found that nested indexing left the Jittor parent tensor unchanged. The CUDA write remains unverified.
+
+[LMDeploy dataset inputs](../support/evidence/lmdeploy-dataset-inputs-311470.json) · Native step 311470.0 served 1,000 requests with a KV cache fraction of 0.5. Both offline reconstructions matched on the full requests and all 154,531 prompt IDs. Only the token total can be checked against the server log. Jittor CUDA inference remains unverified.
 
 [Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. Both reported 154,531 prompt tokens. Native 306505.0 reported 29,937 generated tokens and Jittor 306982.0 reported 29,098. The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.
 
