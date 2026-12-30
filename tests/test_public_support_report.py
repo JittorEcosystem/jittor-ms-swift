@@ -1337,3 +1337,39 @@ def test_got_ocr_processor_and_projection_controls():
     assert projection['patch_output']['delta']['neq'] == 476
     assert projection['patch_output']['delta']['outside_001'] == 1
     assert pairs['279410.0 to 280049.0']['patch_output']['delta']['neq'] == 0
+
+
+def test_padding_side_checkpoint_comparisons_use_the_archived_adapters():
+    import json
+    import math
+
+    root = ROOT / 'support/evidence'
+    runs = json.loads((root / 'padding-mllm-282726.json').read_text())
+    stats = json.loads((root / 'padding-mllm-deltas-283471.json').read_text())
+    assert stats['nodeid'] == runs['nodeid']
+    assert stats['source_sha256'] == runs['source_sha256']
+    assert not any(stats[k] for k in ('gpu_run', 'baseline_accepted', 'training_rerun'))
+    assert len(stats['manifest']) == len(runs['checkpoints']) == 4
+    for record in runs['checkpoints']:
+        side = 'native' if record['step'] == '282726.0' else 'jittor'
+        item = stats['manifest'][side + '_' + record['args']['padding_side']]
+        assert item['step'] == record['step'] and item['hashes'] == record['files']
+        assert item['seed'] == item['data_seed'] == 42
+    assert stats['modules'] == 196 and stats['checkpoint'] == 124
+    assert stats['printed_example']['length'] == 147 and not stats['printed_example']['batch_verified']
+    assert stats['ideal_pair_limit'] < 0.03
+    assert math.isclose(stats['ideal_pair_limit'], 2 * stats['constructors']['native']['single_bound'])
+    left, right, native, candidate = stats['checks']
+    for row, side, count in [(left, 'left', 352554), (right, 'right', 352522)]:
+        assert row['left'] == 'native_' + side and row['right'] == 'jittor_' + side
+        assert row['above_003'] == [count, 0] and row['a_modules_above_003'] == 168
+        assert 0.015 < row['cosine'] < 0.016
+    for row in (native, candidate):
+        assert row['above_003'] == [0, 0] and 0.974 < row['cosine'] < 0.976
+    assert stats['constructors']['identical_a_tensors'] == 196
+    for side in ('native', 'jittor'):
+        init = stats['constructors'][side]
+        assert init['constructor_control_only'] and init['seed'] == 42
+        for pad in ('left', 'right'):
+            assert init['native_' + pad]['compatible'] == 196
+            assert init['jittor_' + pad]['compatible'] == 0

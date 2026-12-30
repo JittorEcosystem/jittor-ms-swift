@@ -922,6 +922,8 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 
 [Qwen2-VL padding comparison](../support/evidence/padding-mllm-282726.json) counts identical responses across five pairs of inference settings, each with 20 examples. Native pytest passed in 282726.0 with counts of 17, 15, 17, 16 and 16. Jittor 283017.0 crashed during inference after saving the left-padding checkpoint. Four separate runs using the left and right checkpoints yielded 16, 18, 18, 16 and 18 matches. These counts measure consistency within each backend. Jittor pytest and numerical alignment remain unverified.
 
+[Padding checkpoint comparison](../support/evidence/padding-mllm-deltas-283471.json) · All four step-124 adapters used seed 42. Across 196 LoRA updates, cosine similarity between left and right padding was 0.9753 for PyTorch and 0.9750 for Jittor. With padding matched across backends, it was 0.0152 for both sides. The saved weights differed before inference. The printed 147-token example and labels matched across runs. The full first batch was not recorded. Both isolated CPU constructors produced identical initial A matrices for all 196 modules. The original training-time initialization remains unverified.
+
 <a id="d-logprobs-original-cuda-20261209"></a>
 
 ### Group D: two original logprobs CUDA functions
