@@ -1335,6 +1335,12 @@ def unit_lines(registry,lock,english):
                '差值的 Frobenius 范数与原生更新范数之比为 1.490，该比值仅衡量适配器更新。两端适配器均未修改视觉投影。'
                'Jittor 合并文件中以 FP32 保存的 131 个视觉参数与 Full Aligner 精度差异涉及的参数逐项同名。'
                'Full Aligner 317239.0 修复后的三个旋转频率缓冲区摘要均与流式原生侧一致，对流式推理的影响仍待验证。'), '',
+              ('[Streaming rotary initialization](../support/evidence/stream-rotary-lifecycle-20261230.json) · Both adapters targeted the same 196 projections. '
+               'In a two-module control, PyTorch created tensors on meta and initialized the rotary modules after replacing three buffers. '
+               'Jittor created tensors on CPU and initialized the modules before replacement only. All three historical Jittor buffer digests in step 316780.0 matched zeros. The effect on generation remains unverified.'
+               if english else '[流式推理旋转频率初始化](../support/evidence/stream-rotary-lifecycle-20261230.json) · 两端适配器选中了相同的 196 个投影。'
+               '在两个旋转模块的独立对照中，PyTorch 在 meta 设备上创建张量，替换三个缓冲区后才初始化模块。'
+               'Jittor 在 CPU 上创建张量，只在替换前初始化了模块。历史步骤 316780.0 的三个缓冲区摘要均匹配全零值。对生成结果的影响尚待验证。'), '',
               ('[Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy '
                'of 50.68% on PyTorch and 4.063% on Jittor for both runs. A [read-only Full Aligner probe](../support/evidence/align-first-batch.json) '
                'recorded different first batches before the model ran. PyTorch received rows 34 and 26, Jittor rows 0 and 31. '

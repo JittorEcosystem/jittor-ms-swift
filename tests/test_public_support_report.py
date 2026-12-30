@@ -794,3 +794,29 @@ def test_kimi_expanded_kv_functional_scope():
         assert '#offload-319377' in (ROOT / f'docs/support{suffix}.md').read_text()
         assert f'cuda-unit-319377{suffix}.md' in (ROOT / f'docs/validation{suffix}.md').read_text()
         assert 'VLLM_MLA_DISABLE=1' in doc.with_suffix(suffix + '.md').read_text()
+
+
+def test_stream_rotary_initialization_is_a_separate_control():
+    import hashlib
+    import json
+
+    root = ROOT / 'support/evidence'
+    data = json.loads((root / 'stream-rotary-lifecycle-20261230.json').read_bytes())
+    base = json.loads((root / 'stream-adapter-comparison-20261230.json').read_bytes())
+    for key in ('node', 'source_sha256', 'adapter_sha256'):
+        assert data[key] == base[key]
+    assert data['target_selection']['selected'] == base['comparison']['nonzero_delta'] == 196
+    assert data['target_selection']['regex_order_only'] and data['acceptance_changed'] is False
+    native, candidate = data['native'], data['candidate']
+    assert native['config_sha256'] == candidate['config_sha256']
+    assert native['helper_sha256'] == candidate['helper_sha256']
+    for side, device, phase in [(native, 'meta', 'load'), (candidate, 'cpu', 'construction')]:
+        assert side['tensor_device'] == side['default_device'] == side['zeros_device'] == device
+        assert side['explicit_cpu'] == 'cpu'
+        assert side['module_initialized_before_replacement'] == (phase == 'construction')
+        assert side['calls'] == [[phase, name] for name in ('VisionRotaryEmbedding', 'Qwen2VLRotaryEmbedding')]
+        assert sorted(v['shape'] for v in side['historical_buffers'].values()) == [[20], [64], [64]]
+        for name, item in side['historical_buffers'].items():
+            assert side['replaced'][name] and item['dtype'] == 'torch.float32'
+            blank = hashlib.sha256(bytes(4 * item['shape'][0])).hexdigest()
+            assert (item['sha'] == blank) == (side is candidate)
