@@ -81,7 +81,8 @@
         "tests/test_align/test_template/test_llm.py::test_skywork_o1",
         "tests/train/test_embedding.py::test_embedding",
         "tests/test_align/test_template/test_llm.py::test_qwen3",
-        "tests/train/test_sft.py::test_template"
+        "tests/train/test_sft.py::test_template",
+        "tests/train/test_ppo.py::test_rm"
       ]
     },
     "B": {

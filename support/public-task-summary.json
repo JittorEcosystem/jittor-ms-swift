@@ -967,6 +967,10 @@
       {
         "nodeid": "tests/general/test_model.py::test_qwen2",
         "evidence": "support/evidence/cuda-unit-319146.md"
+      },
+      {
+        "nodeid": "tests/train/test_ppo.py::test_rm",
+        "evidence": "support/evidence/cuda-unit-319199.md"
       }
     ],
     "additional_cuda_l4": [
@@ -1115,6 +1119,12 @@
         "nodeid": "tests/general/test_template.py::test_llm_dataset_map",
         "run": "host-df65e72080f1",
         "evidence": "support/evidence/host-batch-df65e72080f1.md"
+      }
+    ],
+    "additional_cuda_l3": [
+      {
+        "nodeid": "tests/train/test_ppo.py::test_rm",
+        "evidence": "support/evidence/cuda-unit-319199.md"
       }
     ]
   },
