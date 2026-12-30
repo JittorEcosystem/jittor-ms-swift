@@ -387,6 +387,8 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 [BNB batch shapes](../support/evidence/bnb-padded-rows-20261230.json) · At all 11 training and evaluation log entries in Jittor step 275501.0, the first appearances of padded row counts matched the offline replay for both projection widths. Each width had 88 training shapes and one evaluation shape. Repeated shapes, sample identity and gradients remain unverified.
 
+[Qwen-7B-Chat input replay](../support/evidence/qwen7-tokenizer-replay-20261230.json) · The original QWenTokenizer and Qwen2 produced identical input ID and label digests for 198 training and two validation examples. All 89 distinct padded row counts first appeared in the same order as in Jittor step 276986.0. Both historical runs used Transformers 4.56.2. The logs cannot confirm the identity of every batch, and first-step losses differed.
+
 [SFT token counts](../support/evidence/sft-label-windows-20261230.json) from an offline Qwen2 replay are consistent with 88 printed training accuracies across seven tests. For five tests with 25 training steps each, 12 of 25 paired evaluations imply equal numbers of correct tokens out of 205. All 25 validation losses differ. The replay cannot establish historical batch order or prediction equality. Acceptance levels are unchanged.
 
 

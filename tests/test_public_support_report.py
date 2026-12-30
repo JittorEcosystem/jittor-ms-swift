@@ -723,3 +723,27 @@ def test_bnb_shape_evidence_matches_training_and_replay():
         if step >= 5:
             windows.append([step, 'eval', len(shapes) + 1])
     assert data['windows'] == windows
+
+
+def test_qwen7_tokenizer_replay_matches_qwen2_on_recorded_examples():
+    import json
+
+    root = ROOT / 'support/evidence'
+    data = json.loads((root / 'qwen7-tokenizer-replay-20261230.json').read_bytes())
+    replay = json.loads((root / 'sft-label-windows-20261230.json').read_bytes())['replay']
+    training = json.loads((root / 'sft-training-metrics-20261230.json').read_bytes())
+    pair, = [x for x in training['pairs'] if x['node'] == 'tests/train/test_sft.py::test_llm_transformers_4_33']
+    assert data['node'] == pair['node'] and data['revision'] == pair['revision']
+    assert data['native_step'] == pair['native']['step'] and data['step'] == pair['candidate']['step']
+    assert data['raw_log_sha256'] == pair['candidate']['raw_log_sha256']
+    assert data['processor'] == 'QWenTokenizer' and data['transformers'] == '4.56.2'
+    assert data['verified_files']['qwen.tiktoken'][1] == data['tokenizer'] != replay['tokenizer']
+    assert data['source_sha256'] == replay['source'] == training['source_sha256']
+    for key in ('datasets', 'first', 'train_sha', 'validation_sha', 'order_sha'):
+        assert data[key] == replay[key]
+    assert data['windows_supervised'] == replay['windows'] and data['validation_supervised'] == 205
+    bnb = json.loads((root / 'bnb-padded-rows-20261230.json').read_bytes())
+    for key in ('train_padded_rows', 'eval_padded_rows', 'windows', 'matched_per_width'):
+        assert data[key] == bnb[key]
+    assert data['input_width'] == 4096 and data['output_widths'] == [12288]
+    assert data['acceptance_changed'] is False
