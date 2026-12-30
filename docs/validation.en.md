@@ -134,6 +134,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [MiMo timing](../support/evidence/mimo-timing-322364.json) · Step 322364.0 ran both backends on the same RTX 4090. Each sample sums the synchronized two-turn Swift and Jinja calls, excluding loading. After two warmups, five samples gave medians of 12.3805 s for native and 19.5195 s for the candidate (1.577×). Peak memory sampled every 100 ms including loading was 15516 and 15658 MiB (1.009×). All 28 requests per backend matched the archived prompt and generation IDs. The candidate recorded zero fallbacks. The adapted CUDA 13 configuration met the 3× time and 2× memory limits. The pinned count is unchanged.
 
+[CUDA 13 direct packed adapter](../support/evidence/mimo-direct-322391.json) · Step 322391.0 on one RTX 4090 reused the 168-token second-turn prompt and native reference 317411.0. Both templates diverged at token 12. Each had 933,486 of 1,820,160 scores outside the BF16 tolerance through that step. The first step already had a maximum absolute difference of 0.5. The four loaded libraries matched 318738.0, but the physical GPUs differed. The earlier match applies only to the separate prefill and decode paths. No additional acceptance credit.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
