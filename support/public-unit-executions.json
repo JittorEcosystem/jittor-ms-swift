@@ -6820,6 +6820,49 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-qwen2-managed-native-319146"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "astra3-padding-mllm-native-282726",
+      "nodes": [
+        "tests/test_align/test_padding_side.py::test_mllm"
+      ],
+      "command": "timeout -k 10s 14m \"$P\" -B -u \"$LOCAL_WRAPPER/full58/run.py\"",
+      "launcher": "single-GPU padding-side native pytest wrapper",
+      "command_status": "Native pytest passed on one RTX 4090 on qh04 in 282726.0. Each padding side trained for 124 steps, followed by two inference runs of 20 examples each. The Jittor test crashed during inference. Resumed stages are reported separately.",
+      "level_note": {
+        "zh": "282726.0 在 qh04 单张 RTX 4090 上通过原生 pytest。左右填充各训练 124 步，四次推理各 20 条。Jittor 原例在推理时退出，分段结果另列。",
+        "en": "Native pytest passed on one RTX 4090 on qh04 in 282726.0. Each padding side trained for 124 steps, followed by two inference runs of 20 examples each. The Jittor test crashed during inference. Resumed stages are reported separately."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_padding_side.py::test_mllm",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-astra3-padding-mllm-native-282726"
     }
   ],
   "performance": [

@@ -911,6 +911,8 @@ Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整
 
 [同一后端的普通与流式请求](../support/evidence/deploy-request-modes-306867.json)返回的 21 个词元均一致。原生 PyTorch 有 20 个位置、Jittor 有 18 个位置的相对分数无法用统一偏移和最终 FP32 舍入解释，均包含首位。流式请求还指定了 `top_k=20` 和 `top_p=0.8`，因此无法单独判断流式输出的影响。
 
+[Qwen2-VL 填充方式对照](../support/evidence/padding-mllm-282726.json)按原例顺序统计五组推理设置之间的回复一致数，每组 20 条。原生 282726.0 通过 pytest，一致数为 17、15、17、16、16。Jittor 283017.0 保存左填充检查点后在推理时崩溃。复用左右填充检查点的四次独立推理得到 16、18、18、16、18。这些计数衡量各后端内部的回复一致性。Jittor 完整 pytest 和跨后端数值对齐仍待验证。
+
 <a id="d-logprobs-original-cuda-20261209"></a>
 
 ### D 组：两条 logprobs CUDA 原函数
@@ -10179,6 +10181,34 @@ SAMPLING_RATE=16000 SWIFT_AUDIO_LOAD_BACKEND=librosa $P -BSu worker.py
 命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
 
 阶段边界：319146.0 · qh04 · 1 × RTX 4090 · Qwen2-7B-Instruct · PyTorch 局部托管内存池。限定配置通过原例。离线解析 ModelScope 和 Hugging Face 分词器，保留 cuda:0、FP32 和 FlashAttention 2 设置。339 个参数均为 CUDA 托管内存，逐张量 SHA-256 与源权重转 FP32 后一致，共 30,462,466,048 字节。仅验证加载，未执行前向或注意力内核。 JUnit SHA-256 efebd9df8650f91e8dce1640baf4403089d5805d1600b437683d49780966e95c.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-astra3-padding-mllm-native-282726"></a>
+
+### 独立 PyTorch · astra3-padding-mllm-native-282726
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_padding_side.py::test_mllm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_padding_side.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+timeout -k 10s 14m "$P" -B -u "$LOCAL_WRAPPER/full58/run.py"
+```
+
+原任务启动脚本：`single-GPU padding-side native pytest wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：282726.0 在 qh04 单张 RTX 4090 上通过原生 pytest。左右填充各训练 124 步，四次推理各 20 条。Jittor 原例在推理时退出，分段结果另列。
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 

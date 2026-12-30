@@ -911,6 +911,8 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 
 [Regular and streaming requests on each backend](../support/evidence/deploy-request-modes-306867.json) returned the same 21 tokens. Relative scores ruled out a common shift followed by FP32 rounding at 20 positions on native PyTorch and 18 on Jittor, including the first position on both. The streaming request also set `top_k=20` and `top_p=0.8`, so this comparison cannot isolate the effect of streaming.
 
+[Qwen2-VL padding comparison](../support/evidence/padding-mllm-282726.json) counts identical responses across five pairs of inference settings, each with 20 examples. Native pytest passed in 282726.0 with counts of 17, 15, 17, 16 and 16. Jittor 283017.0 crashed during inference after saving the left-padding checkpoint. Four separate runs using the left and right checkpoints yielded 16, 18, 18, 16 and 18 matches. These counts measure consistency within each backend. Jittor pytest and numerical alignment remain unverified.
+
 <a id="d-logprobs-original-cuda-20261209"></a>
 
 ### Group D: two original logprobs CUDA functions
@@ -10179,6 +10181,34 @@ Original task launcher: `astra2 Qwen2 managed CUDA native`. Task-local launcher 
 Command provenance: Original pytest node under an isolated managed allocator. Slurm 0:0..
 
 Run boundary: 319146.0 · qh04 · 1 × RTX 4090 · Qwen2-7B-Instruct · PyTorch with a scoped managed memory pool. The original test passed under this configuration. Both ModelScope and Hugging Face tokenizer paths resolved offline. The loader retained cuda:0, FP32 and the FlashAttention 2 setting. All 339 parameters used managed CUDA memory and matched the per-tensor SHA-256 digests of the source weights converted to FP32, totaling 30,462,466,048 bytes. Loading only. No forward pass or attention kernel ran. JUnit SHA-256 efebd9df8650f91e8dce1640baf4403089d5805d1600b437683d49780966e95c.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-padding-mllm-native-282726"></a>
+
+### Independent PyTorch · astra3-padding-mllm-native-282726
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_padding_side.py::test_mllm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_padding_side.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+timeout -k 10s 14m "$P" -B -u "$LOCAL_WRAPPER/full58/run.py"
+```
+
+Original task launcher: `single-GPU padding-side native pytest wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Native pytest passed on one RTX 4090 on qh04 in 282726.0. Each padding side trained for 124 steps, followed by two inference runs of 20 examples each. The Jittor test crashed during inference. Resumed stages are reported separately..
+
+Run boundary: Native pytest passed on one RTX 4090 on qh04 in 282726.0. Each padding side trained for 124 steps, followed by two inference runs of 20 examples each. The Jittor test crashed during inference. Resumed stages are reported separately.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
