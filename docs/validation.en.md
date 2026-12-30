@@ -132,6 +132,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [CUDA 13 comparison](../support/evidence/mimo-cu13-318948.json) · Steps 318948.0 and 318738.0 each used one RTX 4090. Both loaded the same four Jittor and FlashAttention libraries with zero fallbacks. The first reply matched the context used for the second turn. All 77,660,160 BF16 scores across both templates matched 317411.0 exactly. Native pytest 253602.0 moved two imports and logger initialization to module scope. The helper and test ASTs match the pinned source. These separate scoring runs do not change the earlier failure or the pinned count.
 
+[MiMo timing](../support/evidence/mimo-timing-322364.json) · Step 322364.0 ran both backends on the same RTX 4090. Each sample sums the synchronized two-turn Swift and Jinja calls, excluding loading. After two warmups, five samples gave medians of 12.3805 s for native and 19.5195 s for the candidate (1.577×). Peak memory sampled every 100 ms including loading was 15516 and 15658 MiB (1.009×). All 28 requests per backend matched the archived prompt and generation IDs. The candidate recorded zero fallbacks. The adapted CUDA 13 configuration met the 3× time and 2× memory limits. The pinned count is unchanged.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5

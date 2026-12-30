@@ -1,0 +1,149 @@
+{
+  "step": "322364.0",
+  "node": "tests/test_align/test_template/test_llm.py::test_mimo",
+  "gpu_count": 1,
+  "duration": "00:04:56",
+  "answer_sha256": "331cbae51530172e6feef688480ecb633629565714e6754e7c28f375c207abbb",
+  "native": {
+    "median_ns": 12380523922,
+    "peak_mib": 15516,
+    "warmup_ns": [
+      12943235601,
+      12359279358
+    ],
+    "samples_ns": [
+      12380523922,
+      12413309255,
+      12401777615,
+      12373436132,
+      12319149559
+    ],
+    "template_medians": {
+      "swift": 6178285524,
+      "jinja": 6207643438
+    },
+    "shard_progress_cumulative_whole_s": {
+      "1": 3,
+      "2": 6,
+      "3": 9,
+      "4": 13
+    },
+    "monitor_samples": 1071,
+    "max_sample_interval_s": 0.118,
+    "sha256": {
+      "receipt.json": "66262c1ac81eac98e20956e643494c63c306d1de42e2d0ccd97aa76d5156be4b",
+      "gpu-monitor.csv": "9ee2f656bfc0f69c3cf18e9c80cf06398c85fbc312ce657c63b8bdf2340c00b7",
+      "raw.log": "71f7876846bbf89eaebffeba3f3e0462ff88f4f2444912f3e4534af3719f7782",
+      "step-full.txt": "07afa770e656a02eaa76a7291f495396c319d353c311c83e95d1390a9a8586ff",
+      "cgroup.txt": "ceba648187beec1ed0db9a2531dc601d4694f8363357c61ab8103cb89bc662ba"
+    }
+  },
+  "same_libraries": {
+    "jittor_core.": true,
+    "jit_utils_core.": true,
+    "flash_attn_2_cuda_jittor.": true,
+    "flash_attn_2_cuda_jittor_packed.": true
+  },
+  "candidate": {
+    "median_ns": 19519526358,
+    "peak_mib": 15658,
+    "warmup_ns": [
+      20943097942,
+      19528452504
+    ],
+    "samples_ns": [
+      19457170108,
+      19517805486,
+      19578786246,
+      19591539195,
+      19519526358
+    ],
+    "template_medians": {
+      "swift": 9801030895,
+      "jinja": 9775935780
+    },
+    "shard_progress_cumulative_whole_s": {
+      "1": 13,
+      "2": 20,
+      "3": 27,
+      "4": 36
+    },
+    "monitor_samples": 1857,
+    "max_sample_interval_s": 0.119,
+    "sha256": {
+      "receipt.json": "f94df1c669b266f09b25412623e870911c305de1b2eb8676559c0ffbb59a5fcd",
+      "gpu-monitor.csv": "75fa41b9e5bb99d6cd7435011df29971a9f140327889037e0ab06980ab751710",
+      "raw.log": "04e311f22c4d6c8a7e35ed4c7a3e3d79bb56c6334234c63e40d2e9b27286ec39",
+      "step-full.txt": "07afa770e656a02eaa76a7291f495396c319d353c311c83e95d1390a9a8586ff",
+      "cgroup.txt": "ceba648187beec1ed0db9a2531dc601d4694f8363357c61ab8103cb89bc662ba"
+    },
+    "flash_hits": [
+      18432,
+      18432,
+      18432,
+      18432,
+      18432,
+      18432,
+      18432
+    ],
+    "fallback": 0
+  },
+  "time_ratio": 1.576631690304649,
+  "peak_ratio": 1.0091518432585718,
+  "within_limits": true,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "transformers": "4.56.2",
+  "model": "XiaomiMiMo/MiMo-7B-RL-0530",
+  "prior_evidence_sha256": "b21efc690306f63ef1515b7dbf580abeb58a3d408d0608b51596db8ba66fa794",
+  "loaded_library_sha256": {
+    "jittor_core.": "ed7a02d3175dbd04628e706c413427bdcceb1d517e733674c74ec4348276257f",
+    "jit_utils_core.": "32d92ac87465177ddfd43fd6bca8ea3b81d8a897456f671606aea161b8a699fe",
+    "flash_attn_2_cuda_jittor.": "4cab4e78b71d96e645a3b1c180eca5195703181556835e16d0987eb5afb7463a",
+    "flash_attn_2_cuda_jittor_packed.": "714831ca5b02bde911ed6690812c96603c2e127abcba8d65a75e9374a7a8d2c4"
+  },
+  "templates": [
+    "swift",
+    "jinja"
+  ],
+  "assertion": "Both template replies equal the archived second response in all seven pairs.",
+  "timed_helper": "_infer_model",
+  "prior_timing_config": {
+    "cuda": "13.0.88",
+    "cublas": "13.1.0.3",
+    "prefill": "standard FlashAttention",
+    "decode": "packed FlashAttention",
+    "libraries_sha256": {
+      "jittor_core.": "ed7a02d3175dbd04628e706c413427bdcceb1d517e733674c74ec4348276257f",
+      "jit_utils_core.": "32d92ac87465177ddfd43fd6bca8ea3b81d8a897456f671606aea161b8a699fe",
+      "flash_attn_2_cuda_jittor.": "4cab4e78b71d96e645a3b1c180eca5195703181556835e16d0987eb5afb7463a",
+      "flash_attn_2_cuda_jittor_packed.": "714831ca5b02bde911ed6690812c96603c2e127abcba8d65a75e9374a7a8d2c4"
+    }
+  },
+  "model_loader_excluded": true,
+  "scope": "Two successive turns with Swift and Jinja. Timing only, adapted CUDA 13 configuration.",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "prior_scores": [
+    "317411.0",
+    "318948.0",
+    "318738.0"
+  ],
+  "gpu": "RTX 4090",
+  "same_device": true,
+  "warmups": 2,
+  "measured": 5,
+  "prompt_lengths": [
+    26,
+    168
+  ],
+  "generated_per_turn": 128,
+  "timing": "Sum of two synchronized _infer_model calls per sample, one per template. Both use SWIFT_DEBUG=1.",
+  "limits": {
+    "time_ratio": 3,
+    "peak_ratio": 2
+  },
+  "sampling_ms": 100,
+  "exit": "0:0",
+  "input_and_generation_ids_verified_per_backend": 28,
+  "runner_sha256": "3f5436a15d0801c45375ebe09f10c05b0f374c3703c5c3b9dd1e577ac1575098"
+}
