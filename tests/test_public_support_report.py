@@ -888,3 +888,25 @@ def test_keye_visual_dispatch_checks_both_directions():
     assert pair['first_token_mismatch']['tokens'] == [803, 279]
     for page in ('validation.md', 'validation.en.md'):
         assert path.name in (ROOT / 'docs' / page).read_text()
+
+
+def test_kimi_expanded_reference_preserves_original_comparison():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'kimi-expanded-319416.json').read_bytes())
+    earlier = json.loads((evidence / data['prior_evidence']).read_bytes())
+    assert data['reference']['engine'] == earlier['candidate']['engine']
+    assert data['reference']['response_sha256'] == earlier['candidate']['response_sha256']
+    assert not data['l2_passed'] and not data['pinned_acceptance'] and not data['pytest_rerun']
+    assert data['order'] == ['319395.0', '319416.0', '319392.0']
+    pair = data['matched_native_vs_candidate']
+    assert pair['text_equal'] and pair['first_token_difference'] is None
+    assert pair['elements'] == 64 * 163840 and pair['outside_001'] == 4179600
+    assert data['native_vs_native']['first_token_difference'] == 49
+    assert data['shared_steps'] == 50
+    totals = data['shared_totals']
+    assert totals['both'] + totals['recovered'] == earlier['comparison']['outside_001']
+    assert totals['both'] + totals['lost'] == pair['common_bad'] == 3579975
+    for suffix in ('', '.en'):
+        assert 'kimi-expanded-319416.json' in (evidence / f'cuda-unit-319377{suffix}.md').read_text()

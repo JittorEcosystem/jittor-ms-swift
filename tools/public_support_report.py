@@ -576,7 +576,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{paddle_label}]({validation}#paddle-316020)'
     offload_label_315681 = 'Qwen2-Audio · adapted functional pass, scores differ' if english else 'Qwen2-Audio · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_315681}]({validation}#offload-315681)'
-    offload_label_319377 = 'Kimi-VL-A3B-Instruct · adapted functional pass, L2 failed' if english else 'Kimi-VL-A3B-Instruct · 修复配置功能通过，L2 未通过'
+    offload_label_319377 = 'Kimi-VL-A3B-Instruct · adapted tokens match, L2 failed' if english else 'Kimi-VL-A3B-Instruct · 修复配置词元一致，L2 未通过'
     cuda_cell += f'<br>[{offload_label_319377}]({validation}#offload-319377)'
     guard_label = 'Guard last-token L2 (2 repaired)' if english else 'Guard 末位 L2（修复配置 2 项）'
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
@@ -1147,8 +1147,8 @@ def unit_lines(registry,lock,english):
                if english else f'[`test_qwen2_audio`]({offload_link_315681}) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，独立对照 316111.0 和 316112.0 的 17 个词元一致，分数有差异，未计入 L2 或固定版验收。'), '']
     offload_link_319377 = f'../support/evidence/cuda-unit-319377{vl_suffix}.md'
     lines += ['<a id="offload-319377"></a>', '', '### Kimi-VL-A3B-Instruct', '',
-              (f'[`test_kimi_vl`]({offload_link_319377}) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. In 319395.0 / 319392.0 the first token mismatch was at position 50. L2 failed. Pinned acceptance remains open.'
-               if english else f'[`test_kimi_vl`]({offload_link_319377}) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，独立对照 319395.0 / 319392.0 在第 50 个词元首次分歧，L2 未通过，未计入固定版验收。'), '']
+              (f'[`test_kimi_vl`]({offload_link_319377}) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. Pinned acceptance remains open.'
+               if english else f'[`test_kimi_vl`]({offload_link_319377}) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，未计入固定版验收。'), '']
     vl_link = f'../support/evidence/cuda-unit-314030{vl_suffix}.md'
     lines += ['<a id="vl-deploy-314030"></a>', '',
               '### ' + ('Qwen2-VL deployment with fixes' if english else 'Qwen2-VL 部署修复配置'), '',

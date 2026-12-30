@@ -1,0 +1,235 @@
+{
+  "node_id": "tests/test_align/test_vllm_vlm.py::test_kimi_vl",
+  "pinned_acceptance": false,
+  "pytest_rerun": false,
+  "reference": {
+    "node": "tests/test_align/test_vllm_vlm.py::test_kimi_vl",
+    "side": "native",
+    "step": "319416.0",
+    "host": "cscg-qh04",
+    "gpu_count": 1,
+    "rows": 64,
+    "fallback": null,
+    "peak_mib": 16004,
+    "engine": {
+      "mla_disabled": true,
+      "attention": {
+        "backend": "TRITON_ATTN"
+      },
+      "dtype": "bfloat16",
+      "model": "moonshotai/Kimi-VL-A3B-Instruct",
+      "offload": 23.0,
+      "params": [
+        "routed_experts.w13_weight",
+        "routed_experts.w2_weight"
+      ],
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.6,
+      "limit_mm_per_prompt": {
+        "image": 5,
+        "video": 0
+      },
+      "enforce_eager": true
+    },
+    "hashes": {
+      "raw.log": "8b0864e03562c1cbcaa5f5aa54be61a05289f866662c66c90d5d5a5133257395",
+      "tokens.jsonl": "7b934c00e552dd96864ce5a69ed07ac6f9f5022559855c42d778068ba97469d7",
+      "l2-response.json": "2675f8d2cb99d4bd07522537e77a370f73563fc868cec7882ae4f9ca0887e2d5",
+      "step-full.txt": "0a5145efa3e21f2d10f9d45af46be0ba614cd781280f64d7044d7ec2ad61140c",
+      "gpu-monitor.csv": "b478e2af613dfdea6c6e08cd5abf4a575fcff322b5dd32a4c923711ec3994fbb",
+      "l2-end.json": "291139eb56acd1ec742784344e1be8575b669d8484ad1d3248ae4c736c9e09e8",
+      "source-check": "babc7bdbaf088663bd174bf601c0c04cce445b503f6031655b9fe9fc2e75a056",
+      "worker.py": "bc3a556a9465939ddc62dce2d510d6c2e9d08e3c3108270055925d875b279d4a",
+      "scores.py": "7c563c31c80773514fedb1613594d804d90e21f6a4f6f5852e23a200e1633c64",
+      "env.sh": "eb7824efba9f34e3f9d1fedae5652bea5f9049cd39cb501b834dc0f4e09f8987"
+    },
+    "forced_engine_cleanup_after_collection": false,
+    "response_sha256": "fd87971a8260c27f32b0376b1809c480c9d33454e614d3223fedd15178734d91",
+    "usage": "UsageInfo(prompt_tokens=808, completion_tokens=64, total_tokens=872)"
+  },
+  "prior_evidence": "vlm-score-319395.json",
+  "threshold": "abs(candidate - native) <= 0.01 + 0.01 * abs(native)",
+  "prior_native_vs_candidate": {
+    "node": "test_kimi_vl",
+    "source": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+    "lengths": [
+      64,
+      64
+    ],
+    "text_equal": false,
+    "first_token_difference": 49,
+    "comparable_steps": 50,
+    "elements": 8192000,
+    "max_abs": 1.265625,
+    "outside_001": 3504467,
+    "first_outside_001": 0,
+    "first": {
+      "step": 0,
+      "size": 163840,
+      "max_abs": 0.8125,
+      "mean_abs": 0.13180316262005362,
+      "outside_001": 140611,
+      "argmax_equal": true,
+      "token_equal": true
+    },
+    "last": {
+      "step": 49,
+      "size": 163840,
+      "max_abs": 0.1875,
+      "mean_abs": 0.026075133006088436,
+      "outside_001": 27125,
+      "argmax_equal": false,
+      "token_equal": false,
+      "selected_ids": [
+        71251,
+        16331
+      ],
+      "scores": [
+        [
+          15.8125,
+          15.75
+        ],
+        [
+          15.75,
+          15.75
+        ]
+      ],
+      "ties": [
+        1,
+        2
+      ]
+    },
+    "common_bad": 3504467
+  },
+  "matched_native_vs_candidate": {
+    "node": "test_kimi_vl",
+    "source": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+    "lengths": [
+      64,
+      64
+    ],
+    "text_equal": true,
+    "first_token_difference": null,
+    "comparable_steps": 64,
+    "elements": 10485760,
+    "max_abs": 2.3671875,
+    "outside_001": 4179600,
+    "first_outside_001": 0,
+    "first": {
+      "step": 0,
+      "size": 163840,
+      "max_abs": 0.72265625,
+      "mean_abs": 0.10938538327609422,
+      "outside_001": 135655,
+      "argmax_equal": true,
+      "token_equal": true
+    },
+    "last": {
+      "step": 63,
+      "size": 163840,
+      "max_abs": 0.1875,
+      "mean_abs": 0.03141812871035654,
+      "outside_001": 34791,
+      "argmax_equal": true,
+      "token_equal": true
+    },
+    "common_bad": 3579975
+  },
+  "native_vs_native": {
+    "node": "test_kimi_vl",
+    "source": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+    "lengths": [
+      64,
+      64
+    ],
+    "text_equal": false,
+    "first_token_difference": 49,
+    "comparable_steps": 50,
+    "elements": 8192000,
+    "max_abs": 2.625,
+    "outside_001": 3633811,
+    "first_outside_001": 0,
+    "first": {
+      "step": 0,
+      "size": 163840,
+      "max_abs": 0.52734375,
+      "mean_abs": 0.09347187029925408,
+      "outside_001": 131424,
+      "argmax_equal": true,
+      "token_equal": true
+    },
+    "last": {
+      "step": 49,
+      "size": 163840,
+      "max_abs": 0.1787109375,
+      "mean_abs": 0.026281481771729887,
+      "outside_001": 26583,
+      "argmax_equal": false,
+      "token_equal": false,
+      "selected_ids": [
+        71251,
+        16331
+      ],
+      "scores": [
+        [
+          15.8125,
+          15.75
+        ],
+        [
+          15.75,
+          15.75
+        ]
+      ],
+      "ties": [
+        1,
+        2
+      ]
+    },
+    "common_bad": 3633811
+  },
+  "shared_steps": 50,
+  "shared_totals": {
+    "both": 2238615,
+    "recovered": 1265852,
+    "lost": 1341360,
+    "old_new_native_equal": 1310368
+  },
+  "last_shared_row": {
+    "step": 50,
+    "ids": [
+      71251,
+      16331,
+      16331
+    ],
+    "old_new_native_equal": 47310,
+    "both": 12336,
+    "recovered": 14789,
+    "lost": 15607,
+    "scores": [
+      [
+        15.8125,
+        15.75,
+        15.75
+      ],
+      [
+        15.75,
+        15.75,
+        15.75
+      ],
+      [
+        15.75,
+        15.75,
+        15.75
+      ]
+    ]
+  },
+  "order": [
+    "319395.0",
+    "319416.0",
+    "319392.0"
+  ],
+  "l2_passed": false,
+  "device": "RTX 4090",
+  "elapsed_seconds": 224,
+  "comparison_scope": "V1 model runner, synchronous scheduling, expanded BF16 KV, LBHNC, Triton attention and unfused grouped top-k on both sides. Several settings differ from the previous native run."
+}
