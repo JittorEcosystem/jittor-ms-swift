@@ -26,6 +26,14 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [December 13 rerun status](validation-status-20261213.en.md)
 
+<a id="streaming-split-319156"></a>
+
+### Qwen2-7B-Instruct · tests/train/test_sft.py::test_llm_streaming
+
+[Three CUDA steps and timing data](../support/evidence/streaming-split-319156.json) each used one RTX 4090 on qh04. Native 313664.0 passed. Candidate 319065.0 completed 16 updates across 64 microbatches using 128-row FP32 cross-entropy tiles and releasing saved tensors after a single backward pass. The pytest run then failed because oneDNN was missing during the CPU LoRA merge. After merging the saved adapter offline with oneDNN 3.9.1, 319156.0 ran only the final inference call in 236 seconds, peaking at 15,150 MiB with zero fallbacks. Both replies to the greeting were nonempty and differed. No complete candidate pytest pass is counted.
+
+Input IDs, labels and masks matched across all microbatches. Maximum absolute differences were 0.001795 for microbatch loss and 0.001263 for final adapter values. Gradient norms differed from the first logged update. Full gradients and optimizer states were not verified. Loading four shards took about 88 seconds. Within the 134.06-second inference loop, 39 nonoverlapping cache file intervals totaled 131.54 seconds. These timestamps do not isolate compiler time or establish steady-state performance.
+
 <a id="pt-split-303481"></a>
 
 ### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm

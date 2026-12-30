@@ -522,6 +522,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
     vl_label = 'Qwen2-VL deployment with fixes · functional pass, V2 scores differ' if english else 'Qwen2-VL 部署修复配置 · 功能通过，V2 分数有差异'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
+    streaming_label = 'Qwen2 streaming SFT · separate stages' if english else 'Qwen2 流式训练 · 分阶段记录'
+    cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
     pt_split = 'Qwen2-7B pretraining · separate stages only' if english else 'Qwen2-7B 预训练 · 仅分阶段记录'
     cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
     janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
@@ -956,6 +958,15 @@ def unit_lines(registry,lock,english):
     batches=load_records()['batches']
     lines=accepted_unit_lines(lock, total, english)
     vl_suffix = '.en' if english else ''
+    lines += ['<a id="streaming-split-319156"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_sft.py::test_llm_streaming', '',
+              ('[Three CUDA steps and timing data](../support/evidence/streaming-split-319156.json) each used one RTX 4090 on qh04. Native 313664.0 passed. Candidate 319065.0 completed 16 updates across 64 microbatches using 128-row FP32 cross-entropy tiles and releasing saved tensors after a single backward pass. The pytest run then failed because oneDNN was missing during the CPU LoRA merge. '
+               'After merging the saved adapter offline with oneDNN 3.9.1, 319156.0 ran only the final inference call in 236 seconds, peaking at 15,150 MiB with zero fallbacks. Both replies to the greeting were nonempty and differed. No complete candidate pytest pass is counted.'
+               if english else '[三个 CUDA 步骤与时序](../support/evidence/streaming-split-319156.json)均在 qh04 各用一张 RTX 4090。原生 313664.0 通过。候选 319065.0 按 128 行分块计算 FP32 交叉熵，在单次反向后释放保存的张量，完成 64 个微批次和 16 次更新。随后在 CPU 合并 LoRA 时因缺少 oneDNN 导致 pytest 失败。'
+               '使用 oneDNN 3.9.1 离线合并保存的适配器后，319156.0 仅续跑最后的推理调用，用时 236 秒，峰值 15,150 MiB，回退计数为零。两端问候回复均非空，内容不同。候选未计整项通过。'), '',
+              ('Input IDs, labels and masks matched across all microbatches. Maximum absolute differences were 0.001795 for microbatch loss and 0.001263 for final adapter values. Gradient norms differed from the first logged update. Full gradients and optimizer states were not verified. '
+               'Loading four shards took about 88 seconds. Within the 134.06-second inference loop, 39 nonoverlapping cache file intervals totaled 131.54 seconds. These timestamps do not isolate compiler time or establish steady-state performance.'
+               if english else '所有微批次的输入编号、标签和掩码一致。微批次损失与最终适配器参数的最大绝对差分别约为 0.001795 和 0.001263。梯度范数从首次记录的更新起就有差异，未验证完整梯度及优化器状态。'
+               '四片权重加载约 88 秒。推理主循环用时 134.06 秒，其中 39 段互不重叠的缓存文件生成区间合计 131.54 秒。文件时间戳不能单独测定编译耗时或证明稳态性能。'), '']
     lines += ['<a id="pt-split-303481"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm', '',
               ('[Separate CUDA stages](../support/evidence/pt-split-303481.json) on one RTX 4090 per step. Step 303214.0 used an adapted allocator and chunked cross-entropy. It processed 99 training samples in 50 microbatches, made 13 AdamW updates and evaluated at steps 5, 10 and 13. The job failed while saving merged weights. Step 303481.0 resumed from checkpoint 13 and completed the LoRA merge and inference with one nonempty response. All ten checkpoint files matched the preflight hashes. The output manifest lists four merged shards. The two steps lack a single complete pytest run with JUnit, receipt and worker evidence. No acceptance credit.'
                if english else '[分阶段 CUDA 记录](../support/evidence/pt-split-303481.json)。两个步骤各使用一张 RTX 4090。303214.0 调整了显存分配器并分块计算交叉熵，处理 99 条训练样本、50 个微批次，完成 13 次 AdamW 更新，在第 5、10、13 步评估。作业在保存合并权重时失败。303481.0 从第 13 步检查点续跑，完成 LoRA 合并及推理，生成一条非空回复。检查点的 10 个文件均与续跑前的哈希一致，输出清单列出 4 个合并分片。缺少同一次完整 pytest 的 JUnit、回执和工作进程证据，不计入通过数。'), '']

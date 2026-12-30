@@ -621,3 +621,24 @@ def test_reward_history_keeps_native_failures_and_diagnostics_separate():
         assert '#reward-contract-305037' in (ROOT / 'docs' / f'support{suffix}.md').read_text()
         page = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
         assert 'reward-contract-305037.json' in page and record['transition']['commit'] in page
+
+
+def test_streaming_resume_keeps_failed_candidate_and_has_no_test_credit():
+    import json
+
+    r = json.loads((ROOT / 'support/evidence/streaming-split-319156.json').read_text())
+    assert r['credit'] is False and r['full_candidate_pytest'] is False
+    assert [(s['step'], s['exit_code'], s['gpu_count']) for s in r['stages']] == [
+        ('313664.0', 0, 1), ('319065.0', 1, 1), ('319156.0', 0, 1)]
+    assert r['train']['microbatches'] == r['train']['candidate_releases'] == 64
+    assert r['train']['steps'] == 16 and r['train']['entries'] == 20185088
+    assert r['response_equal'] is False and r['inference']['replies'] == 1
+    cache = r['inference']['cache']
+    spans = cache['intervals']
+    assert len(spans) == cache['windows'] == 39
+    assert all(a['to_main_s'] <= b['from_main_s'] for a, b in zip(spans, spans[1:]))
+    assert abs(sum(s['elapsed_s'] for s in spans) - cache['seconds']) < 0.001
+    assert cache['seconds'] < cache['main_s']
+    for suffix in ('', '.en'):
+        assert '#streaming-split-319156' in (ROOT / 'docs' / f'support{suffix}.md').read_text()
+        assert 'streaming-split-319156.json' in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
