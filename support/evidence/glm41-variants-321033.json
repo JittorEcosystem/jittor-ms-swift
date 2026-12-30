@@ -1,0 +1,209 @@
+{
+  "node_id": "tests/test_align/test_vllm_vlm.py::test_glm4_1v",
+  "pinned_acceptance": false,
+  "l2_passed": false,
+  "pytest_rerun": false,
+  "reference": "320776.0",
+  "baseline": "320777.0",
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "checked_arrays": 320,
+  "values_per_comparison": 9699328,
+  "first_token_difference_one_based": 64,
+  "compared_through_first_difference": true,
+  "final_scores_for_tokens_13_and_323_within_tolerance": true,
+  "outside_rule": "100 * abs(candidate - reference) > 1 + abs(reference) in float64",
+  "histogram_index": "Sum of candidate weights for out-of-tolerance positions",
+  "candidate_weights": {
+    "320777.0": 1,
+    "320846.0": 2,
+    "320911.0": 4,
+    "321033.0": 8
+  },
+  "introduced_recovered_relative_to": "320777.0",
+  "shared_outside": 1578383,
+  "shared_same_direction": 1247350,
+  "first_step": {
+    "step": 1,
+    "shared": 45869,
+    "same_direction": 42140,
+    "outside": [
+      97363,
+      93138,
+      91354,
+      88569
+    ]
+  },
+  "last_step": {
+    "step": 64,
+    "shared": 2022,
+    "same_direction": 1719,
+    "outside": [
+      13480,
+      27520,
+      33816,
+      21082
+    ]
+  },
+  "warnings": [
+    "All five logs record forced EngineCore cleanup at shutdown.",
+    "All four candidate logs contain a libtorch.so import warning. Recorded fallback counts are zero."
+  ],
+  "engine": {
+    "dtype": "bfloat16",
+    "model": "ZhipuAI/GLM-4.1V-9B-Thinking",
+    "offload": 11.0,
+    "params": [
+      "mlp.down_proj",
+      "mlp.gate_up_proj"
+    ],
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.6,
+    "limit_mm_per_prompt": {
+      "image": 5,
+      "video": 0
+    },
+    "enforce_eager": true
+  },
+  "steps": {
+    "320776.0": {
+      "tokens_sha256": "cff68c7f1ffacb32d0a9fe20e80e3d5d84f8863e33b94533d7722a14bcc9580e",
+      "rows": 64,
+      "last_token": 323,
+      "last_scores": {
+        "13": 32.75,
+        "323": 33.0
+      },
+      "ties": 1,
+      "host": "cscg-qh04",
+      "elapsed": "00:02:43",
+      "exit_code": "0:0",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "configuration": "V1 native"
+    },
+    "320777.0": {
+      "tokens_sha256": "d686378f90531787cb8251d0097d633941cbc7f91311df8aecb5be8aea6b3e9f",
+      "rows": 64,
+      "fallback": 0,
+      "last_token": 13,
+      "last_scores": {
+        "13": 33.0,
+        "323": 32.75
+      },
+      "ties": 1,
+      "outside": 4490399,
+      "retained": 4490399,
+      "recovered": 0,
+      "introduced": 0,
+      "affected_steps": 64,
+      "different_from_native": 8432716,
+      "different_from_baseline": 0,
+      "max_abs": 0.4140625,
+      "host": "cscg-qh04",
+      "elapsed": "00:03:08",
+      "exit_code": "0:0",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "configuration": "candidate baseline"
+    },
+    "320846.0": {
+      "tokens_sha256": "d0d32d384d447ed2cdf03df4252c4bb9e01d380cbbcdabb4cbcac37da49a6548",
+      "rows": 64,
+      "fallback": 0,
+      "last_token": 13,
+      "last_scores": {
+        "13": 33.0,
+        "323": 33.0
+      },
+      "ties": 2,
+      "outside": 4658306,
+      "retained": 2904242,
+      "recovered": 1586157,
+      "introduced": 1754064,
+      "affected_steps": 64,
+      "different_from_native": 8508360,
+      "different_from_baseline": 8442465,
+      "max_abs": 0.4365234375,
+      "host": "cscg-qh04",
+      "elapsed": "00:03:06",
+      "exit_code": "0:0",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "configuration": "Triton vision rotary embedding"
+    },
+    "320911.0": {
+      "tokens_sha256": "f33e48610a1e48071f177ebbf22b221c53066bd25431452d140e2c04d56c88ef",
+      "rows": 64,
+      "fallback": 0,
+      "last_token": 13,
+      "last_scores": {
+        "13": 33.0,
+        "323": 33.0
+      },
+      "ties": 2,
+      "outside": 4561797,
+      "retained": 2823978,
+      "recovered": 1666421,
+      "introduced": 1737819,
+      "affected_steps": 64,
+      "different_from_native": 8496544,
+      "different_from_baseline": 8477817,
+      "max_abs": 0.375,
+      "host": "cscg-qh04",
+      "elapsed": "00:03:31",
+      "exit_code": "0:0",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "configuration": "vision TORCH_SDPA with FlashAttention",
+      "observed_vision_calls": 48
+    },
+    "321033.0": {
+      "tokens_sha256": "aa830f6b2b3a6ede7fb9b1a50974aa4fba4cf699cb2043485e0fbcde7745ec31",
+      "rows": 64,
+      "fallback": 0,
+      "libraries": {
+        "libcublas.so.13": "25cde432108543626df85d887c730bf2cab96803ca16f9654e4abc8d2b45833e",
+        "libcublasLt.so.13": "1489aeb75d55ee55782798343ac66f57771d561cc1fe1e0491568deefa0e6515",
+        "libcudart.so.13": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0"
+      },
+      "last_token": 13,
+      "last_scores": {
+        "13": 33.0,
+        "323": 32.75
+      },
+      "ties": 1,
+      "outside": 4547652,
+      "retained": 2919564,
+      "recovered": 1570835,
+      "introduced": 1628088,
+      "affected_steps": 64,
+      "different_from_native": 8486937,
+      "different_from_baseline": 8331961,
+      "max_abs": 0.40625,
+      "host": "cscg-qh06",
+      "elapsed": "00:04:45",
+      "exit_code": "0:0",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "configuration": "CUDA 13 library alignment"
+    }
+  },
+  "hist": [
+    2134127,
+    456872,
+    515424,
+    329183,
+    527807,
+    314888,
+    403483,
+    469892,
+    479534,
+    353582,
+    342025,
+    526784,
+    313397,
+    460815,
+    493132,
+    1578383
+  ]
+}
