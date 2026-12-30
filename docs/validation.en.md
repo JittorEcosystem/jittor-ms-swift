@@ -60,6 +60,8 @@ The two archived Swift steps reproduced 173,279 and 177,709 scores outside toler
 
 [`test_deepseek_janus_pro_gene`](../support/evidence/f-astra3-janus-profile-20261218.en.md) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.
 
+[Three additional candidate runs](../support/evidence/janus-variants-322076.json) matched both native tokens. CUDA 13 (318715.0), full BF16 reduction (320939.0) and the standard FlashAttention entry (322076.0) had 2,592, 2,641 and 780 scores outside tolerance, respectively. The original candidate still had the fewest errors (41). None passed L2.
+
 <a id="prefix-scores-312319"></a>
 
 ### Scores at matching prefixes

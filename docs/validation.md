@@ -60,6 +60,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [`test_deepseek_janus_pro_gene`](../support/evidence/f-astra3-janus-profile-20261218.md) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。
 
+[三次候选补测](../support/evidence/janus-variants-322076.json) 的两个词元均与原生一致。CUDA 13（318715.0）、关闭 BF16 低精度归约（320939.0）和标准 FlashAttention 入口（322076.0）分别有 2,592、2,641、780 项分数超差。原候选的超差数量仍最少（41 项），均未通过 L2。
+
 <a id="prefix-scores-312319"></a>
 
 ### 同一输入前缀下的分数对照

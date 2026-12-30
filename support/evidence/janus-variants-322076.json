@@ -1,0 +1,155 @@
+{
+  "node": "tests/test_align/test_template/test_gene.py::test_deepseek_janus_pro_gene",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": "Image question only. Candidate score captures, no pytest rerun. No causal claim about kernel dispatch.",
+  "native_step": "316432.0",
+  "baseline_file": "janus-score-316591.json",
+  "baseline_steps": [
+    "316437.0",
+    "316591.0"
+  ],
+  "baseline_outside": [
+    0,
+    41
+  ],
+  "scores_per_token": 102400,
+  "rule": "100 * abs(candidate - native) > 1 + abs(native) in float64",
+  "l2_passed": false,
+  "pinned_acceptance": false,
+  "attempts": [
+    {
+      "step": "318715.0",
+      "node": "cscg-qh04",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "elapsed": "00:14:30",
+      "exit_code": "0:0",
+      "fallback_count": 0,
+      "peak_mib": 4700,
+      "sha256": {
+        "raw.log": "79e74653f1a49e86e5967fb6719b27d4aa36a72f44de32b4c11ab112c5080dc2",
+        "scores.json": "4b8db42b8b1aa926c4fceb0d5b5a8fd827fd526bddc3af77010d00288a75d8bf",
+        "gpu.csv": "435a54a0a32dd128421a0d3c0bf8598be93c385eb6cdfdef76a568a668a6965e",
+        "gpu-monitor.csv": "5eebb876d47df02872a19b8da9bf3ee26cb6ab2d500350a72762c4fec107d7f9",
+        "step.txt": "5b3e0421e56f0e9694fd0ce7655b4a53975d49dbf8cffe56cbe8d06db62d13db",
+        "source-check": "d39ffcdeac82526f2e41b710cd1daf67d298b9b80f24bafb272a755341e16573",
+        "identity.json": "c827211384c59a65a42ec9c5b84d272ce87b9a7e21730ef649e87e2f201b7e71",
+        "scores-0000.npy": "4f7e1175639f98bd9ac89ef25cacb5acd10556ee847672df2f7ee92a63ef05e5",
+        "scores-0001.npy": "0107f3807609605aba9f6bd8868b49477e15df3683bea098ba4bf07aa1659a09"
+      },
+      "configuration": "CUDA 13 candidate",
+      "tokens": [
+        39453,
+        100001
+      ],
+      "per_token": [
+        {
+          "outside": 10,
+          "max_abs": 0.5,
+          "changed_from_baseline": 42714,
+          "recovered": 0,
+          "introduced": 10
+        },
+        {
+          "outside": 2582,
+          "max_abs": 0.5,
+          "changed_from_baseline": 46151,
+          "recovered": 12,
+          "introduced": 2553
+        }
+      ]
+    },
+    {
+      "step": "320939.0",
+      "node": "cscg-qh04",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "elapsed": "00:06:42",
+      "exit_code": "0:0",
+      "fallback_count": 0,
+      "peak_mib": 4700,
+      "sha256": {
+        "raw.log": "e9190250342abb1f9d4fc9b82387fd4aed3ad6ee2e8d4253db68db73f24f4345",
+        "scores.json": "6bd3444b2e1c7becb583b312c10fd8ad1e3bed63a0dbc711715191816b759b8f",
+        "gpu.csv": "d459885e52a4611e72bae73d23792a2d0fabbc65622101bdb3eab8f9e0a8e5b0",
+        "gpu-monitor.csv": "cc551d40a53dbd9023c1ca05ed1a0121fd43b36555158ccb1b4fdf2e234eb255",
+        "step.txt": "f72bb24a156626512c358d1c89489fafec2ea209878b3c0a0e53b9d85385065b",
+        "source-check": "403cab0c69222f312ab8af8b5443e31d4a0869661a0c0211397291d46143f72e",
+        "identity.json": "c827211384c59a65a42ec9c5b84d272ce87b9a7e21730ef649e87e2f201b7e71",
+        "scores-0000.npy": "83d9c30a57c22d425fc2d3c7532cb491e42a364d06da47ad8834084d18ff5126",
+        "scores-0001.npy": "1bea4ba4b8243840201534a2af655ee691c3b3f960f47140eaf4bb6eff7e41f9"
+      },
+      "configuration": "BF16 reduced precision reduction disabled",
+      "tokens": [
+        39453,
+        100001
+      ],
+      "per_token": [
+        {
+          "outside": 153,
+          "max_abs": 0.5,
+          "changed_from_baseline": 34896,
+          "recovered": 0,
+          "introduced": 153
+        },
+        {
+          "outside": 2488,
+          "max_abs": 0.5,
+          "changed_from_baseline": 43045,
+          "recovered": 6,
+          "introduced": 2453
+        }
+      ]
+    },
+    {
+      "step": "322076.0",
+      "node": "cscg-qh08",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "elapsed": "00:01:19",
+      "exit_code": "0:0",
+      "fallback_count": 0,
+      "peak_mib": 4696,
+      "sha256": {
+        "raw.log": "0c67d7ab47d9f25e24fcf8eef6a2a16a19ed0f0c8f4cb294d4a7472d91615ce3",
+        "scores.json": "769354dc600e33ad3133ed4c147f80879649637a61c5fc2b40c083becf3abcbc",
+        "gpu.csv": "25ecc6450a83b03df0918bd9318c948a50f986cfc32f160bda53f587e97ff804",
+        "gpu-monitor.csv": "c6681cc6b239b6a6ec22fe11a63d79993fd171d703f538435fe90b8d0b13744a",
+        "step.txt": "4402808110d03bfef54b09d428ae7c871a9f61158da5985e2268401bdc72169b",
+        "source-check": "7d099507428b79fae9a60a9f0bc9a6d493a0c8553938c0e06eb1a4f36eecd25c",
+        "identity.json": "c827211384c59a65a42ec9c5b84d272ce87b9a7e21730ef649e87e2f201b7e71",
+        "scores-0000.npy": "e47168e23239a912b487e7c1f96cf136cd634d9aa4caa51766304b8fc78e1ffe",
+        "scores-0001.npy": "61ac99660409cbe41047a21282a76ee354d3890650729330de72d8fb96f4db78"
+      },
+      "configuration": "standard FlashAttention entry without packed extension",
+      "tokens": [
+        39453,
+        100001
+      ],
+      "per_token": [
+        {
+          "outside": 14,
+          "max_abs": 0.5,
+          "changed_from_baseline": 26333,
+          "recovered": 0,
+          "introduced": 14
+        },
+        {
+          "outside": 766,
+          "max_abs": 0.75,
+          "changed_from_baseline": 35053,
+          "recovered": 24,
+          "introduced": 749
+        }
+      ]
+    }
+  ],
+  "failed_setup": {
+    "step": "322071.0",
+    "node": "cscg-qh04",
+    "gpu_count": 1,
+    "exit_code": "3:0",
+    "reason": "nvcc path normalization selected a different build cache. No scores.",
+    "raw_sha256": "f65672e0f83dec753546c9d45754953db2a2872508ecd280099f233a07bedc3d"
+  }
+}
