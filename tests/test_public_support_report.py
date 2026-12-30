@@ -997,3 +997,29 @@ def test_llama32_dated_prompt_scope():
         receipt = (base / f'cuda-unit-311527{suffix}.md').read_text()
         assert 'llama32-prompt-311527.json' in receipt and '1544' in receipt and '1591' in receipt
         assert f'cuda-unit-311527{suffix}.md' in (ROOT / f'docs/validation{suffix}.md').read_text()
+
+
+def test_omni_v1_tie_and_prefix_boundary():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'omni-v1-319431.json').read_text())
+    old = json.loads((evidence / data['earlier_comparison']).read_text())
+    assert not any(data[k] for k in ('pinned_acceptance', 'l2_passed', 'pytest_rerun'))
+    assert data['native']['engine'] == old['candidate']['engine']
+    a, b = data['top_scores']
+    assert a['rows'][1]['tied'] == [2922]
+    assert b['rows'][1]['tied'] == [1602, 2922]
+    pair = data['comparison']
+    assert pair['first_token_difference'] == data['first_mismatch']['index'] == 26
+    assert len(pair['rows']) == 27 and not pair['text_equal']
+    assert sum(r['outside_001'] for r in pair['rows']) == pair['outside_001'] == 2050207
+    changes = data['reference_change']
+    assert changes['steps'] == len(changes['rows']) == 13
+    t = changes['totals']
+    assert t['persistent'] + t['resolved'] == old['comparison']['outside_001']
+    assert t['persistent'] + t['introduced'] == sum(r['outside_001'] for r in pair['rows'][:13]) == 982885
+    audio = json.loads((evidence / 'audio-v1-319426.json').read_text())
+    assert all(row['engine_core_forced_exit'] for row in audio['cleanup'].values())
+    for suffix in ('', '.en'):
+        assert 'omni-v1-319431.json' in (evidence / f'cuda-unit-315450{suffix}.md').read_text()

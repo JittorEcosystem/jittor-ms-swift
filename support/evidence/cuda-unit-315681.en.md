@@ -20,6 +20,6 @@ Both sides selected identical tokens over 17 steps through EOS 151645. The nativ
 
 ## Matched runner and weight offload
 
-[Native 319426.0](audio-v1-319426.json) ran on one RTX 4090 on qh04 for 144 seconds with a sampled peak of 14,986 MiB. This comparison reused candidate 316112.0. Both sides used V1, synchronous scheduling, Triton attention, LBNHC layout and the same 13 GiB offload settings. The native resource tracker reported one leaked semaphore at shutdown.
+[Native 319426.0](audio-v1-319426.json) ran on one RTX 4090 on qh04 for 144 seconds with a sampled peak of 14,986 MiB. This comparison reused candidate 316112.0. Both sides used V1, synchronous scheduling, Triton attention, LBNHC layout and the same 13 GiB offload settings. In all three runs, the process manager waited about five seconds after sampling and then forcibly stopped EngineCore. The resource tracker also reported one leaked semaphore in 319426.0.
 
 All 17 tokens through EOS and the response still matched. With unchanged tolerances, 1,283,823 of 2,652,544 scores exceeded tolerance. Maximum absolute error was 0.453125. Compared with the previous reference, 315,005 scores moved within tolerance and 327,643 moved outside. Even where both native scores were identical, 227,050 candidate scores exceeded tolerance. Pytest was not repeated. L2 and pinned acceptance remain open.

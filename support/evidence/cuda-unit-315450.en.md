@@ -17,3 +17,11 @@ Omni kept FP32 through both axes and rounded once across all 18 frames. Both tra
 The first token mismatch was at position 13 (one-based). For IDs 11 / 323, native scores were 23.5 / 23.5 and candidate scores were 23.5 / 23.625. Only the first 13 steps shared a prefix, including the divergent sample. Using the native reference and diagnostic absolute and relative tolerances of 0.01 each, 1,124,801 / 1,976,832 values exceeded tolerance. Maximum absolute error was 0.5. L2 and pinned acceptance remain open.
 
 [Per-step data](vlm-score-316067.json) · [Probe code](https://github.com/JittorEcosystem/jittor-ms-swift/commit/d386d8ac0ebcd9dedc5ab9c00951449b87831442)
+
+## Synchronous V1 comparison
+
+[Native 319431.0](omni-v1-319431.json) ran on one RTX 4090 on qh04 for 132 seconds with a sampled peak of 15,150 MiB. This comparison reused candidate 316017.0 without rerunning pytest. Both used synchronous V1, Triton decoder attention, LBNHC and 9 GiB weight offload. After sampling, both native runs recorded forced EngineCore termination and semaphore cleanup warnings.
+
+Both sides selected 323 at step 13. The first token mismatch occurred at step 27. Native scores for tokens 2922 and 1602 were 15.3125 and 15.25 respectively, so native selected 2922. Only these two tokens tied for the highest candidate score of 15.25 and the candidate selected 1602. Later prefixes differed and were excluded from score comparisons.
+
+Over the first 13 steps, scores outside tolerance fell from 1,124,801 to 982,885 of 1,976,832. Across the 27 comparable steps in the new comparison, 2,050,207 of 4,105,728 scores exceeded tolerance starting at step one. The tie explains the step 27 selection only. L2 and pinned acceptance remain open.
