@@ -357,6 +357,8 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 <a id="arc-predictions"></a>
 
 [ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。完整验收包含 280968.0 和 280971.0 的固定顺序 CUDA L2，分数与预测全部一致，Easy 为 6/10，Challenge 为 5/10。
+[RealWorldQA 输入](../support/evidence/realworldqa-inputs-20261230.json) · 两端离线重建的十张图网格一致，82,536,384 个 FP32 像素值全部相同。省略第二次 JPEG 编码会改变九张图。两端服务各记录 84 个生成词元，回复重新分词后各有 74 个词元，无法还原原始生成 ID。
+
 
 <a id="realworldqa-ten"></a>
 

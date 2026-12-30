@@ -357,6 +357,8 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 <a id="arc-predictions"></a>
 
 [ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Full acceptance includes fixed-order CUDA L2 in 280968.0 and 280971.0 with identical scores and predictions, 6/10 Easy and 5/10 Challenge.
+[RealWorldQA inputs](../support/evidence/realworldqa-inputs-20261230.json) · Offline checks reproduced the same grids and all 82,536,384 FP32 pixel values across ten images in both environments. Omitting the second JPEG encoding changed nine images. The archived service counted 84 generated tokens per side. Retokenizing the replies yields 74 and cannot recover the original token IDs.
+
 
 <a id="realworldqa-ten"></a>
 
