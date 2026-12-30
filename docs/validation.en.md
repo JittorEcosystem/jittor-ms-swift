@@ -199,6 +199,12 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [`test_kimi_vl`](../support/evidence/cuda-unit-319377.en.md) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. Pinned acceptance remains open.
 
+<a id="offload-320740"></a>
+
+### GLM-4.1V · vLLM
+
+[`test_glm4_1v`](../support/evidence/cuda-unit-320740.en.md) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. Token-level L2 and pinned acceptance are tracked separately.
+
 <a id="vl-deploy-314030"></a>
 
 ### Qwen2-VL deployment with fixes
