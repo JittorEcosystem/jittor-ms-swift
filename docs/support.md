@@ -168,7 +168,7 @@ RTX 4090 按每任务最多 8 张 24 GB 卡核算。标注超出显存或运行�
 | [Qwen3-TTS 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_tts) | [已验证 · 1 配置](validation.md#examples-models-qwen3-tts) | [未验证](validation.md#examples-models-qwen3-tts) | [未验证](validation.md#examples-models-qwen3-tts) |
 | [Qwen3-VL 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl) | [部分验证 · 2/5 脚本](validation.md#examples-models-qwen3-vl)<br>[3 个脚本资源不足](validation.md#cuda-4090-examples-models-qwen3-vl) · [`mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/mcore.sh), [`mcore_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/mcore_full.sh), [`transformers.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/transformers.sh) | [未验证](validation.md#examples-models-qwen3-vl) | [未验证](validation.md#examples-models-qwen3-vl) |
 
-固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已在 CPU 上完成 Modelfile 生成，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。
+固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已按原始 CLI 参数在 CPU/meta 上生成 Modelfile，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。
 
 [Reward GPTQ 限定8192产物：L1 与冻结 500 对 L2](validation.md#d-reward-gptq-fixed-500-20261208)；限定私有分支，不重复计数。
 

@@ -283,6 +283,8 @@ def test_ollama_modelfile_record_stays_cpu_only():
         assert 'cuda-evidence/ollama-cpu-modelfile-local.md' not in cuda
         assert ('program GPUs: 0' if english else '程序实际用卡 0') in cpu
         assert 'GGUF' in section
+        assert 'Qwen/Qwen2.5-1.5B-Instruct' in cpu
+        assert '489' in section and '516' in section
 
 
 def test_self_cognition_support_links_to_all_four_default_installation_results():
