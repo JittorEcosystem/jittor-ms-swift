@@ -929,3 +929,26 @@ def test_ui_tars_archived_reply_scope():
     for page, scope in [('validation.md', 'CUDA 分数仍待核对'), ('validation.en.md', 'CUDA score parity remains unverified')]:
         line, = [s for s in (ROOT / 'docs' / page).read_text().splitlines() if 'ui-tars-input-rotary-' in s]
         assert '(246, 113)' in line and scope in line
+
+
+def test_offline_vision_checks_keep_original_scope():
+    import hashlib
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'vision-offline-checks-276321.json').read_text())
+    p, k = data['paligemma'], data['keye15']
+    profile = json.loads((evidence / 'f-astra3-paligemma-profile-20261218.json').read_text())
+    assert p['node'] == profile['node_id'] and p['manifest_sha256'] == profile['native']['manifest_sha256']
+    assert p['steps'] == [profile[s]['step'] for s in ('native', 'jittor')]
+    assert p['fields']['pixel_values'][:2] == ['torch.float32', [1, 3, 224, 224]]
+    assert p['generated_ids'] == [256000, 256000, 257022, 257022, 4401, p['eos']]
+    assert p['reply_sha256'] == hashlib.sha256(b'<loc0000><loc0000><loc1022><loc1022> cat').hexdigest()
+    assert not (p['credit_added'] or p['model_forward'] or p['official_rerun'])
+    original = json.loads((evidence / 'keye15-template-inputs-20261230.json').read_text())
+    assert k['manifest_sha256'] == original['manifest_sha256'] and k['node'] == original['node']
+    assert k['count'] == 854 and k['elements'] == 8696835648 and k['finite']
+    assert not (k['credit_added'] or k['loaded'] or k['head_equals_embed'])
+    for page, limit in [('validation.md', '未测量 CUDA 实载状态'), ('validation.en.md', 'Neither check measured CUDA')]:
+        row, = [s for s in (ROOT / 'docs' / page).read_text().splitlines() if 'vision-offline-checks-276321' in s]
+        assert '150,528' in row and limit in row
