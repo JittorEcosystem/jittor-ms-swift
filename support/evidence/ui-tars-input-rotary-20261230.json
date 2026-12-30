@@ -245,5 +245,27 @@
     24,
     24
   ],
-  "scope": "No model forward or generation. Reconstructed 1513 prompt positions and projected the following 74 decode positions (325 through 398) from the prompt maximum. The selected counts use the configured temporal, height and width sections twice. The two historical CUDA steps establish the prompt IDs only for this comparison. No new CUDA or performance credit."
+  "scope": "No model forward or generation. Reconstructed 1513 prompt positions and projected the following 74 decode positions (325 through 398) from the prompt maximum. The selected counts use the configured temporal, height and width sections twice. The two historical CUDA steps establish the prompt IDs only for this comparison. No new CUDA or performance credit.",
+  "archived_reply": {
+    "ids_sha": "e22efde27091a36b9ff052a2050b36cdbcb96289bdbff3f015594b5afb6b195c",
+    "tokens": 75,
+    "last": 151645,
+    "eos": 151645,
+    "decoded_sha": "2b09624ca52dd9259b69115ce7cb3d0b73faa12358fd9f019fc547b6c32418a5",
+    "matched": true,
+    "action": "click",
+    "point": [
+      246,
+      113
+    ],
+    "templates": [
+      "swift",
+      "jinja"
+    ],
+    "records": 4,
+    "model_forward": false,
+    "gui_executed": false,
+    "verified_cuda_scores": false,
+    "acceptance_added": false
+  }
 }

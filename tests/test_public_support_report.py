@@ -910,3 +910,22 @@ def test_kimi_expanded_reference_preserves_original_comparison():
     assert totals['both'] + totals['lost'] == pair['common_bad'] == 3579975
     for suffix in ('', '.en'):
         assert 'kimi-expanded-319416.json' in (evidence / f'cuda-unit-319377{suffix}.md').read_text()
+
+
+def test_ui_tars_archived_reply_scope():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    check = json.loads((evidence / 'ui-tars-input-rotary-20261230.json').read_text())
+    profile = json.loads((evidence / 'f-astra3-ui-tars-profile-20261218.json').read_text())
+    assert check['node'] == profile['node_id']
+    assert check['raw_sha256'] == [profile[k]['raw_log_sha256'] for k in ('native', 'jittor')]
+    reply = check['archived_reply']
+    assert reply['records'] == 4 and reply['templates'] == ['swift', 'jinja']
+    assert reply['matched'] and reply['tokens'] == 75 and reply['last'] == reply['eos'] == 151645
+    assert reply['action'] == 'click' and reply['point'] == [246, 113]
+    assert reply['decoded_sha'] == '2b09624ca52dd9259b69115ce7cb3d0b73faa12358fd9f019fc547b6c32418a5'
+    assert not any(reply[k] for k in ('model_forward', 'gui_executed', 'verified_cuda_scores', 'acceptance_added'))
+    for page, scope in [('validation.md', 'CUDA 分数仍待核对'), ('validation.en.md', 'CUDA score parity remains unverified')]:
+        line, = [s for s in (ROOT / 'docs' / page).read_text().splitlines() if 'ui-tars-input-rotary-' in s]
+        assert '(246, 113)' in line and scope in line
