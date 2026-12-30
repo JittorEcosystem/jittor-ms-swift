@@ -114,6 +114,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [Second-turn comparison](../support/evidence/mimo-split-318738.json) · Step 318738.0 used one RTX 4090, CUDA 13.0 and cuBLAS 13.1.0.3 with zero fallbacks. Both templates reused the verified conversation and all 168 input tokens. All 38,830,080 second-turn BF16 scores matched native step 317411.0 exactly. Including the first turn from 317410.0, all 77,660,160 scores matched across 512 steps. The turns used different candidate configurations, so the pinned L2 count is unchanged.
 
+[CUDA 13 comparison](../support/evidence/mimo-cu13-318948.json) · Steps 318948.0 and 318738.0 each used one RTX 4090. Both loaded the same four Jittor and FlashAttention libraries with zero fallbacks. The first reply matched the context used for the second turn. All 77,660,160 BF16 scores across both templates matched 317411.0 exactly. Native pytest 253602.0 moved two imports and logger initialization to module scope. The helper and test ASTs match the pinned source. These separate scoring runs do not change the earlier failure or the pinned count.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
