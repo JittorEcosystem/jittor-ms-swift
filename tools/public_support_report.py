@@ -566,7 +566,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{reward_label}]({validation}#reward-contract-305037)'
     video_label_314742 = 'MiniCPM-o 2.6 · both video replies failed the assertion' if english else 'MiniCPM-o 2.6 · 双端视频回复均未通过断言'
     cuda_cell += f'<br>[{video_label_314742}]({validation}#minicpmo-video-314742)'
-    candidate_label_314748 = 'MiniCPM-V 2.6 · candidate only' if english else 'MiniCPM-V 2.6 · 仅候选通过'
+    candidate_label_314748 = 'MiniCPM-V 2.6 · adapted functional pass' if english else 'MiniCPM-V 2.6 · 限定功能通过'
     cuda_cell += f'<br>[{candidate_label_314748}]({validation}#candidate-314748)'
     offload_label_315396 = 'GLM-4V-9B · adapted functional pass, scores differ' if english else 'GLM-4V-9B · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_315396}]({validation}#offload-315396)'
@@ -1169,8 +1169,8 @@ def unit_lines(registry,lock,english):
                '离线预处理的 83 个提示词元、10 帧视频和 30 个图像切片全部一致。期望文本和两份回复重编码后均为 64 个词元。'
                '原生从第 12 个重编码词元、候选从第 21 个开始偏离，均早于长度上限。两端语言注意力后端不同，差异原因仍待定位。'), '']
     lines += ['<a id="candidate-314748"></a>', '', '### MiniCPM-V 2.6', '',
-              (f'[`test_minicpmv_2_6`]({candidate_link_314748}) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Paired and L2 acceptance remain open.'
-               if english else f'[`test_minicpmv_2_6`]({candidate_link_314748}) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败，未计双端或 L2 验收。'), '']
+              (f'[`test_minicpmv_2_6`]({candidate_link_314748}) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Native step 321231.0 passed with MATH vision attention on one RTX 4090. Baseline and L2 acceptance remain open.'
+               if english else f'[`test_minicpmv_2_6`]({candidate_link_314748}) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败。原生 321231.0 采用 MATH 视觉注意力后单卡通过，固定版和 L2 仍待验收。'), '']
     offload_link_315396 = f'../support/evidence/cuda-unit-315396{vl_suffix}.md'
     lines += ['<a id="offload-315396"></a>', '', '### GLM-4V-9B', '',
               (f'[`test_glm4v`]({offload_link_315396}) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. L2 and pinned acceptance remain open.'

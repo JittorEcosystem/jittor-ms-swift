@@ -80,5 +80,34 @@
       "step-full.txt": "d72132c1bb68cdddcd1b5f7fbe02c59e410059606b4bc254e2c7994f4d791c1d",
       "engine.json": "bfc0678d278c15502a28ae1d6a38f079eb92a1210b7489f6001a48623f8529c2"
     }
-  }
+  },
+  "native_math": {
+    "step": "321231.0",
+    "node": "cscg-qh04",
+    "gpu_count": 1,
+    "peak_mib": 14650,
+    "pytest_exit": 0,
+    "exit_code": "0:0",
+    "elapsed": "00:02:47",
+    "model_runner": "V1",
+    "attention": "TRITON_ATTN",
+    "vision": "TORCH_SDPA",
+    "sdpa_backend": "MATH",
+    "reduced_precision": false,
+    "shape": [
+      5,
+      1024,
+      16,
+      72
+    ],
+    "sha256": {
+      "raw.log": "cd037e2b31d9289db1efd9f4bcc5952b8ba7ec7c57f477ba324ef359968e5c83",
+      "official-original.xml": "22a71558b2e60b5b5a1596b3251e68d0c6dc7b50fc719149d6c6e2c1b2ed8aa0",
+      "vision77.jsonl": "c044876a26f414ef758f7d33e4c53016795a8502814471b8cb02f8d3f82854d6",
+      "step-full.txt": "85d268d7cf9ff06978e4aa2fff4bb6a6aad76837d4f96ebc237dbcb87a634ade",
+      "engine.json": "aa1fd9db93f13b6ec58a5de313fdf0a50cd03c66c5f1fe827b52046d894d3739"
+    }
+  },
+  "limited_functional_pass_both": true,
+  "paired_pass_scope": "Original native and candidate profiles remain unmatched. Separate adapted profiles passed the official assertion."
 }
