@@ -165,7 +165,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### MiniCPM-V 2.6
 
-[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.en.md) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Native step 321231.0 passed with MATH vision attention on one RTX 4090. Baseline and L2 acceptance remain open.
+[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.en.md) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Native step 321231.0 passed with MATH vision attention on one RTX 4090. All 64 tokens matched, but 1,362,741 scores exceeded tolerance. Baseline acceptance remains open.
 
 <a id="offload-315396"></a>
 

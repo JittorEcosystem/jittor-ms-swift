@@ -11,3 +11,7 @@ Both runs used BF16, the 4096 limit, a 0.6 memory fraction and a 7 GiB language 
 Native step 316492.0 on one RTX 4090 at qh06 matched the candidate V1 runner, Triton language attention, FlashAttention vision backend and synchronous scheduling. The original text assertion still failed after 128 seconds. The first difference was at character 137. Re-encoded token 31 was `fur` instead of `gaze`. Candidate 314748.0 was retained without a rerun.
 
 Native step 321231.0 passed on one RTX 4090 on qh04 in 167 seconds. Peak sampled VRAM was 14650 MiB. Only vision attention changed from 316492.0, using PyTorch SDPA with the MATH backend. The five BF16 slices ran on cuda:0 with reduced-precision reduction disabled. The original text assertion passed. The process reported one semaphore pending cleanup at shutdown. Candidate step 314748.0 was reused. Both adapted profiles passed the functional test. Baseline and numerical acceptance remain open.
+
+## L2
+
+Native step 321265.0 and candidate step 321264.0 each used one RTX 4090 on qh04 for score capture only. The candidate reported zero fallbacks. Both replies and all 64 tokens matched. With the native scores as reference and absolute and relative tolerances of 0.01, 1,362,741 of 9,706,624 scores exceeded tolerance. The maximum absolute error was 1.25. The first step alone had 139,760 mismatches. L2 failed.
