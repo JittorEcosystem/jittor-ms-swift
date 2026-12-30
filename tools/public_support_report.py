@@ -1043,6 +1043,12 @@ def unit_lines(registry,lock,english):
                'These static counts do not establish runtime cost or explain the score differences.'
                if english else '[离线重编](../support/evidence/gpt-oss-check-313733.json) 逐字节复现了归档的 8 个 SM89 二进制文件。原生的四种矩阵乘内核各有 72 条 PTX 异步拷贝指令，候选均为 0 条。'
                '在保留 8 项原生参数属性的对照中，仅移除内积维度 K 的整除信息，72 条指令就全部消失。静态指令数无法证明实际耗时或解释分数差异。'), '']
+    lines += [('[Candidate 319859.0](../support/evidence/gpt-oss-rms-319859.json) used the original GPT-OSS RMSNorm forward method on one RTX 4090. '
+               'All 460 state entries and 128 generated tokens matched native 313435.0. FP32 violations fell to 9,268,067 of 25,739,264. '
+               'The FP64 check flagged 9,265,725 scores. The largest difference rose to 5.13427734375 at step 80. L2 still failed.'
+               if english else '[候选 319859.0](../support/evidence/gpt-oss-rms-319859.json) 在单张 RTX 4090 上调用 GPT-OSS 原有的 RMSNorm 前向方法。'
+               '460 项模型状态和 128 个生成词元均与原生 313435.0 一致。按原 FP32 口径，25,739,264 个分数中超差项降至 9,268,067。'
+               'FP64 复核仍有 9,265,725 项超差。最大绝对差增至 5.13427734375，出现在第 80 步。L2 仍未通过。'), '']
     lines += ['<a id="qvl-lmdeploy-311553"></a>', '', '### Qwen-VL-Chat · LMDeploy', '',
               ('[Archived scores](../support/evidence/qvl-lmdeploy-311553.json) for `test_lmdeploy_vlm.py::test_qwen_vl` come from native 311553.0 and candidate 311520.0, each on one RTX 4090. '
                'The configurations differed. Swift input IDs and image ranges matched. The first 12 generated tokens agreed. Token 13 differed, so the comparison stops at that step. '

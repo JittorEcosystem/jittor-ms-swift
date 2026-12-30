@@ -1217,3 +1217,21 @@ def test_padding_side_native_pass_and_resumed_inference_stay_separate():
         run = runs[step]
         assert run['checkpoint_step'] == training and run['batch'] == size
         assert run['count'] == evidence['denominator'] == 20 and run['fallback_at_receipt'] == 0
+
+
+def test_gpt_oss_original_rms_forward_comparison():
+    import json
+
+    name = 'gpt-oss-rms-319859.json'
+    evidence = json.loads((ROOT / 'support' / 'evidence' / name).read_text())
+    assert evidence['candidate_step'] == '319859.0'
+    assert evidence['native_step'] == '313435.0'
+    rows = evidence['per_step']
+    assert len(rows) == evidence['same_prefixes'] == evidence['matching_generated_tokens'] == 128
+    assert evidence['calls'] == len(rows) * 49
+    assert all(old - recovered + lost == new for old, new, recovered, lost, *_ in rows)
+    assert [sum(row[i] for row in rows) for i in (0, 1, 5, 6)] == [9916611, 9268067, 9913633, 9265725]
+    assert max((row[4], i) for i, row in enumerate(rows, 1)) == (5.13427734375, 80)
+    for suffix in ('', '.en'):
+        page = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+        assert name in page and '9,268,067' in page and '9,265,725' in page
