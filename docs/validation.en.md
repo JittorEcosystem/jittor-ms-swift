@@ -90,6 +90,8 @@ The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 
 
 [FP16 score comparison](../support/evidence/telechat2-l2-318178.json) failed L2. Native 318177.0 used FlashAttention 2.8.3.post2 instead of the earlier 2.8.4. Each step used one RTX 4090. All 303 parameters matched the converted checkpoint on both sides. Candidate 318178.0 logged a cast overflow warning, but all collected logits were finite. Both templates matched all nine generated tokens. In each template, 678,243 of 1,179,648 scores exceeded tolerance starting at the first token. The largest absolute difference was 0.03125.
 
+[Ordered FP16 RMSNorm](../support/evidence/telechat2-ordered-318836.json) also failed L2. Candidate 318836.0 reused native scores from 318177.0. Both templates produced the same tokens and replies as the reference. Each had 688,025 of 1,179,648 scores outside tolerance, up 9,782 from 318178.0. The maximum absolute error was 0.0361328125. All scores were finite despite a cast overflow warning.
+
 <a id="chatglm4-317620"></a>
 
 ### ChatGLM4
