@@ -282,6 +282,8 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 分别通过 Swift 单图请求的 CUDA L2。隔离配置对宽度 4096 的 FP16 输入使用 Welford LayerNorm 后，287339.0 和 287340.0 的 6,015,945 和 9,555,462 个生成分数分别逐值一致。
 
+[XComposer2.5 视觉模型加载](../support/evidence/xcomposer-vision-loading-311375.json) · 两次单卡作业均在生成前失败。原生 311375.0 未通过状态有限性检查，候选 311376.0 缺少 CLIP 权重的 meta 加载支持。主权重覆盖 CLIP 的 391 项中的 389 项。余下两个归一化张量在原文件中含 1,269 个无穷值。另用 Transformers 4.56.2 离线缩小复现时，这两个张量未完成初始化。原生 CUDA 日志未指明失败张量，不计通过。
+
 [UI-TARS 输入和旋转位置编码](../support/evidence/ui-tars-input-rotary-20261230.json) · Swift 和 Jinja 均复现了 275432.0 和 275619.0 的 1,513 个提示词元，双端六项输入一致。对提示及推算的后续 74 个解码位置，按模型分段选取的 406,272 个 BF16 正余弦值离线比对全部一致，FP32 有 19,848 项不同。尚未验证 CUDA 解码数值。
 
 [Keye-VL-1.5 输入](../support/evidence/keye15-template-inputs-20261230.json) · 双端使用原加载器复现了 276045.0 和 278096.0 的 754 个提示词元。掩码、图像网格和 1,714,608 个 FP32 图像值离线比对一致。核验止于历史配置修改视觉注意力之前。

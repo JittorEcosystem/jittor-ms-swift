@@ -675,3 +675,24 @@ def test_streaming_loss_precedes_first_update_and_adapter_norms_reconcile():
         for value in (f"{first[0]['native']:.8f}", f"{first[0]['candidate']:.8f}",
                       f"{audit['relative_frobenius']:.2%}", f"{total['b_term']/total['difference']:.2%}"):
             assert value in text
+
+
+def test_xcomposer_vision_loading_separates_cuda_failures_from_offline_probe():
+    import hashlib
+    import json
+
+    name = 'xcomposer-vision-loading-311375.json'
+    evidence = json.loads((ROOT / 'support/evidence' / name).read_text())
+    assert evidence['node_id'] == 'tests/test_align/test_template/test_vision.py::test_xcomposer2_5'
+    path = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == evidence['official_test_sha256']
+    assert evidence['credit'] is False
+    assert [(s['step'], s['gpu_count'], s['exit_code']) for s in evidence['steps']] == [
+        ('311375.0', 1, 1), ('311376.0', 1, 1)]
+    clip = evidence['clip']
+    assert clip['keys'] - clip['overridden_by_main'] == len(clip['inf_counts']) == 2
+    assert sum(clip['inf_counts'].values()) == 1269
+    assert all('vit.vision_tower.' + key in evidence['missing_keys'] for key in clip['inf_counts'])
+    assert evidence['offline']['repacked_metadata_entries'] == 1333
+    for suffix in ('', '.en'):
+        assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()

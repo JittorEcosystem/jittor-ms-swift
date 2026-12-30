@@ -282,6 +282,8 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) passed CUDA L2 for one Swift image request each. With isolated FP16 LayerNorm at width 4096, all 6,015,945 and 9,555,462 generation scores matched in 287339.0 and 287340.0 respectively.
 
+[XComposer2.5 vision loading](../support/evidence/xcomposer-vision-loading-311375.json) · Both one-GPU runs failed before generation. Native 311375.0 failed the state finiteness check and Jittor 311376.0 lacked meta loading for the CLIP checkpoint. The main weights cover 389 of 391 CLIP entries. The two remaining layer norm tensors contain 1,269 infinities in the original file. A separate offline Transformers 4.56.2 reproducer left both tensors uninitialized. The native CUDA log did not identify the failing tensor. No pass credit.
+
 [UI-TARS inputs and rotary embeddings](../support/evidence/ui-tars-input-rotary-20261230.json) · Swift and Jinja reproduced the 1,513 prompt IDs from 275432.0 and 275619.0. Both backends matched on six input fields. For the prompt and 74 projected decode positions, all 406,272 selected BF16 sine and cosine values matched offline. In FP32, 19,848 differed. CUDA decoding remains unverified.
 
 [Keye-VL-1.5 inputs](../support/evidence/keye15-template-inputs-20261230.json) · Both backends reproduced the 754 prompt IDs from 276045.0 and 278096.0 with the original loader. The mask, grid and 1,714,608 FP32 image values matched offline. This check stops before the archived attention change takes effect.

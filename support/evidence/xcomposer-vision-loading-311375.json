@@ -1,0 +1,69 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_xcomposer2_5",
+  "credit": false,
+  "steps": [
+    {
+      "step": "311375.0",
+      "host": "cscg-qh10",
+      "slot": 5,
+      "gpu_count": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "transformers": "4.48.3",
+      "exit_code": 1,
+      "sha256": {
+        "junit.xml": "7c3a88fc0c7d0fa9b415f73366b84f8ca39bc8eca71212da2073ff54885838ff",
+        "raw.log": "df07990fdd694180d38d3c6dc375985fb1a4bdb7a36eae8a4b76e89f2c03b92c",
+        "step.txt": "de224bf1757e8560f432c8b266c46e05eee3a99dafd6380a15220bfbe5f04fe6",
+        "step-full.txt": "cec5ba2322e8ad54c112f86de47fa53b57139a69ab11ea275fc3b1f29f59f853",
+        "receipt.json": "4f238efc2185a5dfd8cf4b3d0ce2e6d6bd90ae468be1e0309054f42ac58f0568",
+        "exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    },
+    {
+      "step": "311376.0",
+      "host": "cscg-qh10",
+      "slot": 6,
+      "gpu_count": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "transformers": "4.56.2",
+      "exit_code": 1,
+      "sha256": {
+        "junit.xml": "88b6cca1ea385eb67672c51193a996e2947cc8141a981f18a1136438200cb1e4",
+        "raw.log": "dc9a80056047dc421b93e3b82928a2fb3176e911e3ab1c659acc92f81588f2cf",
+        "step.txt": "441057856c9c44e243184d39ad32545b7cc58005c36bbc03e49c1e88b9a6a323",
+        "step-full.txt": "d99deab1c6d1be9902f2ddb13bed18afc025986664cb95564c796c02c4995a38",
+        "receipt.json": "6bb8c7e13a2df2591ef4350850a1cd229cf901252eb1be07ad350ca8a5c652a3",
+        "exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    }
+  ],
+  "official_test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "native_failure": "State capture rejected nonfinite values before inference. No tensor name was recorded at failure.",
+  "candidate_failure": "torch.load with meta map_location unsupported before secondary UnicodeDecodeError",
+  "missing_keys": [
+    "video_mem_proj.0.bias",
+    "video_mem_proj.0.weight",
+    "video_mem_proj.2.bias",
+    "video_mem_proj.2.weight",
+    "vit.vision_tower.vision_model.post_layernorm.bias",
+    "vit.vision_tower.vision_model.post_layernorm.weight"
+  ],
+  "clip": {
+    "keys": 391,
+    "overridden_by_main": 389,
+    "inf_counts": {
+      "vision_model.post_layernorm.weight": 627,
+      "vision_model.post_layernorm.bias": 642
+    },
+    "base_clip_sha256": "f2345623c2fe3bd46d9251d7dfdbfc8d55cea5411a1e42940ee15cde730d45c4"
+  },
+  "offline": {
+    "repacked_metadata_entries": 1333,
+    "torch": "2.11.0+cu130",
+    "transformers": "4.56.2",
+    "modeling_utils_sha256": "fde37eeec1333d2022b9f925907f707503d4199b7946a890adbd170b9c3a307f",
+    "scope": "Reduced nested loader only. No model forward. No weight replacement.",
+    "observation": "With deterministic uninitialized memory fill, the two 1024-element meta parameters became empty CPU tensors. The module retained _is_hf_initialized=True, so initialization returned without calling _init_weights. Both tensors retained all NaN sentinels.",
+    "trace_sha256": "07874997a0c71f5d502babc3bb9dd63629f3b52640c7ff09fb338355cb695c62"
+  }
+}
