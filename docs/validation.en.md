@@ -185,6 +185,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [Synchronous V1](../support/evidence/omni-v1-319431.json) · Native 319431.0 and candidate 316017.0 first differed at token 27, where two candidate scores tied. L2 remains open.
 
+[SDPA comparison](../support/evidence/omni-runtime-320500.json) · Against native 319431.0, candidate 320500.0 first diverged at token 13, choosing 11 when 11 and 323 tied. Through that step, 1,053,611 of 1,976,832 scores exceeded tolerance, up from 1,012,863 for 319002.0. L2 remains open.
+
 <a id="offload-315681"></a>
 
 ### Qwen2-Audio

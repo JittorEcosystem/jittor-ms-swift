@@ -1,0 +1,229 @@
+{
+  "node_id": "tests/test_align/test_vllm_vlm.py::test_qwen2_5_omni",
+  "pinned_acceptance": false,
+  "l2_passed": false,
+  "pytest_rerun": false,
+  "native_step": "319431.0",
+  "earlier_candidate_step": "319002.0",
+  "candidate_step": "320500.0",
+  "host": "cscg-qh04",
+  "gpu_count": 1,
+  "gpu": "RTX 4090",
+  "peak_mib": 15545,
+  "elapsed_seconds": 182,
+  "exit_code": "0:0",
+  "engine": {
+    "vision": "TORCH_SDPA",
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen2.5-Omni-7B",
+    "offload": 9.0,
+    "max_model_len": 8192,
+    "limit_mm_per_prompt": {
+      "image": 1,
+      "video": 1,
+      "audio": 1
+    },
+    "gpu_memory_utilization": 0.6,
+    "enforce_eager": true
+  },
+  "native_engine": {
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen2.5-Omni-7B",
+    "offload": 9.0,
+    "max_model_len": 8192,
+    "limit_mm_per_prompt": {
+      "image": 1,
+      "video": 1,
+      "audio": 1
+    },
+    "gpu_memory_utilization": 0.6,
+    "enforce_eager": true
+  },
+  "candidate_end": {
+    "l2_rows": 64,
+    "node": "test_qwen2_5_omni",
+    "source": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+    "fallback": 0
+  },
+  "candidate_worker_sha256": "d0be4b1d95726c7d249954c8201bab3af5c6d8e1555e5727499347afe8f86451",
+  "library_sha256": {
+    "libcublas.so.13": "25cde432108543626df85d887c730bf2cab96803ca16f9654e4abc8d2b45833e",
+    "libcublasLt.so.13": "1489aeb75d55ee55782798343ac66f57771d561cc1fe1e0491568deefa0e6515",
+    "libcudart.so.13": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0"
+  },
+  "flash_stats": {
+    "hits": 7460,
+    "misses": {},
+    "casts": {},
+    "backend": "flashattn_jittor_official"
+  },
+  "verified_rows_per_stream": 64,
+  "compared_steps_inclusive": [
+    1,
+    13
+  ],
+  "outside_rule": "100 * abs(candidate - native) > 1 + abs(native) in float64",
+  "comparison": {
+    "counts": [
+      [
+        152064,
+        112939,
+        112939,
+        0,
+        0
+      ],
+      [
+        152064,
+        81209,
+        151186,
+        767,
+        70744
+      ],
+      [
+        152064,
+        86647,
+        85595,
+        22644,
+        21592
+      ],
+      [
+        152064,
+        40079,
+        56888,
+        5470,
+        22279
+      ],
+      [
+        152064,
+        86323,
+        55768,
+        36418,
+        5863
+      ],
+      [
+        152064,
+        128992,
+        123744,
+        8244,
+        2996
+      ],
+      [
+        152064,
+        151104,
+        131609,
+        19998,
+        503
+      ],
+      [
+        152064,
+        112986,
+        119757,
+        6541,
+        13312
+      ],
+      [
+        152064,
+        33937,
+        37923,
+        28351,
+        32337
+      ],
+      [
+        152064,
+        37605,
+        34436,
+        15678,
+        12509
+      ],
+      [
+        152064,
+        33992,
+        53310,
+        4842,
+        24160
+      ],
+      [
+        152064,
+        45089,
+        39807,
+        13842,
+        8560
+      ],
+      [
+        152064,
+        61961,
+        50649,
+        33726,
+        22414
+      ]
+    ],
+    "total": [
+      1976832,
+      1012863,
+      1053611,
+      196521,
+      237269
+    ],
+    "tokens": [
+      323,
+      323,
+      11
+    ],
+    "top": [
+      [
+        23.625,
+        23.5,
+        23.625,
+        1,
+        0
+      ],
+      [
+        23.75,
+        23.625,
+        23.75,
+        1,
+        0
+      ],
+      [
+        23.625,
+        23.625,
+        23.625,
+        2,
+        0
+      ]
+    ],
+    "second_step_new_minus_old": {
+      "min": -0.390625,
+      "max": -0.0625,
+      "changed_gaps_to_max": 151549
+    },
+    "max_abs_error_through_step_13": [
+      0.375,
+      0.40625
+    ],
+    "tokens_jsonl_sha256": {
+      "319431.0": "f8e0e6734218197f0dc2e9147842be15636b5254ed296b81d25ba5475c3146fc",
+      "319002.0": "61e08f5647ace5f60d46f61c28445c9b9cbbd41b640db0475add993d14be005a",
+      "320500.0": "2396db2d78edcc02dfba5c928e099a46c478ad358a67d3aa20ff91b993bb437d"
+    },
+    "counts_columns": [
+      "finite",
+      "earlier_outside",
+      "new_outside",
+      "resolved",
+      "introduced"
+    ],
+    "stream_order": [
+      "319431.0",
+      "319002.0",
+      "320500.0"
+    ],
+    "top_columns": [
+      "score_323",
+      "score_11",
+      "maximum",
+      "ties_at_max",
+      "above_selected"
+    ]
+  }
+}
