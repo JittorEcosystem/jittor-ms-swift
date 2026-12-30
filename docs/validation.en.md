@@ -385,6 +385,8 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 [AWQ LoRA updates](../support/evidence/awq-adapter-deltas-20261230.json) · At step 25, the relative error was 2.80% for the concatenated A and B factors and 31.46% for the weight update `4 × BA`. Across five checkpoint pairs, `gate_proj` and `up_proj` accounted for about 78% of the squared update error. The first saved pair was at step 5, so the comparison cannot identify where training first diverged.
 
+[BNB batch shapes](../support/evidence/bnb-padded-rows-20261230.json) · At all 11 training and evaluation log entries in Jittor step 275501.0, the first appearances of padded row counts matched the offline replay for both projection widths. Each width had 88 training shapes and one evaluation shape. Repeated shapes, sample identity and gradients remain unverified.
+
 [SFT token counts](../support/evidence/sft-label-windows-20261230.json) from an offline Qwen2 replay are consistent with 88 printed training accuracies across seven tests. For five tests with 25 training steps each, 12 of 25 paired evaluations imply equal numbers of correct tokens out of 205. All 25 validation losses differ. The replay cannot establish historical batch order or prediction equality. Acceptance levels are unchanged.
 
 

@@ -696,3 +696,30 @@ def test_xcomposer_vision_loading_separates_cuda_failures_from_offline_probe():
     assert evidence['offline']['repacked_metadata_entries'] == 1333
     for suffix in ('', '.en'):
         assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_bnb_shape_evidence_matches_training_and_replay():
+    import json
+
+    root = ROOT / 'support/evidence'
+    data = json.loads((root / 'bnb-padded-rows-20261230.json').read_bytes())
+    training = json.loads((root / 'sft-training-metrics-20261230.json').read_bytes())
+    replay = json.loads((root / 'sft-label-windows-20261230.json').read_bytes())['replay']
+    pair, = [x for x in training['pairs'] if x['node'] == 'tests/train/test_sft.py::test_llm_bnb']
+    assert data['node'] == pair['node'] and data['acceptance_changed'] is False
+    assert data['step'] == pair['candidate']['step'] == '275501.0'
+    assert data['raw_log_sha256'] == pair['candidate']['raw_log_sha256']
+    assert data['source_sha256'] == training['source_sha256'] == replay['source']
+    for key in ('train_sha', 'order_sha', 'validation_sha', 'tokenizer', 'datasets'):
+        assert data[key] == replay[key]
+    rows = data['train_padded_rows']
+    assert len(rows) == 99 and len(set(rows)) == 88 and all(n > 0 and n % 2 == 0 for n in rows)
+    assert data['eval_padded_rows'] == 440 and 440 not in rows
+    assert data['output_widths'] == [512, 3584] and data['matched_per_width'] == 89
+    windows = []
+    for step in (1, 5, 10, 15, 20, 25):
+        shapes = set(rows[:4 * step])
+        windows.append([step, 'train', len(shapes) + int(step > 5)])
+        if step >= 5:
+            windows.append([step, 'eval', len(shapes) + 1])
+    assert data['windows'] == windows
