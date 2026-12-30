@@ -40,6 +40,8 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 Across backends the second replies differed. The archived observer recorded 14,491,849 scores outside tolerance out of 28,311,552 over 108 steps with matching input prefixes. Candidate arrays were unavailable for a recount. The cause remains open. No acceptance credit.
 
+[CUDA 13 candidate 318867.0](../support/evidence/gemma3-cuda13-318867.json) matched all 343 native state entries after FP32 SLEEF initialization. The job timed out after recording two score arrays. Both were byte-identical to the previous candidate. L2 remains incomplete.
+
 <a id="janus-316591"></a>
 
 ### Janus-Pro-1B
@@ -101,6 +103,8 @@ The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 
 The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the original assertion on one RTX 4090 in step 317820.0. With CUDA threads set to 1024, shared reduction mode 2 and lazy execution disabled, Swift and Jinja matched all 56 score vectors. The rotary cache and TorchScript adaptations remained in place. Against 317621.0, token 32 of turn two differed and 7,278,364 of 14,548,992 scores over shared prefixes exceeded the comparison limits. This adds no unmodified baseline or L2 credit.
 
 [CUDA 13 template comparison](../support/evidence/chatglm4-318770.json) · Candidate step 318770.0 reused native step 317621.0 and ran on one RTX 4090 without fallback. With cuBLAS 13.1.0.3 and lossless BF16 rotary buffer conversion, Swift and Jinja matched all 110 generated tokens and both replies. Of 16,670,720 scores, 7,641,714 exceeded tolerance (maximum absolute difference 0.296875). L2 remains open. The original test was not repeated.
+
+[Agent 318895.0](../support/evidence/chatglm4-agent-318895.json) used shared reduction on one RTX 4090. The first 18 generated tokens matched 317620.0. At token 19 the candidate chose realtime_aqi for Beijing instead of weather for both cities. Across 19 comparable steps, 1,579,578 of 2,879,488 scores exceeded tolerance. The second prompts differed. L2 failed.
 
 <a id="mimo-317410"></a>
 

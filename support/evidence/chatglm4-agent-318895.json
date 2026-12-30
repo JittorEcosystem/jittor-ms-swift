@@ -1,0 +1,53 @@
+{
+  "candidate": "318895.0",
+  "gpu_count": 1,
+  "gpu": "RTX 4090",
+  "peak_mib": 18544,
+  "elapsed": "00:08:51",
+  "step_state": "COMPLETED",
+  "exit_code": "0:0",
+  "accepted": false,
+  "sha256": {
+    "step-full.txt": "486caecd34977fa0ed93ad5e169762fe817eb6c3684e7ed2263e8e9a3b8b9963",
+    "gpu.csv": "6688258fae0b005d1cd0e3dd2fdc953812a1bdbbfd84171b95c5bba572b1c04c",
+    "gpu-monitor.csv": "098eae365b3aa24785c925d5285d1586a6cbcde49d88144667972a2694a88a6a",
+    "raw.log": "b3aa1165e628bb5bf38cd8389b5905551e1e8555293bcec3c43e185d7413fc39",
+    "full-trajectory-result.json": "a334ed59c916f6e1542217b860e8118670f12ca156e54f3e2b2641d1d2da8cbd",
+    "messages.json": "10a552924bfe1015f008c85c37bc5dbdaa89bb937a279bbf900023574c08f2d2",
+    "loaded.json": "9644de0ad462715864beb9bfaeb0212b56d5da4be69fe284abc84203c0855d0c"
+  },
+  "node": "tests/test_align/test_template/test_agent.py::test_chatglm4",
+  "native": "317620.0",
+  "scope": "Candidate score capture only, CUDA 13, eager execution, shared reduction with up to 1024 threads. Failed L2. Second request excluded because the input differs.",
+  "fallback_count": 0,
+  "shared_prefix_steps": 19,
+  "first_request": {
+    "request": 0,
+    "total": 2879488,
+    "bad": 1579578,
+    "max_abs": 0.375,
+    "first": [
+      0,
+      1
+    ]
+  },
+  "first_divergence_one_based": 19,
+  "token_ids": [
+    15194,
+    7950
+  ],
+  "native_scores": [
+    17.25,
+    17.0
+  ],
+  "candidate_scores": [
+    17.125,
+    17.25
+  ],
+  "native_tool": "weather",
+  "candidate_tool": "realtime_aqi",
+  "second_prompt_lengths": [
+    239,
+    242
+  ]
+}

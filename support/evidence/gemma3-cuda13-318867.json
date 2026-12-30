@@ -1,0 +1,29 @@
+{
+  "candidate": "318867.0",
+  "gpu_count": 1,
+  "gpu": "RTX 4090",
+  "peak_mib": 3578,
+  "elapsed": "00:20:24",
+  "step_state": "CANCELLED",
+  "exit_code": "0:15",
+  "accepted": false,
+  "sha256": {
+    "step-full.txt": "34c7d6d7dbbf7116b90e3203e2a129c93caafd403c31a8aa78958cf51f8c77ba",
+    "gpu.csv": "d3ffb3b2e431ded9138d362e81aaa7d07cf0520f0f6739943281addd898a2f08",
+    "gpu-monitor.csv": "00de806adb4fc9d8e5cabbb54960da0ec8675e42cb55a7982fc60bbdeda28ffe",
+    "raw.log": "872f64bbff3c52376b090287810ef612adb50b9ad15962b35a7f2f97c9eceb88",
+    "candidate-state.json": "49af71571a9a75d0d16d75f647578a0f551583eab6e33f4746edc1821b5cfba3",
+    "logits-0000.npy": "0612b93144ddcf1b50b769ec693b3519535ac98a14c26cdba95ebb4ee4a09cd1",
+    "logits-0001.npy": "27bf27224cc5db77251fdafca835951df3084b6b2f20c4d32b349d897e267aa2"
+  },
+  "node": "tests/test_align/test_template/test_llm.py::test_gemma3",
+  "native": "306559.0",
+  "scope": "Interrupted candidate score capture only. CUDA 13, eager attention, independent FP32 SLEEF RoPE initialization.",
+  "job_state": "TIMEOUT",
+  "state_entries_equal": 343,
+  "arrays_equal_to_previous_candidate": 2,
+  "first_step_previous_observer_outside": 173279,
+  "jit_products": 182,
+  "jit_window_union_s": 758.8584,
+  "core_build_s": 345.439
+}

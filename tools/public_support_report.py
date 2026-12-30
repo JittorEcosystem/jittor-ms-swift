@@ -526,7 +526,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
     janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
     cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
-    gemma_turns = 'Gemma 3 1B · template score differences' if english else 'Gemma 3 1B · 模板分数差异'
+    gemma_turns = 'Gemma 3 1B · state matched, L2 incomplete' if english else 'Gemma 3 1B · 状态一致，L2 未完成'
     cuda_cell += f'<br>[{gemma_turns}]({validation}#gemma3-306559)'
     prefix_label = 'Yi-VL, CodeGeeX4 and Valley · score differences, CodeGeeX4 CUDA 13 comparison' if english else 'Yi-VL、CodeGeeX4 和 Valley · 分数差异及 CodeGeeX4 CUDA 13 对照'
     cuda_cell += f'<br>[{prefix_label}]({validation}#prefix-scores-312319)'
@@ -538,7 +538,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{valley_label}]({validation}#valley-image-318087)'
     tele_label = 'TeleChat2 · adapted template passed, both FP16 comparisons failed L2' if english else 'TeleChat2 · 模板修复配置通过，两次 FP16 对照均未通过 L2'
     cuda_cell += f'<br>[{tele_label}]({validation}#telechat2-318125)'
-    glm_label = 'ChatGLM4 · template tokens match, both L2 checks failed' if english else 'ChatGLM4 · 模板词元一致，两项 L2 未通过'
+    glm_label = 'ChatGLM4 · template tokens match, agent tool differs, L2 failed' if english else 'ChatGLM4 · 模板词元一致，工具选择有分歧，L2 未通过'
     cuda_cell += f'<br>[{glm_label}]({validation}#chatglm4-317620)'
     mimo_label = 'MiMo-7B · BF16 passed, split scores matched' if english else 'MiMo-7B · BF16 功能通过，分轮分数一致'
     cuda_cell += f'<br>[{mimo_label}]({validation}#mimo-317410)'
@@ -958,6 +958,8 @@ def unit_lines(registry,lock,english):
                if english else f'[306559.0]({gemma_turns}) 使用一张 RTX 4090，执行失败。两端各自使用 Swift 和 Jinja 时，输入词元和回复均一致。原生 PyTorch 首轮 16 步的最高分词元一致，但两个模板的 4,194,304 个分数中有 1,832,069 个超差。第二轮 128 步的原生分数数组全部一致。'), '',
               ('Across backends the second replies differed. The archived observer recorded 14,491,849 scores outside tolerance out of 28,311,552 over 108 steps with matching input prefixes. Candidate arrays were unavailable for a recount. The cause remains open. No acceptance credit.'
                if english else '跨框架比较时，第二轮回复不同。历史记录中，输入前缀一致的 108 步共有 28,311,552 个分数，其中 14,491,849 个超差。候选数组未留存，无法独立重算超差数量。原因尚未确定，未计入验收。'), '']
+    lines += [('[CUDA 13 candidate 318867.0](../support/evidence/gemma3-cuda13-318867.json) matched all 343 native state entries after FP32 SLEEF initialization. The job timed out after recording two score arrays. Both were byte-identical to the previous candidate. L2 remains incomplete.'
+               if english else '[CUDA 13 候选 318867.0](../support/evidence/gemma3-cuda13-318867.json) 使用 FP32 SLEEF 初始化后，343 项状态均与原生一致。作业超时前只记录了两份分数数组，均与上次候选逐字节一致。L2 未完成。'), '']
     lines += ['<a id="janus-316591"></a>', '', '### Janus-Pro-1B', '',
               (f'[`test_deepseek_janus_pro_gene`]({janus_link}) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.'
                if english else f'[`test_deepseek_janus_pro_gene`]({janus_link}) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。'), '']
@@ -1042,6 +1044,8 @@ def unit_lines(registry,lock,english):
                '与原生 317621.0 比较，第二轮第 32 个词元不同，共同前缀下 14,548,992 个分数中有 7,278,364 个超差。固定版和 L2 通过数不变。'), '']
     lines += [('[CUDA 13 template comparison](../support/evidence/chatglm4-318770.json) · Candidate step 318770.0 reused native step 317621.0 and ran on one RTX 4090 without fallback. With cuBLAS 13.1.0.3 and lossless BF16 rotary buffer conversion, Swift and Jinja matched all 110 generated tokens and both replies. Of 16,670,720 scores, 7,641,714 exceeded tolerance (maximum absolute difference 0.296875). L2 remains open. The original test was not repeated.'
                if english else '[CUDA 13 模板数值对照](../support/evidence/chatglm4-318770.json) · 候选 318770.0 复用原生 317621.0，单张 RTX 4090，零回退。使用 cuBLAS 13.1.0.3 和无损 BF16 旋转位置缓冲区转换后，Swift 与 Jinja 共 110 个生成词元及两轮回复均一致。16,670,720 个分数中有 7,641,714 个超差，最大绝对差 0.296875。L2 仍未通过，未重跑原例。'), '']
+    lines += [('[Agent 318895.0](../support/evidence/chatglm4-agent-318895.json) used shared reduction on one RTX 4090. The first 18 generated tokens matched 317620.0. At token 19 the candidate chose realtime_aqi for Beijing instead of weather for both cities. Across 19 comparable steps, 1,579,578 of 2,879,488 scores exceeded tolerance. The second prompts differed. L2 failed.'
+               if english else '[工具调用 318895.0](../support/evidence/chatglm4-agent-318895.json) 使用单张 RTX 4090 和共享归约。前 18 个生成词元与原生 317620.0 一致。第 19 个词元起发生分歧，原生调用 weather 查询两座城市，候选调用 realtime_aqi 只查北京。19 个可比步骤中，2,879,488 个分数有 1,579,578 个超差。第二轮输入不同，L2 未通过。'), '']
     lines += ['<a id="mimo-317410"></a>', '', '### MiMo-7B-RL-0530', '',
               ('[Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.'
                if english else '[候选 317410.0 和原生评分 317411.0](../support/evidence/mimo-scores-317410.json) 各用一张 RTX 4090。固定版 BF16 候选通过 Swift 与 Jinja 回答一致的原断言，零回退。复用原生 253602.0。451 个参数一致。两种模板的首轮 128 步分数均逐值相同。第二轮各有 12 步前缀相同，其中 1,820,160 个分数有 979,685 个超差，第 12 个生成词元分歧。L2 未通过。'), '']
