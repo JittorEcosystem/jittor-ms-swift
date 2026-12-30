@@ -773,3 +773,24 @@ def test_omni_sdpa_comparison_keeps_native_reference_and_offline_scope():
     assert checks['norm_fixed']['changed'] == 62
     for page in ('validation.md', 'validation.en.md'):
         assert (ROOT / 'docs' / page).read_text().count('../support/evidence/' + name) == 1
+
+
+def test_kimi_expanded_kv_functional_scope():
+    import json
+
+    doc = ROOT / 'support/evidence/cuda-unit-319377.json'
+    data = json.loads(doc.read_bytes())
+    assert data['node_id'] == 'tests/test_align/test_vllm_vlm.py::test_kimi_vl'
+    assert not data['baseline_accepted'] and not data['l2_passed']
+    native, candidate = data['native'], data['candidate']
+    assert (native['step_id'], candidate['step_id']) == ('315247.0', '319377.0')
+    assert candidate['engine'] == dict(native['engine'], mla_disabled=True, attention={'backend': 'TRITON_ATTN'})
+    assert native['allocated_gpu_count'] == candidate['allocated_gpu_count'] == 1
+    assert native['pytest_exit'] == candidate['pytest_exit'] == 0
+    assert native['usage'] == candidate['usage'] == 'UsageInfo(prompt_tokens=808, completion_tokens=64, total_tokens=872)'
+    assert native['response_sha256'] != candidate['response_sha256']
+    assert candidate['parent_exit_fallback_count'] == 0 and candidate['worker_exit_fallback_count'] is None
+    for suffix in ('', '.en'):
+        assert '#offload-319377' in (ROOT / f'docs/support{suffix}.md').read_text()
+        assert f'cuda-unit-319377{suffix}.md' in (ROOT / f'docs/validation{suffix}.md').read_text()
+        assert 'VLLM_MLA_DISABLE=1' in doc.with_suffix(suffix + '.md').read_text()

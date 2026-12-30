@@ -1,0 +1,120 @@
+{
+  "node_id": "tests/test_align/test_vllm_vlm.py::test_kimi_vl",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "profile": "2c93650850640274be6bd3fb9eadc6e35307d790",
+  "baseline_accepted": false,
+  "l2_passed": false,
+  "native": {
+    "node": "tests/test_align/test_vllm_vlm.py::test_kimi_vl",
+    "side": "native",
+    "step": "315247.0",
+    "host": "cscg-qh10",
+    "gpu_count": 1,
+    "peak_mib": 15008,
+    "engine": {
+      "dtype": "bfloat16",
+      "model": "moonshotai/Kimi-VL-A3B-Instruct",
+      "offload": 23.0,
+      "params": [
+        "routed_experts.w13_weight",
+        "routed_experts.w2_weight"
+      ],
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.6,
+      "limit_mm_per_prompt": {
+        "image": 5,
+        "video": 0
+      },
+      "enforce_eager": true
+    },
+    "hashes": {
+      "raw.log": "ad7a70c6718ca6dca1a5f7fd766cb8a06a7c73a23b0aefd042c5f379c299e49e",
+      "official-original.xml": "8993a6bedb1593f7c46622975c6bd01cde8dd4ae5b80f32920e270d245b14856",
+      "step-full.txt": "f65ecd3cb58e153d7b30bc7584c49b702e8895f9d71406683e3f8c3cd5465e5d",
+      "gpu-monitor.csv": "7c4e219f841b1795134d2f8796b2af1acc36d3b309b89236f826088a24015cc1",
+      "pytest-end.json": "479d89ba0a65847af675d5594cf2293b6e4615e8c0090c1dd07b3b4642f73c2a",
+      "source-check": "37d7b6d8c6ecf8b667a531c619dd4b43a0c009ad9810ae79683c1e01daf694e2",
+      "worker.py": "e83f931a298e530c23dbe8e5e2dd38c84e4746e0be1a9157e0f0b59dbe3df601",
+      "pil_pad.py": "facfcb2e72dba3cff759cd4783b24b8147b2f61f287b42345f79254c317f20b1",
+      "check_moe.py": "ce41ffd294723454816d334c3178652d4338f13de5fafcee063c3fb3f7eec090",
+      "response.json": "dd93e7c7b1e2390a03d67d72585a567b52acac6cde1363c6c81fdea833f79894",
+      "engine.json": "cd227a912a2ddad7c5564be2f1c26ad452c09e4332bb93d03e69b8a70bb7ac2d",
+      "gpu.csv": "3b762680deccefddf62dc1a4e187e86f82fd01b94872ec4b9f5503e557489d76",
+      "cgroup.txt": "b6227886cc817eb95db6783a10594b76a83bb62894de05d5cf4115b0b11eb03d",
+      "identity.json": "83884e26b31f3bfea1fdfbf049067d95db233f628115c0a85c9f6208c9070784"
+    },
+    "response_sha256": "a9979f6477f5eb2cba23539e604f3eba651eeee86c3309df4fb5b1e0a5d60be3",
+    "usage": "UsageInfo(prompt_tokens=808, completion_tokens=64, total_tokens=872)",
+    "pytest_exit": 0,
+    "device": "RTX 4090",
+    "step_id": "315247.0",
+    "allocated_gpu_count": 1
+  },
+  "candidate": {
+    "node": "tests/test_align/test_vllm_vlm.py::test_kimi_vl",
+    "side": "candidate",
+    "step": "319377.0",
+    "host": "cscg-qh06",
+    "gpu_count": 1,
+    "peak_mib": 15524,
+    "engine": {
+      "mla_disabled": true,
+      "attention": {
+        "backend": "TRITON_ATTN"
+      },
+      "dtype": "bfloat16",
+      "model": "moonshotai/Kimi-VL-A3B-Instruct",
+      "offload": 23.0,
+      "params": [
+        "routed_experts.w13_weight",
+        "routed_experts.w2_weight"
+      ],
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.6,
+      "limit_mm_per_prompt": {
+        "image": 5,
+        "video": 0
+      },
+      "enforce_eager": true
+    },
+    "hashes": {
+      "raw.log": "52fc1fd95d6b663ea0e6f34ca7a6fa8672301837fe69a7ba87a476f78fc7d247",
+      "official-original.xml": "8a0347c21db301a1654e5a16c5538d32771ec4ac2c676549af9e2252aca4f170",
+      "step-full.txt": "eb50f98705a277af87072b78f107254005e839185435a95d9c9222f353dcf1f8",
+      "gpu-monitor.csv": "48e6fd311aa00a3cd48f66554e26b7e9c908bd167253aa060f1cf6a853cbde85",
+      "pytest-end.json": "201d813786fdb5a51852d6b5ddf98c5a12b61b139e514910d2c5d18a4e56c8ad",
+      "source-check": "737ee36edf1e047c72233236dc7b1d9237ad765ce13b53d7af2c2a4b19d0c1d4",
+      "worker-1392380.json": "51e8ce6f5c84d671acc011869253d338189f95e998bc3f470ab0090277d34069",
+      "worker-1393349.json": "4dfb57939a419742b829d95f35383178258eefd138d70e08c501a4102c6c773c",
+      "worker.py": "7a0cb62126f44678717ca832034294b101fb6ccd1d0137dd39e53efd686c0d63",
+      "pil_pad.py": "facfcb2e72dba3cff759cd4783b24b8147b2f61f287b42345f79254c317f20b1",
+      "layout.py": "a3100425acc548110e610897d09d665e8270160c4193ae28a72d8020711cdee5",
+      "check_moe.py": "6462293d767589165afb5ab567b509a9d7641ccd66aff3b5832a8f71bab04951",
+      "response.json": "715cf9d765b3e59b58eeb61b44537db747c70fc8e1030779ba8e1c8f5455580e",
+      "engine.json": "96f4017d32e9805e9f520b6010933cb12e5ed3c8b364222bebdbc17789db589b",
+      "gpu.csv": "82e6fa8c1889aedac8ce48af44b78905005641795475f06cba866de54793580e",
+      "cgroup.txt": "ae1934ace63cd79de49a5704e85e2322fcf4efa3adcb12765fc3923e3be1e541",
+      "identity.json": "2b1974465052fd79d85158e23a177babdaf344c8b6b8e2a881e396f3cfbe1e2c"
+    },
+    "response_sha256": "fd87971a8260c27f32b0376b1809c480c9d33454e614d3223fedd15178734d91",
+    "usage": "UsageInfo(prompt_tokens=808, completion_tokens=64, total_tokens=872)",
+    "matches_native_text": false,
+    "kv_layout": "LBHNC",
+    "shutdown_warning": false,
+    "pytest_exit": 0,
+    "device": "RTX 4090",
+    "step_id": "319377.0",
+    "allocated_gpu_count": 1,
+    "parent_exit_fallback_count": 0,
+    "worker_exit_fallback_count": null,
+    "optional_deep_gemm_import": false,
+    "moe": "TritonExperts",
+    "step_seconds": 466,
+    "pytest_seconds": 436.7,
+    "model_load_seconds": 56.204165,
+    "weight_load_within_model_seconds": 25.74,
+    "engine_init_seconds": 158.9
+  },
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "model_manifest_sha256": "04793019cbb22e88b08e977f9d35f0858af611aa8f2b7a432d41ec8a43f22661"
+}
