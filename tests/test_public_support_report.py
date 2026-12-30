@@ -592,3 +592,32 @@ def test_qwen_vl_insertion_control_stays_offline():
             full = row is a or test['form'] != 'model'
             assert test['outside'] == 0 and test['inserted'] == (256 * 4096 if full else 0)
             assert (test['digest'] == a['tests'][0]['expected']) == full
+
+
+def test_reward_history_keeps_native_failures_and_diagnostics_separate():
+    import ast
+    import hashlib
+    import json
+
+    record = json.loads((ROOT / 'support/evidence/reward-contract-305037.json').read_text())
+    source = (ROOT / 'upstream/snapshot/tests/test_align/test_template/test_llm.py').read_bytes()
+    assert hashlib.sha256(source).hexdigest() == record['test_sha256']
+    functions = {f.name: f for f in ast.parse(source).body if isinstance(f, ast.FunctionDef)}
+    for name, expressions in record['transition']['assertions'].items():
+        checks = [stmt.test for stmt in functions[name].body if isinstance(stmt, ast.Assert)]
+        assert [ast.dump(expr) for expr in checks] == [ast.dump(ast.parse(expr, mode='eval').body) for expr in expressions]
+    assert record['credit'] is False
+    assert record['transition']['source_sha256']['old-test_llm.py.txt'] == record['transition']['source_sha256']['new-test_llm.py.txt']
+    assert len(record['transition']['assertions']) == 4
+    assert len(record['steps']) == 8
+    for step in record['steps'].values():
+        assert step['gpu_count'] == 1
+        assert step['state'] == ('COMPLETED' if step['mode'] == 'diagnostic' else 'FAILED')
+        assert not step['node'].endswith('::test_qwen2_reward')
+    bound = record['internlm2_head_bound']
+    assert bound['archive_sha256'] == record['steps']['248399.0']['files']['reward-hidden-gpu.pt']
+    assert bound['lowest_possible_before_cast'] > bound['target_upper_midpoint']
+    for suffix in ('', '.en'):
+        assert '#reward-contract-305037' in (ROOT / 'docs' / f'support{suffix}.md').read_text()
+        page = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+        assert 'reward-contract-305037.json' in page and record['transition']['commit'] in page

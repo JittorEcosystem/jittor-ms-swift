@@ -128,6 +128,17 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 [`test_keye_vl`](../support/evidence/cuda-unit-314744.md) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败。[原生 316921.0](../support/evidence/cuda-unit-316921.json) 采用 V1、Triton 注意力和同步调度，在单张 RTX 4090 上通过原前 200 字符断言，显存峰值 14880 MiB。双端修复配置功能通过。[分数对照 317108.0 和 317109.0](../support/evidence/keye-scores-317108.json) 的 64 个生成词元均相同。从首步开始超差，9,723,904 个分数中有 4,002,253 个超出阈值，最大绝对差 0.75。L2 未通过，未计固定版验收。
 
+<a id="reward-contract-305037"></a>
+
+### 奖励模型断言
+
+[上游 fc10c3e](https://github.com/modelscope/ms-swift/commit/fc10c3e077f2619874f6788b7b09e141561fc09e) 将响应内容从 `str(pred)` 改为 `pred`。固定版 ff512877 的 `test_llm.py` 中四个用例仍要求字符串。[八个历史单卡步骤](../support/evidence/reward-contract-305037.json)表明，仅转换格式无法恢复实测目标分数。通过计数不变。
+
+- `test_internlm2_reward` 原生 247787.0 得到 0.489501953125。转换为字符串后，原生 304488.0 与候选 305037.0 的输入和掩码一致，仍均未命中 0.48681640625。对 248399.0 保存的向量，仅改变 FP32 加法次序无法弥合 11 个 FP16 表示间隔。
+- `test_qwen2_5_prm` 原生 278942.0 的两个模板返回相同列表，后三项与断言的差值为 −0.00390625、+0.00390625、+0.00390625。
+- `test_skywork_reward` 的 253652.0 使用移动了导入位置的历史文件，两项均低 0.125。诊断 253664.0 和 253805.0 也未命中。这里未对 Skywork 或 PRM 的候选端作判定。
+- `test_qwen2_reward` 仅核对源码，未实跑 72B 模型。
+
 <a id="minicpmo-video-314742"></a>
 
 ### MiniCPM-o 2.6 · test_minicpmo_2_6_video

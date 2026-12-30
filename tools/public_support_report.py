@@ -546,6 +546,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{offload_label_314602}]({validation}#offload-314602)'
     candidate_label_314744 = 'Keye-VL-8B-Preview · functional checks passed, L2 failed' if english else 'Keye-VL-8B-Preview · 双端功能通过，L2 超差'
     cuda_cell += f'<br>[{candidate_label_314744}]({validation}#candidate-314744)'
+    reward_label = 'Reward models · assertion failures' if english else '奖励模型 · 原始断言失败'
+    cuda_cell += f'<br>[{reward_label}]({validation}#reward-contract-305037)'
     video_label_314742 = 'MiniCPM-o 2.6 · both video replies failed the assertion' if english else 'MiniCPM-o 2.6 · 双端视频回复均未通过断言'
     cuda_cell += f'<br>[{video_label_314742}]({validation}#minicpmo-video-314742)'
     candidate_label_314748 = 'MiniCPM-V 2.6 · candidate only' if english else 'MiniCPM-V 2.6 · 仅候选通过'
@@ -1068,6 +1070,20 @@ def unit_lines(registry,lock,english):
               (f'[`test_keye_vl`]({candidate_link_314744}) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The baseline remains unverified.'
                if english else f'[`test_keye_vl`]({candidate_link_314744}) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败。[原生 316921.0](../support/evidence/cuda-unit-316921.json) 采用 V1、Triton 注意力和同步调度，在单张 RTX 4090 上通过原前 200 字符断言，显存峰值 14880 MiB。双端修复配置功能通过。[分数对照 317108.0 和 317109.0](../support/evidence/keye-scores-317108.json) 的 64 个生成词元均相同。从首步开始超差，9,723,904 个分数中有 4,002,253 个超出阈值，最大绝对差 0.75。L2 未通过，未计固定版验收。'), '']
     candidate_link_314748 = f'../support/evidence/cuda-unit-314748{vl_suffix}.md'
+    lines += ['<a id="reward-contract-305037"></a>', '',
+              '### Reward model assertions' if english else '### 奖励模型断言', '',
+              ('[Upstream fc10c3e](https://github.com/modelscope/ms-swift/commit/fc10c3e077f2619874f6788b7b09e141561fc09e) changed response content from `str(pred)` to `pred`. Four assertions in `test_llm.py` still expect strings at ff512877. '
+               '[Eight historical single-GPU steps](../support/evidence/reward-contract-305037.json) show that formatting alone cannot recover the expected scores. No new pass is counted.'
+               if english else '[上游 fc10c3e](https://github.com/modelscope/ms-swift/commit/fc10c3e077f2619874f6788b7b09e141561fc09e) 将响应内容从 `str(pred)` 改为 `pred`。固定版 ff512877 的 `test_llm.py` 中四个用例仍要求字符串。'
+               '[八个历史单卡步骤](../support/evidence/reward-contract-305037.json)表明，仅转换格式无法恢复实测目标分数。通过计数不变。'), '',
+              ('- `test_internlm2_reward` returned 0.489501953125 on native 247787.0. After conversion to strings, native 304488.0 and candidate 305037.0 both missed 0.48681640625 despite identical inputs and masks. With the vectors saved in 248399.0, changing only the order of FP32 additions cannot bridge the 11 FP16 intervals.'
+               if english else '- `test_internlm2_reward` 原生 247787.0 得到 0.489501953125。转换为字符串后，原生 304488.0 与候选 305037.0 的输入和掩码一致，仍均未命中 0.48681640625。对 248399.0 保存的向量，仅改变 FP32 加法次序无法弥合 11 个 FP16 表示间隔。'),
+              ('- `test_qwen2_5_prm` returned identical lists for both native templates in 278942.0. The last three values differed from the assertion by −0.00390625, +0.00390625 and +0.00390625.'
+               if english else '- `test_qwen2_5_prm` 原生 278942.0 的两个模板返回相同列表，后三项与断言的差值为 −0.00390625、+0.00390625、+0.00390625。'),
+              ('- `test_skywork_reward` used a historical file with relocated imports in 253652.0. Both values were 0.125 low. Diagnostics 253664.0 and 253805.0 also missed the targets. Neither Skywork nor PRM has a candidate verdict here.'
+               if english else '- `test_skywork_reward` 的 253652.0 使用移动了导入位置的历史文件，两项均低 0.125。诊断 253664.0 和 253805.0 也未命中。这里未对 Skywork 或 PRM 的候选端作判定。'),
+              ('- `test_qwen2_reward` was inspected statically. No 72B execution is claimed.'
+               if english else '- `test_qwen2_reward` 仅核对源码，未实跑 72B 模型。'), '']
     lines += ['<a id="minicpmo-video-314742"></a>', '', '### MiniCPM-o 2.6 · test_minicpmo_2_6_video', '',
               ('[Native 314741.0 and candidate 314742.0](../support/evidence/minicpmo-video-314742.json) each used one RTX 4090 and a 9 GiB weight offload budget. Both failed the original exact-text assertion. '
                'Offline preprocessing matched across 83 prompt tokens, 10 frames and 30 image tiles. The expected text and both replies each re-encoded to 64 tokens. '
