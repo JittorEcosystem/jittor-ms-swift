@@ -1185,6 +1185,8 @@ def unit_lines(registry,lock,english):
                if english else '[视觉 SDPA 对照](../support/evidence/omni-sdpa-319002.json) · 候选 319002.0 使用单张 RTX 4090，零回退。两版候选在第 13 步均选中词元 323，原生选中 11。与 316067.0 比较，1,976,832 个分数中超差数从 1,124,801 增至 1,338,765。离线回放的 BF16 视频图块与旋转编码逐值一致。投影的 13,777,920 项中有 6,689 项不同，均在阈值内，尚无法解释 CUDA 分歧。L2 未通过。'), '']
     lines += [('[Synchronous V1](../support/evidence/omni-v1-319431.json) · Native 319431.0 and candidate 316017.0 first differed at token 27, where two candidate scores tied. L2 remains open.'
                if english else '[同步 V1 对照](../support/evidence/omni-v1-319431.json) · 原生 319431.0 与候选 316017.0 在第 27 个词元首次分歧，候选两项最高分并列。L2 未通过。'), '']
+    lines += [('[SDPA comparison](../support/evidence/omni-runtime-320500.json) · Against native 319431.0, candidate 320500.0 first diverged at token 13, choosing 11 when 11 and 323 tied. Through that step, 1,053,611 of 1,976,832 scores exceeded tolerance, up from 1,012,863 for 319002.0. L2 remains open.'
+               if english else '[SDPA 分数复核](../support/evidence/omni-runtime-320500.json) · 候选 320500.0 与原生 319431.0 在第 13 步首次分歧。候选的词元 11 和 323 并列最高，最终选中 11。前 13 步共 1,976,832 个分数，超差数从旧候选 319002.0 的 1,012,863 增至 1,053,611。L2 未通过。'), '']
     offload_link_315681 = f'../support/evidence/cuda-unit-315681{vl_suffix}.md'
     lines += ['<a id="offload-315681"></a>', '', '### Qwen2-Audio', '',
               (f'[`test_qwen2_audio`]({offload_link_315681}) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. L2 and pinned acceptance remain open.'
