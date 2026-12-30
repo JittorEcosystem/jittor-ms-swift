@@ -1,0 +1,304 @@
+{
+  "nodeid": "tests/test_align/test_padding_side.py::test_mllm",
+  "source_sha256": "7214308dee0f4daec87f279149a1bae4bb9022e184cc2f00b0e60d866bff56f0",
+  "official_rerun": false,
+  "native_pytest_passed": true,
+  "jittor_pytest_passed": false,
+  "numerical_credit": false,
+  "model": "Qwen/Qwen2-VL-2B-Instruct",
+  "revision": "210a052ed448fdc2886cde305b80c9c8b8cbfcd0",
+  "transformers": "5.7.0",
+  "native_torch": "2.13.0+cu130",
+  "runs": {
+    "282726.0": {
+      "host": "cscg-qh04",
+      "gpus": 1,
+      "device": "RTX 4090",
+      "status": "COMPLETED",
+      "exit": "0:0",
+      "elapsed": "00:09:49",
+      "peak_sample_mib": 11756,
+      "sha256": {
+        "memory.csv": "518efc10f6aa0cebf380ac2d4df216388c6dce3d15c16867ac853d80964c71a0",
+        "step": "00e2adc6870f4e808b31a9ccd8898136cbfee8d2343103f2048db080cb3c36db",
+        "raw.log": "0d1277ba515340cc587686cc4fcfe3b0a93fde4e34be0571143b59b8d11a81da",
+        "adapter.sha256": "c5e8196acf29585d42a32adcc1128c8a128a65d4775c56580118d11ccd9f77be",
+        "device": "f1d663b973b1ac8722deaea83b5906428ee3ea90323ce67d22dcc547b1f59ccb",
+        "junit.xml": "20921996e8dc640d05724f468970bedbfcf646418f5bfcb5a3d2cd1e8975ff08",
+        "receipt.json": "acf31625ccfb6e326432cacad474ca09e100ea7eb56ca02892107a4df1895a7a"
+      },
+      "stage": "native pytest",
+      "pytest_seconds": 575.017,
+      "torch_allocated_peak_bytes": 9038624256
+    },
+    "283017.0": {
+      "host": "cscg-qh06",
+      "gpus": 1,
+      "device": "RTX 4090",
+      "status": "FAILED",
+      "exit": "139:0",
+      "elapsed": "00:46:34",
+      "peak_sample_mib": 9970,
+      "sha256": {
+        "memory.csv": "255c2d71d3a4c34aa670463519ef911bb9b8052a5fb78addf978237cfec3c11d",
+        "step": "16d2816a3c85e8acac7bb4c6542af9ff750db6585cd58cda154356208d093e1d",
+        "raw.log": "df8659aab98702d70fbfca7005dcb3aee2b6d916a95958d1740a77a451d86a81",
+        "adapter.sha256": "e681ae8e7e6de68da653b54570a8a9a2b7af7ae02db3c29a7ac999dfd4f049f6",
+        "device": "13467327cd12bfc3a5f0ae8b413e09c52242634ea7b46b55467172443ac6cd31"
+      },
+      "stage": "left checkpoint saved, original pytest crashed during inference"
+    },
+    "283471.0": {
+      "host": "cscg-qh04",
+      "gpus": 1,
+      "device": "RTX 4090",
+      "status": "COMPLETED",
+      "exit": "0:0",
+      "elapsed": "00:54:39",
+      "peak_sample_mib": 9716,
+      "sha256": {
+        "memory.csv": "490bffa89832eb2c687c2dff6c90272af610674a228e1aaa98d737d0b5a969c4",
+        "step": "bc76d62319d50f54b7cff6595cbc84aec47174af34e864c9b1504b7a7176a483",
+        "raw.log": "48d1fe7a014a62d22db8eef1efd6f431cfede7aea27bf6abd681466a58fda8ff",
+        "adapter.sha256": "4efc933eda7ceb1219c57ad3e4a663fb5c4c8f067ca886074693ecdc1922426b",
+        "device": "300c14a2a7c2170c63948b722fb14f1473b52618a61d3bd9c47f9d64120d0d0a",
+        "receipt.json": "8089e355fc11e6a69e0a63e0794ba2e14c6cadf440911071bb4e0f1db86d96d5"
+      },
+      "stage": "right-train",
+      "fallback_at_receipt": 0
+    },
+    "283499.0": {
+      "host": "cscg-qh04",
+      "gpus": 1,
+      "device": "RTX 4090",
+      "status": "COMPLETED",
+      "exit": "0:0",
+      "elapsed": "00:02:18",
+      "peak_sample_mib": 5090,
+      "sha256": {
+        "memory.csv": "a0b9b6891cf665fe80fd2ba499f86e553e32edad06828f3292a64ea84a604b77",
+        "step": "d4afb32ff32c97a9074e039d1537c18c4aa387daf8bfa4b276d436fbb5e27422",
+        "responses.json": "ca492c6c32fd0f4213ae4785980d7d5edb1308ab7cb4e1633b07389af338b335",
+        "raw.log": "438b0be908d1dfa05f5dd7d5db3680238ed7665b83e20f2aa08db58c27f5a172",
+        "device": "314b808b3c161d4d33aac562e4cbfb23d676caf4ab4ca9ef8d26bcdb2021a8ac",
+        "receipt.json": "642ce4b6f263137511d7559224a0f116e003b454efc4a5b1ac9a5e7d968be188"
+      },
+      "stage": "left-infer-default",
+      "fallback_at_receipt": 0,
+      "checkpoint_step": "283017.0",
+      "count": 20,
+      "batch": 1
+    },
+    "283628.0": {
+      "host": "cscg-qh04",
+      "gpus": 1,
+      "device": "RTX 4090",
+      "status": "COMPLETED",
+      "exit": "0:0",
+      "elapsed": "00:23:15",
+      "peak_sample_mib": 5366,
+      "sha256": {
+        "memory.csv": "8437434199f94f9dca40b3a6960c50a4deb72b135cd44ecc02fd41091ee761d4",
+        "step": "9b070f0cad84950e3e23b741171af9f55a9f0785268c5c7748773fff6e9c7111",
+        "responses.json": "3126f36b51db1d6168c20917cd8e2da52e2abd7c6d4e29cc2d8fca212e783de4",
+        "raw.log": "392dc271acf25757e9741347f4764e2c265eaf30dd38b782004beee3be35bf08",
+        "device": "f7f86c743635f159131e3e54ad4f1a15baaf0d9d0736b93687be2eb58e7808ac",
+        "receipt.json": "895d2ea52af263c82d45392236c50251c5da1cdf6c31dc42c20b464a210fdf75"
+      },
+      "stage": "left-infer-16",
+      "fallback_at_receipt": 0,
+      "checkpoint_step": "283017.0",
+      "count": 20,
+      "batch": 16
+    },
+    "283659.0": {
+      "host": "cscg-qh04",
+      "gpus": 1,
+      "device": "RTX 4090",
+      "status": "COMPLETED",
+      "exit": "0:0",
+      "elapsed": "00:02:17",
+      "peak_sample_mib": 5090,
+      "sha256": {
+        "memory.csv": "3fa93a9d08b9cfdca401f2fa5b640a0c308a1e3e408a3f35c6e4ca26a5629f60",
+        "step": "b2cdfd89b7142adbd5933c057daeb956a27a8e7e06e1e5c4f71534ebfe260581",
+        "responses.json": "86cac1d46c436544f1efc03e9bd7b1f5d1f4b17fcd4fa2786f651cbdf456a637",
+        "raw.log": "f14d040c825bdaa546785757e3bbab5e7d71bd6cafa73ff212147a5bae78804f",
+        "device": "d860e692835dccf29944503de1b4bd4342be157d7731d8e7002275914610d115",
+        "receipt.json": "024a4949ad26d4fc1545e09e36f14fdf20ae41b2d6ad34735284ce0c0527d2ed"
+      },
+      "stage": "right-infer-default",
+      "fallback_at_receipt": 0,
+      "checkpoint_step": "283471.0",
+      "count": 20,
+      "batch": 1
+    },
+    "283660.0": {
+      "host": "cscg-qh04",
+      "gpus": 1,
+      "device": "RTX 4090",
+      "status": "COMPLETED",
+      "exit": "0:0",
+      "elapsed": "00:48:03",
+      "peak_sample_mib": 5366,
+      "sha256": {
+        "memory.csv": "2adb508300e770976cde0c18a4f4e82fa7923c63ef190a94d4166710b2c4a4ca",
+        "step": "ecc752dde7be50e3aa38e27ced1e1692a172d280b7985f417e89dc7efe7895e1",
+        "responses.json": "3126f36b51db1d6168c20917cd8e2da52e2abd7c6d4e29cc2d8fca212e783de4",
+        "raw.log": "a72f44c751ecd1e174726149947845ed9fdf813c3bbeb3d9cc2117488d77a8a7",
+        "device": "43e7382684dc7163c9b82d39fae8b65c9b76a7f5d35ec17188bb26e6e347fe93",
+        "receipt.json": "f84291bd02c0e12a0444d3cd200439502c7e7e58c7b82edebe52032522d3a499"
+      },
+      "stage": "right-infer-16",
+      "fallback_at_receipt": 0,
+      "checkpoint_step": "283471.0",
+      "count": 20,
+      "batch": 16
+    }
+  },
+  "checkpoints": [
+    {
+      "step": "282726.0",
+      "files": {
+        "args.json": "28dbc1cebdddd274fb61a0f00c01a6db810b1eba26d97e093b82aae56e480d3c",
+        "adapter_config.json": "8c642c926034d171c950936552fa4bb32492b1ffb824f6e4684e4f3b49a95239",
+        "adapter_model.safetensors": "8e26aea3b0ca7a60853e1fd5e7a84e6f684a76a6399fe3a8c19515229f97dd70"
+      },
+      "args": {
+        "swift_version": "4.5.2",
+        "padding_side": "left",
+        "dataset": [
+          "AI-ModelScope/LaTeX_OCR#2000"
+        ],
+        "num_train_epochs": 1,
+        "per_device_train_batch_size": 4,
+        "per_device_eval_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "max_length": 8192,
+        "split_dataset_ratio": 0.01,
+        "save_steps": 100
+      }
+    },
+    {
+      "step": "282726.0",
+      "files": {
+        "args.json": "6f1219073c9b50562fe7d8a55fac1a6a59137f805ab641103bab9d1dcb2e2ec8",
+        "adapter_config.json": "8c642c926034d171c950936552fa4bb32492b1ffb824f6e4684e4f3b49a95239",
+        "adapter_model.safetensors": "fb3538e1103e3b1df6e9e1f2cc4455c950536004153390151f5b812931aa5ed7"
+      },
+      "args": {
+        "swift_version": "4.5.2",
+        "padding_side": "right",
+        "dataset": [
+          "AI-ModelScope/LaTeX_OCR#2000"
+        ],
+        "num_train_epochs": 1,
+        "per_device_train_batch_size": 4,
+        "per_device_eval_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "max_length": 8192,
+        "split_dataset_ratio": 0.01,
+        "save_steps": 100
+      }
+    },
+    {
+      "step": "283017.0",
+      "files": {
+        "args.json": "3dc8b0d39265e9c19b1fee5c39ed583c37343c593da60f66db4e1a718a6e5555",
+        "adapter_config.json": "c6d45536369833960d673048882c81aa9da856e7c7bcebd21aa36d23d894dd3a",
+        "adapter_model.safetensors": "82a2b1e640061a9180bbf52c9e7ec689f651d0a7c32cdebb2e5e34af4048d766"
+      },
+      "args": {
+        "swift_version": "4.5.2",
+        "padding_side": "left",
+        "dataset": [
+          "AI-ModelScope/LaTeX_OCR#2000"
+        ],
+        "num_train_epochs": 1,
+        "per_device_train_batch_size": 4,
+        "per_device_eval_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "max_length": 8192,
+        "split_dataset_ratio": 0.01,
+        "save_steps": 100
+      }
+    },
+    {
+      "step": "283471.0",
+      "files": {
+        "args.json": "6d2bf1234343c43f9baf796ee4d539dea49d3413f32d4f70110ba6fe6bfe18ec",
+        "adapter_config.json": "337ce593aa1969af6f41c0f60d99ab047ae968d2c6a8a92826396180df8aa914",
+        "adapter_model.safetensors": "85f8042f90e7996e169dcd5684e1b41018e2a035e388834ca39cb0c1cac76dfb"
+      },
+      "args": {
+        "swift_version": "4.5.2",
+        "padding_side": "right",
+        "dataset": [
+          "AI-ModelScope/LaTeX_OCR#2000"
+        ],
+        "num_train_epochs": 1,
+        "per_device_train_batch_size": 4,
+        "per_device_eval_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "max_length": 8192,
+        "split_dataset_ratio": 0.01,
+        "save_steps": 100
+      }
+    }
+  ],
+  "checkpoint_step": 124,
+  "training_loss_printed": {
+    "native": [
+      "0.2054",
+      "0.2055"
+    ],
+    "jittor": [
+      "0.2055",
+      "0.2055"
+    ]
+  },
+  "request_order": [
+    "left default",
+    "left batch 16",
+    "right default",
+    "right batch 16"
+  ],
+  "pairs_zero_based": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "denominator": 20,
+  "native_equal_responses": [
+    17,
+    15,
+    17,
+    16,
+    16
+  ],
+  "jittor_resumed_equal_responses": [
+    16,
+    18,
+    18,
+    16,
+    18
+  ],
+  "scope": "Counts compare response strings within each backend, not against labels. Jittor resumed runs used saved adapters. No complete Jittor pytest or cross-backend response alignment is claimed."
+}

@@ -1813,6 +1813,23 @@ def unit_lines(registry,lock,english):
                if english else '[候选词元间的对数概率差](../support/evidence/deploy-logprob-gaps-306867.json)从首个词元起就不同。'
                '普通和流式请求各有 19/21 个位置无法用统一偏移和最终 FP32 舍入解释。'
                '第 17 个位置两端均把错误数字 6 排在第一，正确数字 7 排在第三。两端注意力与采样后端不同，现有日志不足以确定原因。'), '']
+    lines += [('[Regular and streaming requests on each backend](../support/evidence/deploy-request-modes-306867.json) '
+               'returned the same 21 tokens. Relative scores ruled out a common shift followed by FP32 rounding at '
+               '20 positions on native PyTorch and 18 on Jittor, including the first position on both. '
+               'The streaming request also set `top_k=20` and `top_p=0.8`, so this comparison cannot isolate the effect of streaming.'
+               if english else '[同一后端的普通与流式请求](../support/evidence/deploy-request-modes-306867.json)返回的 21 个词元均一致。'
+               '原生 PyTorch 有 20 个位置、Jittor 有 18 个位置的相对分数无法用统一偏移和最终 FP32 舍入解释，均包含首位。'
+               '流式请求还指定了 `top_k=20` 和 `top_p=0.8`，因此无法单独判断流式输出的影响。'), '']
+    lines += [('[Qwen2-VL padding comparison](../support/evidence/padding-mllm-282726.json) '
+               'counts identical responses across five pairs of inference settings, each with 20 examples. '
+               'Native pytest passed in 282726.0 with counts of 17, 15, 17, 16 and 16. '
+               'Jittor 283017.0 crashed during inference after saving the left-padding checkpoint. '
+               'Four separate runs using the left and right checkpoints yielded 16, 18, 18, 16 and 18 matches. '
+               'These counts measure consistency within each backend. Jittor pytest and numerical alignment remain unverified.'
+               if english else '[Qwen2-VL 填充方式对照](../support/evidence/padding-mllm-282726.json)按原例顺序统计五组推理设置之间的回复一致数，每组 20 条。'
+               '原生 282726.0 通过 pytest，一致数为 17、15、17、16、16。Jittor 283017.0 保存左填充检查点后在推理时崩溃。'
+               '复用左右填充检查点的四次独立推理得到 16、18、18、16、18。'
+               '这些计数衡量各后端内部的回复一致性。Jittor 完整 pytest 和跨后端数值对齐仍待验证。'), '']
     d_probability_file = 'd-logprobs-original-cuda-20261209.en.md' if english else 'd-logprobs-original-cuda-20261209.md'
     lines += ['<a id="d-logprobs-original-cuda-20261209"></a>', '', '### ' + ('Group D: two original logprobs CUDA functions' if english else 'D 组：两条 logprobs CUDA 原函数'), '', ('Both originals pass with native references reused;339BF16 candidate parameters/logits are CUDA, fallback0. All2067 returned probability scalars are finite with two top candidates per token. This adds two L1 nodes, without independent probability-parity or performance credit. ' if english else '复用原生参考，两条候选原函数通过；339个BF16参数/logits在CUDA，fallback0。返回2067个概率标量均有限，每token两个top候选。本批新增两项L1，不计独立概率数值对齐或性能通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_probability_file + ')', '']
     d_native_file = 'd-logprobs-native-cuda-20261208.en.md' if english else 'd-logprobs-native-cuda-20261208.md'
