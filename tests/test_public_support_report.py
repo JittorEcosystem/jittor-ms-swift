@@ -1310,3 +1310,30 @@ def test_aligner_metric_windows_match_recorded_precision():
             assert [m for m in range(n + 1) if abs(Decimal(m) / n - value) <= half] == [entry['compatible_correct']]
     assert sum(row[0] for row in data['held_out']) == 26
     assert [r['eval']['compatible_correct'] for r in data['runs']] == [15, 3, 15, 4]
+
+
+def test_got_ocr_processor_and_projection_controls():
+    import hashlib
+    import json
+
+    root = ROOT / 'support/evidence'
+    data = json.loads((root / 'got-ocr-inputs-275719.json').read_text())
+    assert data['baseline_accepted'] is data['gpu_run'] is False
+    source = ROOT / 'upstream/snapshot' / data['nodeid'].split('::')[0]
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == data['test_sha256']
+    assert len({item['ids'] for item in data['runs'].values()}) == 1
+    for case in ('native', 'candidate'):
+        item = data['inputs'][case]
+        assert item['processor']['count'] == 289
+        assert item['bf16_vs_patch']['neq'] == 0
+    assert data['reconstructed_fp32']['total'] == 3145728
+    assert data['reconstructed_fp32']['neq'] == data['slow_vs_275774']['neq'] == 0
+    pairs = data['controls']
+    processor = pairs['275774.0 to 275834.0']
+    assert processor['patch_input']['delta']['neq'] == 9388
+    assert processor['spatial'] == {'pixel': 1808, 'layer': 1808, 'layer_only': 0}
+    projection = pairs['275834.0 to 279410.0']
+    assert projection['patch_input']['delta']['neq'] == 0
+    assert projection['patch_output']['delta']['neq'] == 476
+    assert projection['patch_output']['delta']['outside_001'] == 1
+    assert pairs['279410.0 to 280049.0']['patch_output']['delta']['neq'] == 0

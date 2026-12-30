@@ -1,0 +1,503 @@
+{
+  "gpu_run": false,
+  "runs": {
+    "275719.0": {
+      "ids": "4d4feb041abc7d3b1418e9c130112d513d8e7c334eeb7e0d397eec0a0607dfde",
+      "raw": "da391071f4258041963c95cd96a8bd4a4261f5bd78a34289c5340099305926c5",
+      "hook": "9f9f62b805dd44055a523b6f867fb6138f49f1de13f2a321eaa56e458e7484c8"
+    },
+    "279410.0": {
+      "ids": "4d4feb041abc7d3b1418e9c130112d513d8e7c334eeb7e0d397eec0a0607dfde",
+      "raw": "2e8cc397f5497bdd9f962caec506423941ef6249688f77cdf281a169ca0da2fe",
+      "hook": "63409288acaab9103e15f53376274bb22b1ff5d8b239f9d81bd0a6d86c1f3190"
+    },
+    "280049.0": {
+      "ids": "4d4feb041abc7d3b1418e9c130112d513d8e7c334eeb7e0d397eec0a0607dfde",
+      "raw": "234a295f23e4984a0dcdef307d0c109f6826c86a7d21a722335d8724dd1c1b42",
+      "hook": "722caadb810d5d98332ff4dd339836d1c0d56d016fbf73ba44e4f8f0dc64b21a"
+    },
+    "275774.0": {
+      "ids": "4d4feb041abc7d3b1418e9c130112d513d8e7c334eeb7e0d397eec0a0607dfde",
+      "raw": "2cbf8a1a8fcd0295a7aa3c3aad0bf32ba080b96ed5ffc22fefbeee0bf19d7bc8"
+    },
+    "275834.0": {
+      "ids": "4d4feb041abc7d3b1418e9c130112d513d8e7c334eeb7e0d397eec0a0607dfde",
+      "raw": "7f3607a7f99f7dab27588965febf8b65d94a8cd622cc28591987e622029d3b09"
+    }
+  },
+  "layers": {
+    "vision_layer0_input": {
+      "files": [
+        "1f68a4204bef2868926831fdd49caa31ca9b8ebc66d1aaaac34ed6a65a3ec2fe",
+        "63a3ed0c49ef2b09a7c6511e9ebb46fff25ce09ff185302af8bac71b03cc1751",
+        "63a3ed0c49ef2b09a7c6511e9ebb46fff25ce09ff185302af8bac71b03cc1751"
+      ],
+      "fixed_vs_repaired": {
+        "total": 3145728,
+        "outside_001": 673,
+        "neq": 63119,
+        "max_abs": 0.5,
+        "mean_abs": 0.0005387853452702984,
+        "first": 5379,
+        "fp32_low16_nonzero": [
+          0,
+          0
+        ]
+      },
+      "after_bf16": {
+        "total": 3145728,
+        "outside_001": 673,
+        "neq": 63119,
+        "max_abs": 0.5,
+        "mean_abs": 0.0005387853452702984,
+        "first": 5379,
+        "fp32_low16_nonzero": [
+          0,
+          0
+        ]
+      }
+    },
+    "vision_layer0_attention_input": {
+      "files": [
+        "7029260eaf94ac54fede5fa6c4bb04afba867d081e39209caf10e49353a1059a",
+        "dcc889608fa1cb51c7acee3cc892bb79317b29f6f8e3a70fd6c30e0b15f22ac3",
+        "dcc889608fa1cb51c7acee3cc892bb79317b29f6f8e3a70fd6c30e0b15f22ac3"
+      ],
+      "fixed_vs_repaired": {
+        "total": 3763200,
+        "outside_001": 42,
+        "neq": 115569,
+        "max_abs": 0.0234375,
+        "mean_abs": 2.4294474946761395e-05,
+        "first": 5376,
+        "fp32_low16_nonzero": [
+          0,
+          0
+        ]
+      },
+      "after_bf16": {
+        "total": 3763200,
+        "outside_001": 42,
+        "neq": 115569,
+        "max_abs": 0.0234375,
+        "mean_abs": 2.4294474946761395e-05,
+        "first": 5376,
+        "fp32_low16_nonzero": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "inputs": {
+    "native": {
+      "sha": "de6953d73abaaf67130273bc0be2449a7c4c9a99e2dc13924f9d935a06ce7fa0",
+      "vs_patch": {
+        "total": 3145728,
+        "outside_001": 0,
+        "neq": 3145728,
+        "max_abs": 0.007543087005615234,
+        "mean_abs": 0.002973079499914174,
+        "first": 0,
+        "fp32_low16_nonzero": [
+          3145728,
+          0
+        ]
+      },
+      "bf16_vs_patch": {
+        "total": 3145728,
+        "outside_001": 0,
+        "neq": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "first": null,
+        "fp32_low16_nonzero": [
+          0,
+          0
+        ]
+      },
+      "processor": {
+        "ids": "4d4feb041abc7d3b1418e9c130112d513d8e7c334eeb7e0d397eec0a0607dfde",
+        "count": 289,
+        "pixels": "de6953d73abaaf67130273bc0be2449a7c4c9a99e2dc13924f9d935a06ce7fa0",
+        "dtype": "float32",
+        "shape": [
+          1,
+          3,
+          1024,
+          1024
+        ],
+        "template": "GOT_OCR2HfTemplate",
+        "model_type": "got_ocr2_hf"
+      }
+    },
+    "candidate": {
+      "sha": "de6953d73abaaf67130273bc0be2449a7c4c9a99e2dc13924f9d935a06ce7fa0",
+      "vs_patch": {
+        "total": 3145728,
+        "outside_001": 0,
+        "neq": 3145728,
+        "max_abs": 0.007543087005615234,
+        "mean_abs": 0.002973079499914174,
+        "first": 0,
+        "fp32_low16_nonzero": [
+          3145728,
+          0
+        ]
+      },
+      "bf16_vs_patch": {
+        "total": 3145728,
+        "outside_001": 0,
+        "neq": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "first": null,
+        "fp32_low16_nonzero": [
+          0,
+          0
+        ]
+      },
+      "processor": {
+        "ids": "4d4feb041abc7d3b1418e9c130112d513d8e7c334eeb7e0d397eec0a0607dfde",
+        "count": 289,
+        "pixels": "de6953d73abaaf67130273bc0be2449a7c4c9a99e2dc13924f9d935a06ce7fa0",
+        "dtype": "float32",
+        "shape": [
+          1,
+          3,
+          1024,
+          1024
+        ],
+        "template": "GOT_OCR2HfTemplate",
+        "model_type": "got_ocr2_hf"
+      }
+    }
+  },
+  "slow_4562": {
+    "sha": "40708c24c8afae85b8960823b5df6752c24b5ff276de3c3e8c03808ad612a01e",
+    "bf16_vs_patch": {
+      "total": 3145728,
+      "outside_001": 973,
+      "neq": 9388,
+      "max_abs": 0.01953125,
+      "mean_abs": 4.461851252320533e-05,
+      "first": 10366,
+      "fp32_low16_nonzero": [
+        0,
+        0
+      ]
+    },
+    "changed_pixel_tiles": 1808,
+    "changed_layer_tiles": 2041,
+    "both": 1808,
+    "layer_only_tiles": 233,
+    "pixel_only": 0,
+    "pixel_change": {
+      "neq": 62876,
+      "single_channel": 3,
+      "min_channels": 1,
+      "max_channels": 194,
+      "one_bf16_step": 46772,
+      "max_abs": 0.5
+    },
+    "layer_only": {
+      "neq": 243,
+      "single_channel": 223,
+      "min_channels": 1,
+      "max_channels": 2,
+      "one_bf16_step": 224,
+      "max_abs": 0.5
+    }
+  },
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_got_ocr_hf",
+  "baseline_accepted": false,
+  "template_sha256": "7767ceee55657fe6a87e3c3e764877bb5389e3200a59030b2d8df82513f181e8",
+  "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "probe_sha256": "55b8096f72cc3a690676b6cecfd3cdc4ab239ddba63246207311e20ef8d910bb",
+  "reconstructed_fp32": {
+    "total": 3145728,
+    "outside_001": 0,
+    "neq": 0,
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "first": null,
+    "fp32_low16_nonzero": [
+      3145728,
+      3145728
+    ]
+  },
+  "scope": "Offline processor reconstruction. Slow 4.56.2 pixels are reconstructed, not captured from 275719.0. Layer arrays are archived CUDA outputs. The two 5.13.0 runs are a separate repaired configuration.",
+  "slow_vs_275774": {
+    "total": 3145728,
+    "outside_001": 0,
+    "neq": 0,
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "first": null,
+    "fp32_low16_nonzero": [
+      0,
+      0
+    ]
+  },
+  "controls": {
+    "275774.0 to 275834.0": {
+      "patch_input": {
+        "delta": {
+          "total": 3145728,
+          "outside_001": 973,
+          "neq": 9388,
+          "max_abs": 0.01953125,
+          "mean_abs": 4.461851252320533e-05,
+          "first": 10366,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "5e47f74654b3eb1841f2bdfc922043dcad4e5162aabf7b8b661910d7d01f35b1",
+          "1f4c5ac107d85d221b0e96ed1fec7d41923e42d0ed2451fadcfda0ad5622c45e"
+        ]
+      },
+      "patch_output": {
+        "delta": {
+          "total": 3145728,
+          "outside_001": 325,
+          "neq": 74192,
+          "max_abs": 0.5,
+          "mean_abs": 0.0005335631528093169,
+          "first": 5379,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "e41b62ed9daa73cc4b0105c8cf694ec72f258a5b7e2c555ccb343f3feec6f38d",
+          "f82725bdf038398ba95608d9a8d733b8d243306fc47f223326cc1332b5b6abcc"
+        ]
+      },
+      "vision_layer0_input": {
+        "delta": {
+          "total": 3145728,
+          "outside_001": 670,
+          "neq": 62896,
+          "max_abs": 0.5,
+          "mean_abs": 0.000533284333262903,
+          "first": 5379,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "1f68a4204bef2868926831fdd49caa31ca9b8ebc66d1aaaac34ed6a65a3ec2fe",
+          "57e35dccf421de367d81963744bf53278829e8471b3db5a8bd529fe1a22010d4"
+        ]
+      },
+      "vision_layer0_attention_input": {
+        "delta": {
+          "total": 3763200,
+          "outside_001": 42,
+          "neq": 112261,
+          "max_abs": 0.0234375,
+          "mean_abs": 2.4066753993341446e-05,
+          "first": 5376,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "7029260eaf94ac54fede5fa6c4bb04afba867d081e39209caf10e49353a1059a",
+          "2de92a616540035b57ad554664c8c2b15318477e207e13a18efcf29f3c3e38fe"
+        ]
+      },
+      "spatial": {
+        "pixel": 1808,
+        "layer": 1808,
+        "layer_only": 0
+      }
+    },
+    "275834.0 to 279410.0": {
+      "patch_input": {
+        "delta": {
+          "total": 3145728,
+          "outside_001": 0,
+          "neq": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "first": null,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "1f4c5ac107d85d221b0e96ed1fec7d41923e42d0ed2451fadcfda0ad5622c45e",
+          "1f4c5ac107d85d221b0e96ed1fec7d41923e42d0ed2451fadcfda0ad5622c45e"
+        ]
+      },
+      "patch_output": {
+        "delta": {
+          "total": 3145728,
+          "outside_001": 1,
+          "neq": 476,
+          "max_abs": 0.5,
+          "mean_abs": 8.83995865782102e-06,
+          "first": 8164,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "f82725bdf038398ba95608d9a8d733b8d243306fc47f223326cc1332b5b6abcc",
+          "d9f261e9723bc8e608417aee71cf0fd68cfdffa8ac7cc2a1b879ff4a0827aba3"
+        ]
+      },
+      "vision_layer0_input": {
+        "delta": {
+          "total": 3145728,
+          "outside_001": 5,
+          "neq": 427,
+          "max_abs": 0.5,
+          "mean_abs": 8.717179298400879e-06,
+          "first": 8164,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "57e35dccf421de367d81963744bf53278829e8471b3db5a8bd529fe1a22010d4",
+          "63a3ed0c49ef2b09a7c6511e9ebb46fff25ce09ff185302af8bac71b03cc1751"
+        ]
+      },
+      "vision_layer0_attention_input": {
+        "delta": {
+          "total": 3763200,
+          "outside_001": 0,
+          "neq": 5386,
+          "max_abs": 0.015625,
+          "mean_abs": 3.9386146245677233e-07,
+          "first": 7716,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "2de92a616540035b57ad554664c8c2b15318477e207e13a18efcf29f3c3e38fe",
+          "dcc889608fa1cb51c7acee3cc892bb79317b29f6f8e3a70fd6c30e0b15f22ac3"
+        ]
+      },
+      "spatial": {
+        "pixel": 0,
+        "layer": 405,
+        "layer_only": 405
+      }
+    },
+    "279410.0 to 280049.0": {
+      "patch_input": {
+        "delta": {
+          "total": 3145728,
+          "outside_001": 0,
+          "neq": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "first": null,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "1f4c5ac107d85d221b0e96ed1fec7d41923e42d0ed2451fadcfda0ad5622c45e",
+          "1f4c5ac107d85d221b0e96ed1fec7d41923e42d0ed2451fadcfda0ad5622c45e"
+        ]
+      },
+      "patch_output": {
+        "delta": {
+          "total": 3145728,
+          "outside_001": 0,
+          "neq": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "first": null,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "d9f261e9723bc8e608417aee71cf0fd68cfdffa8ac7cc2a1b879ff4a0827aba3",
+          "d9f261e9723bc8e608417aee71cf0fd68cfdffa8ac7cc2a1b879ff4a0827aba3"
+        ]
+      },
+      "vision_layer0_input": {
+        "delta": {
+          "total": 3145728,
+          "outside_001": 0,
+          "neq": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "first": null,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "63a3ed0c49ef2b09a7c6511e9ebb46fff25ce09ff185302af8bac71b03cc1751",
+          "63a3ed0c49ef2b09a7c6511e9ebb46fff25ce09ff185302af8bac71b03cc1751"
+        ]
+      },
+      "vision_layer0_attention_input": {
+        "delta": {
+          "total": 3763200,
+          "outside_001": 0,
+          "neq": 0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "first": null,
+          "fp32_low16_nonzero": [
+            0,
+            0
+          ]
+        },
+        "files": [
+          "dcc889608fa1cb51c7acee3cc892bb79317b29f6f8e3a70fd6c30e0b15f22ac3",
+          "dcc889608fa1cb51c7acee3cc892bb79317b29f6f8e3a70fd6c30e0b15f22ac3"
+        ]
+      },
+      "spatial": {
+        "pixel": 0,
+        "layer": 0,
+        "layer_only": 0
+      }
+    }
+  },
+  "split_by_control": {
+    "legacy_vs_control_matches_pixel_tile_mask": true,
+    "control_vs_native_outside_pixel_mask": 233,
+    "statement": "Spatial correspondence only. These archives do not isolate kernel or device effects."
+  },
+  "reference_tolerance": {
+    "rtol": 0.01,
+    "atol": 0.01,
+    "comparison": "outside_001 uses the second array as reference; neq counts exact differences."
+  },
+  "transformers": {
+    "4.56.2": [
+      "275719.0",
+      "275774.0"
+    ],
+    "5.13.0": [
+      "275834.0",
+      "279410.0",
+      "280049.0"
+    ]
+  },
+  "input_source": "Swift ff512877, original OCR image and messages. Offline 5.13.0 template and data collator on both backends. The 4.56.2 slow processor was checked independently."
+}
