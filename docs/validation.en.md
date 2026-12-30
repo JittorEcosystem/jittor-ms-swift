@@ -173,6 +173,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [`test_qwen2_5_omni`](../support/evidence/cuda-unit-315450.en.md) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. The first token mismatch in 316067.0 / 316017.0 was at position 13. L2 and pinned acceptance remain open.
 
+[Vision SDPA check](../support/evidence/omni-sdpa-319002.json) · Candidate 319002.0 ran on one RTX 4090 with no backend fallback. Both candidates picked token 323 at position 13 where native picked 11. Against 316067.0, scores outside tolerance rose from 1,124,801 to 1,338,765 of 1,976,832. Offline, both processors produced identical BF16 video patches and rotary tables. The projection differed at 6,689 of 13,777,920 values, all within tolerance. This does not explain the CUDA mismatch. L2 remains open.
+
 <a id="offload-315681"></a>
 
 ### Qwen2-Audio

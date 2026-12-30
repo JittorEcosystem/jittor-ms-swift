@@ -747,3 +747,29 @@ def test_qwen7_tokenizer_replay_matches_qwen2_on_recorded_examples():
         assert data[key] == bnb[key]
     assert data['input_width'] == 4096 and data['output_widths'] == [12288]
     assert data['acceptance_changed'] is False
+
+
+def test_omni_sdpa_comparison_keeps_native_reference_and_offline_scope():
+    import json
+
+    name = 'omni-sdpa-319002.json'
+    data = json.loads((ROOT / 'support/evidence' / name).read_bytes())
+    assert data['node'] == 'tests/test_align/test_vllm_vlm.py::test_qwen2_5_omni'
+    assert (data['native_step'], data['previous_candidate_step'], data['step']) == (
+        '316067.0', '316017.0', '319002.0')
+    assert data['gpu_count'] == 1 and data['backend_fallback_count'] == 0
+    assert data['engine']['vision'] == 'TORCH_SDPA'
+    assert data['status'] == 'L2 failed' and not data['accepted'] and not data['pytest_rerun']
+    new, old = data['comparison'], data['previous_vs_native']
+    assert new['elements'] == old['elements'] == 13 * 152064
+    assert new['first_token_mismatch']['tokens'] == old['first_mismatch_tokens'] == [11, 323]
+    assert new['bad'] == 1338765 and old['bad'] == 1124801
+    assert data['previous_candidate_comparison']['steps'] == 34
+    assert data['offline_control']['cuda'] is False
+    checks = data['offline_control']['comparisons']
+    assert all(checks[k]['changed'] == 0 for k in ('f32', 'bf16', 'bfcos', 'bfsin', 'idx', 'ends'))
+    assert checks['patch'] == checks['ordered']
+    assert checks['patch']['changed'] == 6689 and checks['patch']['bad'] == 0
+    assert checks['norm_fixed']['changed'] == 62
+    for page in ('validation.md', 'validation.en.md'):
+        assert (ROOT / 'docs' / page).read_text().count('../support/evidence/' + name) == 1
