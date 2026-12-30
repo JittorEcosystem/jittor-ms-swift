@@ -280,6 +280,10 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 分别通过 Swift 单图请求的 CUDA L2。隔离配置对宽度 4096 的 FP16 输入使用 Welford LayerNorm 后，287339.0 和 287340.0 的 6,015,945 和 9,555,462 个生成分数分别逐值一致。
 
+[Keye-VL-1.5 输入](../support/evidence/keye15-template-inputs-20261230.json) · 双端使用原加载器复现了 276045.0 和 278096.0 的 754 个提示词元。掩码、图像网格和 1,714,608 个 FP32 图像值离线比对一致。核验止于历史配置修改视觉注意力之前。
+
+[InternVL2.5 MPO 输入](../support/evidence/mpo1b-template-inputs-20261230.json) · 仅在 1B 图片模型上将旧类型名映射到 `internvl_chat`，双端离线复现了 274612.0 和 279267.0 的两组提示。两个掩码一致，3,010,560 个图像值转为 FP32 后逐项一致。两项输入核验均不改变 CUDA 计数。
+
 <a id="mpo-image-audit-279267"></a>
 
 [InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。

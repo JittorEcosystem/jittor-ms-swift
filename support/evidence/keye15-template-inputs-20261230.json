@@ -1,0 +1,68 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_keye_vl_1_5",
+  "model": "Kwai-Keye/Keye-VL-1_5-8B",
+  "revision": "47b889902ae777d2b968f97eae845880a8fc4428",
+  "manifest_sha256": "0fe2d46bccd3998743b54104864059020771420a44556bc0a4fbfd084458ae69",
+  "files_verified": 36,
+  "total_bytes": 17419172362,
+  "weight_sha256": [
+    "40421527cb4e73dba5378b1358a1bc7ebae7be86fc2628320bd3adca6b201e3b",
+    "a4e999daadded42c13e6a2b7971f125a1f8e75ea2f92520ef1f09b5afb9e59d8",
+    "4a2eceb9d42149b3e0ee3bd03491656e4a990bec5f0e038ba2be028ab031dc9c",
+    "37e8cbd1245435f46f5a402dc4747ffb55f9c5906d9617adcb31927e1aadbc60"
+  ],
+  "original_test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "loader_sha256": "08626812ce5416320cdfbd1b338b5be4612c73ef7e4f24205e26a25310c63f38",
+  "historical_loader_sha256": "9a4789f71c0466ecb11042508982945ba96079f8edb1fe5bbdea47340d0677c8",
+  "historical_steps": [
+    "276045.0",
+    "278096.0"
+  ],
+  "historical_log_sha256": [
+    "cb2c9bb00b5e139530c46fcc30c2ad775e47598e84877c4067e24ac950d29922",
+    "cab79a71d5b0977189c504ced5be34e4173996306e2007c8e1fd306062d2ce62"
+  ],
+  "historical_swift": [
+    "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "3453a0de4f97dc034dafd99cdd2b47f2ad6cf21d"
+  ],
+  "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "transformers": "4.52.4",
+  "keye_vl_utils": "1.5.2",
+  "tokenizers": "0.21.4",
+  "prompt_ids": 754,
+  "prompt_sha256": "bf0ec95d336065bf2249ed770be84c952fd7f02b102e0da732c1134bbd879298",
+  "fields_as_little_endian_float32": {
+    "attention_mask": [
+      [
+        1,
+        754
+      ],
+      "torch.int64",
+      "8ac6dc2cdd212aea845eb0330048e469dd59703e16740df19c0abd397482b2e6"
+    ],
+    "image_grid_thw": [
+      [
+        1,
+        3
+      ],
+      "torch.int64",
+      "d5c2f5c46b26404f4e29391218d6237a7076aec3134f4b84bf715ea0879a23ea"
+    ],
+    "pixel_values": [
+      [
+        2916,
+        3,
+        14,
+        14
+      ],
+      "torch.float32",
+      "1eb50e2758c01464f2471f2421bdeef4daea447315ee9ba50c94401f29de1464"
+    ]
+  },
+  "scope": "Offline preprocessing only. No model forward, new CUDA result or performance measurement.",
+  "preprocessing_loader": "ff512877",
+  "native_torch": "2.11.0+cu130",
+  "candidate_fallback": 0,
+  "historical_configuration_note": "The archived Jittor loader changed vision attention after model loading. The offline probes stop before that point."
+}
