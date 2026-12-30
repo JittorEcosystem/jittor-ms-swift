@@ -644,3 +644,34 @@ def test_streaming_resume_keeps_failed_candidate_and_has_no_test_credit():
     for suffix in ('', '.en'):
         assert '#streaming-split-319156' in (ROOT / 'docs' / f'support{suffix}.md').read_text()
         assert 'streaming-split-319156.json' in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_streaming_loss_precedes_first_update_and_adapter_norms_reconcile():
+    import json
+    import math
+
+    record = json.loads((ROOT / 'support/evidence/streaming-split-319156.json').read_text())
+    audit = record['train']['adapter_update_comparison']
+    assert audit['steps'] == [stage['step'] for stage in record['stages'][:2]]
+    for stage in record['stages'][:2]:
+        assert audit['sha256'][stage['step']]['train.jsonl'] == stage['sha256']['train.jsonl']
+    for key in ('adapter_config.json', 'adapter_model.safetensors'):
+        assert audit['sha256']['319065.0'][key] == record['train']['candidate_checkpoint_sha256'][key]
+    first = audit['first_accumulation']
+    assert [(v['microbatch'], v['completed_updates']) for v in first] == [(i, 0) for i in range(1, 5)]
+    assert first[0]['native'] > first[0]['candidate']
+    groups = audit['by_projection']
+    assert set(groups) == {p + '_proj' for p in ('q', 'k', 'v', 'o', 'gate', 'up', 'down')}
+    total = audit['total']
+    assert all(v['pairs'] == 28 for v in groups.values())
+    for group in groups.values():
+        assert math.isclose(group['a_term'] + group['b_term'] + group['interaction'],
+                            group['difference'], rel_tol=1e-12)
+    for key, value in total.items():
+        assert math.isclose(sum(v[key] for v in groups.values()), value, rel_tol=1e-12)
+    assert math.isclose(audit['relative_frobenius'] ** 2, total['difference'] / total['reference'])
+    for suffix in ('', '.en'):
+        text = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+        for value in (f"{first[0]['native']:.8f}", f"{first[0]['candidate']:.8f}",
+                      f"{audit['relative_frobenius']:.2%}", f"{total['b_term']/total['difference']:.2%}"):
+            assert value in text

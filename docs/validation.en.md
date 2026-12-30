@@ -34,6 +34,8 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 Input IDs, labels and masks matched across all microbatches. Maximum absolute differences were 0.001795 for microbatch loss and 0.001263 for final adapter values. Gradient norms differed from the first logged update. Full gradients and optimizer states were not verified. Loading four shards took about 88 seconds. Within the 134.06-second inference loop, 39 nonoverlapping cache file intervals totaled 131.54 seconds. These timestamps do not isolate compiler time or establish steady-state performance.
 
+The first microbatch loss was 0.33050391 for native and 0.33013940 for the candidate, before any optimizer update. Across 196 final LoRA pairs, the Frobenius norm of the update difference was 32.61% of the native LoRA update norm. In a symmetric decomposition, the B-factor term accounted for 99.86% of the squared difference norm. We report the cross term and checked each pair independently by QR decomposition. These measurements do not identify the first divergent layer.
+
 <a id="pt-split-303481"></a>
 
 ### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm

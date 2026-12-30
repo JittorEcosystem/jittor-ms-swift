@@ -536,7 +536,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
     vl_label = 'Qwen2-VL deployment with fixes · functional pass, V2 scores differ' if english else 'Qwen2-VL 部署修复配置 · 功能通过，V2 分数有差异'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
-    streaming_label = 'Qwen2 streaming SFT · separate stages' if english else 'Qwen2 流式训练 · 分阶段记录'
+    streaming_label = 'Qwen2 streaming SFT · separate stages, first loss differs' if english else 'Qwen2 流式训练 · 分阶段记录，首批损失有差异'
     cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
     pt_split = 'Qwen2-7B pretraining · separate stages only' if english else 'Qwen2-7B 预训练 · 仅分阶段记录'
     cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
@@ -981,6 +981,14 @@ def unit_lines(registry,lock,english):
                'Loading four shards took about 88 seconds. Within the 134.06-second inference loop, 39 nonoverlapping cache file intervals totaled 131.54 seconds. These timestamps do not isolate compiler time or establish steady-state performance.'
                if english else '所有微批次的输入编号、标签和掩码一致。微批次损失与最终适配器参数的最大绝对差分别约为 0.001795 和 0.001263。梯度范数从首次记录的更新起就有差异，未验证完整梯度及优化器状态。'
                '四片权重加载约 88 秒。推理主循环用时 134.06 秒，其中 39 段互不重叠的缓存文件生成区间合计 131.54 秒。文件时间戳不能单独测定编译耗时或证明稳态性能。'), '']
+    lines += [('The first microbatch loss was 0.33050391 for native and 0.33013940 for the candidate, before any optimizer update. '
+               'Across 196 final LoRA pairs, the Frobenius norm of the update difference was 32.61% of the native LoRA update norm. '
+               'In a symmetric decomposition, the B-factor term accounted for 99.86% of the squared difference norm. '
+               'We report the cross term and checked each pair independently by QR decomposition. These measurements do not identify the first divergent layer.'
+               if english else '首次优化器更新前，第一个微批次的原生损失为 0.33050391，候选为 0.33013940。'
+               '汇总最终 196 组 LoRA 参数，两端增量之差的 Frobenius 范数为原生 LoRA 增量范数的 32.61%。'
+               '对称分解中，B 因子差异项的平方范数占总差异平方范数的 99.86%。'
+               '证据列出交叉项，并用 QR 分解逐组复核。现有记录无法确定最先出现差异的层。'), '']
     lines += ['<a id="pt-split-303481"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm', '',
               ('[Separate CUDA stages](../support/evidence/pt-split-303481.json) on one RTX 4090 per step. Step 303214.0 used an adapted allocator and chunked cross-entropy. It processed 99 training samples in 50 microbatches, made 13 AdamW updates and evaluated at steps 5, 10 and 13. The job failed while saving merged weights. Step 303481.0 resumed from checkpoint 13 and completed the LoRA merge and inference with one nonempty response. All ten checkpoint files matched the preflight hashes. The output manifest lists four merged shards. The two steps lack a single complete pytest run with JUnit, receipt and worker evidence. No acceptance credit.'
                if english else '[分阶段 CUDA 记录](../support/evidence/pt-split-303481.json)。两个步骤各使用一张 RTX 4090。303214.0 调整了显存分配器并分块计算交叉熵，处理 99 条训练样本、50 个微批次，完成 13 次 AdamW 更新，在第 5、10、13 步评估。作业在保存合并权重时失败。303481.0 从第 13 步检查点续跑，完成 LoRA 合并及推理，生成一条非空回复。检查点的 10 个文件均与续跑前的哈希一致，输出清单列出 4 个合并分片。缺少同一次完整 pytest 的 JUnit、回执和工作进程证据，不计入通过数。'), '']

@@ -119,6 +119,118 @@
         "compute_loss_s": 210.1086301645264,
         "update_clock_s": 392
       }
+    },
+    "adapter_update_comparison": {
+      "method": "Squared Frobenius norms in FP64. For native BA and candidate DC, use DC-BA = ((D+B)/2)(C-A) + (D-B)((A+C)/2). Both updates include alpha/r = 4. Interaction is twice the inner product. Verify each difference independently by QR.",
+      "steps": [
+        "313664.0",
+        "319065.0"
+      ],
+      "sha256": {
+        "313664.0": {
+          "train.jsonl": "b7909c57e76423d437b113991d55a54744f47c56d4a6f16c09d32515ed55283f",
+          "adapter_model.safetensors": "92dc7b287fe4192a7683bd1048121d2681534437dec6c1b3811aaf88ca1d4b0c",
+          "adapter_config.json": "ec274a5c8b0227703b016a47779dcb0fe0456827ec9ce6b7ebc8d11bffc1f6d2"
+        },
+        "319065.0": {
+          "train.jsonl": "cb2687b862cacfbbc912260cc3dcd544c07ac6eb9cb23feb23783351ddabdb1b",
+          "adapter_model.safetensors": "2dccd8408e0eaee1749866d2fa4fde71aa299d63fb31e905b86ef70c8b2bf9da",
+          "adapter_config.json": "d1fc48fee17afd3e0d99d9b190b02e5c788ebe2f0759111c11129bbbe500c20b"
+        }
+      },
+      "first_accumulation": [
+        {
+          "microbatch": 1,
+          "completed_updates": 0,
+          "native": 0.330503910779953,
+          "candidate": 0.3301393985748291
+        },
+        {
+          "microbatch": 2,
+          "completed_updates": 0,
+          "native": 0.7008358240127563,
+          "candidate": 0.7011190056800842
+        },
+        {
+          "microbatch": 3,
+          "completed_updates": 0,
+          "native": 0.6731674075126648,
+          "candidate": 0.6733096837997437
+        },
+        {
+          "microbatch": 4,
+          "completed_updates": 0,
+          "native": 1.0248438119888306,
+          "candidate": 1.0243879556655884
+        }
+      ],
+      "by_projection": {
+        "down_proj": {
+          "pairs": 28,
+          "reference": 0.738127691201671,
+          "difference": 0.05930716306464986,
+          "a_term": 0.00041062647980853777,
+          "b_term": 0.05889035313696625,
+          "interaction": 6.183447875088005e-06
+        },
+        "gate_proj": {
+          "pairs": 28,
+          "reference": 3.023494701129555,
+          "difference": 0.3904822243604735,
+          "a_term": 0.0003539093507304174,
+          "b_term": 0.39012207136002264,
+          "interaction": 6.24364972046835e-06
+        },
+        "up_proj": {
+          "pairs": 28,
+          "reference": 3.4706673047058914,
+          "difference": 0.3484657481496252,
+          "a_term": 0.0003057371780787665,
+          "b_term": 0.3481504074825592,
+          "interaction": 9.603488987359823e-06
+        },
+        "k_proj": {
+          "pairs": 28,
+          "reference": 0.09989470074707331,
+          "difference": 0.010131187073907843,
+          "a_term": 2.246803715633566e-05,
+          "b_term": 0.010108051504435245,
+          "interaction": 6.675323162633391e-07
+        },
+        "o_proj": {
+          "pairs": 28,
+          "reference": 0.718701671041123,
+          "difference": 0.05436567887921151,
+          "a_term": 6.13716534493327e-05,
+          "b_term": 0.054301984300565424,
+          "interaction": 2.3229251967424995e-06
+        },
+        "q_proj": {
+          "pairs": 28,
+          "reference": 0.6318225286292372,
+          "difference": 0.06809548669259713,
+          "a_term": 8.330500127478912e-05,
+          "b_term": 0.06800769214956179,
+          "interaction": 4.489541760522296e-06
+        },
+        "v_proj": {
+          "pairs": 28,
+          "reference": 0.13250308160498622,
+          "difference": 0.006573878697896796,
+          "a_term": 1.3078619788362835e-05,
+          "b_term": 0.006560352516944955,
+          "interaction": 4.4756116347892185e-07
+        }
+      },
+      "total": {
+        "pairs": 196,
+        "reference": 8.815211679059537,
+        "difference": 0.9374213669183618,
+        "a_term": 0.0012504963202865421,
+        "b_term": 0.9361409124510556,
+        "interaction": 2.9958147019923234e-05
+      },
+      "relative_frobenius": 0.3261001896864514
     }
   },
   "merge": {
