@@ -1126,3 +1126,38 @@ def test_qwen2_vl_matched_v2_top_five_scope():
         assert round(a - b, 3) == 1.25
     for suffix in ('', '.en'):
         assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_qwen2_vl_quickgelu_three_way_comparison():
+    import json
+    import math
+
+    root = ROOT / 'support/evidence'
+    name = 'qwen2-vl-quickgelu-319688.json'
+    d = json.loads((root / name).read_text())
+    ref = json.loads((root / 'qwen2-vl-v2-319644.json').read_text())
+    assert d['node'] == ref['node'] and d['candidate_step'] == '319688.0'
+    assert d['previous_candidate_step'] == ref['candidate_step'] == '318315.0'
+    assert d['native_step'] == ref['native_step'] == '319644.0'
+    assert d['native_log_sha256'] == ref['native_sha256']['raw.log']
+    assert d['official_source_sha256'] == ref['source_sha256']
+    assert d['candidate_source_sha256'] != d['previous_source_sha256']
+    assert not d['adopted'] and not d['accepted'] and not d['official_test_repeated']
+    assert d['gpus_per_step'] == 1 and d['fallback_count'] == 0
+    assert d['input_counters'] == [[1, 752, 26], [1, 752, 24]]
+    rows = []
+    for key, count in [('nonstream', 26), ('stream', 24)]:
+        run = d[key]
+        assert run['same_tokens'] and run['lengths'] == [count, count]
+        assert [r[0] for r in run['positions']] == list(range(1, count + 1))
+        for row, old in zip(run['positions'], ref[key]['steps']):
+            assert 0 < row[1] <= old['shared'] and min(row[3:]) >= 0
+        rows.extend(run['positions'])
+    n = sum(r[1] for r in rows)
+    assert n == d['three_way_shared'] == 241 and sum(not r[2] for r in rows) == 9
+    assert d['old_mae'] == math.fsum(r[3] for r in rows) / n
+    assert d['new_mae'] == math.fsum(r[4] for r in rows) / n
+    assert d['new_mae'] > d['old_mae']
+    for suffix in ('', '.en'):
+        text = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+        assert name in text and all(f'{d[k]:.6f}' in text for k in ('old_mae', 'new_mae'))
