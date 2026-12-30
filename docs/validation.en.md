@@ -193,6 +193,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [Matched V1 comparison](../support/evidence/audio-v1-319426.json) · Native 319426.0 matched all 17 candidate tokens. Of 2,652,544 scores, 1,283,823 exceeded tolerance.
 
+[Candidate 320473.0](../support/evidence/audio-runtime-320473.json) matched all 17 tokens against the same reference. The count outside tolerance fell to 986,040, but maximum absolute error rose to 0.5. L2 remains open.
+
 <a id="offload-319377"></a>
 
 ### Kimi-VL-A3B-Instruct

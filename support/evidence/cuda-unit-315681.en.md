@@ -23,3 +23,9 @@ Both sides selected identical tokens over 17 steps through EOS 151645. The nativ
 [Native 319426.0](audio-v1-319426.json) ran on one RTX 4090 on qh04 for 144 seconds with a sampled peak of 14,986 MiB. This comparison reused candidate 316112.0. Both sides used V1, synchronous scheduling, Triton attention, LBNHC layout and the same 13 GiB offload settings. In all three runs, the process manager waited about five seconds after sampling and then forcibly stopped EngineCore. The resource tracker also reported one leaked semaphore in 319426.0.
 
 All 17 tokens through EOS and the response still matched. With unchanged tolerances, 1,283,823 of 2,652,544 scores exceeded tolerance. Maximum absolute error was 0.453125. Compared with the previous reference, 315,005 scores moved within tolerance and 327,643 moved outside. Even where both native scores were identical, 227,050 candidate scores exceeded tolerance. Pytest was not repeated. L2 and pinned acceptance remain open.
+
+## Candidate scores with CUDA 13 libraries
+
+[Candidate 320473.0](audio-runtime-320473.json) reused native run 319426.0. It took 154 seconds on one RTX 4090 on qh06 and peaked at 15,580 MiB in sampled memory use. The scoring process verified the CUDA runtime, cuBLAS and cuBLASLt file hashes and reported zero fallbacks across 17 steps. After the scores were saved, the process manager forcibly stopped EngineCore. The job exited with `0:0`.
+
+The response and all 17 tokens through EOS still matched. Compared with candidate 316112.0, 648,325 scores moved within tolerance, 350,542 moved outside and 635,498 stayed outside. In total, 986,040 of 2,652,544 scores exceeded tolerance. The maximum absolute error rose from 0.453125 to 0.5. Only scores were collected. Pytest was not rerun. L2 and pinned acceptance remain open.
