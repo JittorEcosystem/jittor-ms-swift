@@ -844,3 +844,26 @@ def test_ovisocr2_offline_decode_matches_pinned_assertion():
     cases = data['keyword_control']['cases']
     assert [c['shape'] for c in cases] == [None, [1, 933], [3, 1, 933], [4, 1, 933]]
     assert all(c['preserved'] and not c['removed'] and c['added'] == ['stopping_criteria'] for c in cases)
+
+
+def test_kimi_score_report_stops_at_first_different_token():
+    import json
+
+    path = ROOT / 'support/evidence/vlm-score-319395.json'
+    data = json.loads(path.read_bytes())
+    assert not data['pinned_acceptance'] and not data['l2_passed']
+    assert data['native']['step'] == '319395.0' and data['candidate']['step'] == '319392.0'
+    assert data['candidate']['fallback'] == 0
+    for side in ('native', 'candidate'):
+        assert data[side]['rows'] == 64 and data[side]['matches_functional_response']
+    report = data['comparison']
+    assert report['first_token_difference'] == 49
+    assert len(report['rows']) == report['comparable_steps'] == 50
+    assert all(row['token_equal'] for row in report['rows'][:-1])
+    assert not report['rows'][-1]['token_equal']
+    assert report['elements'] == 50 * 163840
+    assert report['outside_001'] == sum(row['outside_001'] for row in report['rows']) == 3504467
+    assert report['rows'][0]['outside_001'] == 140611
+    assert data['first_divergence']['candidate'] == [15.75, 15.75]
+    for suffix in ('', '.en'):
+        assert path.name in (path.parent / f'cuda-unit-319377{suffix}.md').read_text()

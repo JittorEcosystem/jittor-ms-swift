@@ -185,7 +185,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### Kimi-VL-A3B-Instruct
 
-[`test_kimi_vl`](../support/evidence/cuda-unit-319377.en.md) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. L2 and pinned acceptance remain open.
+[`test_kimi_vl`](../support/evidence/cuda-unit-319377.en.md) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. In 319395.0 / 319392.0 the first token mismatch was at position 50. L2 failed. Pinned acceptance remains open.
 
 <a id="vl-deploy-314030"></a>
 
