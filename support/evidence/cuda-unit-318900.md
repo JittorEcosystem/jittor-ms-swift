@@ -8,6 +8,8 @@ Jittor 2.0.2 与 LMDeploy 0.7.1 的 TurboMind 后端在 qh04 单张 RTX 4090 上
 
 Qwen/Qwen2-7B-Instruct · 39693e977abe9d530648468641ad032a02ba93f7
 
+离线复核采用两端的 `ChatCompletionRequest.parse()` 和 `template.encode(request, True)`。两端重建的 1,000 条提示都以数据集中已有的完整助手回复结尾，最后一个词元均非 EOS。提示共 154,531 个词元，摘要与[先前的输入核对](lmdeploy-dataset-inputs-311470.json)一致。这里模型接着已有回复生成。用首条请求的模板单独解码一个 EOS，两端都得到空字符串。原始回执缺少逐条生成 ID，无法据此判断 558 条空文本的实际结束原因。
+
 SHA-256
 
 - test_dataset.py `f163a546b336949f9147c82961a6289124ea1a8e357339eb9f3028ed9d2a82bc`
@@ -16,3 +18,5 @@ SHA-256
 - official.xml `794e558e998c3b009186e81fea7bfd32e9d5538f63cf4e9d437cfb07fb58a4f1`
 - raw.log `7ae8c6a59f4958a934b79b1a601a20d84f5806100240e10f9548998c3a35d467`
 - samples.csv `259597d50d9cd049996290cda663aa96efab003a8a36a1c26b2a8f18dc339b66`
+- native offline log `c76851c6782da6c4b4709ce5a392834ea0d0839cba18b33c9ec73d945cd960bb`
+- candidate offline log `51b47a7a85332c7f3a1a3a26fb87c9a2b0af924881517f9388de18c494b221ee`

@@ -8,6 +8,8 @@ The run used the [native 311470.0 configuration and input checks](lmdeploy-datas
 
 Qwen/Qwen2-7B-Instruct · 39693e977abe9d530648468641ad032a02ba93f7
 
+Offline checks used `ChatCompletionRequest.parse()` and `template.encode(request, True)` in both environments. All 1,000 reconstructed prompts ended with the full assistant reply from the dataset, with no final EOS token. The 154,531 prompt tokens matched the [previous input digest](lmdeploy-dataset-inputs-311470.json). Generation therefore continued an existing reply. Decoding a single EOS with the first request's template produced an empty string on both sides. Without per-request generated IDs, the reason for the 558 empty or missing texts remains unknown.
+
 SHA-256
 
 - test_dataset.py `f163a546b336949f9147c82961a6289124ea1a8e357339eb9f3028ed9d2a82bc`
@@ -16,3 +18,5 @@ SHA-256
 - official.xml `794e558e998c3b009186e81fea7bfd32e9d5538f63cf4e9d437cfb07fb58a4f1`
 - raw.log `7ae8c6a59f4958a934b79b1a601a20d84f5806100240e10f9548998c3a35d467`
 - samples.csv `259597d50d9cd049996290cda663aa96efab003a8a36a1c26b2a8f18dc339b66`
+- native offline log `c76851c6782da6c4b4709ce5a392834ea0d0839cba18b33c9ec73d945cd960bb`
+- candidate offline log `51b47a7a85332c7f3a1a3a26fb87c9a2b0af924881517f9388de18c494b221ee`
