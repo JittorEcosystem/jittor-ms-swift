@@ -1,0 +1,102 @@
+{
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "source_sha256": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "scope": "Offline reconstruction from the first four issued microbatches. Only the first microbatch reached the measured forward. No optimizer update.",
+  "model_revision": "ddf2be4f398218a8bd809b0d73c4bbe193c48f9e",
+  "training_rows": 38,
+  "template": "qwen2_vl",
+  "verified_images": 19,
+  "diagnostic_only": true,
+  "numerical_credit": false,
+  "runs": [
+    {
+      "step": "315641.0",
+      "side": "native",
+      "issued": [
+        [
+          34,
+          26
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          28,
+          37
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "valid_shifted_labels": [
+        30,
+        68,
+        24,
+        24
+      ],
+      "group_total": 146,
+      "first_microbatch_fraction": 0.2054794520547945,
+      "first_label_rows_matching_sha256": 2,
+      "progress_sha256": "2ae6d8bdf967f275e008760f952e2074ae201fd02da452bc8d7a9819ac1d6439"
+    },
+    {
+      "step": "315713.0",
+      "side": "candidate",
+      "issued": [
+        [
+          0,
+          31
+        ],
+        [
+          32,
+          23
+        ],
+        [
+          18,
+          10
+        ],
+        [
+          25,
+          16
+        ]
+      ],
+      "valid_shifted_labels": [
+        449,
+        265,
+        68,
+        498
+      ],
+      "group_total": 1280,
+      "first_microbatch_fraction": 0.35078125,
+      "first_label_rows_matching_sha256": 2,
+      "progress_sha256": "36b20d216c86815d1ae9209bbea9662743229f6496a1aaf11772b579c818383f"
+    }
+  ],
+  "shared_examples": [
+    0,
+    18
+  ],
+  "shared_valid_labels": 68,
+  "aligned_replays": [
+    {
+      "step": "316395.0",
+      "first_four_issued_match_native": true,
+      "first_labels_match_native": true,
+      "progress_sha256": "a15bb2aecc23c43c41c434a1ca107b0cf9ac51742b9b768cbc06e02dfe10e1d7"
+    },
+    {
+      "step": "316578.0",
+      "first_four_issued_match_native": true,
+      "first_labels_match_native": true,
+      "progress_sha256": "6e3b828b2c08f9a7cb8560b3cdc36972a46d04809e63e1b4f5221fe85f886a68"
+    },
+    {
+      "step": "317239.0",
+      "first_four_issued_match_native": true,
+      "first_labels_match_native": true,
+      "progress_sha256": "2072437445aff03f34d354c514f2f2db9a14eaa5625155334c2e0fd855a5e92e"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmo",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "media": {
+    "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/animal.png": "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f",
+    "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+  },
+  "model": "OpenBMB/MiniCPM-o-2_6",
+  "revision": "e6da914adef31de63b70309b86d851c222640efa",
+  "native": {
+    "generated_ids_sha256": "18383305773f56b057f8ff9adba264a9f25b287fbee59be02d5bdb9672ca6f8e",
+    "step": "276250.0",
+    "junit_seconds": "19.286",
+    "response_sha256": "78a229bafe5e496e8da28757904861fef30d874e3f329d85dbda618856cfde27",
+    "sha256": {
+      "junit.xml": "76f223a44a7b5ece51389efaa7a04f819e70d1ca267200f49388c8ce46283812",
+      "receipt.json": "ee85416759c10f8b952dac0ab43a02a3586b223d294e03c1f2fa3ca860b67b5c",
+      "received.json": "5e96c3c5794b0d182ddf5a8054e58a2ddffaf53a9d885909bb46334e17765c77",
+      "raw.log": "3bd0d494b13da8a7e6ea4c1be27f738e53658af12f56dbdd1b21316cb5841f14"
+    }
+  },
+  "candidate": {
+    "generated_ids_sha256": "18383305773f56b057f8ff9adba264a9f25b287fbee59be02d5bdb9672ca6f8e",
+    "step": "278470.0",
+    "junit_seconds": "494.680",
+    "response_sha256": "78a229bafe5e496e8da28757904861fef30d874e3f329d85dbda618856cfde27",
+    "sha256": {
+      "junit.xml": "1e8e6d3788bfa23cbf53ac834363d6dfb4bee11d5fb50ecf5bb7cd24c3678b75",
+      "receipt.json": "ddb49307a19e1d5a3e87efd46ecdd0e0c702dd1dc77f438aa08872b9acf437ef",
+      "received.json": "00e17704e7a337bebfccbf6256f582d34c77e389d7b3c89f7c0f609c5dce7493",
+      "candidate-yufeng.log": "c0429938cef804928f331132ce5ddde18278de1da8be30c542706b44852d6257"
+    }
+  },
+  "input_ids_count": 722,
+  "within_backend_equal": true,
+  "cross_backend_equal": true,
+  "fallback": 0,
+  "extension_hashes": [
+    "0efd0a0c8fa2f25bc05a3e7721956555efe3101216b406f2f67430a5e1725f8f",
+    "f520e91a3ac94d7d6ce5b9ca6cb6b2b00ab389fd8f1f5806dbe9957584b559bf"
+  ],
+  "generated_ids_count": 67,
+  "manifest_sha256": "3d2eee1b04336e906338aad12cc6ba43878bd0ac32c5ee745a64debf3b45c418",
+  "cudnn_library_hashes": [
+    "a0b81bcbf08d179bae332c62218ed907f51f311b5fbd2156f0c0b13a6c1bcf63",
+    "94341125830e58eaa50b908f73f356802c5f66a60a1940efa5f6b427cc6058aa",
+    "5192b64e6a1c59165716bbe4517b37f0dfdfa349dfbb1772a4ba38a1e83b0b41",
+    "d6184fc49c8e93c47440de8d63b77f7e7d5ad1e5e223b82608789fe599035d2f",
+    "74d0007de32dd07a5a1e7a0e9d2c53cb101ac9bd7b0d5d88b63cc6e7a3691129",
+    "b7051f52dea857d0c0c612865b058e538d703d35cb4fbfa066e81cbca785fda5",
+    "282e3829ea9dd547ab02bd880e68bc96fcf06e5ac50da48b571288502467f372",
+    "94f44e2e8fb2d4bca8c534b14f03ef84e095376dad72a257fd854377ef0b3427"
+  ]
+}

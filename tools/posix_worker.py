@@ -214,12 +214,16 @@ def supervise(command, descriptor, grace, owner_pid):
             time.sleep(0.02)
         status['worker_returncode'] = worker.poll()
         members = descendants(os.getpid())
+        if not stopped and worker.returncode == 0 and members:
+            # A child can still be exiting after its parent closes the last pipe.
+            deadline = time.monotonic() + grace
+            while members and not stopped and time.monotonic() < deadline:
+                time.sleep(min(0.01, max(0.0, deadline - time.monotonic())))
+                members = descendants(os.getpid())
         status['members_before_cleanup'] = [row['pid'] for row in members]
         if stopped:
             status.update(error='Worker supervisor interrupted', error_type='SupervisorInterrupted')
         elif members and worker.returncode == 0:
-            # Brief venv/exit drains are observed before this supervisor is
-            # needed on Windows; on Linux these are actual worker children.
             status.update(error='Worker exited with live descendants', error_type='UnclosedWorkerProcesses')
         else:
             status['launcher_exit_code'] = worker.returncode

@@ -1,0 +1,62 @@
+{
+  "refs": {
+    "vision": "739c941dc8d532156a9c2e3c844bd63d194b4f61617b13261b8d18ca405a193e",
+    "projection": "f8115011ce052a98f3906cb2ced6624d1f73c008fa8c7a6dbbb4d87dab0bddc5"
+  },
+  "checks": [
+    {
+      "mode": 0,
+      "iteration": 0,
+      "vision": "739c941dc8d532156a9c2e3c844bd63d194b4f61617b13261b8d18ca405a193e",
+      "projection": "f8115011ce052a98f3906cb2ced6624d1f73c008fa8c7a6dbbb4d87dab0bddc5",
+      "fallback": 0,
+      "equal": true
+    },
+    {
+      "mode": 0,
+      "iteration": 1,
+      "vision": "a0d02fbd973ea5e7ba473ed46dfc271231fb27e5f8edc3cbf39595835f27211a",
+      "projection": "1b915d347d98aad6e3282a3131c467f7495b2654fdaaef5c06b878a828d2f7f9",
+      "fallback": 0,
+      "equal": false
+    },
+    {
+      "mode": 1,
+      "iteration": 0,
+      "vision": "a0d02fbd973ea5e7ba473ed46dfc271231fb27e5f8edc3cbf39595835f27211a",
+      "projection": "1b915d347d98aad6e3282a3131c467f7495b2654fdaaef5c06b878a828d2f7f9",
+      "fallback": 0,
+      "equal": false
+    },
+    {
+      "mode": 1,
+      "iteration": 1,
+      "vision": "045079a62a899430f52925c4685f7f21148e6f8525d1fed20ed4883782a7d69b",
+      "projection": "056497c0f9f3e403e47bbf518f0f47bbbf3fec007e782d9fbab1b0591c83914e",
+      "fallback": 0,
+      "equal": false
+    },
+    {
+      "mode": 0,
+      "iteration": 0,
+      "vision": "a0d02fbd973ea5e7ba473ed46dfc271231fb27e5f8edc3cbf39595835f27211a",
+      "projection": "1b915d347d98aad6e3282a3131c467f7495b2654fdaaef5c06b878a828d2f7f9",
+      "fallback": 0,
+      "equal": false
+    },
+    {
+      "mode": 0,
+      "iteration": 1,
+      "vision": "a0d02fbd973ea5e7ba473ed46dfc271231fb27e5f8edc3cbf39595835f27211a",
+      "projection": "1b915d347d98aad6e3282a3131c467f7495b2654fdaaef5c06b878a828d2f7f9",
+      "fallback": 0,
+      "equal": false
+    }
+  ],
+  "step": "284861.0",
+  "gpus": 1,
+  "exit_code": 1,
+  "probe_sha256": "cac68f873a52bf0560aa6cd6e76d287bde48b90daddec00e8ea77f7f56dd8539",
+  "weights_record_sha256": "860805ef7e7a6b3bdf7e5218a65bab257aa54111510204c98339e9714efaafa1",
+  "reference": "278161.0"
+}

@@ -1,0 +1,54 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+  "job_id": "274557",
+  "step_id": "0",
+  "node": "cscg-qh06",
+  "slurm_job_gpus": "6",
+  "slurm_step_gpus": "6",
+  "cuda_visible_devices_before_original": "0",
+  "complete": true,
+  "module_forward_calls": {
+    "language": 67,
+    "vision": 1
+  },
+  "max_sequence_length": 1367,
+  "original_helper_and_test_ast_equal": true,
+  "original_source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "overlay_sha256": "467dd7091511b11f07860dd8d0eb9c21f831f3d46f324517715d5760c24ecdf5",
+  "torch_version": "2.13.0+cu130",
+  "actual_device": "NVIDIA GeForce RTX 4090",
+  "actual_capability": [
+    8,
+    9
+  ],
+  "actual_cuda_count": 1,
+  "parameter_count": 637,
+  "parameter_devices": {
+    "cuda:0": 637
+  },
+  "parameter_dtypes": {
+    "torch.bfloat16": 637
+  },
+  "parameter_elements": 938193024,
+  "loaded_remote_module_sha256": "5d8f26ccfeb8434c0bcc295050725add4b2f2b0ffb4d1ab550c877a648386597",
+  "pytest_exit_code": 0,
+  "peak_allocated_bytes": 2030629888,
+  "peak_reserved_bytes": 2174746624,
+  "cuda_visible_devices_after_original": "0,1,2,3",
+  "actual_cuda_count_after_original": 1,
+  "jittor_loaded": false,
+  "transformers_version": "4.46.3",
+  "elapsed_seconds": 26.84116443991661,
+  "gpus": 1,
+  "uuid": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+  "flash_attn": "2.8.3.post2",
+  "slurm": "COMPLETED 0:0",
+  "sha256": {
+    "official-native-junit.xml": "73e6b9fe3c7ac2460f8ff8d0a813c6dd9363fb727041ece12c9cd8976497c0a6",
+    "raw.log": "7f3c9b0437fb83b4701847bd399fa80e8d8550d69a89ac2ee9c109d0e9aaa4d6",
+    "runtime-receipt.json": "918e9c8ae308a7af6fb839ff069e64b90474867a45be7f80410f38ce75ddad08",
+    "inputs-identity.log": "5287eab246514a0cf1195e47fba83e969a546fd7cbe6b929f4104f948bf9e7ab",
+    "memory.csv": "6efd3d30747d05beab2f990c6028b7d016b4b471c661e920908d6141e0d7b202",
+    "step": "ea55a455fd613d7043999c8198711f71681cf117a992ea4174ed330cdca1d431"
+  }
+}

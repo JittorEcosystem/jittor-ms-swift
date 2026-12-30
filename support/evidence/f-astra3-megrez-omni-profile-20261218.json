@@ -1,0 +1,94 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_megrez_omni",
+  "model": "InfiniAI/Megrez-3B-Omni",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276893.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "elapsed": "00:02:18",
+    "sampled_peak_mib": 9326,
+    "transformers": "4.56.2",
+    "torch": "2.6.0+cu124",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "1921e3c95e2183ea187d2170ef7b8d392aaf6931",
+    "manifest_sha256": "b06df4dc2c0078b5fee7c5b61c87b89d66565f730045c22b7dd0c8cf9bc560ba",
+    "files_verified": 29,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "1d94c458db824d2423b19d86cf204ce6e660f316c0270787ba1b34c3489c63b6",
+      "junit.xml": "686ff7fde44f8edad0e3e9beef57ab167dfc14d1049fd5a4bea303f6c11e244e",
+      "receipt.json": "35d1870fcf5b24b980bfab59bf288e85fea10d5efd7ec4dad90199a0aa5b652b",
+      "received.json": "470983d406a15e2661253f338635d53a72582862a4ed961c32eb0551167251e3",
+      "step": "2a091cb69e1f3950c43a81a43db99e70c10f055f0b7aea96f54e0f31507efc3a",
+      "acct": "05b01726f1ff610814e0cbaca4d70678ea556370ae56964e6ec58bc5ddd13e67"
+    },
+    "swift_commit": "f9ec2b8b9452a0f14a8a37a45b2cf9941c83b45a",
+    "audio_sha256": "cb86b70e0c77767a97c7a6faebf520cd0ac73b948540a497560d5b2fbef3744c"
+  },
+  "jittor": {
+    "swift_commit": "f9ec2b8b9452a0f14a8a37a45b2cf9941c83b45a",
+    "step": "277131.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "elapsed": "00:14:02",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 9750,
+    "transformers": "4.56.2",
+    "official_json_sha256": "6dc9e7bf3ccbce28b9a48da37f512033434d03be8bdf954815b40a97db0c7f52",
+    "raw_log_sha256": "0a722d54ecfd5df7d208837233c2d41f9ac4dbeecde31b64c777e5b6609df2b8",
+    "junit_xml_sha256": "37306e9acb68f42781d052ce269d60d978685f712190e9f2abc3a14a2e1c977b",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.56.2",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "7c7ee2fadcde2d8fe87f4d3bc012512fa649c525",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "8d143ec9af762e2316703854f5dcdd5dd01595a0802a8af11761880229323b3f",
+    "received_sha256": "3bc7af2292971ee927ccd9d7a11c02ccd9870ff73686596f696b838eb51aa661",
+    "audio_sha256": "cb86b70e0c77767a97c7a6faebf520cd0ac73b948540a497560d5b2fbef3744c"
+  },
+  "prior_raw_log_sha256": {
+    "276689.0": "ed3cf95cfcc56be662c44b362756075c9fae56493f403fe587050dd3f9e13557",
+    "276741.0": "02e410c67a799b17778313ce2cbdbefdb60bd02de07ebd3f29d3380f35c5440d",
+    "276776.0": "78609a67ba49af03600e6938acc0afa0194c5fde1d2e286bad2cd47051cdcaf3",
+    "276957.0": "0a656d7adaffcc9048286d61f1981f1ca5ad0240f6da418e9125b99296091dc0",
+    "277002.0": "f785e52015e1edba69944e619fa46f0115a74d5c3e007a9a48ef0d7fa4ef06c5",
+    "277057.0": "328ead1a979ab168d278da872390dd510bafc1a8bc7ae70a01fb5a12d6740476"
+  },
+  "scope": "The original loader failed to return a model and processor pair in step 276689.0. Both runs use Swift f9ec2b8b9 to call the parent paired loader. Jittor 7c7ee2fad adds functional namespace exports and routes CHW images through batched unfold. After two turns, the original test combines an image with weather.wav and checks the entire weather description. The assertion passed. This test does not switch to Jinja.",
+  "loader_commit": "f9ec2b8b9452a0f14a8a37a45b2cf9941c83b45a"
+}

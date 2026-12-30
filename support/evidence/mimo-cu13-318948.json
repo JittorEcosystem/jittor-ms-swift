@@ -1,0 +1,137 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_mimo",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "model": "XiaomiMiMo/MiMo-7B-RL-0530",
+  "transformers": "4.56.2",
+  "source_audit": {
+    "nodeid": "tests/test_align/test_template/test_llm.py::test_mimo",
+    "python": "3.9.6",
+    "historical_sha256": "52c73abdcb5ee44ea8146114b2fd2d6bc2767033cb09e8b2dd677797797b50b8",
+    "fixed_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "function_ast_sha256": {
+      "_infer_model": "e47c64b8cef45231f8bb168b97a3731acfba149c52d38326a22c8cf4b31b89c2",
+      "test_mimo": "0b563b73a13bd2a4cdccce451432a5906ebe343f54efccfbb8f9527d9831f161"
+    },
+    "old_helper_digest_length": 58,
+    "asset_manifest_sha256": "e93f6a3c91b5896b97c18e0ba4f198a95e1c8b5e2057cd46f1bf7ccb6cc87416",
+    "asset_count": 18,
+    "bytes": 15682812225,
+    "native_junit": "aa5ece831e94307968c6860abe3a7a3c45ce42f9bb11f5faf3efb1dac0aa4ed9",
+    "native_peak_mib": 15640,
+    "native_samples": 34,
+    "candidate_junit": "d81985e5fad3f81b6a19d0e1a67aa019beda0b584cd88a0945435eebd5bc2b55"
+  },
+  "native_functional": "253602.0",
+  "candidate_functional": "317410.0",
+  "native_scores": "317411.0",
+  "scope": "Matched CUDA 13 candidate configuration across two independent scoring jobs. No new pytest, training or performance claim. Original BF16 second-turn failure retained.",
+  "native_source_note": "Two imports and logger initialization moved to module scope. Both function ASTs match. Historical source file differs from the pinned file.",
+  "configuration": {
+    "cuda": "13.0.88",
+    "cublas": "13.1.0.3",
+    "prefill": "standard FlashAttention",
+    "decode": "packed FlashAttention",
+    "libraries_sha256": {
+      "jittor_core.": "ed7a02d3175dbd04628e706c413427bdcceb1d517e733674c74ec4348276257f",
+      "jit_utils_core.": "32d92ac87465177ddfd43fd6bca8ea3b81d8a897456f671606aea161b8a699fe",
+      "flash_attn_2_cuda_jittor.": "4cab4e78b71d96e645a3b1c180eca5195703181556835e16d0987eb5afb7463a",
+      "flash_attn_2_cuda_jittor_packed.": "714831ca5b02bde911ed6690812c96603c2e127abcba8d65a75e9374a7a8d2c4"
+    }
+  },
+  "steps": [
+    {
+      "step": "318948.0",
+      "node": "qh04",
+      "elapsed": "00:01:41",
+      "gpu": "RTX 4090",
+      "gpu_count": 1,
+      "exit_code": 0,
+      "fallbacks": 0,
+      "samples": 973,
+      "sampled_peak_mib": 15594,
+      "sha256": {
+        "raw.log": "6a84485b01519d1b67349593db20808c4e6fd45ed9344969cf251357cbe09c01",
+        "full-trajectory-result.json": "0ba64bbbb737d5c431072848deaa692a074069090ee3b40e24dab675af438b8e",
+        "gpu-monitor.csv": "f99e1219541810910cc28a94e62b93d667d79f44a85a7e6e42bf090351ad4cd3",
+        "step-full.txt": "9c81fabb2a2ca870962851e36e290d9993129eb4f88ff5aea571849436917dee",
+        "cgroup.txt": "8750f3acf5d571674da7c9f70e18f4cad4a0894895e3a247bf4ccf381967d767",
+        "gpu.csv": "3e3688905023b74c7ecc07691de93716d11730ba8f63e6fa9324702d0bfa6984",
+        "allocation.json": "5ba10fa0c59909655281717e6b505a391aad5c959935cc928e0e553e4fe3957c",
+        "loaded.json": "256e49c9b5cc01880d0c5f3bd7e839f8171501233550760a9d8a71d32e262015",
+        "responses.json": "afb5eb849ec68d1893195c617980cf8047e2675c08003dbdff649d85839b406e",
+        "source-check": "2582bbd19a841180ae42e3909c2efef102568b4787c99d3979e7e15fd5705fc7",
+        "reused-context.json": "4d2605a25c843f2892505ca8bcabea08383470b5b61623beddaed4a38c53f2e5"
+      }
+    },
+    {
+      "step": "318738.0",
+      "node": "qh04",
+      "elapsed": "00:05:50",
+      "gpu": "RTX 4090",
+      "gpu_count": 1,
+      "exit_code": 0,
+      "fallbacks": 0,
+      "samples": 3217,
+      "sampled_peak_mib": 15662,
+      "sha256": {
+        "raw.log": "1b0baac3a87f55915cf27dbfd5043a11b6f9873a3380ef95b437bfa9835867e8",
+        "full-trajectory-result.json": "10cc969a1b2cfa295e3151bd0fffa8d63187ec7c4d941f2a0fc89af2539fbba3",
+        "gpu-monitor.csv": "480081b36a646b222ae064b8707c86f6020accb176c74210a074da24fbe5d8a8",
+        "step-full.txt": "67c54d20259a6462664642b918dfbfc6ef548fa51bbdc2ba86ba0733d4702435",
+        "cgroup.txt": "2c52b3d300549a0cbab0d6956b01261679ab29014dba9e74850afae9f1454e94",
+        "gpu.csv": "da3f310bef37b58468e63e92034694c8e2a751bc1a676ab966783c3454398cfc",
+        "allocation.json": "43d4955889f290c89294046e91d266ff1bedcc316858cd409f12a2c5aa4c1d00",
+        "loaded.json": "256e49c9b5cc01880d0c5f3bd7e839f8171501233550760a9d8a71d32e262015",
+        "responses.json": "6df442ea60241abb11e3f25c90ae985f9785b4b23ca8aa525913254c7dd43c54",
+        "source-check": "c08e49fb7728364971d51a6b70097e253f38fed2763b6da4ff342a71a94564d5",
+        "reused-context.json": "be80aa23230d4c7d14f3c59ee43ff4336a0baf45549cf401ae4a2149fec35158"
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "template": "swift",
+      "turn": 1,
+      "step": "318948.0",
+      "prompt_tokens": 26,
+      "generated": 128,
+      "score_count": 19415040,
+      "bf16_equal": true,
+      "scores_sha256": "85515ee749a8022b187ad2cc3dd1da9dcb0f2e9d6183fff0cc24f68c9fc71fa8"
+    },
+    {
+      "template": "swift",
+      "turn": 2,
+      "step": "318738.0",
+      "prompt_tokens": 168,
+      "generated": 128,
+      "score_count": 19415040,
+      "bf16_equal": true,
+      "scores_sha256": "558ec098c4a7d15912ec4ba94646067f1f6213c041a5237b965914978fc4bfc2"
+    },
+    {
+      "template": "jinja",
+      "turn": 1,
+      "step": "318948.0",
+      "prompt_tokens": 26,
+      "generated": 128,
+      "score_count": 19415040,
+      "bf16_equal": true,
+      "scores_sha256": "85515ee749a8022b187ad2cc3dd1da9dcb0f2e9d6183fff0cc24f68c9fc71fa8"
+    },
+    {
+      "template": "jinja",
+      "turn": 2,
+      "step": "318738.0",
+      "prompt_tokens": 168,
+      "generated": 128,
+      "score_count": 19415040,
+      "bf16_equal": true,
+      "scores_sha256": "558ec098c4a7d15912ec4ba94646067f1f6213c041a5237b965914978fc4bfc2"
+    }
+  ],
+  "parameters_equal": 451,
+  "exact_count": 77660160,
+  "pinned_acceptance": false
+}

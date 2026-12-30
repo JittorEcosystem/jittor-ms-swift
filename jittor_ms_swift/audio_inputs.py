@@ -5,16 +5,16 @@ The context uses Swift's public template registry. Original feature extraction,
 collation, model, attention and cache implementations remain unchanged.
 """
 from contextlib import contextmanager
-from copy import copy
 from hashlib import sha256
 from importlib import metadata
-import base64
 import inspect
-import json
 import os
 from pathlib import Path
-import sys
 from threading import RLock
+
+from jittor_ms_swift._template_registry import (
+    TemplateRegistration, installed_adapter_identity, record_cleanup,
+)
 
 _VERSIONS = {'ms-swift': '4.5.2', 'transformers': '4.57.6'}
 _TEMPLATE_SHA = '091e6d37aec6499a8c3e4d19fe3ef22f9d31d774d71d4c590dcbe1f0f32ca3d4'
@@ -32,33 +32,7 @@ def _versions():
 
 
 def _sdk_identity():
-    """Require the imported module to be owned by a genuine installed RECORD."""
-    module = Path(__file__).resolve(strict=True)
-    raw = module.read_bytes()
-    owners = set(metadata.packages_distributions().get(__package__.split('.')[0], []))
-    matches = []
-    for name in sorted(owners):
-        dist = metadata.distribution(name)
-        for member in dist.files or []:
-            path = Path(dist.locate_file(member)).resolve(strict=False)
-            if path != module:
-                continue
-            expected = base64.urlsafe_b64encode(sha256(raw).digest()).decode().rstrip('=')
-            if member.hash is None or member.hash.mode != 'sha256' or member.hash.value != expected or member.size != len(raw):
-                raise ValueError('Installed audio adapter differs from its genuine RECORD')
-            directory = Path(dist._path).resolve(strict=True)
-            facts = {}
-            for filename in ('METADATA', 'RECORD', 'direct_url.json'):
-                payload = (directory / filename).read_bytes()
-                facts[filename] = {'path': str(directory / filename), 'bytes': len(payload),
-                                   'sha256': sha256(payload).hexdigest()}
-            matches.append({'distribution': name, 'version': dist.version,
-                'module': {'path': str(module), 'bytes': len(raw), 'sha256': sha256(raw).hexdigest()},
-                'metadata': facts, 'PEP610': json.loads((directory / 'direct_url.json').read_bytes()),
-                'default_dependency_closure_qualified': False})
-    if len(matches) != 1:
-        raise ValueError('Audio adapter must resolve to exactly one genuine installed module owner; raw checkout imports are not admitted')
-    return matches[0]
+    return installed_adapter_identity(__file__)
 
 
 def audio_token_lengths(frame_lengths):
@@ -149,7 +123,8 @@ def expand_audio_inputs(encoded, frame_lengths, *, audio_id, bos_id, eos_id):
 
 def _notify(summary):
     with _LOCK:
-        if _ACTIVE is None or _ACTIVE['pid'] != os.getpid():
+        if (_ACTIVE is None or _ACTIVE['pid'] != os.getpid()
+                or not _ACTIVE['consumers'] or not _ACTIVE['registration'].owns_all()):
             raise RuntimeError('Audio input template used outside its process-local runtime context')
         for record in _ACTIVE['consumers'].values():
             record['calls'].append(dict(summary))
@@ -211,11 +186,10 @@ def __getattr__(name):
 
 def _after_fork():
     global _LOCK, _ACTIVE
-    if _ACTIVE is not None:
-        state = _ACTIVE
-        if state['mapping'].get('qwen2_audio') is state['replacement']:
-            state['register'](state['original'], exist_ok=True)
+    state = _ACTIVE
     _ACTIVE, _LOCK = None, RLock()
+    if state is not None:
+        state['registration'].drop_in_child()
 
 
 if hasattr(os, 'register_at_fork'):
@@ -244,31 +218,34 @@ def qwen2_audio_processor_inputs():
             original = mapping['qwen2_audio']
             if original.template_cls is not original_class:
                 raise ValueError('An independently registered custom audio template is outside this adapter')
-            replacement = copy(original)
-            replacement.template_cls = _frontend_class(original_class)
-            register(replacement, exist_ok=True)
-            _ACTIVE = {'pid': os.getpid(), 'mapping': mapping, 'register': register,
-                       'original': original, 'replacement': replacement, 'consumers': {}}
+            registration = TemplateRegistration(
+                mapping, register, {'qwen2_audio': original}, _frontend_class(original_class))
+            _ACTIVE = {'pid': os.getpid(), 'registration': registration, 'consumers': {}}
+            try:
+                registration.install(record)
+            except BaseException:
+                _ACTIVE = None
+                raise
+        else:
+            registration = _ACTIVE['registration']
+            if (_ACTIVE['pid'] != os.getpid() or not _ACTIVE['consumers']
+                    or registration.mapping is not mapping or registration.register is not register
+                    or not registration.owns_all()):
+                raise RuntimeError('Process-local audio template registration ownership changed')
         state = _ACTIVE
-        if state['pid'] != os.getpid() or mapping['qwen2_audio'] is not state['replacement']:
-            raise RuntimeError('Process-local audio template registration ownership changed')
         state['consumers'][lease] = record
+    completed = False
     try:
         yield record
+        completed = True
     finally:
-        primary = sys.exc_info()[1]
-        try:
-            with _LOCK:
+        if state['pid'] == os.getpid():
+            with _LOCK, record_cleanup(record, completed=completed):
                 if _ACTIVE is not state or state['consumers'].pop(lease, None) is not record:
                     raise RuntimeError('Audio template context ownership changed')
-                if not state['consumers']:
-                    _ACTIVE = None
-                    if mapping.get('qwen2_audio') is not state['replacement']:
-                        raise RuntimeError('Audio template registry changed; refusing to overwrite another registration')
-                    register(state['original'], exist_ok=True)
-                    record['registry_restored'] = True
                 record['lease_released'] = True
-        except Exception as error:
-            record['restore_error'] = {'type': type(error).__name__, 'message': str(error)}
-            if primary is None:
-                raise
+                if not state['consumers']:
+                    try:
+                        registration.restore(record)
+                    finally:
+                        _ACTIVE = None

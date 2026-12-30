@@ -1,0 +1,90 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_sensenova_si",
+  "model": "SenseNova/SenseNova-SI-1.1-InternVL3-8B",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276959.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+    "elapsed": "00:02:33",
+    "sampled_peak_mib": 16504,
+    "transformers": "4.51.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "1062f40b56a72a3307f570026cbacb8c74c0d97f",
+    "manifest_sha256": "59f1e078389be07442b862bc3662054f2db2c562fded67999bde6aa5124c9720",
+    "files_verified": 27,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "1a71c1d31654d8f6363fec5ae7358da9ce057d94ea17fb8d4d9fb1359ca6050c",
+      "junit.xml": "48e6fda2020486a07264c730759af7ca6f8219fef69c917ebbac703741e941e8",
+      "receipt.json": "306a7f935746dc83b1bac0b778b6ae97457c80bc51956dc7952368aca4b236b8",
+      "received.json": "54d239000ca8d742e05a207a6281fb96be1d56397f65942ae76dd63ce0eb69d3",
+      "step": "013dd1b14405eb271b732d3fa437c1f10ae94be4037cb27882db8fe8e0fd1cdd",
+      "acct": "499e0785254b9e27e2c409e532632de67cf4f84ae7eb4d0e5f068c36f7ebab1e"
+    }
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "277333.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "elapsed": "00:02:56",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 15960,
+    "transformers": "4.51.3",
+    "official_json_sha256": "477e205ccdc14d91f61f1a1a1e7847ab82fd905fb28a00e7449adae716a869fa",
+    "raw_log_sha256": "489525e11e2fde50d98171f3901879b5107e3f537fb7d9730ced16605aabb885",
+    "junit_xml_sha256": "557aa984488bdda01075e50c96c953c7972bef06e25b25601801b0bcb0ef3651",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.51.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "5c876b06c65e555ee386da3efdba528c43e850b9",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "146f22c1ebc7d1e477863df5eb933fe52b3bb5402f57bf838a17e5bb7a58a2f9",
+    "received_sha256": "4614b2b0fdefe998445471077d713477996dae29735f2e0085b0ccb529929d52"
+  },
+  "prior_raw_log_sha256": {
+    "276898.0": "c11cc1531b5f22022a6bc8a5ae7dc25114d35420d55ebe1606ba2cae6559b2c5",
+    "276927.0": "c06a11c038dbc4aca31030a4db6998dffa4f15d28dfa29f7630c6d5b5cd7bfee",
+    "276977.0": "f4a55a6d8fc563a620a1219959ef3b2893a920d1d37236cc6bdf066f2753543f",
+    "277060.0": "3c361d42798bee9f53c5f50444176d301492f818f41b05e320323f1e472c25bb",
+    "277167.0": "c80d08c24d8c82745c70914974529cc63ea0745ccde5c3177399f1f52f4b0a4e",
+    "277233.0": "a1e541c535258212b6016f7af4c76ca1d2d25cf1550970e084749d3191251edc"
+  },
+  "scope": "Offline model references resolve to the verified snapshot. Package paths accommodate the dotted version in the dynamic module name. Model Python file hashes match across both runs. Step 277233.0 checked BF16 FlashAttention CUDA kernels for dimensions 64 and 128. The default template and Jinja with the original explicit system message each ran a greeting and an image question. The original reply equality assertion passed."
+}

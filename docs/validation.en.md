@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 231 | 123 | 108 | 149 | 91 | 5 | 21 |
+| 634 | 308 | 200 | 108 | 236 | 137 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -26,24 +26,458 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [December 13 rerun status](validation-status-20261213.en.md)
 
+<a id="streaming-split-319156"></a>
+
+### Qwen2-7B-Instruct · tests/train/test_sft.py::test_llm_streaming
+
+[Three CUDA steps and timing data](../support/evidence/streaming-split-319156.json) each used one RTX 4090 on qh04. Native 313664.0 passed. Candidate 319065.0 completed 16 updates across 64 microbatches using 128-row FP32 cross-entropy tiles and releasing saved tensors after a single backward pass. The pytest run then failed because oneDNN was missing during the CPU LoRA merge. After merging the saved adapter offline with oneDNN 3.9.1, 319156.0 ran only the final inference call in 236 seconds, peaking at 15,150 MiB with zero fallbacks. Both replies to the greeting were nonempty and differed. No complete candidate pytest pass is counted.
+
+Input IDs, labels and masks matched across all microbatches. Maximum absolute differences were 0.001795 for microbatch loss and 0.001263 for final adapter values. Gradient norms differed from the first logged update. Full gradients and optimizer states were not verified. Loading four shards took about 88 seconds. Within the 134.06-second inference loop, 39 nonoverlapping cache file intervals totaled 131.54 seconds. These timestamps do not isolate compiler time or establish steady-state performance.
+
+The first microbatch loss was 0.33050391 for native and 0.33013940 for the candidate, before any optimizer update. Across 196 final LoRA pairs, the Frobenius norm of the update difference was 32.61% of the native LoRA update norm. In a symmetric decomposition, the B-factor term accounted for 99.86% of the squared difference norm. We report the cross term and checked each pair independently by QR decomposition. These measurements do not identify the first divergent layer.
+
+<a id="pt-split-303481"></a>
+
+### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm
+
+[Separate CUDA stages](../support/evidence/pt-split-303481.json) on one RTX 4090 per step. Step 303214.0 used an adapted allocator and chunked cross-entropy. It processed 99 training samples in 50 microbatches, made 13 AdamW updates and evaluated at steps 5, 10 and 13. The job failed while saving merged weights. Step 303481.0 resumed from checkpoint 13 and completed the LoRA merge and inference with one nonempty response. All ten checkpoint files matched the preflight hashes. The output manifest lists four merged shards. The two steps lack a single complete pytest run with JUnit, receipt and worker evidence. No acceptance credit.
+
+<a id="gemma3-306559"></a>
+
+### Gemma 3 1B · test_llm.py::test_gemma3
+
+[Step 306559.0](../support/evidence/gemma3-turns-306559.json) failed on one RTX 4090. Swift and Jinja received identical tokens and produced matching replies within each backend. On native PyTorch, 1,832,069 of 4,194,304 first-turn scores exceeded tolerance across templates despite identical top tokens at all 16 steps. All 128 second-turn score arrays matched across templates.
+
+Across backends the second replies differed. The archived observer recorded 14,491,849 scores outside tolerance out of 28,311,552 over 108 steps with matching input prefixes. Candidate arrays were unavailable for a recount. The cause remains open. No acceptance credit.
+
+[CUDA 13 candidate 318867.0](../support/evidence/gemma3-cuda13-318867.json) matched all 343 native state entries after FP32 SLEEF initialization. The job timed out after recording two score arrays. Both were byte-identical to the previous candidate. L2 remains incomplete.
+
+<a id="janus-316591"></a>
+
+### Janus-Pro-1B
+
+[`test_deepseek_janus_pro_gene`](../support/evidence/f-astra3-janus-profile-20261218.en.md) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.
+
+<a id="prefix-scores-312319"></a>
+
+### Scores at matching prefixes
+
+[Eight archived requests](../support/evidence/prefix-scores-312319.json) cover 311 generation steps with matching inputs. Each of the six jobs used one RTX 4090. All eight requests showed differences beyond the diagnostic threshold at the first token. Only the eighth token of the second CodeGeeX4 request had a different top prediction. Comparison stopped there for that request. These results do not establish L2 parity.
+
+| Model | Native → candidate | Scores above threshold / compared |
+|---|---|---:|
+| Yi-VL-6B | 312050.0 → 312319.0 | 1,434,798 / 8,896,000 |
+| CodeGeeX4 | 312408.0 → 312409.0 | 5,317,579 / 23,793,664 |
+| Valley-Eagle-7B | 312834.0 → 312909.0 | 986,395 / 2,275,185 |
+
+The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 × abs(native)`. The Valley row precedes the separate image check below.
+
+[CodeGeeX4 on CUDA 13](../support/evidence/codegeex4-318809.json) · Step 318809.0 reused native step 312408.0. All 284 state entries and three of four responses matched. The second response first diverged at token 26 instead of token 8. On the same 157 steps, the count above the diagnostic threshold rose from 5,317,579 to 5,416,233 of 23,793,664. L2 remains open.
+
+<a id="gpt-oss-check-313733"></a>
+
+### GPT-OSS-20B · MXFP4
+
+[Native 313435.0 and candidate 313733.0](../support/evidence/a-gpt-oss-profile-313733.en.md) produced identical tokens across 128 steps. The original FP32 comparison flagged 9,916,611 of 25,739,264 scores. The FP64 check above placed 2,978 of them exactly at the tolerance boundary, leaving 9,913,633 above it. The largest difference was 4.859375 at step 80. L2 still failed.
+
+[Offline recompilation](../support/evidence/gpt-oss-check-313733.json) reproduced all eight archived SM89 binaries byte for byte. Each native matrix kernel had 72 asynchronous copy instructions in PTX. The candidate kernels had none. Removing the divisibility information for the inner dimension K from a controlled set of eight native attributes also removed all 72 instructions. These static counts do not establish runtime cost or explain the score differences.
+
+<a id="qvl-lmdeploy-311553"></a>
+
+### Qwen-VL-Chat · LMDeploy
+
+[Archived scores](../support/evidence/qvl-lmdeploy-311553.json) for `test_lmdeploy_vlm.py::test_qwen_vl` come from native 311553.0 and candidate 311520.0, each on one RTX 4090. The configurations differed. Swift input IDs and image ranges matched. The first 12 generated tokens agreed. Token 13 differed, so the comparison stops at that step. The FP64 check above flagged 1,210,165 / 1,975,168 scores, including 118,577 at step 1. The pipeline inputs had 285 and 280 tokens and were excluded. Cross-backend L2 remains open.
+
+<a id="valley-image-318087"></a>
+
+### Valley-Eagle-7B
+
+[Image scoring records](../support/evidence/valley-image-318087.json) reuse native 312834.0. Step 317952.0 captured the first reply before the vision kernel failed. Step 318087.0 reused that reply and ran only the image request with BF16 head templates 96 and 128. Each step used one RTX 4090. All 1,187 state entries and both replies matched. The FP64 diagnostic guard flagged 313,284 of 1,213,432 scores and 522,078 of 1,061,753 scores. The two steps do not constitute a full L2 pass.
+
+<a id="telechat2-318125"></a>
+
+### TeleChat2-7B-32K
+
+[Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. The FP16 loader adaptation disabled automatic graph replay during inference, without reading intermediate layers. Swift and Jinja matched all 21 input and 9 generated tokens with zero backend fallbacks. The replies matched observed run 279415.0. This does not establish that intermediate values are finite or that native scores match. Fixed-build and performance totals are unchanged.
+
+[FP16 score comparison](../support/evidence/telechat2-l2-318178.json) failed L2. Native 318177.0 used FlashAttention 2.8.3.post2 instead of the earlier 2.8.4. Each step used one RTX 4090. All 303 parameters matched the converted checkpoint on both sides. Candidate 318178.0 logged a cast overflow warning, but all collected logits were finite. Both templates matched all nine generated tokens. In each template, 678,243 of 1,179,648 scores exceeded tolerance starting at the first token. The largest absolute difference was 0.03125.
+
+[Ordered FP16 RMSNorm](../support/evidence/telechat2-ordered-318836.json) also failed L2. Candidate 318836.0 reused native scores from 318177.0. Both templates produced the same tokens and replies as the reference. Each had 688,025 of 1,179,648 scores outside tolerance, up 9,782 from 318178.0. The maximum absolute error was 0.0361328125. All scores were finite despite a cast overflow warning.
+
+<a id="chatglm4-317620"></a>
+
+### ChatGLM4
+
+[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.
+
+The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the original assertion on one RTX 4090 in step 317820.0. With CUDA threads set to 1024, shared reduction mode 2 and lazy execution disabled, Swift and Jinja matched all 56 score vectors. The rotary cache and TorchScript adaptations remained in place. Against 317621.0, token 32 of turn two differed and 7,278,364 of 14,548,992 scores over shared prefixes exceeded the comparison limits. This adds no unmodified baseline or L2 credit.
+
+[CUDA 13 template comparison](../support/evidence/chatglm4-318770.json) · Candidate step 318770.0 reused native step 317621.0 and ran on one RTX 4090 without fallback. With cuBLAS 13.1.0.3 and lossless BF16 rotary buffer conversion, Swift and Jinja matched all 110 generated tokens and both replies. Of 16,670,720 scores, 7,641,714 exceeded tolerance (maximum absolute difference 0.296875). L2 remains open. The original test was not repeated.
+
+[Agent 318895.0](../support/evidence/chatglm4-agent-318895.json) used shared reduction on one RTX 4090. The first 18 generated tokens matched 317620.0. At token 19 the candidate chose realtime_aqi for Beijing instead of weather for both cities. Across 19 comparable steps, 1,579,578 of 2,879,488 scores exceeded tolerance. The second prompts differed. L2 failed.
+
+<a id="mimo-317410"></a>
+
+### MiMo-7B-RL-0530
+
+[Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.
+
+[Second-turn comparison](../support/evidence/mimo-split-318738.json) · Step 318738.0 used one RTX 4090, CUDA 13.0 and cuBLAS 13.1.0.3 with zero fallbacks. Both templates reused the verified conversation and all 168 input tokens. All 38,830,080 second-turn BF16 scores matched native step 317411.0 exactly. Including the first turn from 317410.0, all 77,660,160 scores matched across 512 steps. The turns used different candidate configurations, so the pinned L2 count is unchanged.
+
+[CUDA 13 comparison](../support/evidence/mimo-cu13-318948.json) · Steps 318948.0 and 318738.0 each used one RTX 4090. Both loaded the same four Jittor and FlashAttention libraries with zero fallbacks. The first reply matched the context used for the second turn. All 77,660,160 BF16 scores across both templates matched 317411.0 exactly. Native pytest 253602.0 moved two imports and logger initialization to module scope. The helper and test ASTs match the pinned source. These separate scoring runs do not change the earlier failure or the pinned count.
+
+<a id="offload-314602"></a>
+
+### MiniCPM-V 2.5
+
+[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.en.md) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. The two native runs differed beyond tolerance at 3,291 positions. Of 1,157,251 positions where they agreed exactly, the candidate exceeded tolerance at 7. L2 failed. No pinned credit.
+
+<a id="candidate-314744"></a>
+
+### Keye-VL-8B-Preview
+
+[`test_keye_vl`](../support/evidence/cuda-unit-314744.en.md) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The baseline remains unverified.
+
+[Vision attention and position embeddings](../support/evidence/keye-vision-319017.json) · Each follow-up used one RTX 4090. In 318992.0 all 9,723,904 scores matched candidate 317109.0. Restoring BF16 position embeddings in 319017.0 also changed FlashAttention dispatch. Across the first 30 steps, 686,838 scores returned within tolerance of native 317108.0 and 750,905 moved outside it. At step 30 token 279 overtook 803 without a tie. L2 failed.
+
+<a id="reward-contract-305037"></a>
+
+### Reward model assertions
+
+[Upstream fc10c3e](https://github.com/modelscope/ms-swift/commit/fc10c3e077f2619874f6788b7b09e141561fc09e) changed response content from `str(pred)` to `pred`. Four assertions in `test_llm.py` still expect strings at ff512877. [Eight historical single-GPU steps](../support/evidence/reward-contract-305037.json) show that formatting alone cannot recover the expected scores. No new pass is counted.
+
+- `test_internlm2_reward` returned 0.489501953125 on native 247787.0. After conversion to strings, native 304488.0 and candidate 305037.0 both missed 0.48681640625 despite identical inputs and masks. With the vectors saved in 248399.0, changing only the order of FP32 additions cannot bridge the 11 FP16 intervals.
+- `test_qwen2_5_prm` returned identical lists for both native templates in 278942.0. The last three values differed from the assertion by −0.00390625, +0.00390625 and +0.00390625.
+- `test_skywork_reward` used a historical file with relocated imports in 253652.0. Both values were 0.125 low. Diagnostics 253664.0 and 253805.0 also missed the targets. Neither Skywork nor PRM has a candidate verdict here.
+- `test_qwen2_reward` was inspected statically. No 72B execution is claimed.
+
+<a id="minicpmo-video-314742"></a>
+
+### MiniCPM-o 2.6 · test_minicpmo_2_6_video
+
+[Native 314741.0 and candidate 314742.0](../support/evidence/minicpmo-video-314742.json) each used one RTX 4090 and a 9 GiB weight offload budget. Both failed the original exact-text assertion. Offline preprocessing matched across 83 prompt tokens, 10 frames and 30 image tiles. The expected text and both replies each re-encoded to 64 tokens. The native reply first differed at re-encoded token 12 and the candidate at token 21. Both diverged before the length limit. The language attention backends differed, so the cause remains unresolved.
+
+<a id="candidate-314748"></a>
+
+### MiniCPM-V 2.6
+
+[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.en.md) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Paired and L2 acceptance remain open.
+
+<a id="offload-315396"></a>
+
+### GLM-4V-9B
+
+[`test_glm4v`](../support/evidence/cuda-unit-315396.en.md) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. L2 and pinned acceptance remain open.
+
+<a id="offload-315450"></a>
+
+### Qwen2.5-Omni
+
+[`test_qwen2_5_omni`](../support/evidence/cuda-unit-315450.en.md) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. The first token mismatch in 316067.0 / 316017.0 was at position 13. L2 and pinned acceptance remain open.
+
+[Vision SDPA check](../support/evidence/omni-sdpa-319002.json) · Candidate 319002.0 ran on one RTX 4090 with no backend fallback. Both candidates picked token 323 at position 13 where native picked 11. Against 316067.0, scores outside tolerance rose from 1,124,801 to 1,338,765 of 1,976,832. Offline, both processors produced identical BF16 video patches and rotary tables. The projection differed at 6,689 of 13,777,920 values, all within tolerance. This does not explain the CUDA mismatch. L2 remains open.
+
+[Synchronous V1](../support/evidence/omni-v1-319431.json) · Native 319431.0 and candidate 316017.0 first differed at token 27, where two candidate scores tied. L2 remains open.
+
+<a id="offload-315681"></a>
+
+### Qwen2-Audio
+
+[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.en.md) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. L2 and pinned acceptance remain open.
+
+[Matched V1 comparison](../support/evidence/audio-v1-319426.json) · Native 319426.0 matched all 17 candidate tokens. Of 2,652,544 scores, 1,283,823 exceeded tolerance.
+
+<a id="offload-319377"></a>
+
+### Kimi-VL-A3B-Instruct
+
+[`test_kimi_vl`](../support/evidence/cuda-unit-319377.en.md) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. Pinned acceptance remains open.
+
+<a id="vl-deploy-314030"></a>
+
+### Qwen2-VL deployment with fixes
+
+[`test_vllm_vlm`](../support/evidence/cuda-unit-314030.en.md) passed on one RTX 4090 per step (313761.0 and 314030.0). Streaming diverged at token 7. This functional result is excluded from L2 and pinned totals.
+
+[V2 score comparison](../support/evidence/qwen2-vl-v2-318315.json) reused the native output. Candidate step 318315.0 used one RTX 4090. All 26 non-streaming tokens matched. Streaming diverged at token 7. Under the same reconstructed noise, the two leading tokens switched order after sampling because the score gaps (1.125 and 1.250) fell on opposite sides of 1.146924. Runtime draws were not recorded. Engine initialization took 301.66 s and the two requests took 5.82 s. L2 remains open.
+
+<a id="astra3-repaired-templates"></a>
+
+### Repaired CUDA templates
+
+These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.
+
+[Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.
+
+[Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. These warnings do not establish the loaded values. Both DotsOCR logs warned about sliding window support in SDPA.
+
+[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. Token scores remain unverified.
+
+[DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.
+
+[dots.ocr and Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · Both offline loads matched all 643 and 713 parameter tensors in the respective archives. Each model had a one-ULP difference in one rotary frequency. Historical CUDA outputs first differed at tokens 1 and 4, respectively. The cause remains open.
+
+[Ovis2 visual head](../support/evidence/ovis2-head-319031.json) · In 319031.0, a separate normalization kernel on one RTX 4090 matched all 2,621,240 values in 40 saved rows using device rsqrtf. The FP64 inverse square root variant differed at 11 values. The full softmax remains open.
+
+[MiniCPM-o video template](../support/evidence/minicpmo-template-prefix-314041.json) · Both native templates agreed in 313971.0 but failed the exact-text assertion. At token 65, probe 314041.0 scored the observed token 89 and the expected token 88.5. SDPA and eager attention differed on 67,034 of 100,352 values with identical Q/K/V inputs. The cause of the text mismatch remains open.
+
+[GLM-4.1V template inputs](../support/evidence/glm41v-template-inputs-20261230.json) · The original resize differed on 2,013,898 of 8,128,512 values. With isolated uint8 antialiasing and per-axis rounding, both Swift and Jinja matched the native pixel values, 1,747 IDs, masks, positions and grids offline. CUDA remains unverified.
+
+[Offline position checks](../support/evidence/vision-position-controls-20261230.json) · For each of DeepSeek-OCR and Unlimited-OCR, both loaders agreed on 2,710 parameters, 13 buffers and all 257 position IDs. Local position interpolation still differed at 385 and 346 values respectively. An independent calculation reproduced the native tables. In the isolated DocOwl2 rotary module, 10 of 511,744 FP16 prompt values differed on pages 1 and 3. All 44 rows added beyond position 2,047 matched. These checks establish no CUDA score parity.
+
+[Embedding checks](../support/evidence/vision-template-lookups-20261230.json) · For GLM-OCR, PaddleOCR-VL-1.5 and PaliGemma2, checkpoint rows selected by the recorded tokens reproduced all 30 sampled native CUDA embedding hashes. PaddleOCR-VL-1.5 processed the full prefix at each sample. The other two models used a single token after prefill. All 1,845 named parameter tensors matched across offline loads. PaliGemma2 rotary frequencies differed, but BF16 sine and cosine values matched at all 1,028 prompt positions. Jittor CUDA logits remain unverified.
+
+| Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |
+|---|---|---|---|---|
+| [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md) | `test_deepseek_r1_distill` | `274291.0` | Passed | — |
+| [DeepSeek-R1-Distill-Qwen-7B (test_tool.py)](../support/evidence/a-r1-tool-profile-313336.en.md) | `test_deepseek_r1_distill` | `313336.0` | Passed | Passed · `313335.0` → `317722.0` · [FlashAttention](../support/evidence/r1-tool-l2-317722.en.md) |
+| [GPT-OSS-20B MXFP4](../support/evidence/a-gpt-oss-profile-313733.en.md) | `test_gpt_oss` | `313733.0` | Passed | Failed · 313435.0 → 313733.0 |
+| [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) | `test_minicpm` | `274291.1` | Passed · PyTorch `304635.0` | — |
+| [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed | — |
+| [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed | — |
+| [CodeGeeX4](../support/evidence/e-astra2-codegeex4-profile-20261218.en.md) | `test_codegeex4` | `275342.0` | Passed | — |
+| [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.en.md) | `test_mimo` | `275377.0` | Passed | — |
+| [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) | `test_telechat2` | `279415.0` | Passed | — |
+| [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.en.md) | `test_chatglm4` | `275416.0` | Passed | — |
+| [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) | `test_hunyuan_ocr` | `275444.0` | Passed | — |
+| [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.en.md) | `test_ui_tars` | `275619.0` | Passed | — |
+| [dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md) | `test_dots_ocr` | `275802.0` | Passed | — |
+| [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.en.md) | `test_deepseek_janus_pro_gene` | `275928.0` | Passed | — |
+| [Qwen3-VL-4B-Instruct](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md) | `test_qwen3_vl` | `276128.0` | Passed | — |
+| [gemma-3-4b-it](../support/evidence/f-astra3-gemma3-vision-profile-20261218.en.md) | `test_gemma3_vision` | `276281.0` | Passed | — |
+| [paligemma-3b-mix-224](../support/evidence/f-astra3-paligemma-profile-20261218.en.md) | `test_paligemma` | `276321.0` | Passed | — |
+| [Intern-S1-mini](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.en.md) | `test_interns1` | `276401.0` | Passed | — |
+| [DeepSeek-OCR-2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.en.md) | `test_deepseek_ocr_2` | `276486.0` | Passed | — |
+| [MiniCPM-V-4](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.en.md) | `test_minicpmv` | `276631.0` | Passed | — |
+| [LLaVA-OneVision-1.5-4B-Instruct](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.en.md) | `test_llava_onevision1_5` | `276722.0` | Passed | — |
+| [Phi-3.5-vision-instruct](../support/evidence/f-astra3-phi35-vision-profile-20261218.en.md) | `test_phi3_vision` | `276841.0` | Passed | — |
+| [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md) | `test_internvl3_8b` | `277208.0` | Passed | — |
+| [Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md) | `test_megrez_omni` | `277131.0` | Passed | — |
+| [llava-v1.6-mistral-7b-hf](../support/evidence/f-astra3-llava-hf-profile-20261218.en.md) | `test_llava_hf` | `277165.0` | Passed | — |
+| [SenseNova-SI-1.1-InternVL3-8B](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md) | `test_sensenova_si` | `277333.0` | Passed | — |
+| [llava-v1.6-mistral-7b](../support/evidence/f-astra3-llava-next-profile-20261218.en.md) | `test_llava` | `277314.0` | Passed | — |
+| [gemma-4-E2B-it](../support/evidence/f-astra3-gemma4-vision-profile-20261218.en.md) | `test_gemma4` | `277336.0` | Passed | — |
+| [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.en.md) | `test_yi_vl` | `277438.0` | Passed | — |
+| [mPLUG-Owl3-7B-241101](../support/evidence/f-astra3-mplug-owl3-profile-20261219.en.md) | `test_mplug_owl3` | `277572.0` | Passed | — |
+| [medgemma-4b-it](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.en.md) | `test_medgemma3_vision` | `277723.0` | Passed | — |
+| [Valley-Eagle-7B](../support/evidence/f-astra3-valley-image-profile-20261219.en.md) | `test_valley` | `277776.0` | Passed | — |
+| [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.en.md) | `test_glyph` | `277890.0` | Passed | — |
+| [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.en.md) | `test_keye_vl` | `277911.0` | Passed | — |
+| [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.en.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | Passed | — |
+| [DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md) | `test_deepseek_ocr` | `277991.0` | Passed | — |
+| [Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.en.md) | `test_unlimited_ocr` | `278000.0` | Passed | — |
+| [Phi-4-multimodal-instruct](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md) | `test_phi4_vision` | `278044.0` | Passed | — |
+| [gemma-3-1b-it](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md) | `test_gemma3` | `278070.0` | Passed | — |
+| [Keye-VL-1_5-8B](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.en.md) | `test_keye_vl_1_5` | `278096.0` | Passed | — |
+| [Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.en.md) | `test_deepseek_janus` | `278399.0` | Passed | — |
+| [SAIL-VL2-2B](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md) | `test_sailvl2` | `278472.0` | Passed | — |
+| [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.en.md) | `test_doc_owl2` | `278567.0` | Passed | — |
+| [Ovis2-2B](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.en.md) | `test_ovis2` | `278701.0` | Passed | — |
+| [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.en.md) | `test_ovis1_6_llama3` | `278902.0` | Passed | — |
+| [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.en.md) | `test_internvl2_5_mpo` | `278951.0` | Passed | — |
+| [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) | `test_internvl2_5_mpo` | `279267.0` | Passed | Passed · `274612.0` → `279267.0` |
+| [Mini-InternVL-Chat-4B-V1-5](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) | `test_internvl2_phi3` | `279445.0` | Passed | Passed · `269091.0` → `279445.0` |
+| [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) | `test_got_ocr_hf` | `280049.0` | Passed | Passed · `279410.0` → `280049.0` |
+| [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) | `test_ovis_ocr2` | `280810.0` | Passed | Passed · `280243.0` → `280810.0` |
+| [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | `test_paligemma2` | `281915.0` | Passed | — |
+| [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md) | `test_paddle_ocr_1_5` | `282659.0` | Passed | — |
+| [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.en.md) | `test_glm_ocr` | `282807.0` | Passed | — |
+| [gemma-3n-E2B-it](../support/evidence/f-astra3-gemma3n-profile-20261220.en.md) | `test_gemma3n` | `282962.0` | Passed | — |
+
+A dash means no L2 pass is recorded for this profile. Only the successful native phase of 269091.0 is reused. Its job failed on an earlier candidate.
+
+Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
+
+[Video and audio diagnostics](../support/evidence/a-video-audio-boundaries-20261222.md) matched all 27 Keye-VL 1.5 encoder layers. The first generated token mismatch was at position 60. After the frame 0 pre_norm mismatch on 287350.0, step 290185.0 matched all 19 frame normalizations. The first projection differed there. A [cuBLASLt 13.1.0 replay](../support/evidence/a-keye-projection-20261223.md) matched all 78 video observations on 290390.0. Step 292315.0 matched all 106 observations from pixels through projection on one GPU. The two-GPU model still diverged. Gemma3n step 287341.0 matched all 28 first-block observations with explicit transposed input storage for the projection. Step 291324.0 reproduced 109,359 projection differences by changing only the convolution output layout. Step 291820.0 matched all 28 observations using the original Gemma3n block and its unmodified projection. Step 292623.0 matched all 28 observations in the second audio block. Both L2 checks remain open.
+
+Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.
+
+[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-l2-20261223.en.md) passed configured CUDA L2 in 281061.0 and 291034.0. After adjusting single-row RMSNorm, both templates matched all 128 generated IDs and all 63,512,064 scores combined. Same-GPU latency ratios of 3.590 / 3.941 for Swift and Jinja in 291215 exceeded the 3× L4 limit. With a persistent resize worker, [same-GPU L4](../support/evidence/f-astra2-minicpmv46-l4-20261223.en.md) passed in 291439.0 and 291439.1.
+
+[InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) passed CUDA L2 for one Swift image request each. With isolated FP16 LayerNorm at width 4096, all 6,015,945 and 9,555,462 generation scores matched in 287339.0 and 287340.0 respectively.
+
+[XComposer2.5 vision loading](../support/evidence/xcomposer-vision-loading-311375.json) · Both one-GPU runs failed before generation. Native 311375.0 failed the state finiteness check and Jittor 311376.0 lacked meta loading for the CLIP checkpoint. The main weights cover 389 of 391 CLIP entries. The two remaining layer norm tensors contain 1,269 infinities in the original file. A separate offline Transformers 4.56.2 reproducer left both tensors uninitialized. The native CUDA log did not identify the failing tensor. No pass credit.
+
+[UI-TARS inputs and rotary embeddings](../support/evidence/ui-tars-input-rotary-20261230.json) · Swift and Jinja reproduced the 1,513 prompt IDs from 275432.0 and 275619.0. Both backends matched on six input fields. For the prompt and 74 projected decode positions, all 406,272 selected BF16 sine and cosine values matched offline. In FP32, 19,848 differed. All four archived replies decoded to the logged text. Each ended with EOS at token 75 and requested a click at (246, 113). No GUI action was executed. CUDA score parity remains unverified.
+
+[Llama 3.2 prompt comparison](../support/evidence/cuda-unit-311527.en.md) · The first prompt changed by one date token between 311348.0 and 311527.0. Within 311348.0, repeating position 38 changed 48 of 49 tensor digests with identical token and KV slots. Native prompt IDs remain unavailable.
+
+[PaliGemma and Keye-VL-1.5 offline checks](../support/evidence/vision-offline-checks-276321.json) · Both PaliGemma processors matched on 260 input IDs, token types, masks and 150,528 FP32 image values. The six archived tokens from 276173.0 and 276321.0 decoded to the expected cat box. All 854 Keye-VL-1.5 checkpoint tensors were finite. Neither check measured CUDA model state.
+
+[Keye-VL-1.5 inputs](../support/evidence/keye15-template-inputs-20261230.json) · Both backends reproduced the 754 prompt IDs from 276045.0 and 278096.0 with the original loader. The mask, grid and 1,714,608 FP32 image values matched offline. This check stops before the archived attention change takes effect.
+
+[InternVL2.5 MPO inputs](../support/evidence/mpo1b-template-inputs-20261230.json) · Mapping the old model name to `internvl_chat` for the 1B image model reproduced both prompts from 274612.0 and 279267.0 offline. Both masks and all 3,010,560 image values matched after conversion to FP32. Neither input check changes CUDA counts.
+
+<a id="mpo-image-audit-279267"></a>
+
+[InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed for the repaired image configuration. The [archive review](../support/evidence/mpo-image-audit-279267.json) verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Training and performance do not apply to this inference check. No speed claim or change to pinned totals.
+
+[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly. [Load checks](../support/evidence/phi3-buffers-315743.json) 315743.0 and 315743.1 ran on the same RTX 4090. Neither process exposed named buffers at construction. All 32 rotary frequency tensors were still uninitialized. This check covers only the eager configuration before its first forward pass.
+
+<a id="ocr-aligner-review"></a>
+
+[Archived OCR arrays](../support/evidence/ocr-archive.json) contain 74,150,400 GOT-OCR and 79,049,728 OvisOCR2 values per backend. All were finite and byte-identical. [Model state checks](../support/evidence/ocr-load-315536.json) matched all 471 parameters and 2 buffers for GOT-OCR (315536.0 / 315536.1) and 473 parameters and 3 buffers for OvisOCR2 (315538.0 / 315538.1). Each pair used one RTX 4090 on cscg-qh04 with Transformers 5.13.0. Names, types, shapes and SHA-256 digests of finite FP32 values matched. Jittor reported zero fallbacks. These load-only checks supplement the repaired profiles. The pinned configuration totals are unchanged.
+
+[Streaming SFT probe 316524.0](../support/evidence/stream-prefix-316524.json) reused the step-16 Jittor adapter on one RTX 4090. The first 32 generated tokens contained no stop. The probe failed its all-BF16 storage check. All 21,504 sampled Q/V values matched an independent FP32 merge and matched the loaded weights after BF16 rounding. The full generation remains unverified.
+
+[Streaming training inputs](../support/evidence/stream-training-inputs-314485.json) were reconstructed offline with native Transformers 4.56.2 and 5.13.0 and Jittor with 5.13.0. All three runs encoded the same first 128 examples, all from Alpaca. The loader opened 1,000 COCO images during preprocessing. None appeared in these examples. The first row matched both training logs. With 989 supervised tokens in the reconstructed first step, the logged accuracies correspond to 674 correct tokens on native and 40 on Jittor. The gap predates adapter merging. Historical logs do not establish the identity of every row. Both original Slurm failures remain recorded.
+
+[Steps 316775.0 and 316780.0](../support/evidence/stream-first-316780.json) reused the respective step-16 checkpoints. All five input fields matched. Token embeddings matched after FP32 conversion. The first recorded output to differ in value was the visual patch projection. All three Jittor rotary frequency buffers were zero. Native IDs 32 and 785 tied at 20.25. Jittor ranked ID 151644 first. This comparison stopped before sampling and does not establish the cause of the divergence.
+
+[Offline patch projection](../support/evidence/stream-patch-order-316780.json) reproduced the Jittor digest for all 1,766,400 outputs using the original weights and FP32 fused multiply-add in channel, depth, height and width order. Neither accumulation order tested with BF16 inputs reproduced the native digest. Generation remains unresolved.
+
+[Qwen2-VL checkpoint checks](../support/evidence/qwen2-vl-base-checks-20261230.json) · All 730 initial Full Aligner parameter hashes matched the five source shards after FP32 conversion. Before image insertion, both streaming runs reproduced all 1,336,832 embedding values selected by the 373 prompt IDs. The six saved embedding and output-head rows from failed step 316524.0 also matched the source. These samples do not verify the full merged model.
+
+[Step-16 LoRA updates](../support/evidence/stream-adapter-comparison-20261230.json) differed in all 196 language projections. The Frobenius norm of the difference divided by the native update norm was 1.490. This comparison covers only the adapter updates. Neither adapter targeted the visual projection. In the merged Jittor checkpoint, 131 visual parameters stored in FP32 matched the names of the Full Aligner precision differences. All three corrected frequency buffers from Full Aligner step 317239.0 matched the native streaming hashes. The effect on streaming inference remains unverified.
+
+[Streaming rotary initialization](../support/evidence/stream-rotary-lifecycle-20261230.json) · Both adapters targeted the same 196 projections. In a two-module control, PyTorch created tensors on meta and initialized the rotary modules after replacing three buffers. Jittor created tensors on CPU and initialized the modules before replacement only. All three historical Jittor buffer digests in step 316780.0 matched zeros. The effect on generation remains unverified.
+
+[Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy of 50.68% on PyTorch and 4.063% on Jittor for both runs. A [read-only Full Aligner probe](../support/evidence/align-first-batch.json) recorded different first batches before the model ran. PyTorch received rows 34 and 26, Jittor rows 0 and 31. Steps 315641.0 and 315713.0 each ran one forward pass on one RTX 4090 without updating parameters. All 730 parameter digests matched after FP32 conversion. Storage types differed for 131 visual parameters and three rotary frequency buffers differed in value. The losses cannot be compared across different inputs. An [isolated Full Aligner sampler](../support/evidence/align-order-316395.json) reproduced all 19 batches for seeds 42 and 43 offline. Step 316395.0 on one RTX 4090 matched all ten first-batch fields and the token embedding output of 315641.0. The first observed difference was the visual patch input, BF16 on PyTorch and FP32 on Jittor. The losses were 0.571305 and 1.794521. Neither run updated parameters. [Step 316578.0](../support/evidence/align-cast-316578.json) found a BF16 patch weight on disk but FP32 both before and after assignment in the loader. The BF16 projection matched. With 131 visual parameters aligned in memory, the first visual block still differed at its output. Loss was 1.808219 with zero updates. [Step 317239.0](../support/evidence/align-frequency-317239.json) restored the three zero rotary frequency buffers in memory for Full Aligner. All 148 FP32 values matched the native reference. With the same ten input fields and no updates, loss fell to 0.575342 versus 0.571305 on PyTorch. The first visual block still differed. Both controls remain at L1.
+
+[Full Aligner label counts](../support/evidence/align-label-counts-315641.json) were reconstructed offline with the training template for all 38 examples. The first four issued microbatches shared two of eight examples. They contained 146 supervised tokens on native (315641.0) and 1,280 on Jittor (315713.0). Only the first microbatch ran forward, with 30 and 449 supervised tokens respectively. Its label hashes matched the reconstruction on both sides. Steps 316395.0, 316578.0 and 317239.0 matched the native order for all four issued microbatches and the native labels for the first. These probes do not measure a full optimizer step.
+
+[Full Aligner loss reconstruction](../support/evidence/align-loss-grid-317239.json) used the first 30 labels and the 146-label accumulation group. With FP32 division and rescaling, only one FP32 sum reproduces the native loss in 315641.0 (83.410469 before scaling). Rounding that sum to BF16 gives 83.5 and a loss of 0.571918. The loss in 317239.0 (0.575342) requires 84 under the same BF16 sum hypothesis. Final rounding alone cannot explain the gap. This calculation does not identify the executed kernel or change acceptance.
+
+[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.
+
+[OvisOCR2 inputs](../support/evidence/ovisocr2-template-inputs-20261230.json) · With Swift `ff512877`, both processors reproduced the 933 prompt IDs recorded in 280243.0 and 280810.0. All 4,952,064 FP32 image values matched between the offline runs. Both decoders reproduced the 480-character assertion from the saved IDs and first matched the template stop condition at token 226. The archived CUDA results remain specific to the repaired configuration.
+
+[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.
+
+<a id="qwen-vl-replay"></a>
+
+On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native block 1 outputs. All final vision features matched for [Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md) and [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.en.md). In continuous Qwen2-VL inference, 283400.0 also matched the answer and all 76 argmax IDs from 282514.0. Across the vocabulary, 3,077,918 scores exceeded tolerance. Qwen2.5-VL run 286090.0 matched the answer and all 65 argmax IDs from 282539.0, with 4,972,256 scores outside tolerance. In isolated first-layer replay 283551.0, passing verified alignment attributes to Triton eliminated one RMSNorm and eight QKV differences for Qwen2-VL. Continuous probes 286500.0 and 286501.0 matched native visual features and prefill scores. Both replies diverged during decoding. With four warps, checked alignment and specialized reduction strides, both models reached fixed-request L2. Swift and pipeline matched all 19,751,680 scores for Qwen2.5-VL and 23,094,272 for Qwen2-VL. Same-GPU steps 286997.0 and 286945.0 reproduced all replies but exceeded the 3× latency limit for L4.
+
+<a id="deepseek-vl-response"></a>
+
+[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed in that run. With fixes, isolated replay 283191.0 matched the encoder and projector outputs from 278161.0 byte for byte. Native 283262.0 and candidate 283669.0 matched all 171 TurboMind imports and 6,656,000 scores. L2 covers one image request. With corrected FP16 LayerNorm and automatic replay disabled, 286315.0 matched all 14 replies. [L4 review](../support/evidence/g-astra2-deepseek-vl-l4-20261221.en.md) verified latency and sampled memory ratios of 1.035 and 1.027 after correcting a CSV header parsing error.
+
+<a id="gsm8k-paired"></a>
+
+[GSM8K evaluations](../support/evidence/a-operator-localization-20261212.en.md#gsm8k-paired) at updates 5, 10, 15 and 20 of 260806.0 and 260840.0 matched on 13 of 40 extracted answers and two full responses. Training L2 remains open.
+
+<a id="gptq-attention-replay"></a>
+
+[GPTQ block 1](../support/evidence/a-gptq-block1-270496-20261216.en.md) replay 270629.0 matched on Q, K and V. Reconstructing the mask in 278994.0 and 279110.0 reproduced both archived outputs, including the single difference in 61,440 FP16 values. All three equivalent masks in 280476.0 retained that difference, as did cuDNN 9.19 in 280658.0. Native cuDNN in 281277.0 matched all candidate attention values. Ordered FP16 RMSNorm in 281331.0 matched block 1, but 3,891 last-position scores exceeded tolerance. After the SiLU repair, 281380.0 matched all 36 decoder outputs and 151,936 last-position scores for configured CUDA L2.
+
+<a id="dpo-frozen"></a>
+
+[DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. With matching inputs and initial trainable values, steps 278559.0 and 278562.0 differed on all 168 first-step LoRA B gradient tensors. Step 278682.0 matched all 1,966,080 zero-gradient LoRA A decay values after repair. With reduced-precision BF16 reduction disabled on both sides, 278738.0 matched all first-layer Q, K and V projection values with bias. In the two-step replay 278832.0, relative gradient errors were 4.69% and 6.40%. 281017.0 and 281031.0 isolated attention backend differences. Native cuDNN replay 281034.0 still had gradient errors of 4.58% and 6.24%. Explicit cuBLAS replay 281202.0 reduced the first error to 1.41%, with 6.23% on the second step. Native bias reduction control 281290.0 yielded 1.44% and 6.06%. Math SDPA replay 281571.0 / 281575.0 reduced these to 1.35% and 5.10%, with 687 and 22,680 gradient values outside tolerance. In 284336.0 the first-batch log probabilities matched exactly. The two gradient counts changed to 255 and 52,674. The last-block replay reduced mismatches across seven LoRA B weight gradients from 98 to zero (284801.0 to 285058.0). Step 286486.0 matched all 16 last-block observations and all 12 attention tensors after changing the repeated-head gradient reduction. Steps 281571.0 and 286553.0 matched all 8,798,208 gradient values across two controlled steps with math attention. Step 287260.0 matched all 180 fixed-prefix score vectors with separate K/V bias and expanded grouped heads. Step 287294.0 retained that match with grouped heads handled by the framework. [Step 290651.0](../support/evidence/a-dpo-full-bias-20261223.md) also matched all 180 score vectors with the original K/V linear calls. Step 291440.0 reproduced both parameter updates and all 672 final moment tensors exactly from archived candidate gradients. With the verified second update, 291509.0 matched all 180 native fixed-prefix score vectors. Official training L2 remains open.
+
+[Llama 3.1](../support/evidence/a-llama3-20261218.en.md) matched all 40,015,872 scores in 280643.0. 280869.0 matched all 312 sampled IDs given fixed probabilities. 280892.0 independently matched all sampled IDs and active scores. Full acceptance covers the two dated prompts.
+
+<a id="qwen2-prefix-scores"></a>
+
+[Qwen2-7B](../support/evidence/g-dataset-stream-20261217.en.md) matched all 1,520,640 scores at ten reconstructed divergence points in 280540.0. 280596.0 and 280619.0 matched all 430,189,056 scores on ten frozen cached trajectories with a shared RoPE buffer. 280874.0 and 280890.0 independently generated all 2,999 matching IDs on these ten prompts with a shared RoPE buffer. Full acceptance covers this configuration. Historical sampling remains unverified.
+
+<a id="gemma3n-audio-scores"></a>
+
+[Gemma 3n E4B audio](../support/evidence/a-gemma3n-20261218.en.md) steps 283176.0 and 284036.0 matched all 1,676 parameters and 186 buffers. Each backend passed the template equality assertion. Both templates diverged across backends at token 8. Step 294471.0 matched all four inputs to layer 0 in an isolated AltUp replay. CUDA L2 remains open.
+
+<a id="keye-video-scores"></a>
+
+[Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) passed the prefix assertion in 280731.0 and 280791.0. All 854 parameters and 39 buffers matched, but 2,469,520 scores exceeded tolerance. The first token difference was at step 60.
+
+<a id="merge-training"></a>
+
+[LoRA merge training](../support/evidence/b-lora-merge-unobserved-state-20261211.en.md) compared 280799.0 and 280803.0. After matching initial weights and both batches, relative gradient errors were 2.46% and 5.15%. Zero masks differed at four and six entries. A later controlled replay (285026.0) matched the first loss and all 336 gradient tensors exactly. [Step 290211.0](../support/evidence/a-merge-optimizer-20261222.md) matched both updates and all 672 moment tensors with archived gradients. Step 290243.0 matched both losses during consecutive training and all gradient, parameter and moment comparisons met tolerance with matching zero positions. Step 291267.0 matched all 290 merged tensors within tolerance and reproduced the saved response. Step 291451.0 matched all 23,550,080 scores across 155 generated tokens. Step 291729.0 restored all 672 AdamW moments on CUDA from a reconstructed checkpoint. Recovery from the original candidate checkpoint remains unverified.
+
+<a id="classification-adapters"></a>
+
+All adapter tensors differed at four shared saved steps for [Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.en.md) and two for [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.en.md). With shared initial values, 280332.0 and 280428.0 measured 5.67% and 2.28% relative gradient error on the first InternVL2 microbatch. Step 283872.0 matched the native loss and score-head gradients, with 1,182 LoRA B values still outside tolerance. Step 284394.0 matched the native frozen QKV outputs and input gradients in an isolated recomputation probe. Step 284802.0 failed the pre-fix replay assertion. Against native gradients, all 4,400,896 values met tolerance and zero positions matched. [InternVL2 replay](../support/evidence/a-classification-replay-20261221.md) 286942.0 matched the loss, 70 intermediate tensors and all 4,400,896 gradient values exactly before the first update. Step 287166.0 matched all four accumulated gradients exactly. Parameters and both moments met tolerance after one update. Step 287245.0 replayed the clipped gradients from 287221.0 and matched all parameters and moments exactly. Steps 283806.0 and 283870.0 matched the first Qwen2.5 classification loss and all gradient zero positions. All 9,235,456 gradient values met tolerance. In a controlled Qwen2.5 replay, 291711.0 matched all four accumulated gradients, the first parameter update and both AdamW moments exactly. Step 294459.0 matched all 67 accumulated LoRA B gradients in isolated layer replays of microbatches 18 and 19. After restoring microbatch 18, step 294597.0 matched both losses and all 393 accumulated gradients per microbatch at 19 and 20. Step 292531.0 matched all 23 observations in the isolated InternVL2 attention replay for microbatch 30. Step 292553.0 matched the losses and accumulated gradients on microbatches 30–32. Step 292668.0 also matched microbatches 33–40 in two segments initialized from native parameters. Step 292726.0 separately matched parameters and both moments after updates 9 and 10 using archived native gradients. Training L2 remains open.
+
+<a id="embedding-inputs"></a>
+
+[Embedding input check](../support/evidence/a-embedding-candidate-original-269015-20261216.en.md) 279388.0 matched all 392 initial LoRA tensors and all 437 ordered microbatches. Steps 279431.0 and 279577.0 found a 3.11% gradient difference after four microbatches. Step 284337.0 first diverged at block 0. Step 286320.0 matched all 28 block outputs on the first microbatch. The subsequent isolated replay 286555.0 matched 16,384 normalized values and their input gradients. [Step 287213.0](../support/evidence/a-embedding-attention-replay-20261221.md) matched InfoNCE loss and all 8,192 input gradients. Step 287234.0 matched all four losses and 392 accumulated gradients per microbatch before the first update. Step 292388.0 matched eight arrays in the isolated normalization replay on microbatch 38. Step 292488.0 matched losses and accumulated gradients on microbatches 38–40. Training L2 remains open. [ModernBERT](../support/evidence/a-modernbert-original-269473-20261216.en.md) 279426.0 matched the five archived input hashes and 137 of 138 initial parameters. Step 279641.0 verified corrected truncation bounds, while the classifier hash still differed. Even with shared initial values, all 138 gradients differed at 279905.0. After the LayerNorm fix, classifier output error dropped from 86.45% to 0.24% at 280024.0. Step 280053.0 reduced the gradient error to 0.56% with six zero mismatches. Step 280164.0 verified FP32 residual arithmetic but classifier error rose to 0.35%. Step 280253.0 measured 0.52% gradient error and nine zero mismatches. Step 284347.0 matched all 11 classifier replay checks exactly. Step 292430.0 matched all 82,944 values in the isolated layer 0 MLP LayerNorm replay with gradients disabled. Step 292504.0 matched 224 encoder observations against controlled cuDNN, with six head differences. Step 292590.0 matched all 1,536 head inputs in an isolated pooling replay. In step 292802.0 all six head observations matched for each of two saved inputs. Step 294303.0 replayed the head with the native output gradient and matched the input gradient and four parameter gradients exactly. [Step 286948.0](../support/evidence/a-classification-replay-20261221.md) matched embedding normalization and the first QKV projection. The first difference was at the attention output projection input. [Step 287192.0](../support/evidence/a-embedding-attention-replay-20261221.md) isolated five differences in 82,944 attention outputs. Training L2 remains open.
+
+[ZeRO-3 step 294286.0](../support/evidence/a-resume-only-model-20261218.en.md) matched all 168 dropout RNG ranges between forward and recomputation. The first loss still differed from native.
+
+<a id="regression-checkpoints"></a>
+
+Steps 279294.0 and 279296.0 matched the 25-step schedules for [text](../support/evidence/e-reg-llm-20261217.en.md) and [multimodal regression](../support/evidence/e-reg-mllm-20261217.en.md). All 392 LoRA tensors differed in each comparison. Steps 279320.0 and 279380.0 matched both first batches and found initial differences in LoRA A and the score heads. With shared initial values, 279435.0 measured relative gradient errors of 2.74% and 1.29%. Against 283776.0, steps 283821.0 and 283823.0 matched both first-batch losses and all gradient zero positions. Text regression had no out-of-tolerance gradients and multimodal regression had 238 out-of-tolerance values. After the RMSNorm change, 285391.0 matched the final two layers of multimodal regression but had 283 out-of-tolerance values overall. [Controlled checks](../support/evidence/a-regression-update-adjoint-20261222.md) matched the text optimizer update on archived gradients (290234.0) and seven multimodal backward observations (290224.0). Step 290348.0 reduced the first multimodal batch to nine differing gradient values, all within tolerance, with matching zero positions. Step 291264.0 matched the isolated K projection gradient with saved inputs. With ordered head reduction, 291482.0 matched both the K projection gradient and the LoRA B gradient on saved inputs. Step 292492.0 matched the fourth AdamW update in both isolated regression replays after restoring moment dtypes. Step 290749.0 still had 56 gradient zero mismatches at microbatch eight. Text regression replay 291300.0 matched all 14 observations across two microbatches with fixed native gradients at the QKV outputs. In 291481.0, three K projection gradient values differed across the two microbatches. Training L2 remains open.
+
+<a id="reward-gkd-checkpoints"></a>
+
+The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [multi-turn GKD](../support/evidence/a-gkd-multi-turn-20261219.en.md) adapters had relative errors of 2.31% at step 13 and 7.11% at step 99 respectively. With the same native step-13 adapter merged, both runtimes scored one 253-token reward input at 3.65625. In a controlled overflow test, the repaired AdamW skip signals matched across 13 attempts in both modes. Step 292436.0 matched the reward model scheduler at three checkpoints, with 56,619 adapter values still outside tolerance at step 13. Step 294453.0 matched the layer 0 RMSNorm output and input gradient under a fixed upstream gradient. Training L2 remains open.
+
+[Six SFT training comparisons](../support/evidence/sft-training-metrics-20261230.json) cover AWQ, BNB, HQQ, GPTQ, `test_llm_transformers_4_33` and prediction with generation. Each pair used the same model revision and training length. All 34 logged learning rates matched. Loss and gradient norm differed at every recorded point, starting at step 1. Each run used one RTX 4090. Only the GPTQ pair used the same physical card. Four native runs were checkpoint controls and two ran pytest. Candidate 275414.0 passed pytest but the wrapper exited with code 124. Matching printed examples do not establish batch order or initialization. These comparisons use the precision of the logs and leave acceptance levels unchanged.
+
+
+[AWQ LoRA updates](../support/evidence/awq-adapter-deltas-20261230.json) · At step 25, the relative error was 2.80% for the concatenated A and B factors and 31.46% for the weight update `4 × BA`. Across five checkpoint pairs, `gate_proj` and `up_proj` accounted for about 78% of the squared update error. The first saved pair was at step 5, so the comparison cannot identify where training first diverged.
+
+[BNB batch shapes](../support/evidence/bnb-padded-rows-20261230.json) · At all 11 training and evaluation log entries in Jittor step 275501.0, the first appearances of padded row counts matched the offline replay for both projection widths. Each width had 88 training shapes and one evaluation shape. Repeated shapes, sample identity and gradients remain unverified.
+
+[Qwen-7B-Chat input replay](../support/evidence/qwen7-tokenizer-replay-20261230.json) · The original QWenTokenizer and Qwen2 produced identical input ID and label digests for 198 training and two validation examples. All 89 distinct padded row counts first appeared in the same order as in Jittor step 276986.0. Both historical runs used Transformers 4.56.2. The logs cannot confirm the identity of every batch, and first-step losses differed.
+
+[SFT token counts](../support/evidence/sft-label-windows-20261230.json) from an offline Qwen2 replay are consistent with 88 printed training accuracies across seven tests. For five tests with 25 training steps each, 12 of 25 paired evaluations imply equal numbers of correct tokens out of 205. All 25 validation losses differ. The replay cannot establish historical batch order or prediction equality. Acceptance levels are unchanged.
+
+
+[Generation evaluation during SFT](../support/evidence/sft-prediction-evaluation-20261230.json) compares native control 279225.0 with candidate 275414.0. Both selected step 5 by ROUGE-L and neither reloaded the best checkpoint at the end. At steps 5, 10 and 15, respectively 2, 3 and 4 of four replies matched. All four reported scores matched at step 15 despite differences in 392 adapter tensors. At step 17 all four scores differed again (ROUGE-L 50.716973 vs 51.608008). Only aggregate scores were compared at step 17. Candidate replies and final weights remain unverified. The outer exit code remains 124.
+
+
+<a id="quantized-adapter-logits"></a>
+
+[AWQ](../support/evidence/a-awq-20261218.en.md) and [GPTQ](../support/evidence/a-gptq-20261218.en.md) checks in 278691.0 and 278692.0 reused step-25 adapters. Both matched the native top token. Maximum absolute logit differences were 0.06934 and 0.02734 respectively. Both remain at L1. With FlashAttention 2, AWQ 283047.0 (split_k_iters=1) and GPTQ 283045.0 each matched all 152,064 native final-position logits for one fixed prompt. Training parity remains open. Step 279236.0 matched the AWQ 25-step schedule with 2.80% final adapter relative error. Steps 279227.0 and 279229.0 matched the 25-step schedules for [BNB](../support/evidence/a-bnb-20261218.en.md) and [HQQ](../support/evidence/a-hqq-20261218.en.md). Final adapter relative errors were 2.80% and 3.27%.
+
+<a id="arc-predictions"></a>
+
+[ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Full acceptance includes fixed-order CUDA L2 in 280968.0 and 280971.0 with identical scores and predictions, 6/10 Easy and 5/10 Challenge.
+[RealWorldQA inputs](../support/evidence/realworldqa-inputs-20261230.json) · Offline checks reproduced the same grids and all 82,536,384 FP32 pixel values across ten images in both environments. Omitting the second JPEG encoding changed nine images. The archived service counted 84 generated tokens per side. Retokenizing the replies yields 74 and cannot recover the original token IDs.
+
+
+<a id="realworldqa-ten"></a>
+
+[RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Native step 284026.0 matched all ten predictions and scores from 280202.0. Numerical CUDA L2 remains open.
+
+[ChatGLM4 layer 0](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · Ordered reduction in 293074.0 and CUDA rsqrtf in 293095.0 matched all 741,888 first-layer QKV values with fused bias. Segmented attention and layer output matched bit for bit in 293453.0 and 293490.0. Full L2 remains open.
+
+<a id="omni-text-component"></a>
+
+[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. Standalone CUDA kernels matched all 12 filter coefficients, 64 inverse frequencies and 12 diagnostic sums under default initialization. In 292863.0, Jittor CUDA tensors with external initialization matched the native filter, inverse frequencies, mixed sums and full FP32 and BF16 position tables. In 292886.0, blockwise reads matched both archived weight digests for the output head and token embeddings. [Official L2](../support/evidence/b-omni-vision-313090.en.md) passed in 313090.0 with all 68 prediction vectors identical.
+
+<a id="sft-paired-logits"></a>
+
+[SFT resume and template](../support/evidence/a-sft-originals-20261208.md) passed both shared-weight inference comparisons in 278277.0 on one RTX 4090. Each comparison matched all 151,936 last-position logits. With the native CUDA offset restored, 292458.0 matched all 144 forward observations on the first resumed microbatch. Step 279026.0 matched the native CUDA RNG offsets across four template microbatches. Relative gradient error fell from 24.06% to 2.95%, with 980 zero-mask mismatches. Steps 281320.0 and 281322.0 reduced these to 1.18% and 905 positions. Step 283220.0 matched the native output and input gradient exactly when replaying the frozen output layer on a sliced sequence. On the first microbatch, 283316.0 matched all six LoRA B tensors for layer 23 up_proj and q_proj. Training L2 remains open.
+
+<a id="sft-state-readback"></a>
+
+Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [eval_strategy](../support/evidence/a-eval-strategy-20261218.en.md) adapters in separate processes. Generated length or wording changed. With Transformers 4.56.2, steps 279186.0 and 279188.0 matched the candidate step counts of 39 and 25, with final adapter relative errors of 3.56% and 2.98%. Steps 278353.0 and 278355.0 restored AdamW states from three [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.en.md) checkpoints and one [Liger](../support/evidence/a-liger-sft-20261218.en.md) checkpoint, respectively. Each check used one RTX 4090. Full training resume remains untested. Liger replay 291564.0 matched all 39 native score vectors using the same adapter and fixed prefix. In step 292841.0 all 39 draws and 40 RNG states matched on a shared probability matrix. Free generation remains unverified. Step 279225.0 matched 9 of 12 generated responses across steps 5, 10 and 15, including all four at step 15.
+
+<a id="guard-logits"></a>
+
+[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.en.md) passed L2 in 278107.0 on one RTX 4090 with the repaired configuration. All 151,936 last-token logits matched 241899.0 bit for bit. Earlier L1 and limited L4 records stand separately. Pinned counts are unchanged.
+
+[YuFeng-XGuard](../support/evidence/a-yufeng-same-card-20261220.en.md) passed the original same-card L2 comparison in 280946.0. All 151,936 last-token logits matched 241928.0 exactly. The repaired profile leaves the pinned counts unchanged.
+
+<a id="ovisocr2-vision"></a>
+
+[OvisOCR2](../support/evidence/f-astra3-ovisocr2-profile-20261220.en.md) passed the full-text assertion in 280211.0. All 29 visual checkpoints matched. First-step logits exceeded tolerance. L1 counts once.
+
+<a id="got-ocr-supplement"></a>
+
+[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0 and 275834.0. 279410.0 and 279411.0 passed the same check. All 128 top tokens matched. Layer 2 exceeded tolerance in 279411.0. In 279738.0 all 12 vision layers matched exactly, while 126 steps exceeded logits tolerance. L1 counts once.
+
+### Pinned test records
+
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 149 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 236 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
 | Test scope | Selected nodes | Device record |
 |---|---:|---|
 | `tests/general/test_data_preprocess.py`<br>[Jittor data-preprocess7-candidate-v1-official · 7/0/0](#execution-data-preprocess7-candidate-v1-official), [PyTorch data-preprocess7-native-v1-junit · 7/0/0](#execution-data-preprocess7-native-v1-junit), [Jittor messages-host4-candidate-v1-official · 4/0/0](#execution-messages-host4-candidate-v1-official), [PyTorch messages-host4-native-v1-junit · 4/0/0](#execution-messages-host4-native-v1-junit), [Jittor provider-messages-host3-candidate-v1-official · 3/0/0](#execution-provider-messages-host3-candidate-v1-official), [PyTorch provider-messages-host3-native-v1-junit · 3/0/0](#execution-provider-messages-host3-native-v1-junit) | 14 | CPU / host |
+| `tests/general/test_data_preprocess.py`<br>Pending | 1 | NVIDIA / CUDA |
 | `tests/infer/test_infer_engine_limits.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle) | 3 | CPU / host |
 | `tests/infer/test_transformers_engine.py`<br>[Jittor transformers-engine-candidate · 0/0/0 · collection error](#execution-transformers-engine-candidate), [Jittor transformers-engine-candidate-v2 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v2), [Jittor transformers-engine-candidate-v3 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v3), [Jittor transformers-engine-candidate-v5 · 3/0/0](#execution-transformers-engine-candidate-v5), [PyTorch transformers-engine-oracle · 3/0/0](#execution-transformers-engine-oracle), [PyTorch transformers-engine-oracle-placement-v2 · 3/0/0](#execution-transformers-engine-oracle-placement-v2) | 3 | NVIDIA / CUDA |
 | `tests/llm/test_template.py`<br>`tests/llm/test_custom.py`<br>[PyTorch gptq-native-original · 1/0/0](#execution-gptq-native-original), [Jittor gptq-jittor-original · 1/0/0](#execution-gptq-jittor-original), [Jittor a-nemotron-supported-profile-original-262933 · 1/0/0](#execution-a-nemotron-supported-profile-original-262933) | 2 | NVIDIA / CUDA |
-| `tests/test_align/test_template/test_llm.py`<br>[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373) | 3 | NVIDIA / CUDA |
+| `tests/test_align/test_template/test_llm.py`<br>[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373), [PyTorch astra2-codegeex4-native-312408 · 1/0/0](#execution-astra2-codegeex4-native-312408), [Jittor astra2-codegeex4-candidate-312409 · 1/0/0](#execution-astra2-codegeex4-candidate-312409), [PyTorch astra2-gpt-oss-native-313435 · 1/0/0](#execution-astra2-gpt-oss-native-313435) | 3 | NVIDIA / CUDA |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4) | 7 | CPU / host |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2) | 5 | NVIDIA / CUDA |
 | `tests/test_align/test_rlhf_loss.py`<br>[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement) | 5 | NVIDIA / CUDA |
-| `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2), [Jittor a-sdar-two-returns-jittor-cuda-20261210 · 2/0/0](#execution-a-sdar-two-returns-jittor-cuda-20261210), [PyTorch a-sdar-three-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-torch-cuda-20261210), [Jittor a-sdar-three-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-jittor-cuda-20261210), [PyTorch a-sdar-beta-modes-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-torch-cuda-20261210), [Jittor a-sdar-beta-modes-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-jittor-cuda-20261210), [Jittor c-pt-original-matched-l2-258905 · 1/0/0](#execution-c-pt-original-matched-l2-258905), [Jittor c-sft-original-matched-l2-258905 · 1/0/0](#execution-c-sft-original-matched-l2-258905) | 34 | NVIDIA / CUDA |
+| `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2), [Jittor a-sdar-two-returns-jittor-cuda-20261210 · 2/0/0](#execution-a-sdar-two-returns-jittor-cuda-20261210), [PyTorch a-sdar-three-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-torch-cuda-20261210), [Jittor a-sdar-three-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-jittor-cuda-20261210), [PyTorch a-sdar-beta-modes-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-torch-cuda-20261210), [Jittor a-sdar-beta-modes-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-jittor-cuda-20261210), [Jittor c-pt-original-matched-l2-258905 · 1/0/0](#execution-c-pt-original-matched-l2-258905), [Jittor c-sft-original-matched-l2-258905 · 1/0/0](#execution-c-sft-original-matched-l2-258905), [PyTorch astra3-pt-mllm-native-20261223 · 1/0/0](#execution-astra3-pt-mllm-native-20261223), [PyTorch astra3-streaming16-reused-train-20261223 · 1/0/0](#execution-astra3-streaming16-reused-train-20261223), [PyTorch astra2-moe-native-312933 · 1/0/0](#execution-astra2-moe-native-312933), [PyTorch astra2-streaming-native-ce128-313664 · 1/0/0](#execution-astra2-streaming-native-ce128-313664) | 34 | NVIDIA / CUDA |
 | `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>`tests/utils/test_torch_utils.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu) | 8 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>`tests/utils/test_assemble_teacher_topk_logprobs.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208), [PyTorch c-streaming4-native-nccl2-261025 · 4/0/0](#execution-c-streaming4-native-nccl2-261025), [Jittor c-streaming4-candidate-nccl2-262370 · 4/0/0](#execution-c-streaming4-candidate-nccl2-262370) | 14 | NVIDIA / CUDA |
 | `tests/tuners/test_swift_base.py`<br>[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208) | 20 | NVIDIA / CUDA |
@@ -56,6 +490,82 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 | `tests/tuners/test_extra_state_dict.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host3 · 3/0/0](#unit-execution-c-tuner-host3-20261205) | 3 | CPU / host |
 
 [December 6 review and additional CUDA nodes](../support/evidence/unit-review-20261206.en.md)
+
+<a id="host-test_dataset_info"></a>
+
+[`tests/general/test_dataset.py::test_dataset_info`](../support/evidence/host-unit-303483.en.md) · 303483.0 · Host L1 passed on both backends. Output comparison pending.
+
+<a id="host-test_deepseek_v4_flash_thinking"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_thinking`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_reasoning_effort"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_reasoning_effort`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_generation_prompt"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_generation_prompt`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_chat_mode"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_chat_mode`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_tool_call"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_tool_call_keeps_history_thinking"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call_keeps_history_thinking`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_parallel_tool_calls"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_parallel_tool_calls`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_is_text_only"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_is_text_only`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v2_5"></a>
+
+[`tests/test_align/test_template/test_template.py::test_deepseek_v2_5`](../support/evidence/host-template-batch-1225.en.md) · host-ac1391a6e63a · Host L1 passed. Native comparison pending.
+
+<a id="host-test_qwen2_5_math_reward"></a>
+
+[`tests/test_align/test_template/test_template.py::test_qwen2_5_math_reward`](../support/evidence/host-template-batch-1225.en.md) · host-ac1391a6e63a · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v3_1"></a>
+
+[`tests/test_align/test_template/test_template.py::test_deepseek_v3_1`](../support/evidence/host-template-batch-1225.en.md) · host-ac1391a6e63a · Host L1 passed. Native comparison pending.
+
+<a id="host-test_preserve_thinking"></a>
+
+[`tests/test_align/test_template/test_template.py::test_preserve_thinking`](../support/evidence/host-template-batch-1225.en.md) · host-3f8df5296984 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_modelscope_hub"></a>
+
+[`tests/general/test_model.py::test_modelscope_hub`](../support/evidence/host-batch-c36d2322f149.en.md) · host-c36d2322f149 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_mllm"></a>
+
+[`tests/general/test_template.py::test_mllm`](../support/evidence/host-batch-18ff22f1152a.en.md) · host-18ff22f1152a · Host L1 passed. Native comparison pending.
+
+<a id="host-test_kto"></a>
+
+[`tests/general/test_dataset.py::test_kto`](../support/evidence/host-batch-2660795de229.en.md) · host-2660795de229 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_cls"></a>
+
+[`tests/general/test_dataset.py::test_cls`](../support/evidence/host-batch-2660795de229.en.md) · host-2660795de229 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_template"></a>
+
+[`tests/general/test_template.py::test_template`](../support/evidence/host-batch-ec72f231844e.en.md) · host-ec72f231844e · Host L1 passed. Native comparison pending.
+
+<a id="host-test_llm_dataset_map"></a>
+
+[`tests/general/test_template.py::test_llm_dataset_map`](../support/evidence/host-batch-df65e72080f1.en.md) · host-df65e72080f1 · Host L1 passed. Native comparison pending.
 
 - `tests/test_align/test_template/test_video.py::test_ovis2_5` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md#dec11-update)
 - `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md#dec11-update)
@@ -102,7 +612,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 - `tests/export/test_quant.py::test_llm_quant` · [Reviewed evidence](../support/evidence/d-awq-original-cuda-20261210.en.md)
 - `tests/export/test_quant.py::test_vlm_quant` · [Reviewed evidence](../support/evidence/d-vlm-awq-original-cuda-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · [Reviewed evidence](../docs/validation-b-mini4b-phi3-l1-20261210.en.md)
-- `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [Reviewed evidence](../support/evidence/b-internvl25-mpo-original-l1-20261210.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [Reviewed evidence](../support/evidence/b-internvl25-mpo-original-l1-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · [Reviewed evidence](../support/evidence/b-omni-vision-original-l1-20261212.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` · [Reviewed evidence](../support/evidence/b-hf-original-consistency-l1-20261212.md)
 - `tests/train/test_train_eval.py::test_train_eval_loop` · [Reviewed evidence](../support/evidence/a-operator-localization-20261212.en.md)
@@ -119,6 +629,94 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 - `tests/test_align/test_template/test_vision.py::test_ovis2_5` · [Reviewed evidence](../support/evidence/f-ovis2p5-vision-original-cuda-20261216.md)
 - `tests/eval/test_eval.py::test_eval_url` · [Reviewed evidence](../support/evidence/g-eval-url-ovis2-original-cuda-20261216.md#eval-url)
 - `tests/test_align/test_vllm_vlm.py::test_ovis2` · [Reviewed evidence](../support/evidence/g-eval-url-ovis2-original-cuda-20261216.md#ovis2)
+- `tests/infer/test_main.py::test_dataset` · [Reviewed evidence](../support/evidence/g-dataset-stream-20261217.en.md)
+- `tests/test_align/test_template/test_agent.py::test_hunyuan` · [Reviewed evidence](../support/evidence/g-agent-l1-20261217.en.md)
+- `tests/test_align/test_template/test_agent.py::test_llama3` · [Reviewed evidence](../support/evidence/g-agent-l1-20261217.en.md)
+- `tests/test_align/test_template/test_agent.py::test_qwen_en` · [Reviewed evidence](../support/evidence/g-agent-l1-20261217.en.md)
+- `tests/test_align/test_template/test_agent.py::test_qwen_en_parallel` · [Reviewed evidence](../support/evidence/g-agent-l1-20261217.en.md)
+- `tests/test_align/test_template/test_agent.py::test_hermes` · [Reviewed evidence](../support/evidence/g-agent-l1-20261217.en.md)
+- `tests/test_align/test_template/test_agent.py::test_chatglm4` · [Reviewed evidence](../support/evidence/g-agent-l1-20261217.en.md)
+- `tests/test_align/test_template/test_agent.py::test_glm4` · [Reviewed evidence](../support/evidence/g-agent-l1-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_qwen3_guard` · [Reviewed evidence](../support/evidence/a-guard-reviewed-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_yufeng_xguard` · [Reviewed evidence](../support/evidence/a-guard-reviewed-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_hunyuan` · [Reviewed evidence](../support/evidence/e-hunyuan4b-20261217.en.md)
+- `tests/app/test_app.py::test_llm` · [Reviewed evidence](../support/evidence/g-app-llm-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_megrez` · [Reviewed evidence](../support/evidence/e-megrez-l1-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_yi_coder` · [Reviewed evidence](../support/evidence/e-astra3-yi-coder-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_glm_edge` · [Reviewed evidence](../support/evidence/e-astra3-glm-edge-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_minicpm5` · [Reviewed evidence](../support/evidence/e-astra3-minicpm5-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_phi4_mini` · [Reviewed evidence](../support/evidence/e-astra3-phi4-mini-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_deepseek_prover_v2` · [Reviewed evidence](../support/evidence/e-prover-v2-l1-20261217.en.md)
+- `tests/test_align/test_template/test_agent.py::test_youtu` · [Reviewed evidence](../support/evidence/g-youtu-20261217.en.md)
+- `tests/app/test_app.py::test_mllm` · [Reviewed evidence](../support/evidence/g-app-mllm-20261217.en.md)
+- `tests/app/test_app.py::test_audio` · [Reviewed evidence](../support/evidence/g-app-audio-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_yi` · [Reviewed evidence](../support/evidence/e-astra2-yi6b-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_youtu_llm` · [Reviewed evidence](../support/evidence/e-astra3-youtu-20261217.en.md)
+- `tests/train/test_multilabel.py::test_reg_mllm` · [Reviewed evidence](../support/evidence/e-reg-mllm-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_internlm2` · [Reviewed evidence](../support/evidence/e-astra3-internlm2-20261217.en.md)
+- `tests/test_align/test_template/test_llm.py::test_olmoe` · [Reviewed evidence](../support/evidence/e-astra2-olmoe-20261217.en.md)
+- `tests/train/test_multilabel.py::test_reg_llm` · [Reviewed evidence](../support/evidence/e-reg-llm-20261217.en.md)
+- `tests/deploy/test_logprobs.py::test_lmdeploy` · [Reviewed evidence](../support/evidence/a-lmdeploy-20261218.en.md)
+- `tests/train/test_sft.py::test_llm_hqq` · [Reviewed evidence](../support/evidence/a-hqq-20261218.en.md)
+- `tests/train/test_sft.py::test_predict_with_generate` · [Reviewed evidence](../support/evidence/a-predict-with-generate-20261218.en.md)
+- `tests/train/test_sft.py::test_llm_bnb` · [Reviewed evidence](../support/evidence/a-bnb-20261218.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl` · [Reviewed evidence](../support/evidence/g-astra2-deepseek-vl-20261218.en.md)
+- `tests/train/test_sft.py::test_llm_awq` · [Reviewed evidence](../support/evidence/a-awq-20261218.en.md)
+- `tests/train/test_sft.py::test_eval_strategy` · [Reviewed evidence](../support/evidence/a-eval-strategy-20261218.en.md)
+- `tests/train/test_sample.py::test_sampling` · [Reviewed evidence](../support/evidence/a-sampling-20261218.en.md)
+- `tests/train/test_sft.py::test_epoch` · [Reviewed evidence](../support/evidence/a-epoch-20261218.en.md)
+- `tests/train/test_sft.py::test_llm_gptq` · [Reviewed evidence](../support/evidence/a-gptq-20261218.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` · [Reviewed evidence](../support/evidence/g-astra2-qwen2-vl-20261218.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_internvl2` · [Reviewed evidence](../support/evidence/g-astra2-internvl2-20261218.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_5_vl` · [Reviewed evidence](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md)
+- `tests/test_align/test_template/test_audio.py::test_gemma3n` · [Reviewed evidence](../support/evidence/a-gemma3n-20261218.en.md)
+- `tests/test_align/test_template/test_video.py::test_minicpmv` · [Reviewed evidence](../support/evidence/a-minicpmv-20261218.en.md)
+- `tests/test_align/test_template/test_video.py::test_mplug3` · [Reviewed evidence](../support/evidence/a-mplug3-20261218.en.md)
+- `tests/train/test_sft.py::test_resume_only_model` · [Reviewed evidence](../support/evidence/a-resume-only-model-20261218.en.md)
+- `tests/train/test_liger.py::test_sft` · [Reviewed evidence](../support/evidence/a-liger-sft-20261218.en.md)
+- `tests/models/test_llm.py::test_llama3` · [Reviewed evidence](../support/evidence/a-llama3-20261218.en.md)
+- `tests/train/test_ppo.py::test_rm` · [Reviewed evidence](../support/evidence/a-ppo-rm-20261218.en.md)
+- `tests/train/test_sft.py::test_llm_transformers_4_33` · [Reviewed evidence](../support/evidence/a-llm-transformers-4-33-20261218.en.md)
+- `tests/test_align/test_template/test_video.py::test_valley` · [Reviewed evidence](../support/evidence/a-valley-20261218.en.md)
+- `tests/train/test_gkd.py::test_multi_turn` · [Reviewed evidence](../support/evidence/a-gkd-multi-turn-20261219.en.md)
+- `tests/test_align/test_template/test_audio.py::test_midashenglm` · [Reviewed evidence](../support/evidence/a-midashenglm-20261219.en.md)
+- `tests/test_align/test_template/test_video.py::test_keye_vl_1_5` · [Reviewed evidence](../support/evidence/a-keye-vl-1-5-20261219.en.md)
+- `tests/train/test_embedding.py::test_reranker` · [Reviewed evidence](../support/evidence/a-reranker-20261219.en.md)
+- `tests/test_align/test_template/test_video.py::test_qwen2_5_vl` · [Reviewed evidence](../support/evidence/a-qwen2-5-vl-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmo` · [Reviewed evidence](../support/evidence/f-astra2-minicpmo-image-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv4_6` · [Reviewed evidence](../support/evidence/f-astra2-minicpmv46-image-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv4_5` · [Reviewed evidence](../support/evidence/f-astra2-minicpmv45-image-20261219.en.md)
+- `tests/test_align/test_template/test_video.py::test_minicpmv4_5` · [Reviewed evidence](../support/evidence/a-minicpmv4-5-20261219.en.md)
+- `tests/test_align/test_template/test_video.py::test_keye_vl` · [Reviewed evidence](../support/evidence/a-keye-vl-20261219.en.md)
+- `tests/train/test_embedding.py::test_reranker2` · [Reviewed evidence](../support/evidence/a-reranker2-20261219.en.md)
+- `tests/test_align/test_template/test_video.py::test_interns1` · [Reviewed evidence](../support/evidence/a-interns1-20261219.en.md)
+- `tests/test_align/test_template/test_audio.py::test_qwen2_audio` · [Reviewed evidence](../support/evidence/a-qwen2-audio-20261219.en.md)
+- `tests/test_align/test_template/test_video.py::test_qwen2_5_omni` · [Reviewed evidence](../support/evidence/a-qwen2-5-omni-20261219.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5` · [Reviewed evidence](../support/evidence/g-astra2-internvl25-4b-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · [Reviewed evidence](../support/evidence/b-astra2-internvl3-9b-20261219.en.md)
+- `tests/test_align/test_template/test_llm.py::test_qwen2_5` · [Reviewed evidence](../support/evidence/a-astra2-qwen25-7b-1m-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_mistral_2512` · [Reviewed evidence](../support/evidence/b-astra2-ministral-instruct-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · [Reviewed evidence](../support/evidence/b-astra2-ministral-reasoning-20261220.en.md)
+- `tests/test_align/test_template/test_llm.py::test_skywork_o1` · [Reviewed evidence](../support/evidence/a-astra2-skywork-o1-20261221.en.md)
+- `tests/test_align/test_vllm_vlm.py::test_deepseek_ocr` · [Reviewed evidence](../support/evidence/cuda-unit-300951.en.md)
+<a id="paddle-316020"></a>
+
+- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [Reviewed evidence](../support/evidence/cuda-unit-301155.en.md) · Native control only, text differs `306565.0` · Probe 316013.0 / 316020.0 diverged at token 18. The candidate prefix check failed. In 316285.0 / 316278.0 the first visual difference was position interpolation. In 316452.0 embeddings matched and the first LayerNorm differed. In 317167.0 normalization and QKV matched. The first mismatch was the attention output.
+- `tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2` · [Reviewed evidence](../support/evidence/cuda-unit-304709.en.md)
+- `tests/app/test_app.py::test_lora` · [Reviewed evidence](../support/evidence/cuda-unit-306572.en.md)
+- `tests/deploy/test_logprobs.py::test_vllm_origin` · [Reviewed evidence](../support/evidence/cuda-unit-306856.en.md)
+- `tests/deploy/test_logprobs.py::test_vllm` · [Reviewed evidence](../support/evidence/cuda-unit-306867.en.md)
+- `tests/deploy/test_dataset.py::test_vllm` · [Reviewed evidence](../support/evidence/cuda-unit-306982.en.md)
+- `tests/test_align/test_template/test_llm.py::test_llama` · [Reviewed evidence](../support/evidence/cuda-unit-311527.en.md)
+- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video` · [Reviewed evidence](../support/evidence/cuda-unit-312953.en.md)
+- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313798.en.md) · 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.
+- `tests/test_align/test_template/test_vision.py::test_qwen_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313979.en.md)
+- `tests/train/test_freeze.py::test_full_aligner` · [Reviewed evidence](../support/evidence/cuda-unit-314548.en.md)
+- `tests/train/test_freeze.py::test_lora_aligner` · [Reviewed evidence](../support/evidence/cuda-unit-314575.en.md)
+- `tests/test_align/test_template/test_audio.py::test_step_audio2_mini` · [Reviewed evidence](../support/evidence/cuda-unit-315202.en.md)
+- `tests/test_align/test_template/test_audio.py::test_qwen_audio` · [Reviewed evidence](../support/evidence/cuda-unit-318643.en.md)
+- `tests/deploy/test_dataset.py::test_lmdeploy` · [Reviewed evidence](../support/evidence/cuda-unit-318900.en.md)
+- `tests/test_align/test_template/test_audio.py::test_xcomposer2d5_ol` · [Reviewed evidence](../support/evidence/cuda-unit-318883.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -136,6 +734,68 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 - `tests/test_align/test_template/test_vision.py::test_internvl3_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-internvl3-hf-original-l2-20261214.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-internvl35-hf-original-l2-20261215.en.md)
 - `tests/test_align/test_template/test_vision.py::test_ovis2_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-ovis2p5-vision-original-cuda-20261216.en.md)
+- `tests/deploy/test_logprobs.py::test_pt` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-qwen2-7b-pt-l2-20261218.en.md)
+- `tests/test_align/test_template/test_video.py::test_mplug3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-mplug3-20261218.en.md)
+- `tests/test_align/test_template/test_video.py::test_valley` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-valley-20261218.en.md)
+- `tests/test_align/test_template/test_audio.py::test_midashenglm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-midashenglm-20261219.en.md)
+- `tests/test_align/test_template/test_audio.py::test_qwen2_audio` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-qwen2-audio-20261219.en.md)
+- `tests/test_align/test_template/test_video.py::test_qwen2_5_omni` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-qwen2-5-omni-20261219.en.md)
+- `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/qwen2-5-state-309572.en.md)
+- `tests/infer/test_main.py::test_dataset` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-dataset-stream-20261217.en.md)
+- `tests/models/test_llm.py::test_llama3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-llama3-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L2 · [Reviewed paired evidence](../support/evidence/internvl3-9b-state-315688.en.md)
+- `tests/eval/test_eval.py::test_eval_native` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-arc-20261219.en.md)
+- `tests/train/test_sample.py::test_sampling` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-sampling-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L2 · [Reviewed paired evidence](../support/evidence/minicpmo-state-310598.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv4_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/minicpmv4-5-state-310526.en.md)
+- `tests/llm/test_template.py::TestTemplate::test_template` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-gptq-block1-270496-20261216.en.md)
+- `tests/test_align/test_template/test_video.py::test_minicpmv4_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-minicpmv4-5-20261219.en.md)
+- `tests/test_align/test_template/test_video.py::test_minicpmv` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-minicpmv-20261218.en.md)
+- `tests/deploy/test_logprobs.py::test_lmdeploy` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-lmdeploy-20261218.en.md)
+- `tests/test_align/test_template/test_video.py::test_qwen2_5_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-qwen2-5-vl-20261219.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/lmdeploy-deepseek_vl-pipeline-307332.en.md)
+- `tests/test_align/test_template/test_llm.py::test_skywork_o1` · CUDA L2 · [Reviewed paired evidence](../support/evidence/skywork-o1-state-309636.en.md)
+- `tests/test_align/test_template/test_agent.py::test_llama3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/llama3-agent-state-307668.en.md)
+- `tests/test_align/test_template/test_video.py::test_keye_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-keye-vl-20261219.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-astra2-qwen2-vl-20261218.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_5_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_internvl2` · CUDA L2 · [Reviewed paired evidence](../support/evidence/lmdeploy-internvl2-pipeline-307045.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/lmdeploy-internvl2_5-pipeline-307325.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv4_6` · CUDA L2 · [Reviewed paired evidence](../support/evidence/minicpmv4-6-state-310099.en.md)
+- `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-full-sft-state-20261217.en.md)
+- `tests/export/test_quant.py::test_lora_merge_export_minimal` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-merge-training-logits-20261223.en.md)
+- `tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · CUDA L2 · [Reviewed paired evidence](../support/evidence/mistral-2512-thinking-state-311093.en.md)
+- `tests/test_align/test_template/test_vision.py::test_mistral_2512` · CUDA L2 · [Reviewed paired evidence](../support/evidence/mistral-2512-state-310537.en.md)
+- `tests/train/test_sft.py::test_resume_from_checkpoint` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-306843.en.md)
+- `tests/test_align/test_template/test_llm.py::test_qwen3_guard` · CUDA L2 · [Reviewed paired evidence](../support/evidence/qwen3guard-complete-l2-307370.en.md)
+- `tests/test_align/test_template/test_llm.py::test_yufeng_xguard` · CUDA L2 · [Reviewed paired evidence](../support/evidence/yufeng-complete-l2-307423.en.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-omni-vision-313090.en.md)
+- `tests/train/test_embedding.py::test_embedding` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-314576.en.md)
+- `tests/test_align/test_template/test_audio.py::test_step_audio2_mini` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-315202.en.md)
+- `tests/train/test_multilabel.py::test_reg_mllm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-316943.en.md)
+- `tests/train/test_multilabel.py::test_reg_llm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-317142.en.md)
+- `tests/test_align/test_template/test_llm.py::test_qwen3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-317143.en.md) · `257281.0` → `317143.0` · Previous profile [`257281.0` → `278082.0`](../support/evidence/a-astra2-qwen3-4b-profile-20261219.en.md) · [RoPE 313154.0](../support/evidence/cuda-unit-313154.en.md)
+- `tests/train/test_sft.py::test_template` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-318391.en.md)
+- `tests/test_align/test_template/test_audio.py::test_qwen_audio` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-318643.en.md)
+- `tests/test_align/test_template/test_audio.py::test_xcomposer2d5_ol` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-318883.en.md)
+- `tests/general/test_model.py::test_qwen2` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-319146.en.md)
+- `tests/train/test_ppo.py::test_rm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-319199.en.md)
+- `tests/train/test_ppo.py::test_rm` · CUDA L3 · [Training and optimizer states](../support/evidence/cuda-unit-319199.en.md)
+- `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmo-image-l4-20261221.en.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [Paired inference measurements](../support/evidence/b-astra3-internvl3-9b-l4-20261221.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl` · CUDA L4 · [Paired inference measurements](../support/evidence/g-astra2-deepseek-vl-l4-20261221.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv4_5` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmv45-l4-20261221.en.md)
+- `tests/test_align/test_template/test_llm.py::test_skywork_o1` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-skywork-o1-l4-20261221.en.md)
+- `tests/test_align/test_template/test_agent.py::test_llama3` · CUDA L4 · [Paired inference measurements](../support/evidence/g-astra2-llama3-agent-l4-20261221.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_internvl2` · CUDA L4 · [Paired inference measurements](../support/evidence/g-astra2-internvl2-l4-20261222.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/g-astra2-internvl25-l4-20261222.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv4_6` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmv46-l4-20261223.en.md)
+- `tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · CUDA L4 · [Paired inference measurements](../support/evidence/b-astra2-ministral-reasoning-l4-20261223.en.md)
+- `tests/test_align/test_template/test_vision.py::test_mistral_2512` · CUDA L4 · [Paired inference measurements](../support/evidence/b-astra2-ministral-instruct-l4-20261223.en.md)
+- `tests/export/test_quant.py::test_lora_merge_export_minimal` · CUDA L3 · [Two training updates and optimizer states](../support/evidence/b-merge-training-logits-20261223.en.md)
+- `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [One update and checkpoint readback](../support/evidence/a-full-sft-state-20261217.en.md)
+  Steps 281215.0 and 281219.0 matched initial state and inputs, with token accuracy 70/93 and 69/93. Step 281282.0 matched all 24 layer outputs with split-K disabled for biased linear forwards. The initial 6,501 out-of-tolerance gradients fell to 101 in controlled steps 281284.0 and 281288.0, with 53 zero-mask differences. The math SDPA replay 285189.0 matched all 494,032,768 gradients from 281883.0 before the optimizer step. Step 285915.0 reused those archived gradients. All 14,281,984 logits matched and all updated parameters met tolerance with matching zero positions. Step 291629.0 passed one-step training L2 with its own gradients, checkpoint save and evaluation under math SDPA.
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -225,6 +885,20 @@ Native original reused; candidate original passes at251750.0 with170BF16 CUDA pa
 ### Group D: original full100-request CUDA inference
 
 The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. [Evidence](../support/evidence/d-plain-full100-original-cuda-20261209.en.md)
+
+[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). An offline CPU control found that nested indexing left the Jittor parent tensor unchanged. The CUDA write remains unverified.
+
+[Qwen2-VL pretraining](../support/evidence/pt-vision-pair-318038.json) · Step 318038.0 on one RTX 4090 compared the first vision block with and without input gradients at the frozen projection. The first difference was in LayerNorm, with 527,756 of 1,884,160 values differing by at most 1.431 × 10⁻⁶. The cached kernels use different reduction orders. Runtime dispatch remains unverified. No training update or acceptance credit.
+
+[Transformers deployment](../support/evidence/transformers-dataset-318977.json) · The native backend returned choices for all 1,000 requests in 318977.0. The original test prints the response count. This check does not measure answer quality.
+
+[LMDeploy dataset inputs](../support/evidence/lmdeploy-dataset-inputs-311470.json) · Native step 311470.0 served 1,000 requests with a KV cache fraction of 0.5. Both offline reconstructions matched on the full requests and all 154,531 prompt IDs. Only the token total can be checked against the server log. [Jittor step 318900.0](../support/evidence/cuda-unit-318900.en.md) returned 1,000 responses with choices. In 558 cases the first choice had empty or missing text. Per-token score parity remains unverified.
+
+[Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. Both reported 154,531 prompt tokens. Native 306505.0 reported 29,937 generated tokens and Jittor 306982.0 reported 29,098. The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.
+
+[Qwen2 deployment scores](../support/evidence/deploy-logprobs-274132.json) compare native 274132.0 with Jittor eager 306867.0 using retained logs. All 21 tokens including the end token matched in each mode. Selected log probabilities matched exactly at 6 positions without streaming and 2 with streaming. Maximum absolute differences were 0.031574 and 0.057778 respectively. The ordered top five matched at 19 positions in each mode. Both backends returned 28622 for 123 × 234. The correct result is 28782. The test did not assert arithmetic correctness. Direct server runs 274249.0 and 306856.0 did not print probabilities. Only functional results are credited.
+
+[Relative log probabilities](../support/evidence/deploy-logprob-gaps-306867.json) differed from the first token. In each mode, 19 of 21 positions ruled out a common additive shift followed by FP32 rounding. At position 17 both backends ranked the incorrect digit 6 first and the correct digit 7 third. The logs show different attention and sampling backends, but do not isolate the cause.
 
 <a id="d-logprobs-original-cuda-20261209"></a>
 
@@ -368,7 +1042,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 149, L2 91, L3 5, L4 21; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 236, L2 137, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -380,11 +1054,11 @@ Parameterized cases count by deduplicated collected node. Levels overlap; L4 cou
 
 <a id="unit-execution-general"></a>
 
-#### Message preprocessing
+#### Message preprocessing and model loading
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/general/test_data_preprocess.py`.
 
-Selected CPU/host: 14; CUDA L1/L2/L3/L4: 0/0/0/0. Original Jittor/native batches: [Jittor data-preprocess7-candidate-v1-official · 7/0/0](#execution-data-preprocess7-candidate-v1-official), [PyTorch data-preprocess7-native-v1-junit · 7/0/0](#execution-data-preprocess7-native-v1-junit), [Jittor messages-host4-candidate-v1-official · 4/0/0](#execution-messages-host4-candidate-v1-official), [PyTorch messages-host4-native-v1-junit · 4/0/0](#execution-messages-host4-native-v1-junit), [Jittor provider-messages-host3-candidate-v1-official · 3/0/0](#execution-provider-messages-host3-candidate-v1-official), [PyTorch provider-messages-host3-native-v1-junit · 3/0/0](#execution-provider-messages-host3-native-v1-junit). Raw logs retained privately; source links alone are not execution evidence.
+Selected CPU/host: 14; CUDA L1/L2/L3/L4: 1/0/0/0. Original Jittor/native batches: [Jittor data-preprocess7-candidate-v1-official · 7/0/0](#execution-data-preprocess7-candidate-v1-official), [PyTorch data-preprocess7-native-v1-junit · 7/0/0](#execution-data-preprocess7-native-v1-junit), [Jittor messages-host4-candidate-v1-official · 4/0/0](#execution-messages-host4-candidate-v1-official), [PyTorch messages-host4-native-v1-junit · 4/0/0](#execution-messages-host4-native-v1-junit), [Jittor provider-messages-host3-candidate-v1-official · 3/0/0](#execution-provider-messages-host3-candidate-v1-official), [PyTorch provider-messages-host3-native-v1-junit · 3/0/0](#execution-provider-messages-host3-native-v1-junit); Pending. Raw logs retained privately; source links alone are not execution evidence.
 
 <a id="unit-execution-infer"></a>
 
@@ -424,7 +1098,7 @@ GPTQ isolated block 1 Step 270496.0 reproduces each backend’s frozen reference
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/test_align/test_template/test_llm.py`.
 
-Selected CPU/host: 0; CUDA L1/L2/L3/L4: 3/1/0/0. Original Jittor/native batches: [PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373). Raw logs retained privately; source links alone are not execution evidence.
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 3/1/0/0. Original Jittor/native batches: [PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373), [PyTorch astra2-codegeex4-native-312408 · 1/0/0](#execution-astra2-codegeex4-native-312408), [Jittor astra2-codegeex4-candidate-312409 · 1/0/0](#execution-astra2-codegeex4-candidate-312409), [PyTorch astra2-gpt-oss-native-313435 · 1/0/0](#execution-astra2-gpt-oss-native-313435). Raw logs retained privately; source links alone are not execution evidence.
 
 Only `tests/test_align/test_template/test_llm.py::test_qwen2_5_math`: independent Native and Jittor each pass the original two-template response assertion on one RTX 4090. Exact assets, both 51-token inputs, both 128-token outputs and response texts match; candidate fallback is zero. Only original-task L1/L2 output parity is accepted; L3/L4 are source-inapplicable and default installation is not certified. See [bounded evidence](../support/evidence/a-qwen25-math15b-template-20261209.en.md). Separately, `test_qwen3` passes the original four-generation template-equality assertion on Native253416.0/Jittor253434.0, one GPU each, exact Qwen3-4B/BF16 and fallback0. Only L1 is accepted; numerical/task-quality L2 remains pending and wording differences alone are not numerical failure. See [Qwen3 bounded evidence](../support/evidence/a-qwen3-4b-template-l1-20261210.en.md).
 
@@ -464,7 +1138,7 @@ Qwen3K RMSNormNative256662.0/Jittor256672.0actual internals pass original gates:
 
 Omni passed 15 construction-dtype, 12 delegate-placement, and 13 cat-placement component cases, each on one RTX 4090 with zero skips/fallbacks. Original image cases 257912.4 and 258313.4 still fail at distinct device boundaries, with assertions retained and no official or complete-node count increase. See [component acceptance and original-case boundary](../support/evidence/b-omni-placement-components-20261212.en.md).
 
-Omni Step 258356.4 passed original image-case L1 (one RTX 4090, 1 passed / 0 skips, zero fallbacks). All four default/jinja input and generated sequences match Native 256447.0 token by token. Original dtypes, audio/talker/token2wav, configuration and assertions remain intact. Only candidate L1 increases; independent logit L2, default installation and complete-node acceptance remain open. See [original-case L1 evidence](../support/evidence/b-omni-vision-original-l1-20261212.en.md).
+Omni Step 258356.4 passed original image-case L1 (one RTX 4090, 1 passed / 0 skips, zero fallbacks). All four default/jinja input and generated sequences match Native 256447.0 token by token. Original dtypes, audio/talker/token2wav, configuration and assertions remain intact. This historical L1 was followed by L2 and full acceptance for the isolated configuration in 313090.0. The default installation remains unverified. See [original-case L1 evidence](../support/evidence/b-omni-vision-original-l1-20261212.en.md).
 
 December12 localization: cuDNN support-probe RNG side effects are repaired with four CUDA regressions passed; three unprofiled real-training controls still show gradient repeat differences. Qwen3 first difference is three BF16 SDPA values; all12 Native layout controls reproduce Native, excluding layout alone. Classification/Qwen3 L2 remain open, complete42/remaining66 unchanged. See [staged evidence](../support/evidence/a-operator-localization-20261212.en.md).
 
@@ -534,7 +1208,7 @@ Mini4B 270550.0 (one RTX4090) completes original four calls/JUnit1P0skip but rec
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py`.
 
-Selected CPU/host: 0; CUDA L1/L2/L3/L4: 34/33/4/8. Original Jittor/native batches: [Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2), [Jittor a-sdar-two-returns-jittor-cuda-20261210 · 2/0/0](#execution-a-sdar-two-returns-jittor-cuda-20261210), [PyTorch a-sdar-three-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-torch-cuda-20261210), [Jittor a-sdar-three-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-jittor-cuda-20261210), [PyTorch a-sdar-beta-modes-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-torch-cuda-20261210), [Jittor a-sdar-beta-modes-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-jittor-cuda-20261210), [Jittor c-pt-original-matched-l2-258905 · 1/0/0](#execution-c-pt-original-matched-l2-258905), [Jittor c-sft-original-matched-l2-258905 · 1/0/0](#execution-c-sft-original-matched-l2-258905). Raw logs retained privately; source links alone are not execution evidence.
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 34/33/8/8. Original Jittor/native batches: [Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2), [Jittor a-sdar-two-returns-jittor-cuda-20261210 · 2/0/0](#execution-a-sdar-two-returns-jittor-cuda-20261210), [PyTorch a-sdar-three-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-torch-cuda-20261210), [Jittor a-sdar-three-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-jittor-cuda-20261210), [PyTorch a-sdar-beta-modes-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-torch-cuda-20261210), [Jittor a-sdar-beta-modes-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-jittor-cuda-20261210), [Jittor c-pt-original-matched-l2-258905 · 1/0/0](#execution-c-pt-original-matched-l2-258905), [Jittor c-sft-original-matched-l2-258905 · 1/0/0](#execution-c-sft-original-matched-l2-258905), [PyTorch astra3-pt-mllm-native-20261223 · 1/0/0](#execution-astra3-pt-mllm-native-20261223), [PyTorch astra3-streaming16-reused-train-20261223 · 1/0/0](#execution-astra3-streaming16-reused-train-20261223), [PyTorch astra2-moe-native-312933 · 1/0/0](#execution-astra2-moe-native-312933), [PyTorch astra2-streaming-native-ce128-313664 · 1/0/0](#execution-astra2-streaming-native-ce128-313664). Raw logs retained privately; source links alone are not execution evidence.
 
 The companion L4 result for `tests/train/test_sdar_loss.py::test_grad_only_through_student` covers only a 64×2048 float32, token-mean synchronized forward and backward path. Two alternating independent PyTorch/Jittor comparisons on the same RTX 4090 pass the frozen criteria: latency is 2.70× and 2.61× native (limit 3×), peak allocated memory is 0.64× native (limit 2×), loss, metrics and student gradients agree, teacher gradients are absent, and Jittor fallback is zero. An earlier cross-device latency result of 3.07× exceeded the limit and remains a recorded failure. This same-device result credits only this path's L4; it does not extend to other SDAR paths or the full unit row. Raw reports are retained privately. Independent same-card default-beta5 and beta1 comparisons also meet their frozen latency and memory limits; see the [two bounded performance records](../support/evidence/a-sdar-beta5-beta1-20261208.en.md) for exact configurations and scope. This addition does not change aggregate counts. Retained CUDA L1/L2 for 16 importance sampling originals were rechecked per node: values, shapes, dtypes and devices agree for 60 tensors (265 tensor scalars) and 15 metric scalars, with zero candidate fallback. The threshold node uses its separately repaired record; the earlier bool.sum dtype failure is preserved. The file tests only local MockGRPOTrainer/MockAccelerator and metrics, without importing a production vLLM engine. L3/L4 are inapplicable to this node set; this grants no production vLLM, training or performance support. See the [bounded 16-node evidence](../support/evidence/a-importance16-retained-20261208.md). No replay or aggregate count change. Retained original L1/L2 for seven RLSD and nine SDAR nodes were rechecked from saved CUDA tensors and gradients: all 88 tensors satisfy the original frozen tolerances and masks, without replaying passed originals. Each node retains only its recorded bounded L4 or source-backed inapplicability. The old large-input SDAR seq-sum gradient-norm failure remains separate; no complete numerical pass for that large input is granted. See the [16 original nodes and companion-stage boundaries](../support/evidence/a-loss16-retained-20261208.md). Aggregate counts are unchanged.
 
@@ -637,7 +1311,7 @@ Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/
 
 Selected CPU/host: 0; CUDA L1/L2/L3/L4: 1/0/1/0. Original Jittor/native batches: [PyTorch b-cls-align-native-original-20261211 · 1/0/0](#execution-b-cls-align-native-original-20261211), [Jittor b-cls-align-jittor-original-20261211 · 1/0/0](#execution-b-cls-align-jittor-original-20261211). Raw logs retained privately; source links alone are not execution evidence.
 
-Complete original L1 reuses254195.2/253452.0;255394.2 supplements only fourth-config saving and its two200-response inference calls. Four configurations total448updates and2,316 saved-state observations. Only original training/save/checkpoint-inference L3 passes. One late-unchanged BF16 bias is retained. No L2, resume, RNG restoration, Torch interoperability, default-install or full-node credit. See [full evidence](../support/evidence/b-cls-alignment-original-l1-20261211.en.md).
+Complete original L1 reuses254195.2/253452.0;255394.2 supplements only fourth-config saving and its two200-response inference calls. Four configurations total448updates and2,316 saved-state observations. Only original training/save/checkpoint-inference L3 passes. One late-unchanged BF16 bias is retained. No L2, resume, RNG restoration, Torch interoperability, default-install or full-node credit. For the first configuration, controlled cuDNN matched 290 first-batch forward observations and four losses. Accumulated gradients still differ. See [full evidence](../support/evidence/b-cls-alignment-original-l1-20261211.en.md). Step 294254.0 matched final-layer input normalization and Q, K and V projections exactly with gradients enabled and disabled. Full microbatch gradients remain unverified. Step 294478.0 matched 29 observations exactly and all 337 first-microbatch gradients within tolerance against the cuDNN attention controls. The default native path still differs. Step 294627.0 matched all four losses against the cuDNN control through the first update. Four accumulated gradient values exceeded tolerance and 320 zero locations differed.
 
 <a id="unit-execution-c-host11"></a>
 
@@ -777,11 +1451,36 @@ The fixed upstream Swift [ff512877](https://github.com/modelscope/ms-swift/commi
 - [`tests/tuners/test_scetuning.py::TestSCETuning::test_scetuning_part_mixin`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_scetuning.py): `@unittest.skip('Legacy test cases')`; source SHA-256 `e98c3cbda24aee9a63b1250b3baa727f596aae518e7e7a550d1aac3a7e75be0a`.
 - [`tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_diffusers_sd`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_restuning.py): `@unittest.skip('swift3.0')`; source SHA-256 `090fca2eece10f4902ac0e709db258722ef5fee90a5ed5e4bcc5f16f64b17f47`.
 
+<a id="representative-history"></a>
+
+### Historical CPU and Ascend coverage
+
+The [reviewed index](../support/representative-history.json) lists representative runs from revision 629. They used earlier framework builds and include reduced inputs, functional checks and staged runs. The current release totals are unchanged. Raw execution receipts remain private.
+
+| Scope | CPU | Ascend | Counting rule |
+|---|---:|---:|---|
+| Accepted official test nodes | 295 | 117 | 89 in common, 323 distinct node IDs |
+| Paired example workflows | 9 | 28 | 37 backend pairs, counted separately from unit tests |
+
+Another 4 Ascend checks did not pass. Native-only attempts are excluded. The task sections below identify the selected scripts and limits. A workflow result alone does not establish full-directory coverage, numerical agreement, training quality or performance.
+
 <a id="examples-train-tuners-lora"></a>
 
 ## LoRA efficient fine-tuning
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora)
+
+<a id="history-examples-train-tuners-lora"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/tuners/lora/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | LoRA training, optimizer step and checkpoint readback. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -840,6 +1539,18 @@ Limit: Other noise, reload, models, precisions and multi-GPU untested; current d
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full)
 
+<a id="history-examples-train-full"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/full/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | Full-parameter fine-tuning in stages. The complete optimizer was not reloaded in this workflow. |
+
+### Device validation
+
 
 <a id="cuda-4090-examples-train-full"></a>
 
@@ -873,6 +1584,18 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/qlora)
 
+<a id="history-examples-train-qlora"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/qlora/bnb/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/qlora/bnb/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | Four-bit NF4, rank-8 LoRA, two updates, save and readback. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -895,6 +1618,18 @@ Selected configurations:
 ## GRPO reinforcement learning
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo)
+
+<a id="history-examples-train-grpo"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/grpo/internal/transformers.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/transformers.sh) | `Qwen/Qwen2.5-7B` | Both GRPO steps used zero learning rate. A nonzero parameter update remains unverified. |
+
+### Device validation
 
 
 <a id="cuda-4090-examples-train-grpo"></a>
@@ -941,6 +1676,18 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/dpo)
 
+<a id="history-examples-train-rlhf-dpo"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/rlhf/dpo/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/dpo/lora.sh) | `Qwen/Qwen2.5-7B-Instruct` | DPO training and saving. Cross-backend error was not measured. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -964,6 +1711,18 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/rm)
 
+<a id="history-examples-train-rlhf-rm"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/rlhf/rm/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/rm/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | Reward-model training, evaluation, saving and readback. Score equality was not checked. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -986,6 +1745,18 @@ Selected configurations:
 ## PPO reinforcement learning
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo)
+
+<a id="history-examples-train-rlhf-ppo"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/rlhf/ppo/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo/lora.sh) | `PPO LoRA` | PPO training and readback were checked separately. The native parent run remains failed. |
+
+### Device validation
 
 
 <a id="cuda-4090-examples-train-rlhf-ppo"></a>
@@ -1019,6 +1790,18 @@ Selected configurations:
 ## GKD knowledge distillation
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/gkd)
+
+<a id="history-examples-train-rlhf-gkd"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/rlhf/gkd/full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/gkd/full.sh) | `Qwen/Qwen2.5-7B` | GKD training and validation completed. A reload check failed before a separate readback passed. No uninterrupted run passed. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1062,6 +1845,18 @@ Limit: Original upstream GKD node not directly run; vLLM, remote data and whole 
 ## Language-model inference
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer)
+
+<a id="history-examples-infer"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/infer/cli_demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/cli_demo.sh) | `Qwen/Qwen2.5-1.5B-Instruct` | CLI inference with matching prompt IDs, generated IDs and response text. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1178,6 +1973,18 @@ Limit: Outer swift dispatcher, streaming generation, server concurrency, other e
 ## LoRA weight merging
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/merge_lora.sh)
+
+<a id="history-examples-export-merge-lora-sh"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/export/merge_lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/merge_lora.sh) | `Qwen/Qwen2.5-7B-Instruct` | Each backend merged and reloaded its own LoRA adapter. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1348,6 +2155,18 @@ Limit: Original upstream pretraining node was not directly run; relocated reposi
 ## Joint multimodal fine-tuning
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal)
+
+<a id="history-examples-train-multimodal"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/multimodal/infer.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/infer.sh) | `Qwen/Qwen2.5-VL-7B-Instruct` | Each backend loaded its step-2 checkpoint and streamed up to eight tokens for one OCR sample. The texts differed and were incomplete. Formula accuracy remains unverified. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1588,6 +2407,18 @@ Limit: Jittor vision encoding and native TurboMind generation run in separate pr
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora)
 
+<a id="history-examples-deploy-lora"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/deploy/lora/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/server.sh) | `Qwen/Qwen2.5-7B-Instruct` | Two LoRA adapters, three HTTP requests and an eight-token limit per request. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -1675,9 +2506,9 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Official entrypoint | Published result |
 |---|---|
 | [`examples/export/quantize/bert/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-bert-local.md) |
-| [`examples/export/quantize/bert/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-bert-local.md#cudnn-sdpa) |
+| [`examples/export/quantize/bert/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/gptq.sh) | [Merge, 4-bit export and reload passed with cuDNN SDPA](cuda-evidence/quantize-gptq-bert-local.md#cudnn-sdpa) · [Separate unit test · 500 held-out samples](validation-d-export-bert-gptq-original-20261205.md) |
 | [`examples/export/quantize/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-qwen25-local.md) |
-| [`examples/export/quantize/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/fp8.sh) | [Bounded result](cuda-evidence/quantize-fp8-qwen25-local.md) |
+| [`examples/export/quantize/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/fp8.sh) | [Qwen2.5-3B-Instruct FP8 export passed](cuda-evidence/quantize-fp8-qwen25-local.md) · [Separate unit test · perplexity on 512 samples](validation-d-export-fp8-native-20261205.md) |
 | [`examples/export/quantize/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-qwen25-local.md) |
 | [`examples/export/quantize/gptq_v2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq_v2.sh) | [Bounded result](cuda-evidence/quantize-gptqv2-qwen25-local.md) |
 | [`examples/export/quantize/mllm/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-qwen25vl-local.md) |
@@ -1690,7 +2521,7 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-reward-local.md) |
 
-See each evidence page for the commands, runtime configuration and scope of its result.
+BERT GPTQ still shows numerical differences with default FlashAttention. The additional broad regression after FP8 export failed. The 12 focused checks passed. Independent unit tests add quality evidence without increasing script coverage.
 
 Selected configurations:
 
@@ -2151,6 +2982,19 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/reranker)
 
+<a id="history-examples-train-reranker"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/train/reranker/train_reranker.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/reranker/train_reranker.sh) | `iic/gte-reranker-modernbert-base` | ModernBERT training on SciDocs reranking data. |
+| Ascend | [`examples/train/reranker/train_reranker.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/reranker/train_reranker.sh) | `iic/gte-reranker-modernbert-base` | ModernBERT training on SciDocs reranking data. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -2173,6 +3017,23 @@ Selected configurations:
 ## Classification and regression training
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls)
+
+<a id="history-examples-train-seq-cls"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/train/seq_cls/bert/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/bert/sft.sh) | `AI-ModelScope/bert-base-chinese` | Chinese BERT classification fine-tuning and readback. |
+| CPU | [`examples/train/seq_cls/regression/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/regression/sft.sh) | `Qwen/Qwen2.5-0.5B` | Single-score regression on STS-B. |
+| CPU | [`examples/train/seq_cls/qwen2_5/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/qwen2_5/sft.sh) | `Qwen/Qwen2.5-0.5B` | JD review binary classification with LoRA. |
+| Ascend | [`examples/train/seq_cls/bert/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/bert/sft.sh) | `AI-ModelScope/bert-base-chinese` | Chinese BERT classification fine-tuning and readback. |
+| Ascend | [`examples/train/seq_cls/qwen2_5/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/qwen2_5/sft.sh) | `Qwen/Qwen2.5-0.5B` | JD review binary classification with LoRA. |
+| Ascend | [`examples/train/seq_cls/regression/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/regression/sft.sh) | `Qwen/Qwen2.5-0.5B` | Single-score regression on STS-B. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -2484,6 +3345,19 @@ Limit: Limited to this single-GPU tool-call configuration; logits, concurrency, 
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert)
 
+<a id="history-examples-deploy-bert"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/deploy/bert/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert/server.sh) | `AI-ModelScope/bert-base-chinese` | BERT HTTP server and client request. |
+| Ascend | [`examples/deploy/bert/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert/server.sh) | `AI-ModelScope/bert-base-chinese` | BERT HTTP server and client request. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -2533,6 +3407,19 @@ Limit: The fixed linked server.sh and client.py workflow is complete at this sel
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding)
 
+<a id="history-examples-deploy-embedding"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/deploy/embedding/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/server.sh) | `Qwen/Qwen3-Embedding-0.6B` | Embedding service and client request. |
+| Ascend | [`examples/deploy/embedding/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/server.sh) | `Qwen/Qwen3-Embedding-0.6B` | Embedding service and client request. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -2560,6 +3447,19 @@ Selected configurations:
 ## Reranker serving
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker)
+
+<a id="history-examples-deploy-reranker"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/deploy/reranker/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/server.sh) | `BAAI/bge-reranker-v2-m3` | Reranking service and client request. |
+| Ascend | [`examples/deploy/reranker/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/server.sh) | `BAAI/bge-reranker-v2-m3` | Reranking service and client request. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -2592,6 +3492,18 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reward_model)
 
+<a id="history-examples-deploy-reward-model"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/deploy/reward_model/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reward_model/server.sh) | `Shanghai_AI_Laboratory/internlm2-1_8b-reward` | Reward-model service and client request. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -2614,6 +3526,19 @@ Selected configurations:
 ## Sequence-classification serving
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls)
+
+<a id="history-examples-deploy-seq-cls"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/deploy/seq_cls/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls/server.sh) | `Qwen/Qwen2.5-0.5B` | Each backend served its own classification adapter and handled client requests. |
+| Ascend | [`examples/deploy/seq_cls/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls/server.sh) | `Qwen/Qwen2.5-0.5B` | Each backend served its own classification adapter and handled client requests. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -2726,6 +3651,18 @@ Selected configurations:
 ## MoE model training
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/moe)
+
+<a id="history-examples-train-moe"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/moe/qwen3_moe.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/moe/qwen3_moe.sh) | `Qwen/Qwen3-30B-A3B-Instruct-2507` | BF16 LoRA training, validation and fresh-process readback for the MoE model. |
+
+### Device validation
 
 
 <a id="cuda-4090-examples-train-moe"></a>
@@ -3024,13 +3961,13 @@ Limit: Scope covers two steps on the task-local runtime. Full-epoch training and
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | Local Qwen2.5-1.5B-Instruct; Modelfile-only export with explicit qwen2 model type and qwen2_5 template | Linked export case passed on CPU | [Original CPU export evidence](cuda-evidence/ollama-cpu-modelfile-local.md) | The sole linked export entrypoint produced a byte-identical Modelfile against independent native Torch; program GPUs: 0. CUDA is unverified; Ollama create/run and GGUF conversion are separate workflows. |
+| CPU | Original ollama.sh with Qwen/Qwen2.5-1.5B-Instruct, automatic model and template selection | Linked export case passed on CPU | [Original CPU export evidence](cuda-evidence/ollama-cpu-modelfile-local.md) | The sole linked export entrypoint produced a byte-identical Modelfile against independent native Torch; program GPUs: 0. CUDA is unverified; Ollama create/run and GGUF conversion are separate workflows. |
 | NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
 
-The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.
+The unchanged script produced identical 489-byte Modelfiles with native PyTorch and the patched Jittor runtime. The older 516-byte comparison used a different local path and explicit model and template flags. Both runs cover CPU/meta export only. See the evidence for the exact runtime and file hashes.
 
 <a id="examples-export-push-to-hub-sh"></a>
 
@@ -3096,6 +4033,19 @@ Limit: Original larger model, HTTP deployment, live tools and other locations un
 ## BERT classification inference
 
 [Official example](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py)
+
+<a id="history-examples-infer-demo-bert-py"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py) | `AI-ModelScope/bert-base-chinese` | Chinese classification demo and CLI inference. |
+| Ascend | [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py) | `AI-ModelScope/bert-base-chinese` | Chinese classification demo and CLI inference. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -3337,6 +4287,18 @@ Limit: One multimodal input only; this is the default function when the fixed fi
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_reward_model.py)
 
+<a id="history-examples-infer-demo-reward-model-py"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/infer/demo_reward_model.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_reward_model.py) | `Shanghai_AI_Laboratory/internlm2-1_8b-reward` | Reward-model inference. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -3434,6 +4396,18 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/caption.sh)
 
+<a id="history-examples-train-multimodal-caption-sh"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/multimodal/caption.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/caption.sh) | `Qwen/Qwen2.5-VL-7B-Instruct` | COCO captioning, two BF16 LoRA updates and checkpoint readback. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -3491,6 +4465,18 @@ Selected configurations:
 ## OCR fine-tuning
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/ocr.sh)
+
+<a id="history-examples-train-multimodal-ocr-sh"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/multimodal/ocr.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/ocr.sh) | `Qwen/Qwen2.5-VL-7B-Instruct` | Handwritten LaTeX OCR with three training samples and one validation sample. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -4676,6 +5662,19 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_ocr)
 
+<a id="history-examples-models-deepseek-ocr"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/models/deepseek_ocr/infer.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_ocr/infer.py) | `deepseek-ai/DeepSeek-OCR` | One image with a 16-token limit for each of standard and streaming inference. |
+| Ascend | [`examples/models/deepseek_ocr/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_ocr/train.sh) | `deepseek-ai/DeepSeek-OCR` | Handwriting LoRA with three training samples, one validation sample and two updates. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -5205,6 +6204,8 @@ Original task launcher: `run_candidate_cpu_logic.sh`. Task-local launcher is not
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-cpu-logic-oracle"></a>
@@ -5235,6 +6236,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_cpu_logic.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -5269,6 +6272,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_data_preprocess7.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
 
@@ -5308,6 +6313,8 @@ Original task launcher: `run_oracle_data_preprocess7.sh`. Task-local launcher is
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-full-sft-minimal-candidate-v1-official"></a>
@@ -5335,6 +6342,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_full_sft_minimal.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
 
@@ -5367,6 +6376,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_full_sft_minimal.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -5411,6 +6422,8 @@ Original task launcher: `run_candidate_importance.sh`. Task-local launcher is no
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-importance-oracle"></a>
@@ -5452,6 +6465,8 @@ Original task launcher: `run_oracle_importance.sh`. Task-local launcher is not i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-lora-sft-minimal-candidate-v1-official"></a>
@@ -5479,6 +6494,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_lora_sft_minimal.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
 
@@ -5512,6 +6529,8 @@ Original task launcher: `run_oracle_lora_sft_minimal.sh`. Task-local launcher is
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-messages-host4-candidate-v1-official"></a>
@@ -5543,6 +6562,8 @@ Original task launcher: `run_candidate_messages_host4.sh`. Task-local launcher i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-messages-host4-native-v1-junit"></a>
@@ -5571,6 +6592,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_messages_host4.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -5602,6 +6625,8 @@ Original task launcher: `run_candidate_multi_teacher.sh`. Task-local launcher is
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-multi-teacher-candidate-l2"></a>
@@ -5632,6 +6657,8 @@ Original task launcher: `run_candidate_multi_teacher_l2.sh`. Task-local launcher
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-multi-teacher-oracle"></a>
@@ -5659,6 +6686,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_multi_teacher.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -5688,6 +6717,8 @@ Original task launcher: `run_oracle_multi_teacher_l2.sh`. Task-local launcher is
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-pretrain-minimal-candidate-v1-official"></a>
@@ -5713,6 +6744,8 @@ Original command cannot be independently recovered from the retained runner.
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: original command not independently recoverable from retained current runner; public reproduction entry only.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Public reproduction entry; original command is not recoverable, so equivalence is unverified:
 
@@ -5743,6 +6776,8 @@ Original command cannot be independently recovered from the retained runner.
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: original command not independently recoverable from retained current runner; public reproduction entry only.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Public reproduction entry; original command is not recoverable, so equivalence is unverified:
 
@@ -5778,6 +6813,8 @@ Original task launcher: `run_candidate_pretrain_minimal.sh`. Task-local launcher
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
 
 ```bash
@@ -5808,6 +6845,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: historical original command and process exit not independently recoverable from retained runner; JUnit/console still retained.
 
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-pretrain-minimal-native-v2-junit"></a>
@@ -5831,6 +6870,8 @@ Original command cannot be independently recovered from the retained runner.
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: historical original command and process exit not independently recoverable from retained runner; JUnit/console still retained.
+
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -5857,6 +6898,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_pretrain_minimal.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -5888,6 +6931,8 @@ Original task launcher: `run_candidate_provider_messages_host3.sh`. Task-local l
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-provider-messages-host3-native-v1-junit"></a>
@@ -5916,6 +6961,8 @@ Original task launcher: `run_oracle_provider_messages_host3.sh`. Task-local laun
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-candidate-build-cuda"></a>
@@ -5943,6 +6990,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_ray_gkd_build_cuda.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -5975,6 +7024,8 @@ Original task launcher: `run_candidate_ray_gkd_cpu4.sh`. Task-local launcher is 
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-candidate-cuda4"></a>
@@ -6000,6 +7051,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_ray_gkd_cuda4.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6032,6 +7085,8 @@ Original task launcher: `run_candidate_ray_gkd_cuda4_l2.sh`. Task-local launcher
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-candidate-cuda4-v2"></a>
@@ -6063,6 +7118,8 @@ Original task launcher: `run_candidate_ray_gkd_cuda4_v2.sh`. Task-local launcher
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-candidate-scheduler-cpu3"></a>
@@ -6092,6 +7149,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_ray_gkd_scheduler_cpu3.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6124,6 +7183,8 @@ Original task launcher: `run_candidate_teacher_topk_cpu4.sh`. Task-local launche
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-oracle-assemble-cpu"></a>
@@ -6150,6 +7211,8 @@ Original task launcher: `run_oracle_ray_gkd_assemble_cpu.sh`. Task-local launche
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-oracle-build-cuda"></a>
@@ -6175,6 +7238,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_ray_gkd_build_cuda.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6208,6 +7273,8 @@ Original task launcher: `run_oracle_ray_gkd_cpu5.sh`. Task-local launcher is not
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-oracle-cuda4"></a>
@@ -6237,6 +7304,8 @@ Original task launcher: `run_oracle_ray_gkd_cuda4.sh`. Task-local launcher is no
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-oracle-cuda4-l2"></a>
@@ -6265,6 +7334,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_ray_gkd_cuda4_l2.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6297,6 +7368,8 @@ Original task launcher: `run_oracle_ray_gkd_scheduler_cpu4.sh`. Task-local launc
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-oracle-topk-cpu4"></a>
@@ -6325,6 +7398,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_teacher_topk_cpu4.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6357,6 +7432,8 @@ Original task launcher: `run_candidate_rlhf_loss.sh`. Task-local launcher is not
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlhf-loss-candidate-l2"></a>
@@ -6388,6 +7465,8 @@ Original task launcher: `run_candidate_rlhf_loss_l2.sh`. Task-local launcher is 
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlhf-loss-oracle"></a>
@@ -6416,6 +7495,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_rlhf_loss.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6446,6 +7527,8 @@ Original task launcher: `run_oracle_rlhf_loss_l2.sh`. Task-local launcher is not
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlhf-loss-oracle-placement"></a>
@@ -6473,6 +7556,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_rlhf_loss_placement.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6508,6 +7593,8 @@ Original task launcher: `run_candidate_rlsd.sh`. Task-local launcher is not incl
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlsd-candidate-l2"></a>
@@ -6542,6 +7629,8 @@ Original task launcher: `run_candidate_rlsd_l2.sh`. Task-local launcher is not i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlsd-oracle"></a>
@@ -6574,6 +7663,8 @@ Original task launcher: `run_oracle_rlsd.sh`. Task-local launcher is not include
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlsd-oracle-l2"></a>
@@ -6605,6 +7696,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_rlsd_l2.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6641,6 +7734,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_sdar.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6680,6 +7775,8 @@ Original task launcher: `run_candidate_sdar_l2.sh`. Task-local launcher is not i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-sdar-candidate-l2-v2"></a>
@@ -6716,6 +7813,8 @@ Original task launcher: `run_candidate_sdar_l2_v2.sh`. Task-local launcher is no
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-sdar-oracle"></a>
@@ -6749,6 +7848,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_sdar.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6784,6 +7885,8 @@ Original task launcher: `run_oracle_sdar_l2.sh`. Task-local launcher is not incl
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-sdar-oracle-l2-v2"></a>
@@ -6818,6 +7921,8 @@ Original task launcher: `run_oracle_sdar_l2_v2.sh`. Task-local launcher is not i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-teacher-advantage-candidate"></a>
@@ -6847,6 +7952,8 @@ Original task launcher: `run_candidate_teacher_advantage.sh`. Task-local launche
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-teacher-advantage-oracle"></a>
@@ -6874,6 +7981,8 @@ Original task launcher: `run_oracle_teacher_advantage.sh`. Task-local launcher i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-teacher-advantage-oracle-l2"></a>
@@ -6900,6 +8009,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_teacher_advantage_l2.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6929,6 +8040,8 @@ Original task launcher: `run_candidate_transformers_engine.sh`. Task-local launc
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-transformers-engine-candidate-v2"></a>
@@ -6957,6 +8070,8 @@ Original task launcher: `run_candidate_transformers_engine_v2.sh`. Task-local la
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-transformers-engine-candidate-v3"></a>
@@ -6984,6 +8099,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_transformers_engine_v3.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7014,6 +8131,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_transformers_engine_v5.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
 
@@ -7049,6 +8168,8 @@ Original task launcher: `run_oracle_transformers_engine.sh`. Task-local launcher
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-transformers-engine-oracle-placement-v2"></a>
@@ -7077,6 +8198,8 @@ Original task launcher: `run_oracle_transformers_engine_placement_v2.sh`. Task-l
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-gptq-native-original"></a>
@@ -7102,6 +8225,8 @@ $ORACLE_PY -m pytest -q -s -p gptq_template_native_resolver "$SWIFT/tests/llm/te
 Original task launcher: `task-local GPU wrapper (unpublished)`. Task-local launcher is not included in this public repository.
 
 Command provenance: Original unchanged pytest assertion passed through a private exact-model resolver; interpreter and output paths are withheld.
+
+Run boundary: Independent native CUDA official original for the exact pinned Qwen2.5-3B GPTQ model; candidate L1 is separate and L2/L4 remain open.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7135,6 +8260,8 @@ Original task launcher: `task-local GPU wrapper (unpublished)`. Task-local launc
 
 Command provenance: Original unchanged pytest assertion passed on the delivered personal Jittor source repair; interpreter, asset resolver and output paths are withheld.
 
+Run boundary: L1 for this one original: 252 quantized CUDA layers, all 74 parameters and 1117 buffers on cuda:0, four replies matched the independent native original, and five fallback checks stayed zero. Numerical logits L2 and synchronized L4 remain open.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-c-find-sub-module-no-build-failure"></a>
@@ -7161,6 +8288,8 @@ Original task launcher: `run_missing_jittor_no_build.sh`. Task-local launcher is
 
 Command provenance: original CLI arguments with private interpreter and output roots represented by variables; exited before official node collection.
 
+Run boundary: Failed pre-collection attempt retained; zero selected nodes and zero coverage credit.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-c-find-sub-module-native-cpu"></a>
@@ -7182,6 +8311,8 @@ Original command cannot be independently recovered from the retained runner.
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI not independently recoverable from the retained native receipt.
+
+Run boundary: Independent native original CPU assertion; matching pinned StructBERT checkpoint. Original CLI and launcher cannot be independently recovered from the retained receipt.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7211,6 +8342,8 @@ Original task launcher: `run_official_cpu_compute_gpu_alloc_20261206.sbatch`. Ta
 
 Command provenance: original CLI arguments with private interpreter and output roots represented by variables.
 
+Run boundary: Original official CPU assertion only. Same pinned StructBERT model and checkpoint on both sides; Jittor model parameters observed on CPU. GPU allocation for the candidate is not CUDA computation. No independent numerical L2 or performance L4 claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-c-topk4-torch-cuda-20261208"></a>
@@ -7239,6 +8372,8 @@ PYTHONPATH="$PWD/tools" C_GPU_PLACEMENT_TRACE="$EVIDENCE/trace.jsonl" "$PY" tool
 Original task launcher: `tools/unit_topk4_cuda/run_gpu_fixture.py`. Task-local launcher is not included in this public repository.
 
 Command provenance: Published device fixture; controlled backend environment and output directory supplied by caller..
+
+Run boundary: CUDA output-device configuration: unchanged original test file/assertions, helper device argument CPU -> CUDA. Helper assembles on CPU then transfers outputs to CUDA; not GPU-only assembly or a performance claim. L1/L2 passed; L3/L4 not applicable.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7271,6 +8406,8 @@ Original task launcher: `tools/unit_topk4_cuda/run_gpu_fixture.py`. Task-local l
 
 Command provenance: Published device fixture; controlled backend environment and output directory supplied by caller..
 
+Run boundary: CUDA output-device configuration: unchanged original test file/assertions, helper device argument CPU -> CUDA. Helper assembles on CPU then transfers outputs to CUDA; not GPU-only assembly or a performance claim. L1/L2 passed; L3/L4 not applicable.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-c-swift-forward4-shared-init-torch-cuda-20261208"></a>
@@ -7299,6 +8436,8 @@ PYTHONPATH="$PWD/tools:$PYTHONPATH" C_GPU_SHARED_INITIALIZATION_MODE=capture C_G
 Original task launcher: `tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py`. Task-local launcher is not included in this public repository.
 
 Command provenance: Published fixture; invoke once per listed node in a fresh process with fixed backend environment and immutable shared initialization. Tool path normalized to the public repository..
+
+Run boundary: Explicit CUDA placement and shared native trainable initialization preserve original source/model/precision/algorithm/assertions. Four L1/L2 passes: 24 operand pairs, rtol1e-5/atol1e-8, maxabs7.152557373046875e-7, candidate fallback zero. No RNG-sequence identity, default-pin, L3 or L4 claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7331,6 +8470,8 @@ Original task launcher: `tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py`. 
 
 Command provenance: Published fixture; invoke once per listed node in a fresh process with fixed backend environment and immutable shared initialization. Tool path normalized to the public repository..
 
+Run boundary: Explicit CUDA placement and shared native trainable initialization preserve original source/model/precision/algorithm/assertions. Four L1/L2 passes: 24 operand pairs, rtol1e-5/atol1e-8, maxabs7.152557373046875e-7, candidate fallback zero. No RNG-sequence identity, default-pin, L3 or L4 claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-math15b-original-torch-20261209"></a>
@@ -7357,6 +8498,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required..
 
+Run boundary: Original 252416.0: one RTX4090; exact Math1.5B revision, BF16, Transformers4.56.2; original two-template equality and independent Native output parity pass (2x51 input, 2x128 generated tokens). L3/L4 source-inapplicable; no default-pin or internal-logit certification.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-math15b-original-jittor-20261209"></a>
@@ -7382,6 +8525,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required..
+
+Run boundary: Original 252421.0: one RTX4090; exact Math1.5B revision, BF16, Transformers4.56.2; original two-template equality and independent Native output parity pass (2x51 input, 2x128 generated tokens). L3/L4 source-inapplicable; no default-pin or internal-logit certification.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7412,6 +8557,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: Actual selected original arguments with normalized roots; unpublished read-only return observer and retained frozen input bridge. Recorded isolated CUDA runtime required..
 
+Run boundary: 253395.0: complete3loss/12metric L2 against completed independent Native253361.0 component; Native later launcher preflight failed and remains failed. Inputs exactly match retained oracle; float32 atol=rtol1e-5, maximum absolute error0, fallback0. Old original L1 reused; no new level-count duplication, backward, performance or default-pin certification. See support/evidence/a-sdar-two-return-metrics-20261210.json.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-qwen3-4b-original-torch-20261210"></a>
@@ -7438,6 +8585,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required..
 
+Run boundary: Original 253416.0: oneRTX4090; exactQwen3-4B revision, BF16, Transformers4.56.2; fouractualcalls and originalSwift/Jinja equality pass. L1 only; allencodedinputs match Native, secondreply wordingdiffers after45generatedtokens. Numerical/taskquality L2 pending, not an automatic numericalfailure. L3/L4 sourceN/A; no defaultpin or visualsupport certification. See support/evidence/a-qwen3-4b-template-l1-20261210.json.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-qwen3-4b-original-jittor-20261210"></a>
@@ -7463,6 +8612,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required..
+
+Run boundary: Original 253434.0: oneRTX4090; exactQwen3-4B revision, BF16, Transformers4.56.2; fouractualcalls and originalSwift/Jinja equality pass. L1 only; allencodedinputs match Native, secondreply wordingdiffers after45generatedtokens. Numerical/taskquality L2 pending, not an automatic numericalfailure. L3/L4 sourceN/A; no defaultpin or visualsupport certification. See support/evidence/a-qwen3-4b-template-l1-20261210.json.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7491,6 +8642,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required..
+
+Run boundary: 253671.0 singleRTX4090; three original cases pass. Missing actual3loss/12metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-three-return-metrics-20261210.json.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7522,6 +8675,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required..
 
+Run boundary: 253671.0 singleRTX4090; three original cases pass. Missing actual3loss/12metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-three-return-metrics-20261210.json.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-sdar-beta-modes-returns-torch-cuda-20261210"></a>
@@ -7549,6 +8704,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required..
+
+Run boundary: 253799.0 singleRTX4090; three original cases pass. Missing actual5loss/20metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-beta-modes-return-metrics-20261210.json.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7580,6 +8737,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required..
 
+Run boundary: 253799.0 singleRTX4090; three original cases pass. Missing actual5loss/20metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-beta-modes-return-metrics-20261210.json.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-b-cls-align-native-original-20261211"></a>
@@ -7605,6 +8764,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `$LOCAL_SLURM_SCRIPT`. Task-local launcher is not included in this public repository.
 
 Command provenance: Normalized actual private entry CLI; wrapper calls unchanged pinned pytest.main. Exact asset routing and read-only metadata/parameter observations require the recorded task environment; no public reproduction command is asserted..
+
+Run boundary: Reused complete original 253452.0 on1RTX4090; no duplicate L1 count. Candidate is unpublished3305/C617. See support/evidence/b-cls-alignment-original-l1-20261211.json for separate scoped L3 composite; numericalL2, resume and default install are not granted.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7634,6 +8795,8 @@ Original task launcher: `$LOCAL_SLURM_SCRIPT`. Task-local launcher is not includ
 
 Command provenance: Normalized actual private entry CLI; wrapper calls unchanged pinned pytest.main. Exact asset routing and read-only metadata/parameter observations require the recorded task environment; no public reproduction command is asserted..
 
+Run boundary: Reused complete original 254195.2 on1RTX4090; no duplicate L1 count. Candidate is unpublished3305/C617. See support/evidence/b-cls-alignment-original-l1-20261211.json for separate scoped L3 composite; numericalL2, resume and default install are not granted.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-c-pt-original-matched-l2-258905"></a>
@@ -7661,6 +8824,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `release-route-gpu.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Exact archived pytest CLI retained with private interpreter/source/evidence roots represented by variables. Existing generic public runner pins the older core recipe and is not certified for this new runtime binding; it does not reproduce private matched-training/exact-assets collectors. No public reproduction command for this acceptance is currently certified..
+
+Run boundary: Step 258905.3, one RTX 4090, cuda:0, dirty source 702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208. Complete unchanged official call and two matched training/optimizer updates pass independent numerical L2 and raw-array L3 audit; L4 is source-inapplicable. Existing L1 and L3 counts are not duplicated; only L2 gains this node. Original JUnit does not separately encode setup/teardown phases. No default-installation, full-library or performance claim. Raw archive SHA256 25438974b0c8f7b2610d794eedd59ee214273d211471ae63a0d5d902ac41eac3; 248 manifest files verified. Historical independent Native references remain unchanged. Tested_GPU_bundle=702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208; release_candidate_bundle=0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae. The published core_commit binds release_candidate0be through the recorded existing-disabled0 AST equivalence; Job258905 executed702, not0be. The only additional change is a CPU test fixture with unchanged assertions.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7690,6 +8855,8 @@ Original task launcher: `release-route-gpu.sbatch`. Task-local launcher is not i
 
 Command provenance: Exact archived pytest CLI retained with private interpreter/source/evidence roots represented by variables. Existing generic public runner pins the older core recipe and is not certified for this new runtime binding; it does not reproduce private matched-training/exact-assets collectors. No public reproduction command for this acceptance is currently certified..
 
+Run boundary: Step 258905.4, one RTX 4090, cuda:0, dirty source 702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208. Complete unchanged official call and two matched training/optimizer updates pass independent numerical L2 and raw-array L3 audit; all 12 actual prefill/decode calls pass. L4 is source-inapplicable. Existing L1 and L3 counts are not duplicated; only L2 gains this node. Original JUnit does not separately encode setup/teardown phases. No default-installation, full-library or performance claim. Raw archive SHA256 25438974b0c8f7b2610d794eedd59ee214273d211471ae63a0d5d902ac41eac3; 248 manifest files verified. Historical independent Native references remain unchanged. Tested_GPU_bundle=702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208; release_candidate_bundle=0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae. The published core_commit binds release_candidate0be through the recorded existing-disabled0 AST equivalence; Job258905 executed702, not0be. The only additional change is a CPU test fixture with unchanged assertions.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-f-omni-audio-native-260902"></a>
@@ -7716,6 +8883,8 @@ Original task launcher: `run_qwen2p5_omni_audio_native_exact_shared_deps_v2.sbat
 
 Command provenance: Exact private Slurm launcher invoked this task-local Python wrapper; wrapper used pytest.main -q -s with unchanged pinned official node and JUnit output. Private interpreter/source/evidence roots are represented by variables. The unpublished wrapper and media fixture are required; this redacted command is not a certified public reproduction command..
 
+Run boundary: Independent native original L1: numeric Slurm Step 260902.0, one RTX 4090. Original 128-token audio test passed 1/1 with unchanged response == response2. Native and Jittor executions are distinct. Peak allocated memory 22422848000 bytes. Isolated qwen-omni-utils 0.0.9 dependency; no Jittor acceptance credit from this native reference.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-f-omni-audio-jittor-261041"></a>
@@ -7741,6 +8910,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_qwen2p5_omni_audio_jittor_transpose_fix.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Exact private Slurm launcher invoked this task-local Python wrapper; wrapper used pytest.main -q -s with unchanged pinned official node and JUnit output. Private interpreter/source/evidence roots are represented by variables. The unpublished wrapper and media fixture are required; this redacted command is not a certified public reproduction command..
+
+Run boundary: Jittor original L2: numeric Slurm Step 261041.0, one RTX 4090. Original 128-token audio test passed 1/1 with unchanged response == response2. Native and Jittor executions are distinct. Peak allocated memory 22416923136 bytes. Task-private one-operation audio-pool transpose compatibility fix; earlier 260927.0 host-memory/shape failure retained privately. This certifies only the exact source, asset, input and runtime. L3 training and L4 performance are inapplicable to this original assertion; no default-installation or full-library claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7770,6 +8941,8 @@ timeout --signal=TERM --kill-after=30s 300s srun --job-name=c-streaming4-native-
 Original task launcher: `streaming2rank.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Exact archived Slurm/rank entry retained with private path roots represented by variables. The unpublished rank wrapper invokes pytest.main on the unchanged original TestStreamingDatasetMultiTeacherRouting class with -q -ra -s -p c_streaming_nccl_observer and rank-local JUnit. The candidate first performs stdlib raw device preflight via -I -S, then executes the original runner. No public reproduction command is certified..
+
+Run boundary: Step 261025.1; two ranks on two distinct physical RTX4090 GPUs, each visible as cuda:0. Four unique original nodes;4passed/40original barriers per rank (8,8,8,16), not8unique nodes. Native261025.1 is reused without rerun. Candidate262370.1 has zero fallback, exact per-rank NO_BUILD caches, CUDA int32[1] barrier markers with actual post-sync sum[1], original-source hashes and unchanged assertions. L1 functional NCCL/original assertions only; no additional numerical L2, training L3 or performance L4. Candidate CUDA12.2/NCCL2.18.3; Native Torch2.11.0+cu130/NCCL2.28.9. Bounded Socket path: NCCL_P2P_DISABLE=1, NCCL_IB_DISABLE=1, NCCL_SHM_DISABLE=1; no default SHM or full-library support claim. Candidate entry uses supported JT_MPI=0, Slurm allow-task-sharing, a private project cwd/root and unmodified find_spec(vllm)==None. No core source change; core bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721. Archive05cfe54eae7fc27f6d786502c25e51b91df2144a7ea2ee1da09b8da2100559df;42files verified. Historical failures and CPU63 passes remain; move these4 existing accepted IDs from host to CUDA without increasing unique coverage.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7802,6 +8975,8 @@ Original task launcher: `streaming2rank.sbatch`. Task-local launcher is not incl
 
 Command provenance: Exact archived Slurm/rank entry retained with private path roots represented by variables. The unpublished rank wrapper invokes pytest.main on the unchanged original TestStreamingDatasetMultiTeacherRouting class with -q -ra -s -p c_streaming_nccl_observer and rank-local JUnit. The candidate first performs stdlib raw device preflight via -I -S, then executes the original runner. No public reproduction command is certified..
 
+Run boundary: Step 262370.1; two ranks on two distinct physical RTX4090 GPUs, each visible as cuda:0. Four unique original nodes;4passed/40original barriers per rank (8,8,8,16), not8unique nodes. Native261025.1 is reused without rerun. Candidate262370.1 has zero fallback, exact per-rank NO_BUILD caches, CUDA int32[1] barrier markers with actual post-sync sum[1], original-source hashes and unchanged assertions. L1 functional NCCL/original assertions only; no additional numerical L2, training L3 or performance L4. Candidate CUDA12.2/NCCL2.18.3; Native Torch2.11.0+cu130/NCCL2.28.9. Bounded Socket path: NCCL_P2P_DISABLE=1, NCCL_IB_DISABLE=1, NCCL_SHM_DISABLE=1; no default SHM or full-library support claim. Candidate entry uses supported JT_MPI=0, Slurm allow-task-sharing, a private project cwd/root and unmodified find_spec(vllm)==None. No core source change; core bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721. Archive05cfe54eae7fc27f6d786502c25e51b91df2144a7ea2ee1da09b8da2100559df;42files verified. Historical failures and CPU63 passes remain; move these4 existing accepted IDs from host to CUDA without increasing unique coverage.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-e-ernie-jittor-original-262373"></a>
@@ -7829,6 +9004,8 @@ timeout --signal=TERM --kill-after=15s 25m "$CANDIDATE_PY" "$E_PRIVATE/ernie_jit
 Original task launcher: `ernie_jittor_candidate.py`. Task-local launcher is not included in this public repository.
 
 Command provenance: Original ff512877 pytest node and assertion on one RTX 4090; exact-ID 13-file model resolver and fixed 4b92 runtime. Private wrapper and raw logs are retained outside the repository..
+
+Run boundary: Job/Step 262373/262373.0 on cscg-qh04, one physical RTX 4090 GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea (physical1, cgroup-visible0), original one-case JUnit passed, Jittor CUDA fallback 0, sampled peak 1584 MiB, terminal Job and Step COMPLETED 0:0. Independent native original Step248023.0 passed on the same physical GPU; original Swift/Jinja response-equality assertion is the source-required functional comparison. No independent numerical L2 or speed claim. Detailed scope and preserved first failure: [中文证据](../support/evidence/e-ernie-official-cuda-20261214.md) / [English evidence](../support/evidence/e-ernie-official-cuda-20261214.en.md).
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7858,6 +9035,8 @@ Original task launcher: `run_nemo_supported_official_v4_20261214.sh`. Task-local
 
 Command provenance: Original pytest node with exact checkpoint resolver and readonly model/input/device metadata plugin; public torch_sdpa profile. Raw private launcher and evidence are retained..
 
+Run boundary: Step262933.0 on qh07,oneRTX4090,COMPLETED0:0. Original default/Jinja max_tokens512 assertion passes. Same-allocation L4 uses2warmups/5measurements perpath:latency ratios2.239344938/2.245033817<=3;peak ratios0.999135975<=2,all replies match Native.324FP16 CUDA parameters and6original build metadata files perCandidate process verified,fallback0. Existing last-position[1,256000]bounded-prefill L2 is reused,not recollected. Source1753 broadQA is not allgreen;no default installation/Core-main certification or whole-node publication claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-embedding-original-torch-20261216"></a>
@@ -7883,6 +9062,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_embedding_native_original_20261215.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Actual original pytest arguments with normalized roots; task-local SHA-verified asset resolver and read-only training/checkpoint observer; isolated recorded runtime required..
+
+Run boundary: Original267216.0: oneRTX4090; Native-only full437microsteps/110updates/22checkpoint readbacks,392optimizer counters exact at each save, actualBF16Flash forward/backward. Candidate original,L2/L4 pending; no default-runtime or whole-node credit.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7912,6 +9093,8 @@ Original task launcher: `run_embedding_candidate_original_v3_20261216.sbatch`. T
 
 Command provenance: Actual unchanged original pytest with SHA-frozen assets and readonly checkpoint/physicalCUDA observer; pristine public cuda9896a644 but isolated task-local bootstrap,not a default-installation claim..
 
+Run boundary: Original269015.0 on qh17/oneRTX4090 completes437microsteps,110updates,22fully-read checkpoints and all392optimizer counters at every original save;392FP32 adapter tensors change everycheckpoint,realBF16Flash forward/backward,fallback0. Native267216.0 reused. L1/L3only;L2/L4 remain open. Cold timing/allocator peaks are scheduling-only;existing one-thread DataLoader warning retained. Public source9896a644;no production patch or whole-node/default-installation credit.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-modernbert-original-jittor-20261216"></a>
@@ -7939,6 +9122,1052 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_modernbert_candidate_original_v7_20261216.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Actual original invocation with isolated runtime and read-only evidence observer. CUDA 9896a644 plus the linked bundled FlashAttention publication patch..
+
+Run boundary: 269473.0, one RTX 4090. Original SDPA training and inference complete, 990 microsteps, 248 Trainer updates, five checkpoint readbacks and 20 CUDA inference samples, framework fallback zero. Native263929.0 reused. L1/L3 only.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-pt-mllm-native-20261223"></a>
+
+### Independent PyTorch · astra3-pt-mllm-native-20261223
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_pt.py::test_mllm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_pt.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -uB "$LOCAL_WRAPPER/run.py"
+```
+
+Original task launcher: `astra3-pt40full513 single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: The exact original official pytest node passed end-to-end on the original ff512877 test source. Native PyTorch 2.11.0+cu130; the single-GPU wrapper only records public fields and resolves the exact cached model and datasets..
+
+Run boundary: Full exact original pytest node; original source and assertions unchanged.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-qwen-vl-native-20261223"></a>
+
+### Independent PyTorch · astra3-qwen-vl-native-20261223
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_qwen_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -uB "$LOCAL_WRAPPER/run.py"
+```
+
+Original task launcher: `astra3-qvfontn single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: The exact original official pytest node passed end-to-end on the original ff512877 test source. Native PyTorch 2.11.0+cu130; the single-GPU wrapper only records public fields and resolves the exact cached model and datasets..
+
+Run boundary: Full exact original pytest node; original source and assertions unchanged.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-streaming16-reused-train-20261223"></a>
+
+### Independent PyTorch · astra3-streaming16-reused-train-20261223
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sft.py::test_mllm_streaming`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sft.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -uB "$LOCAL_WRAPPER/run.py"
+```
+
+Original task launcher: `astra3-stream16verify single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: The original pytest body passed on the exact ff512877 test source. This staged check reused the verified checkpoint-16 produced by the same test in a prior single-GPU run, then ran the unchanged upstream InferArguments/infer_main statement inside pytest; the full node was not retrained in this second process..
+
+Run boundary: Staged validation: the same official node’s 16-step training and merge were completed and verified in the earlier single-GPU phase. This pytest hook reused that checkpoint-16, then ran the unchanged official test body’s complete infer_main call and passed. This is not an uninterrupted training-to-inference run in one process.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-dataset-vllm-origin-native-20261226"></a>
+
+### Independent PyTorch · astra3-dataset-vllm-origin-native-20261226
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_dataset.py::test_vllm_origin`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_dataset.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$PN" -P -B "$LOCAL_WRAPPER/run_vllm_origin.py" --out "$WORK/native"
+```
+
+Original task launcher: `astra3 dataset vllm_origin single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: 306504.0 on qh04, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit..
+
+Run boundary: 306504.0 on qh04, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-dataset-vllm-native-20261226"></a>
+
+### Independent PyTorch · astra3-dataset-vllm-native-20261226
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_dataset.py::test_vllm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_dataset.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$PN" -P -B "$LOCAL_WRAPPER/run_vllm.py" --out "$WORK/native"
+```
+
+Original task launcher: `astra3 dataset vllm single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: 306505.0 on qh06, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit..
+
+Run boundary: 306505.0 on qh06, one RTX 4090. Native PyTorch functional control. All 1,000 requests returned nonempty choices. The private InferRequest copy accepts dataset routing metadata and omits it from the wire payload (branch commit 46b0851). Official tests, inputs, assertions and thresholds were unchanged. No Jittor or numerical credit.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-freeze-lora-aligner-native-20261224"></a>
+
+### Independent PyTorch · astra3-freeze-lora-aligner-native-20261224
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_freeze.py::test_lora_aligner`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_freeze.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -B -u "$M/run.py"
+```
+
+Original task launcher: `astra3 freeze-align-native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 299815.0 on qh04 used one RTX 4090. The test requested devices 0,1 and the allocation guard kept only device 0 visible. Qwen2-VL-7B-Instruct (ddf2be4), Transformers 5.13.0, LoRA on the aligner with both backbones frozen. Five steps on 38 training and two validation examples. Peak sampled memory was 23,788 MiB. Native control only. Jittor acceptance remains open. SHA-256 (adapter) 3487f9b039344c84f6e86e8bef2946ab0e2252c98469e09e8d6159d4612c6283.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-qwen25vl-image-native-20261226"></a>
+
+### Independent PyTorch · astra3-qwen25vl-image-native-20261226
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$D/env/bin/python" -B -u "$R/runner/run.py"
+```
+
+Original task launcher: `astra3 Qwen2.5-VL native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 306934.0 on cscg-qh04, one RTX 4090. Qwen2.5-VL-3B-Instruct, vLLM 0.7.3 and Transformers 4.49.0. The full 64-token output passed the original text assertion. The earlier native failure at 306511.0 is retained. Pre-expansion input IDs matched and generated IDs diverged at token three. Native control only. Jittor and numerical alignment remain open. SHA-256 (JUnit) 8528c793b104862cb50fc582a7817669c18f5e628e330e53d038c4a20965757c.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-qwen25vl-video-native-20261226"></a>
+
+### Independent PyTorch · astra3-qwen25vl-video-native-20261226
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$D/env/bin/python" -B -u "$R/runner/run.py"
+```
+
+Original task launcher: `astra3 Qwen2.5-VL native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 307014.0 on cscg-qh04, one RTX 4090. Qwen2.5-VL-3B-Instruct, vLLM 0.7.3 and Transformers 4.49.0. The full 64-token output passed the original text assertion. The original video URL resolved to an offline copy with 18 frames decoded. The context-length warning concerned worst-case profiling. The request used 2,716 input tokens. NCCL warned during cleanup. Native control only. Jittor and numerical alignment remain open. SHA-256 (JUnit) 1b2cc6fa9e7de7637596557cc5d52b3960fe966d2696d060d387be2276028db4.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-lmdeploy-dataset-native-20261227"></a>
+
+### Independent PyTorch · astra3-lmdeploy-dataset-native-20261227
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_dataset.py::test_lmdeploy`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_dataset.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$PN" -P -B "$D/run_lm.py" --out "$WORK/native"
+```
+
+Original task launcher: `astra3 LMDeploy dataset single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, scoped KV fraction 0.5, original pytest node, Slurm 0:0..
+
+Run boundary: 311470.0 on qh04, one RTX 4090. Native PyTorch control with LMDeploy 0.7.1, Transformers 4.48.3 and Qwen2-7B-Instruct 39693e977abe. Steps 311137.0 and 311309.0 timed out with the default KV fraction of 0.8. The private copy used 0.5 with full tuning, the same 810-second outer limit and the dataset routing compatibility patch. See 9c5367d. The original test was unchanged. All 1,000 chat requests returned HTTP 200 and nonempty choices. Cleanup reported one leaked semaphore. This result covers only this configuration and grants no Jittor, numerical or performance credit. JUnit SHA-256 0a54305e67f3fa21f4b4c9285487ff8a714780c71fd72e4b67df39860e3751c5.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-qwen-vl-lmdeploy-native-20261228"></a>
+
+### Independent PyTorch · astra2-qwen-vl-lmdeploy-native-20261228
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_lmdeploy_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$exec_script"
+```
+
+Original task launcher: `astra2 LMDeploy single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with scoped LMDeploy fixes and score capture. Unmodified official pytest node. Slurm 0:0..
+
+Run boundary: 311553.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd · LMDeploy 0.7.1 · FFN 11008 (791060f). The native run used Transformers 4.48.3 and isolated fix 8eee23e for image numbering from the model tokenizer. Both paths had 285 input tokens and generated 17 tokens. Configurations differ. Swift inputs matched across backends, but visual features differed and the first unequal generated token was number 13. The original within-backend response assertion passed. Cross-backend L2 failed. No performance or full acceptance credit. JUnit SHA-256 4d4265bf68a8074282e8d1a28d1ddd812a6a857db3ecdd91640d789e45081dba.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-qwen-vl-lmdeploy-candidate-20261228"></a>
+
+### Jittor · astra2-qwen-vl-lmdeploy-candidate-20261228
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_lmdeploy_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$exec_script"
+```
+
+Original task launcher: `astra2 LMDeploy single-GPU candidate wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with scoped LMDeploy fixes and score capture. Unmodified official pytest node. Slurm 0:0..
+
+Run boundary: 311520.0 · qh10 · 1 × RTX 4090 · Qwen/Qwen-VL-Chat bd2c1edd · LMDeploy 0.7.1 · FFN 11008 (791060f). The candidate used Transformers 4.56.2 and isolated fix fe8c16b to disable random initialization during empty model construction. Pipeline and Swift inputs had 280 and 285 tokens respectively. Both generated 14 tokens. Configurations differ. Swift inputs matched across backends, but visual features differed and the first unequal generated token was number 13. The original within-backend response assertion passed. Cross-backend L2 failed. No performance or full acceptance credit. JUnit SHA-256 8fc14d1ce5c62fab6f3e1082728b41002c5deed2328fbf208e6cda2031f04cff.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-yi-vl-native-312050"></a>
+
+### Independent PyTorch · astra2-yi-vl-native-312050
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_yi_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+Original task launcher: `astra2 Yi-VL single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with the scoped Yi-VL loader and score capture. Original pytest node. Slurm 0:0..
+
+Run boundary: 312050.0 · qh04 · 1 × RTX 4090 · Yi-VL-6B ad4c640 · Transformers 4.48.3 · Swift dc3048a · Yi f73194c. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 820 state entries, inputs, 11 and 128 generated tokens and replies. The two rounds had 538,544 and 5,837,118 unequal scores with maximum absolute differences of 0.21875 and 0.25. L2 failed. Full acceptance remains open. JUnit SHA-256 342d47b4b164e7576e836b25ef3c492b23d0a9f7cb190ccf6557589be27328e1.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-yi-vl-candidate-312319"></a>
+
+### Jittor · astra2-yi-vl-candidate-312319
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_yi_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run3.py"
+```
+
+Original task launcher: `astra2 Yi-VL single-GPU candidate wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with the scoped Yi-VL loader and score capture. Original pytest node. Slurm 0:0..
+
+Run boundary: 312319.0 · qh15 · 1 × RTX 4090 · Yi-VL-6B ad4c640 · Transformers 4.48.3 · Swift dc3048a · Yi f73194c. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 820 state entries, inputs, 11 and 128 generated tokens and replies. The two rounds had 538,544 and 5,837,118 unequal scores with maximum absolute differences of 0.21875 and 0.25. L2 failed. Full acceptance remains open. The candidate used FP32 rotary frequencies and prebuilt BF16 FlashAttention extensions (e2a989a) with zero fallback. Steps 312051.0 and 312174.0 timed out. JUnit SHA-256 59cb9407144afabd0ea8146a34f47740e5c6cb49242813490ed2c4e79583d4d4.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-codegeex4-native-312408"></a>
+
+### Independent PyTorch · astra2-codegeex4-native-312408
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.6.0+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_llm.py::test_codegeex4`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+Original task launcher: `astra2 CodeGeeX4 single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with the scoped CodeGeeX4 loader and score capture. Original pytest node. Slurm 0:0..
+
+Run boundary: 312408.0 · qh04 · 1 × RTX 4090 · ZhipuAI/codegeex4-all-9b · Transformers 4.56.2. The original test passed four rounds without a reply equality assertion. Both runs used the legacy generation cache API. Of 284 state entries only the rotary frequency buffer dtype differed (native BF16, candidate FP32). Over the first eight matching inputs in round two, 853,940 scores differed with a maximum absolute difference of 0.1875. At step eight the native run chose 99343 and the candidate chose 102394. L2 failed. Full acceptance remains open. JUnit SHA-256 121fda4668e8dcf65471fcfc1e9d4bf46587a093d089ef6d9cc0f5755d257858.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-codegeex4-candidate-312409"></a>
+
+### Jittor · astra2-codegeex4-candidate-312409
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_llm.py::test_codegeex4`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+Original task launcher: `astra2 CodeGeeX4 single-GPU candidate wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with the scoped CodeGeeX4 loader and score capture. Original pytest node. Slurm 0:0..
+
+Run boundary: 312409.0 · qh04 · 1 × RTX 4090 · ZhipuAI/codegeex4-all-9b · Transformers 4.56.2. The original test passed four rounds without a reply equality assertion. Both runs used the legacy generation cache API. Of 284 state entries only the rotary frequency buffer dtype differed (native BF16, candidate FP32). Over the first eight matching inputs in round two, 853,940 scores differed with a maximum absolute difference of 0.1875. At step eight the native run chose 99343 and the candidate chose 102394. L2 failed. Full acceptance remains open. The candidate loaded prebuilt BF16 FlashAttention extensions with zero fallback. JUnit SHA-256 1b51c7da07093641781a958a80cb1af9595a022638dd87dc8fcd8926bee37316.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-valley-native-312834"></a>
+
+### Independent PyTorch · astra2-valley-native-312834
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.5.1+cu124; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_valley`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+Original task launcher: `astra2 Valley single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with the scoped Valley loader and score capture. Original pytest node. Slurm 0:0..
+
+Run boundary: 312834.0 · qh08 · 1 × RTX 4090 · Valley-Eagle-7B 4817fd0 · Transformers 4.55.2 · Swift ff512877 · Valley 17e564d. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 1187 state entries, inputs, 8 and 7 generated tokens and replies. The two rounds had 1,040,978 and 957,279 unequal scores with maximum absolute differences of 0.1875 and 0.25. L2 failed. Full acceptance remains open. JUnit SHA-256 6c25ca5fb78a647de04ced44050c68c6a08028e1776fde9f5325d75b2d90dea3.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-valley-candidate-312909"></a>
+
+### Jittor · astra2-valley-candidate-312909
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_valley`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run2.py"
+```
+
+Original task launcher: `astra2 Valley single-GPU candidate wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper with the scoped Valley loader and score capture. Original pytest node. Slurm 0:0..
+
+Run boundary: 312909.0 · qh15 · 1 × RTX 4090 · Valley-Eagle-7B 4817fd0 · Transformers 4.55.2 · Swift ff512877 · Valley 17e564d. The original pytest node passed both rounds with no reply assertion. Both configurations matched on 1187 state entries, inputs, 8 and 7 generated tokens and replies. The two rounds had 1,040,978 and 957,279 unequal scores with maximum absolute differences of 0.1875 and 0.25. L2 failed. Full acceptance remains open. The candidate used FP32 rotary frequencies and BF16 vision attention parameters with zero fallback. The first candidate job 312835 timed out. JUnit SHA-256 0376930cb3206a4565a952baae2a629bbda13ae95963e799b622eb474a13e8ee.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-moe-native-312933"></a>
+
+### Independent PyTorch · astra2-moe-native-312933
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sft.py::test_moe`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sft.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+Original task launcher: `astra2 MoE single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with offline model and dataset paths and training observations. Slurm 0:0..
+
+Run boundary: 312933.0 · qh06 · 1 × RTX 4090 · Qwen1.5-MoE-A2.7B-Chat-GPTQ-Int4 · Transformers 4.55.2. Native pytest passed. The run used 100 examples each from Chinese and English Alpaca, trained for 25 steps, saved the adapter and ran inference on two examples. All 99 training microbatches and five evaluation batches had finite losses. The gradient norm was NaN at step 1 and finite at logged steps 5, 10, 15, 20 and 25. Native execution only. Cross-framework acceptance remains open. JUnit SHA-256 44dacfac3cb52e55d1e51b844d4a6cc29f0e060a414bc607441ee70a23952267.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-gpt-oss-native-313435"></a>
+
+### Independent PyTorch · astra2-gpt-oss-native-313435
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_llm.py::test_gpt_oss`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+Original task launcher: `astra2 GPT-OSS single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with offline weights and Triton kernels. Slurm 0:0..
+
+Run boundary: 313435.0 · qh04 · 1 × RTX 4090 · GPT-OSS-20B MXFP4 · Transformers 4.56.2. Native pytest passed with 73 input tokens. Scores were retained for 128 steps over 201088 entries per step. Cross-framework numerical validation remains open. JUnit SHA-256 2da3caeab57e2a903da1aa76e79d3e38622884c1545d9dd21c5072d33ef6baa6.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-streaming-native-ce128-313664"></a>
+
+### Independent PyTorch · astra2-streaming-native-ce128-313664
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sft.py::test_llm_streaming`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sft.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py"
+```
+
+Original task launcher: `astra2 streaming CE128 single-GPU native wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with offline data and weights, tiled FP32 loss and a scripted stdin exchange. Slurm 0:0..
+
+Run boundary: 313664.0 · qh04 · 1 × RTX 4090 · Qwen2-7B-Instruct · Transformers 4.56.2. Native execution passed with an adaptation. The original test arguments and 96 Chinese-C4 shards were retained. FP32 cross-entropy and its backward pass used 128-token tiles with a global reduction. Losses were finite across 64 microbatches in 16 steps. After saving and merging LoRA, a greeting supplied on stdin received a nonempty reply. Neither unmodified execution nor cross-framework acceptance is claimed. JUnit SHA-256 92f49aa4dc9a72a90e31582825a863e9638ec833f72820c996d22cf354b76a11.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-vl-rows-native-313761"></a>
+
+### Independent PyTorch · astra2-vl-rows-native-313761
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_logprobs.py::test_vllm_vlm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_logprobs.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+$P -BSu frame_worker.py
+```
+
+Original task launcher: `astra2 Qwen2-VL single-GPU native deployment`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with adapted vLLM vision batching and prebuilt FlashInfer sampling. Slurm 0:0..
+
+Run boundary: 313761.0 · qh04 · 1 × RTX 4090 · Qwen2-VL-7B-Instruct · vLLM 0.29.0. Native execution passed with an isolated vision backend. Temporal batches and 8192-row tiles for the pointwise MLP and rotary embedding preserved full-frame attention, all inputs, the 32768 context limit and 0.9 memory fraction. KV capacity reached 42288 tokens. Two samples used 1504 prompt tokens and generated 55 tokens. Neither unmodified nor cross-framework acceptance is claimed. JUnit SHA-256 65247bcd78ffc88df8a2f44c62a8f6db996aec38697e1637a5f78c7f71d92a61.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-full-aligner-native-20261228"></a>
+
+### Independent PyTorch · astra3-full-aligner-native-20261228
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_freeze.py::test_full_aligner`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_freeze.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -B -u "$M/run.py"
+```
+
+Original task launcher: `astra3 full aligner native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 314071.0 trained Qwen2-VL-7B-Instruct on one RTX 4090 on cscg-qh04. The original test requested devices 0,1. The guard retained the assigned device 0. The native run completed five steps with the language and vision backbones frozen and 44,575,744 trainable aligner parameters. Two-GPU topology, Jittor and numerical agreement remain unverified. SHA-256 (JUnit) 8ef3e9ee61a8eeaf3d1352974d2cd045e91687350670def71a5e3a187ffbc3bf.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-offload-native-314248"></a>
+
+### Independent PyTorch · astra2-offload-native-314248
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_qwen2_5_omni`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+$P -BSu worker.py
+```
+
+Original task launcher: `astra2 single-node multimodal single-GPU native deployment`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with vLLM CPU weight offloading. Slurm 0:0..
+
+Run boundary: 314248.0 · cscg-qh04 · 1 × RTX 4090 · Qwen/Qwen2.5-Omni-7B · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=9.0 · gpu_memory_utilization=0.6 · max_model_len=8192. Native run passed with built-in vLLM weight offloading and the original inputs and assertions. This records only the adapted native run. Fixed-version and cross-framework numerical acceptance remain open. JUnit SHA-256 74e2681cd2e24f0a1ad41157c9e5fca6aeae5bd135238c48f5b5f971f94b06d5.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-offload-native-314545"></a>
+
+### Independent PyTorch · astra2-offload-native-314545
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_minicpmv_2_5`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+$P -BSu worker.py
+```
+
+Original task launcher: `astra2 single-node multimodal single-GPU native deployment`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with checkpoint BPE and vLLM CPU weight offloading. Slurm 0:0..
+
+Run boundary: 314545.0 · cscg-qh06 · 1 × RTX 4090 · OpenBMB/MiniCPM-Llama3-V-2_5 · vLLM 0.29.0 · float16 · cpu_offload_gb=7.0 · gpu_memory_utilization=0.6 · max_model_len=4096. Native run passed with the original tokenizer.json restoring BPE merges and line breaks (19 prompt tokens before image expansion), built-in vLLM language-layer weight offloading and the original inputs and assertions. This records only the adapted native run. Fixed-version and cross-framework numerical acceptance remain open. JUnit SHA-256 6169869767d50bd22035d41cb90347219364951a6962f21ffc70936fbd675713.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-offload-native-314868"></a>
+
+### Independent PyTorch · astra2-offload-native-314868
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_glm4_1v`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+$P -BSu worker.py
+```
+
+Original task launcher: `astra2 single-node multimodal single-GPU native deployment`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with vLLM CPU weight offloading. Slurm 0:0..
+
+Run boundary: 314868.0 · cscg-qh04 · 1 × RTX 4090 · ZhipuAI/GLM-4.1V-9B-Thinking · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=11.0 · gpu_memory_utilization=0.6 · max_model_len=4096. Native execution used vLLM MLP weight offloading. The original node prints the response without a text assertion. A separate check confirmed a nonempty response with 741 input tokens and 64 generated tokens at the length limit. This records only adapted native execution. JUnit SHA-256 22a4618d24d347092cf97345dffb7b737d5fc6e6fbdefb687603e6904f5672c8.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-glm41-template-native-314982"></a>
+
+### Independent PyTorch · astra3-glm41-template-native-314982
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_glm4_1v`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$DIR/runner.py"
+```
+
+Original task launcher: `astra3 GLM-4.1V native single-GPU template wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 314982.0 ran GLM-4.1V-9B-Thinking with Transformers 5.13.0 on one RTX 4090 on cscg-qh04. The guard restricted the requested devices 0,1,2,3 to the allocated device 0. All 10,292,777,472 BF16 parameters were on cuda:0. Swift and Jinja produced identical nonempty text for the same two images at the original 128-token limit. The assertion compares template outputs only. Answer completeness, semantic accuracy, multi-GPU execution and Jittor remain unverified. SHA-256 (JUnit) cf521140f12818f6cf3bda4e075ccb48699d8bde37bc709846a15f26af29be29. SHA-256 (UTF-8) da783cbbfd12b306e81de2d9ce058b1f96d7d61f44d0169a6aecc5fef454cefc.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-offload-native-315125"></a>
+
+### Independent PyTorch · astra2-offload-native-315125
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_glm4v`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+$P -BSu worker.py
+```
+
+Original task launcher: `astra2 single-node multimodal single-GPU native deployment`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with vLLM CPU weight offloading. Slurm 0:0..
+
+Run boundary: 315125.0 · cscg-qh04 · 1 × RTX 4090 · ZhipuAI/glm-4v-9b · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=16.0 · gpu_memory_utilization=0.6 · max_model_len=4096. Native execution used vLLM weight offloading for language MLP and attention projections. The original node prints the response without a text assertion. A separate check confirmed a nonempty response with 1612 input tokens and 64 generated tokens at the length limit. This records only adapted native execution. JUnit SHA-256 4b4b6e8dcb2637580a2ecb5f791e79b9efc0e9a015ef18927c2df1754c321669.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-offload-native-315247"></a>
+
+### Independent PyTorch · astra2-offload-native-315247
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_kimi_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+$P -BSu worker.py
+```
+
+Original task launcher: `astra2 single-node multimodal single-GPU native deployment`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with vLLM CPU weight offloading. Slurm 0:0..
+
+Run boundary: 315247.0 · cscg-qh10 · 1 × RTX 4090 · moonshotai/Kimi-VL-A3B-Instruct · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=23.0 · gpu_memory_utilization=0.6 · max_model_len=4096. Native execution used vLLM weight offloading for routed experts (23.38 GiB measured). The original node prints the response without a text assertion. A separate check confirmed a nonempty response with 808 input tokens and 64 generated tokens at the length limit. This records only adapted native execution. JUnit SHA-256 8993a6bedb1593f7c46622975c6bd01cde8dd4ae5b80f32920e270d245b14856.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-offload-native-315541"></a>
+
+### Independent PyTorch · astra2-offload-native-315541
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_qwen2_audio`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+SAMPLING_RATE=16000 SWIFT_AUDIO_LOAD_BACKEND=librosa $P -BSu worker.py
+```
+
+Original task launcher: `astra2 single-node multimodal single-GPU native deployment`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node with vLLM CPU weight offloading. Slurm 0:0..
+
+Run boundary: 315541.0 · cscg-qh04 · 1 × RTX 4090 · Qwen/Qwen2-Audio-7B-Instruct · vLLM 0.29.0 · bfloat16 · cpu_offload_gb=9.0 · gpu_memory_utilization=0.6 · max_model_len=8192. Swift resampled the original weather.wav to 16 kHz with librosa. Default resampling previously failed the text assertion. Native run passed with built-in vLLM weight offloading and the original inputs and assertions. This records only the adapted native run. Fixed-version and cross-framework numerical acceptance remain open. JUnit SHA-256 60b46cf0fdc8a67ddaac908dfce68b4b29c972d040a8b933d2893bbda0d7f849.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-logprobs-vllm-native-20261229"></a>
+
+### Independent PyTorch · astra3-logprobs-vllm-native-20261229
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_logprobs.py::test_vllm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_logprobs.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$PN" -P -B "$LOCAL_WRAPPER/run_vllm.py" --out "$WORK/native"
+```
+
+Original task launcher: `astra1 logprobs vllm single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: 274132.0 passed the native deployment functional test on one RTX 4090 on qh04. Both regular and streaming requests returned HTTP 200. Both answers were 28622 instead of 28782. Numerical and performance checks remain open..
+
+Run boundary: 274132.0 passed the native deployment functional test on one RTX 4090 on qh04. Both regular and streaming requests returned HTTP 200. Both answers were 28622 instead of 28782. Numerical and performance checks remain open.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-logprobs-vllm-origin-native-20261229"></a>
+
+### Independent PyTorch · astra3-logprobs-vllm-origin-native-20261229
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_logprobs.py::test_vllm_origin`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_logprobs.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$PN" -P -B "$LOCAL_WRAPPER/run_vllm_origin.py" --out "$WORK/native"
+```
+
+Original task launcher: `astra1 logprobs vllm_origin single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: 274249.0 passed the native deployment functional test on one RTX 4090 on qh04. Both regular and streaming requests returned HTTP 200. Both answers were 28622 instead of 28782. Numerical and performance checks remain open..
+
+Run boundary: 274249.0 passed the native deployment functional test on one RTX 4090 on qh04. Both regular and streaming requests returned HTTP 200. Both answers were 28622 instead of 28782. Numerical and performance checks remain open.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-ovis16-gemma-native-318115"></a>
+
+### Independent PyTorch · astra3-ovis16-gemma-native-318115
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_ovis1_6`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$DIR/runner.py"
+```
+
+Original task launcher: `astra3 Ovis1.6 Gemma2 native single-GPU template wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 318115.0 passed the native Ovis1.6-Gemma2-9B template test on one RTX 4090 on cscg-qh10. Transformers 4.51.3 loaded all 10,206,910,518 BF16 parameters on cuda:0. The guard restricted visibility from 0,1,2,3 to the allocated device 0. The original image and assertion were unchanged. Input IDs, generated IDs and replies matched across Swift and Jinja for both turns. This covers native single-GPU functionality only. Jittor, multi-GPU execution and performance remain unverified. SHA-256 (JUnit) 98ce81291bf6c0c7e63f83e71358c451a8de7d6cd669f5144667bac827b4ac06.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-deepseek-ocr-native-20261230"></a>
+
+### Independent PyTorch · astra3-deepseek-ocr-native-20261230
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_deepseek_ocr`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -B -u "$R/runner/run.py"
+```
+
+Original task launcher: `astra3 DeepSeek-OCR native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 318831.0 on one RTX 4090 on qh04 with DeepSeek-OCR, vLLM 0.29.0 and Transformers 5.13.0. The test prints the reply. The re-encoded response from 300951.0 differs at token 21. Native functionality only. Numerical parity and performance remain unverified. JUnit SHA-256 92e640c93de71797054a3a838ee95fe5588a7d6aae6563e79dedeef4c61f7374.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-deepseek-vl2-native-20261230"></a>
+
+### Independent PyTorch · astra3-deepseek-vl2-native-20261230
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -B -u "$R/runner/run.py"
+```
+
+Original task launcher: `astra3 DeepSeek-VL2 Tiny native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 318896.0 on one RTX 4090 on qh04 with DeepSeek-VL2 Tiny, vLLM 0.29.0 and Transformers 5.13.0. Warmup in 318832.0 used a candidate-only interpolation helper. With native timm interpolation, the original text assertion passed and the reply matched 304709.0. Engine shutdown logged a cleanup warning. Native functionality only. Numerical parity and performance remain unverified. JUnit SHA-256 963be3fcc230d066dcf062d3bc39dc4e1bd2e868095f0069c216349825c47cd1.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-dataset-pt-native-20261230"></a>
+
+### Independent PyTorch · astra3-dataset-pt-native-20261230
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/deploy/test_dataset.py::test_pt`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_dataset.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -BuP "$root/native_run.py"
+```
+
+Original task launcher: `astra3 Transformers dataset native single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 318977.0 on one RTX 4090 on qh04. Transformers 5.13.0 loaded Qwen2-7B-Instruct in BF16. All 1,000 responses contained choices. Empty texts numbered 514. As in earlier deployment controls, a private protocol copy accepts the dataset routing field and omits it from the wire payload. Native functionality only. JUnit SHA-256 8a2f036648906237585781969f48ad2e33a481c198a5725676b74381a586a143.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-qwen2-managed-candidate-319117"></a>
+
+### Jittor · astra2-qwen2-managed-candidate-319117
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/general/test_model.py::test_qwen2`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_model.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py" cuda
+```
+
+Original task launcher: `astra2 Qwen2 managed CUDA candidate`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node under an isolated managed allocator. Slurm 0:0..
+
+Run boundary: 319117.0 · qh04 · 1 × RTX 4090 · Qwen2-7B-Instruct · Jittor managed allocator with zero fallbacks at the end of parameter verification. The original test passed under this configuration. Both ModelScope and Hugging Face tokenizer paths resolved offline. The loader retained cuda:0, FP32 and the FlashAttention 2 setting. All 339 parameters used managed CUDA memory and matched the per-tensor SHA-256 digests of the source weights converted to FP32, totaling 30,462,466,048 bytes. Loading only. No forward pass or attention kernel ran. JUnit SHA-256 ecda01d74fdd4eba9baf0ce0ad4ef6f24b4d9a4f925db4ce3532cb82d6848d6c.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra2-qwen2-managed-native-319146"></a>
+
+### Independent PyTorch · astra2-qwen2-managed-native-319146
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/general/test_model.py::test_qwen2`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_model.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/pool-run.py" cuda
+```
+
+Original task launcher: `astra2 Qwen2 managed CUDA native`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node under an isolated managed allocator. Slurm 0:0..
+
+Run boundary: 319146.0 · qh04 · 1 × RTX 4090 · Qwen2-7B-Instruct · PyTorch with a scoped managed memory pool. The original test passed under this configuration. Both ModelScope and Hugging Face tokenizer paths resolved offline. The loader retained cuda:0, FP32 and the FlashAttention 2 setting. All 339 parameters used managed CUDA memory and matched the per-tensor SHA-256 digests of the source weights converted to FP32, totaling 30,462,466,048 bytes. Loading only. No forward pass or attention kernel ran. JUnit SHA-256 efebd9df8650f91e8dce1640baf4403089d5805d1600b437683d49780966e95c.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 

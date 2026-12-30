@@ -1,0 +1,210 @@
+{
+  "nodeid": "tests/train/test_freeze.py::test_full_aligner",
+  "official_rerun": false,
+  "numerical_credit": false,
+  "profile": "Isolated MT19937 forward shuffle on 38 examples, only in the first-batch observer",
+  "verified_seeds": [
+    42,
+    43,
+    42
+  ],
+  "batches_per_check": 19,
+  "unchanged_candidate_initial_state": "315713.0",
+  "source_sha256": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "sampler_sha256": "ad05502b587d37eb4de7d7cd61f5f652eb7751403320f2b18524d21b7fbd340c",
+  "matching_fields": [
+    "attention_mask",
+    "compute_loss_func",
+    "image_grid_thw",
+    "input_ids",
+    "labels",
+    "logits_to_keep",
+    "mm_token_type_ids",
+    "pixel_values",
+    "position_ids",
+    "text_position_ids"
+  ],
+  "issued": [
+    [
+      34,
+      26
+    ],
+    [
+      18,
+      22
+    ],
+    [
+      28,
+      37
+    ],
+    [
+      0,
+      24
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      7,
+      33
+    ]
+  ],
+  "records": [
+    {
+      "step": "315641.0",
+      "host": "cscg-qh04",
+      "gpu": "RTX 4090",
+      "allocated_gpu_count": 1,
+      "updates": 0,
+      "forward_count": 1,
+      "backend": "native",
+      "first_loss": 0.5713046193122864,
+      "pixel_values": [
+        "torch.float32",
+        [
+          948,
+          1176
+        ],
+        "cuda:0",
+        "a184dc5100d1fde1d938381f4eb896c4aafec8045adc1651fa057ac092ddcbee"
+      ],
+      "patch_weight": [
+        "torch.bfloat16",
+        [
+          1280,
+          3,
+          2,
+          14,
+          14
+        ],
+        "cuda:0",
+        "98e9825b0f13cde9125b12655bc3c44da4a5a8118ccc274d7e450c1b18bf9ab8"
+      ],
+      "observed_layers": 66,
+      "first_two_layers": [
+        {
+          "module": "model.language_model.embed_tokens",
+          "output": [
+            "torch.bfloat16",
+            [
+              2,
+              160,
+              3584
+            ],
+            "cuda:0",
+            "a27a0142b32ffc4b22c8a1d2b9668a8ed2e2565e2a638d1544118912bef31fc2"
+          ]
+        },
+        {
+          "module": "model.visual.patch_embed",
+          "input": [
+            "torch.bfloat16",
+            [
+              948,
+              1176
+            ],
+            "cuda:0",
+            "f9d197abb6d07188c0c962db3b7c42421430beeff3735e775ec7945a92b448a1"
+          ],
+          "positions": null,
+          "output": [
+            "torch.bfloat16",
+            [
+              948,
+              1280
+            ],
+            "cuda:0",
+            "f5b6b40053cc767c22ba62b6e8197051b346510293a045e837968095a0300bc5"
+          ]
+        }
+      ],
+      "sha256": {
+        "state.json": "1fed2c2a5f7a7eef781608dc5a1deac60de8fa59ef7fed66db9d9d5419c2b437",
+        "progress.json": "2ae6d8bdf967f275e008760f952e2074ae201fd02da452bc8d7a9819ac1d6439",
+        "probe.log": "a853297de2f27d086e1f218da6c80f21daacf4341eeb4982cadc92bdf9ae7feb",
+        "device": "f7f86c743635f159131e3e54ad4f1a15baaf0d9d0736b93687be2eb58e7808ac",
+        "step": "89cf909fb3144e15e4b689b45e0181a0adf61d08430b82fa951f735c41ca70b8",
+        "cgroup": "645e0d4124de2c6f3937d101b851e1b36817dfc790853828c33716f0ce7f66b2"
+      }
+    },
+    {
+      "step": "316395.0",
+      "host": "cscg-qh15",
+      "gpu": "RTX 4090",
+      "allocated_gpu_count": 1,
+      "updates": 0,
+      "forward_count": 1,
+      "backend": "candidate",
+      "first_loss": 1.794520616531372,
+      "pixel_values": [
+        "torch.float32",
+        [
+          948,
+          1176
+        ],
+        "cuda:0",
+        "a184dc5100d1fde1d938381f4eb896c4aafec8045adc1651fa057ac092ddcbee"
+      ],
+      "patch_weight": [
+        "torch.float32",
+        [
+          1280,
+          3,
+          2,
+          14,
+          14
+        ],
+        "cuda:0",
+        "98e9825b0f13cde9125b12655bc3c44da4a5a8118ccc274d7e450c1b18bf9ab8"
+      ],
+      "observed_layers": 66,
+      "first_two_layers": [
+        {
+          "module": "model.language_model.embed_tokens",
+          "output": [
+            "torch.bfloat16",
+            [
+              2,
+              160,
+              3584
+            ],
+            "cuda:0",
+            "a27a0142b32ffc4b22c8a1d2b9668a8ed2e2565e2a638d1544118912bef31fc2"
+          ]
+        },
+        {
+          "module": "model.visual.patch_embed",
+          "input": [
+            "torch.float32",
+            [
+              948,
+              1176
+            ],
+            "cuda:0",
+            "a184dc5100d1fde1d938381f4eb896c4aafec8045adc1651fa057ac092ddcbee"
+          ],
+          "positions": null,
+          "output": [
+            "torch.float32",
+            [
+              948,
+              1280
+            ],
+            "cuda:0",
+            "7f2476f8b6ef311967c1b03d4639fb0249744fc1ff0e21600f6e8bea22382484"
+          ]
+        }
+      ],
+      "sha256": {
+        "state.json": "b5a18210337268461344f8c29b91e0f2e56ef38a86fcbc6b9a4b547178207136",
+        "progress.json": "a15bb2aecc23c43c41c434a1ca107b0cf9ac51742b9b768cbc06e02dfe10e1d7",
+        "probe.log": "463b13df339442c53757221f81493564b52bea04c0f10e0c0e4aa717ae8ecaf8",
+        "device": "b5031b3a0f966aa78f0e61bec216586a30717c823745a6b70b46fb6b156f00ed",
+        "step": "63f8781ea46685d1361a325012437068c32502b2f60c22f9439445803ca4eb86",
+        "cgroup": "476ccbf804cec821838b905a5ade670fc6495acedb62ad5c8164e1c57b30a4af"
+      }
+    }
+  ],
+  "observer_sha256": "92cffc7de5685361471487f14a4594e97a657a10312b041fa86387aa55de7dfa"
+}

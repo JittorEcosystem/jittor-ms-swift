@@ -1,0 +1,801 @@
+{
+  "scope": "One offline Qwen2 tokenizer and native Swift sampler reconstruction, including a consistency check against the separate Qwen-7B-Chat logs. Counts are conditional on reconstructed denominators. These are not historical batch traces. Matching counts do not imply matching predictions or numerical acceptance.",
+  "training_report": "sft-training-metrics-20261230.json",
+  "training_report_sha256": "9d078bd458426779899f0ded8f2188c207fa5c716402c4339dd8b17b873a47b7",
+  "replay": {
+    "offline": true,
+    "source": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+    "datasets": {
+      "zh": "8383d6dacfd4f03a99b29ecf0e18a21b13fc46e46acf57a7436d1562fb144a0d",
+      "en": "14190524a8ecc896321f944d61b1be7dccbe91b2963e1d625e037ae01b597a34"
+    },
+    "tokenizer": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+    "transformers": "4.56.2",
+    "first": [
+      64,
+      29,
+      "5c933677fea3b6fbaa668d62cd871239b4f3340be51d132e300068f871711215",
+      "92d1722f2c2b3309474e3c27444d23bf806f53a0a7877b544f6ffe1b7a83fd40"
+    ],
+    "train_sha": "7daa32b56c6288949a40ed05247ddd3820de4aacb0b4b9bb12ce34cf4d5a6eec",
+    "validation_sha": "86e6817d881ff81209fe1a65456da7338eac497bd96d56d659a82ba47bb9259e",
+    "lengths": [
+      32677,
+      7457297,
+      36,
+      474
+    ],
+    "val_lengths": [
+      220,
+      45
+    ],
+    "val_labels": 205,
+    "order_sha": "750d14b9b3bcf78cc042de0d145ff46b39adb79a041b3f0fed658ebc005f590e",
+    "windows": [
+      1078,
+      4623,
+      5755,
+      5465,
+      3913,
+      5257
+    ]
+  },
+  "rows_per_window": [
+    8,
+    32,
+    40,
+    40,
+    40,
+    38
+  ],
+  "pairs": [
+    {
+      "node": "tests/train/test_sft.py::test_llm_awq",
+      "native": {
+        "step": "279236.0",
+        "training_correct": [
+          695,
+          2954,
+          3782,
+          3736,
+          2529,
+          3598
+        ],
+        "validation": [
+          {
+            "step": "5",
+            "loss": 1.67180324,
+            "accuracy": 0.57560976,
+            "correct": 118
+          },
+          {
+            "step": "10",
+            "loss": 1.65201485,
+            "accuracy": 0.55121951,
+            "correct": 113
+          },
+          {
+            "step": "15",
+            "loss": 1.64621139,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "20",
+            "loss": 1.63942838,
+            "accuracy": 0.53658537,
+            "correct": 110
+          },
+          {
+            "step": "25",
+            "loss": 1.63782978,
+            "accuracy": 0.53658537,
+            "correct": 110
+          }
+        ]
+      },
+      "candidate": {
+        "step": "275572.0",
+        "training_correct": [
+          695,
+          2952,
+          3783,
+          3734,
+          2527,
+          3594
+        ],
+        "validation": [
+          {
+            "step": "5",
+            "loss": 1.67169976,
+            "accuracy": 0.57073171,
+            "correct": 117
+          },
+          {
+            "step": "10",
+            "loss": 1.65201044,
+            "accuracy": 0.54634146,
+            "correct": 112
+          },
+          {
+            "step": "15",
+            "loss": 1.64602792,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "20",
+            "loss": 1.63917911,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "25",
+            "loss": 1.63757801,
+            "accuracy": 0.53658537,
+            "correct": 110
+          }
+        ]
+      }
+    },
+    {
+      "node": "tests/train/test_sft.py::test_llm_bnb",
+      "native": {
+        "step": "279227.0",
+        "training_correct": [
+          688,
+          2962,
+          3781,
+          3708,
+          2533,
+          3615
+        ],
+        "validation": [
+          {
+            "step": "5",
+            "loss": 1.69562805,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "10",
+            "loss": 1.66703534,
+            "accuracy": 0.52682927,
+            "correct": 108
+          },
+          {
+            "step": "15",
+            "loss": 1.66078615,
+            "accuracy": 0.52682927,
+            "correct": 108
+          },
+          {
+            "step": "20",
+            "loss": 1.65348172,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "25",
+            "loss": 1.65019596,
+            "accuracy": 0.53658537,
+            "correct": 110
+          }
+        ]
+      },
+      "candidate": {
+        "step": "275501.0",
+        "training_correct": [
+          690,
+          2968,
+          3775,
+          3711,
+          2532,
+          3613
+        ],
+        "validation": [
+          {
+            "step": "5",
+            "loss": 1.70165634,
+            "accuracy": 0.54146341,
+            "correct": 111
+          },
+          {
+            "step": "10",
+            "loss": 1.67140043,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "15",
+            "loss": 1.65768087,
+            "accuracy": 0.53658537,
+            "correct": 110
+          },
+          {
+            "step": "20",
+            "loss": 1.65644622,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "25",
+            "loss": 1.65314806,
+            "accuracy": 0.54146341,
+            "correct": 111
+          }
+        ]
+      }
+    },
+    {
+      "node": "tests/train/test_sft.py::test_llm_hqq",
+      "native": {
+        "step": "279229.0",
+        "training_correct": [
+          685,
+          2964,
+          3797,
+          3726,
+          2534,
+          3620
+        ],
+        "validation": [
+          {
+            "step": "5",
+            "loss": 1.70251632,
+            "accuracy": 0.53658537,
+            "correct": 110
+          },
+          {
+            "step": "10",
+            "loss": 1.6714114,
+            "accuracy": 0.54146341,
+            "correct": 111
+          },
+          {
+            "step": "15",
+            "loss": 1.66210258,
+            "accuracy": 0.54146341,
+            "correct": 111
+          },
+          {
+            "step": "20",
+            "loss": 1.6563319,
+            "accuracy": 0.54634146,
+            "correct": 112
+          },
+          {
+            "step": "25",
+            "loss": 1.65279901,
+            "accuracy": 0.54146341,
+            "correct": 111
+          }
+        ]
+      },
+      "candidate": {
+        "step": "275405.0",
+        "training_correct": [
+          691,
+          2970,
+          3786,
+          3716,
+          2543,
+          3595
+        ],
+        "validation": [
+          {
+            "step": "5",
+            "loss": 1.70100915,
+            "accuracy": 0.52195122,
+            "correct": 107
+          },
+          {
+            "step": "10",
+            "loss": 1.67087686,
+            "accuracy": 0.54146341,
+            "correct": 111
+          },
+          {
+            "step": "15",
+            "loss": 1.66244316,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "20",
+            "loss": 1.65331233,
+            "accuracy": 0.54146341,
+            "correct": 111
+          },
+          {
+            "step": "25",
+            "loss": 1.65302813,
+            "accuracy": 0.54146341,
+            "correct": 111
+          }
+        ]
+      }
+    },
+    {
+      "node": "tests/train/test_sft.py::test_llm_gptq",
+      "native": {
+        "step": "275595.0",
+        "training_correct": [
+          694,
+          2977,
+          3797,
+          3716,
+          2512,
+          3623
+        ],
+        "validation": [
+          {
+            "step": "5",
+            "loss": 1.71163821,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "10",
+            "loss": 1.68771708,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "15",
+            "loss": 1.67565119,
+            "accuracy": 0.55121951,
+            "correct": 113
+          },
+          {
+            "step": "20",
+            "loss": 1.66633499,
+            "accuracy": 0.55121951,
+            "correct": 113
+          },
+          {
+            "step": "25",
+            "loss": 1.66394472,
+            "accuracy": 0.55121951,
+            "correct": 113
+          }
+        ]
+      },
+      "candidate": {
+        "step": "275787.0",
+        "training_correct": [
+          694,
+          2978,
+          3799,
+          3714,
+          2511,
+          3620
+        ],
+        "validation": [
+          {
+            "step": "5",
+            "loss": 1.71244645,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "10",
+            "loss": 1.68812287,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "15",
+            "loss": 1.67584908,
+            "accuracy": 0.54634146,
+            "correct": 112
+          },
+          {
+            "step": "20",
+            "loss": 1.66634572,
+            "accuracy": 0.55121951,
+            "correct": 113
+          },
+          {
+            "step": "25",
+            "loss": 1.66549492,
+            "accuracy": 0.55121951,
+            "correct": 113
+          }
+        ]
+      }
+    },
+    {
+      "node": "tests/train/test_sft.py::test_llm_transformers_4_33",
+      "native": {
+        "step": "276880.0",
+        "training_correct": [
+          703,
+          3021,
+          3785,
+          3722,
+          2525,
+          3586
+        ],
+        "validation": [
+          {
+            "step": "5",
+            "loss": 1.62892056,
+            "accuracy": 0.53170732,
+            "correct": 109
+          },
+          {
+            "step": "10",
+            "loss": 1.62165916,
+            "accuracy": 0.55121951,
+            "correct": 113
+          },
+          {
+            "step": "15",
+            "loss": 1.61609507,
+            "accuracy": 0.54634146,
+            "correct": 112
+          },
+          {
+            "step": "20",
+            "loss": 1.60724437,
+            "accuracy": 0.55121951,
+            "correct": 113
+          },
+          {
+            "step": "25",
+            "loss": 1.60502064,
+            "accuracy": 0.55121951,
+            "correct": 113
+          }
+        ]
+      },
+      "candidate": {
+        "step": "276986.0",
+        "training_correct": [
+          708,
+          3008,
+          3779,
+          3718,
+          2517,
+          3573
+        ],
+        "validation": [
+          {
+            "step": "5",
+            "loss": 1.62446129,
+            "accuracy": 0.54146341,
+            "correct": 111
+          },
+          {
+            "step": "10",
+            "loss": 1.61624408,
+            "accuracy": 0.55121951,
+            "correct": 113
+          },
+          {
+            "step": "15",
+            "loss": 1.60930276,
+            "accuracy": 0.55121951,
+            "correct": 113
+          },
+          {
+            "step": "20",
+            "loss": 1.60147572,
+            "accuracy": 0.55121951,
+            "correct": 113
+          },
+          {
+            "step": "25",
+            "loss": 1.59908414,
+            "accuracy": 0.55121951,
+            "correct": 113
+          }
+        ]
+      }
+    }
+  ],
+  "numerical_credit": false,
+  "additional": {
+    "eval_strategy": {
+      "first": [
+        120,
+        91,
+        "2352b42d4a9280c9ea0a9b2443ca1ce12019228bae4dfb5b787735405270a1bc",
+        "e68b39ecfdd43295d51811f9dca19c09e2d10177a91ec52b8f2cda0c3441d799"
+      ],
+      "train_sha": "c2063540255edfa15df866855d45e06a6fdd0774e30fb885522786d361485467",
+      "validation_sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "lengths": [
+        33031,
+        7786511,
+        30,
+        474
+      ],
+      "val_lengths": [],
+      "val_labels": 0,
+      "order_sha": [
+        "6e4b19ed0a054ef0e3a4893df31778601133f3c2fca56c648885da4f3ac561f5"
+      ],
+      "groups": [
+        804,
+        1081,
+        1119,
+        944,
+        1018,
+        934,
+        739,
+        1193,
+        1023,
+        1015,
+        1160,
+        1136,
+        1396,
+        847,
+        1025,
+        1336,
+        556,
+        1524,
+        639,
+        667,
+        1173,
+        1323,
+        1236,
+        1349,
+        1147
+      ],
+      "runs": [
+        {
+          "step": "274311.0",
+          "planned": 25,
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "raw_log_sha256": "04d62fa4ebf911b1f569674d452ea64eae21da377412ce7f3f113bc956f279d1",
+          "training": [
+            [
+              1,
+              0.65671642,
+              528
+            ],
+            [
+              5,
+              0.68092263,
+              2834
+            ],
+            [
+              10,
+              0.69004894,
+              3384
+            ],
+            [
+              15,
+              0.67074047,
+              3732
+            ],
+            [
+              20,
+              0.67386701,
+              3182
+            ],
+            [
+              25,
+              0.67903019,
+              4229
+            ]
+          ]
+        },
+        {
+          "step": "275566.0",
+          "planned": 25,
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "raw_log_sha256": "c700e5c0d51f6892c1ec6ac4aa62c384bb0f01b4330a462714416a8cf499d445",
+          "training": [
+            [
+              1,
+              0.65920398,
+              530
+            ],
+            [
+              5,
+              0.68260452,
+              2841
+            ],
+            [
+              10,
+              0.69004894,
+              3384
+            ],
+            [
+              15,
+              0.66984184,
+              3727
+            ],
+            [
+              20,
+              0.67429055,
+              3184
+            ],
+            [
+              25,
+              0.67886962,
+              4228
+            ]
+          ]
+        }
+      ]
+    },
+    "epoch": {
+      "first": [
+        47,
+        16,
+        "ddf2340a86edd8297eeed48d402bcc9158a1f72be491034df73e8a715ad18771",
+        "be6348487072b079717f82243917c4237bfb4360e07963067aba2721fc92c097"
+      ],
+      "train_sha": "8bb8615bc678e0790c1615184b3e7b0c6264deeef87b881b30481674b55d9599",
+      "validation_sha": "86e6817d881ff81209fe1a65456da7338eac497bd96d56d659a82ba47bb9259e",
+      "lengths": [
+        16351,
+        3794755,
+        39,
+        459
+      ],
+      "val_lengths": [
+        220,
+        45
+      ],
+      "val_labels": 205,
+      "order_sha": [
+        "67217e3e27de190f8c8e714c033784f62de42d73e5011dbf14f5c8f038fc01b1",
+        "17e7581d2f342522fb34eb375864e82d00b1bbb11a3254736317ec50959c96e5",
+        "91fe1102950628554ba9d740a2271b1cd0e5f6d167a715acf23d5fdb734ed743"
+      ],
+      "groups": [
+        764,
+        494,
+        1358,
+        1141,
+        1377,
+        886,
+        879,
+        1033,
+        1602,
+        1073,
+        983,
+        1318,
+        75,
+        686,
+        1504,
+        1589,
+        1414,
+        579,
+        1480,
+        718,
+        1003,
+        594,
+        1130,
+        508,
+        1301,
+        477,
+        1045,
+        1152,
+        1056,
+        667,
+        959,
+        1233,
+        868,
+        1766,
+        1159,
+        1019,
+        1194,
+        612,
+        253
+      ],
+      "runs": [
+        {
+          "step": "274313.0",
+          "planned": 36,
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "raw_log_sha256": "fbd706dfa3222751aa96f6223c3a0cac45f6a2b9211e9720de0abc990ce7c949",
+          "training": [
+            [
+              1,
+              0.64790576,
+              495
+            ],
+            [
+              5,
+              0.66933638,
+              2925
+            ],
+            [
+              10,
+              0.68445094,
+              3746
+            ],
+            [
+              15,
+              0.67236093,
+              3070
+            ],
+            [
+              20,
+              0.6783737,
+              3921
+            ],
+            [
+              25,
+              0.70679012,
+              3206
+            ],
+            [
+              30,
+              0.69843075,
+              3071
+            ],
+            [
+              35,
+              0.71963241,
+              4307
+            ]
+          ]
+        },
+        {
+          "step": "275680.0",
+          "planned": 39,
+          "host": "cscg-qh06",
+          "gpu_count": 1,
+          "raw_log_sha256": "b81b507f50799e19084471c6579f44cd08e9aa44ad33fa4a4e8a589ca7008e52",
+          "training": [
+            [
+              1,
+              0.64528796,
+              493
+            ],
+            [
+              5,
+              0.67231121,
+              2938
+            ],
+            [
+              10,
+              0.68244107,
+              3735
+            ],
+            [
+              15,
+              0.67060885,
+              3062
+            ],
+            [
+              20,
+              0.67906574,
+              3925
+            ],
+            [
+              25,
+              0.70987654,
+              3220
+            ],
+            [
+              30,
+              0.70366159,
+              3094
+            ],
+            [
+              35,
+              0.72330827,
+              4329
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "training_columns": [
+    "through_step",
+    "accuracy",
+    "conditional_correct"
+  ]
+}

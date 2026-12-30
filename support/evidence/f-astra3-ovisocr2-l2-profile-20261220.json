@@ -1,0 +1,82 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_ovis_ocr2",
+  "model": "ATH-MaaS/OvisOCR2",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "full_model_L2_pass": true,
+  "additional_L1_count": 0,
+  "native": {
+    "step": "280243.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "allocated_gpu_count": 1,
+    "hashes": {
+      "native.xml": "198e1cb3cc2b9be284ec7e86e6b88b587ab2e636d5cde5a95b763fd35acad4f9",
+      "step": "ad67e9b05edadd0ee17451c0b5ac5ea4cd5abdb1f51d91d4a0af47ec574a20a5",
+      "raw.log": "c5cdb62bcbad0f0cf5d03bad96d48aac65f3ef1b62fa03ac28bf770f1a70cac8",
+      "trace.jsonl": "097cd3bf45e4da761ebf335ff7275fc618a1b1371467bcacd5ab16caec431645",
+      "device": "d36dc366c554d1dd9fb904f0638ffad4a792d2c9581bfa1b7dbae1b8b068a0e2",
+      "acct": "8e1fed2320d4ad256bf757d109699ca237b578f80c0e0c7924850e6453e3b587"
+    }
+  },
+  "jittor": {
+    "step": "280810.0",
+    "host": "cscg-qh13",
+    "uuid": "GPU-5331cb2a-7ec6-ad9a-5890-cb43fd723398",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "allocated_gpu_count": 1,
+    "hashes": {
+      "step": "c66dbf0c392823cba117858d15f3fa0ecd5935b03e6534b55990be82bcf3ac8f",
+      "comparison.json": "fd07dcaf3543451f13cd29df686201bc44f8907eb033f3902bb8ba5ca1f21086",
+      "candidate.xml": "7089018171348881bc375cf7874312ca695e2f4e26cfcd706ebde63c48a00021",
+      "raw.log": "4fd0a07fb265f98b706afa43ec1cc3042869a9a28d0c9027844c7a9c0e08ecde",
+      "trace.jsonl": "097cd3bf45e4da761ebf335ff7275fc618a1b1371467bcacd5ab16caec431645",
+      "device": "a47f324bc2826c2ba6c679f0bc675a9bcf70018861d9a22ede6c080306afd729",
+      "acct": "a318084bac9ec1e8b73c63f1db699ae4e9b0a4676b2bc2d7419ec959b6483e08"
+    },
+    "fallback_before": 0,
+    "fallback_before_inferred_from_monotonic_counter": true,
+    "fallback_after": 0
+  },
+  "jittor_commit": "2d17831e2c0929b88297926e83b6c683bde31ea4",
+  "profile": "CUDA 13, BF16, JITTOR_OVISOCR2_LANGUAGE=1, JITTOR_OVISOCR2_CUDA_LINSPACE=1, JITTOR_GOT_OCR_WELFORD=1, JITTOR_FLASH_ATTN_JITTOR=1, JITTOR_FLASH_ATTN_DIRECT_PACKED=1",
+  "comparison": {
+    "count": 250,
+    "exact": 250,
+    "errors": {},
+    "argmax": [],
+    "missing": [],
+    "pass": true
+  },
+  "atol": 0.01,
+  "rtol": 0.01,
+  "prior_profile": "f-astra3-ovisocr2-profile-20261220",
+  "model_sha256": {
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "model.safetensors": "9270560288656ece5cb3a6989001afcf5af8d223bceed4a423c33a008861d009",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "configuration.json": "625c81a3527ce4f7a739854b431f380a987dc4af5e07e099b568e50e2e3b248c",
+    "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c"
+  },
+  "media_sha256": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69",
+  "input_ids_count": 933,
+  "prefill_layers": 24,
+  "decode_logits_arrays": 226,
+  "probe_log_sha256": {
+    "mixed17/280780.0": "850a1a6ae76c402f1196edf6548d09107d3be8d5113cbad94a4ad697c219070e",
+    "decode17/280792.0": "9259e8f4c2d9e131b817b2b55c7db0464b6ab1514fd39ffe1dc77c5093865844",
+    "ordered17/280796.0": "e89cc118b9583d268963dd3d7285d23d80a09c279b7501ac95517b701595ca34",
+    "detail17/280804.0": "c84e120974f7805b8175b298107c02c0845f08524185d42495d93f06744f247c",
+    "redux17/280807.0": "9aec99a0691625b80f9c8effac325f06586199acfa136fafd86bb109d1c2ebaf",
+    "warptest17/280809.0": "bec2797bc3b8607f84a3e85a578c2b93bd1bbdf1f97760d8f30a6c68f091e5f7"
+  },
+  "comparator_sha256": "44cbb0bcadadcd24624ac7b9dd12bb70a758311ef8fc939665bc68fde15db93d",
+  "native_recorder_sha256": "69d86bab229cae54310cfa0a505147c61c8a756b59e9993a9b24cbf709d10788",
+  "candidate_recorder_sha256": "2ca209f6dd4e7b9d57553387c6516009507ead568ff2442099f766767f48400a"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "scope": "independent-ascend-public-base-compatibility",
+  "public_framework_source_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+  "original_default_framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "vendor_framework_source_commit": "818f2c06dc745f16cd02787dd3336436c87f1c14",
+  "swift_upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "ascend_unit_recipe_sha256": "e26ed28e23f1b4cc8f1f415dd10d90eb03e75f413cea05424c85507d57e45912",
+  "selected_vendor_recipe_only": true,
+  "public_default_installation_or_device_acceptance_claimed": false,
+  "public_vendor_core_equivalence_claimed": false,
+  "historical_results_promoted": false,
+  "source_audit": {
+    "artifact": "ascend-public-base-compatibility-82ac612-patch-20261124-v1/ascend-82ac612-independent-vendor-source-audit.json",
+    "sha256": "ce35de6c03ef8df2cc548f1fbc40ad70bc25dd3d967f1896176f24d327a12d75"
+  },
+  "source_bundle": {
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-checkpoint-release-public-delta-v1.bundle",
+    "distribution": "public-base-git-delta-bundle",
+    "prerequisite_commit": "2684e972f833ad54a32ca0089370202d0564a2bb",
+    "sha256": "aa38098e370e8cd673f7974aa5f3044d2699d922ef50a30a6fd2eed72f452ef4",
+    "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
+  },
+  "source_review": {
+    "integrated_sdk_base": "f1aa58797e204e828855b2a63d58f81572bfb758",
+    "authenticated_sdk_main": "82ac61289f7235de1dbca253455c3dc7c0d3f6ee",
+    "public_framework_parent_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "public_framework_tree": "520045f54d40f207efde27e922b004adaf4a9afa",
+    "original_default_framework_tree": "b4b2e2ce5875b800b9f48cfc86cc0abb2d0c39c6",
+    "vendor_framework_tree": "2594de66cf4e87076e1314f96a73f85abae692f9",
+    "vendor_parent_commit": "9c01810a73178ba2b73ab97b33416674dcd25f65",
+    "original_default_and_vendor_merge_base": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "vendor_bundle_prerequisite_is_ancestor": true,
+    "original_default_is_vendor_ancestor": false,
+    "vendor_is_original_default_ancestor": false,
+    "public_default_changed_paths": [
+      "src/bindings/pyjt/py_compat_fast.cc",
+      "src/bindings/pyjt/py_kernel_select.cc",
+      "src/bindings/pyjt/py_module_call.cc",
+      "src/core/executor.cc",
+      "src/core/op.cc",
+      "src/core/var.cc",
+      "src/core/var_holder.cc",
+      "src/ops/composite/mapped_concat_op.cc",
+      "src/ops/composite/mapped_packed_matmul_op.cc",
+      "src/ops/composite/mapped_rms_norm_op.cc",
+      "src/ops/composite/tape_op.cc",
+      "src/ops/layout_propagation.cc"
+    ]
+  }
+}

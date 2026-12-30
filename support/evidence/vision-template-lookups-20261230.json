@@ -1,0 +1,413 @@
+{
+  "offline_load": true,
+  "cuda_load_verified": false,
+  "new_acceptance": false,
+  "method": "Swift CPU placement with the archived BF16 dtype. Hash sorted named tensor metadata and FP32 values. For sampled native CUDA embeddings hash the selected raw BF16 checkpoint rows in token order. Step indices start at zero.",
+  "tests": [
+    {
+      "profile": "f-astra3-glm-ocr-profile-20261220.json",
+      "node_id": "tests/test_align/test_template/test_vision.py::test_glm_ocr",
+      "params": {
+        "count": 510,
+        "dtypes": {
+          "torch.bfloat16": 510
+        },
+        "digest": "444ad571ebfd1b7aec1a6478be81d357fb339f3d0f13f867a2c96f12e26d3d82",
+        "values": "ceddb803c9c7e9f1893fcf456d7f9bd8fd077f8b5505de1e6df2eaf99618a9fa"
+      },
+      "buffers": {
+        "native": {
+          "count": 3,
+          "dtypes": {
+            "torch.float32": 3
+          },
+          "digest": "e3211ed178c1825e1bd19c46f038022ae7ad89ea3837414a092ed2677a4dfbfa",
+          "values": "082acd04922ed91d5cf444ccb2921bb9965de937481dd0c2632d6c2333f6f322"
+        },
+        "jittor": {
+          "count": 3,
+          "dtypes": {
+            "torch.float32": 3
+          },
+          "digest": "e3211ed178c1825e1bd19c46f038022ae7ad89ea3837414a092ed2677a4dfbfa",
+          "values": "082acd04922ed91d5cf444ccb2921bb9965de937481dd0c2632d6c2333f6f322"
+        }
+      },
+      "native_trace": {
+        "visual_identical_at_all_samples": false,
+        "step": "281890.0",
+        "other": "282807.0",
+        "trace": "7f46ec4d50e2ff54e263eb68559486d9492772f8af7e7f6e2e9c0d790fbededc",
+        "weight": "25de81c4c59b4d9e169ddd8e29a2bce6c5f974322898c76b7aea48aa6e2b63f4",
+        "lookups": [
+          [
+            0,
+            "a414835f60c860382651e7672e9c0312f531b8229363d62ed91804381b9d0e9b"
+          ],
+          [
+            1,
+            "1b576e6fd4731df8d472b9c1b54bfc68d0440a65d97e887a8ed794ebc1920dcc"
+          ],
+          [
+            6,
+            "9308d7a247ece1bb1b9c3e9033c45acd8103a1c9d593990b3c3c1069e5a056fc"
+          ],
+          [
+            7,
+            "4055c061b75706eb37d1d1ee089bc27007a0e259b6bc8c4c86761889c2a13be4"
+          ],
+          [
+            8,
+            "770598420cf02537915d4dbc04cfc546dc33456d91fc6cbb75bac140c91286f9"
+          ],
+          [
+            9,
+            "680d281b509e3452c7d5c053f6e559ee7dc6ea601a3a54222d37bd1dd7506cf2"
+          ],
+          [
+            10,
+            "7ffbf861c31b6e3fc3180e35611279c309be3d3fb6e640959a1e7fc04974883f"
+          ],
+          [
+            55,
+            "2efc8d6819197c6fe78f3b75c841409e9a1dabb1b4df9f1abfcdea99ea8dd0dd"
+          ],
+          [
+            56,
+            "9dc59b65ad29e991d7bbe8d915312fb32b4a712b14e6973b280703868c0738bf"
+          ],
+          [
+            57,
+            "abac82585f727589ae9a155c616c13da49526d2882c754c37d2678ff22802611"
+          ]
+        ],
+        "rows": [
+          1092,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "visual_records": [
+          27,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "head_matches": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cache_setting": null,
+        "softcap": null,
+        "sampled_only": true
+      },
+      "score_review": {
+        "step": "281890.0",
+        "steps": 220,
+        "vocab": 59392,
+        "ties": [],
+        "topk_disagreements": [],
+        "ambiguous_or_not_min": [],
+        "checkpoints": 222,
+        "logits_hash": "802c0a38f4ca85ce7fa7ba54d58a13a21b05ed927742295c5d8ef3e8ca40d1d9"
+      }
+    },
+    {
+      "profile": "f-astra3-paddleocr-vl15-profile-20261220.json",
+      "node_id": "tests/test_align/test_template/test_vision.py::test_paddle_ocr_1_5",
+      "params": {
+        "count": 608,
+        "dtypes": {
+          "torch.bfloat16": 608
+        },
+        "digest": "db7aa1775cc02a11b78741deffaf30c07469455613420e31ed8a8a70f23519e6",
+        "values": "c4c5ed74e1b3b9553c1ae8252aba8ff5d66de0c781bc0ab105fad147459fa02e"
+      },
+      "buffers": {
+        "native": {
+          "count": 4,
+          "dtypes": {
+            "torch.int64": 1,
+            "torch.float32": 3
+          },
+          "digest": "b165e228120eb98a10d9b95509e7f1058ec877db1ab84e2bdc417de7b6d43993",
+          "values": "e5674aa15035e8724c75c17947c416d920e6251d2f32f255aa146812b9360cc3"
+        },
+        "jittor": {
+          "count": 4,
+          "dtypes": {
+            "torch.int64": 1,
+            "torch.float32": 3
+          },
+          "digest": "b165e228120eb98a10d9b95509e7f1058ec877db1ab84e2bdc417de7b6d43993",
+          "values": "e5674aa15035e8724c75c17947c416d920e6251d2f32f255aa146812b9360cc3"
+        }
+      },
+      "native_trace": {
+        "visual_identical_at_all_samples": true,
+        "step": "281891.0",
+        "other": "282659.0",
+        "trace": "37db6b503cef848cfe69262484cc3b04095b33b8a13e5b5636f0aad5398a213d",
+        "weight": "a2299447a5449d9bc68e4d1d1ab32b214a0e8c06f98244fbc7487342187ae6f3",
+        "lookups": [
+          [
+            0,
+            "06696553843a9c8bd4db2d9339ed7bf807e6a0a094d57f9f980559215780e839"
+          ],
+          [
+            1,
+            "11e0a1f1091a0960791d2b97b1ae2812f099928b8eefa83e5e5e66f212063bdd"
+          ],
+          [
+            6,
+            "4ecdc9610e566500dad9f6bd135026b3594de2fdca8b6bd49835138d1caa4fd0"
+          ],
+          [
+            7,
+            "6e5189edf57bc167567dbb46925a53a2aab902e5b736015b72fc5f5b2202fbfb"
+          ],
+          [
+            8,
+            "a4645dbf38ec4727f45243d3640ca1451dad1cdc0ba25be978c64e0b26d64a30"
+          ],
+          [
+            9,
+            "eb6cc71473d413ddfce2e16c5d8e41e9e4b6e9ca44fd72d14629cfe2f2fa673e"
+          ],
+          [
+            10,
+            "08ea2392ce6166cbf09f77b1d231817431db617d71e4acb77f9371196ac220ff"
+          ],
+          [
+            55,
+            "fdb126be28adbbcdd63de5c77b56e2e733853c4a34e256e161755d797a97e39d"
+          ],
+          [
+            56,
+            "71da0d251deda971f4583a0ae05723d2ce041c14e4f59b6109e279b0fe611e69"
+          ],
+          [
+            57,
+            "7d995d5818243d87f8cfdcdf7c7e4355f85af40e6e1227c455e9aee3c958d3de"
+          ]
+        ],
+        "rows": [
+          1093,
+          1094,
+          1099,
+          1100,
+          1101,
+          1102,
+          1103,
+          1148,
+          1149,
+          1150
+        ],
+        "visual_records": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "head_matches": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cache_setting": false,
+        "softcap": null,
+        "sampled_only": true
+      },
+      "score_review": {
+        "step": "281891.0",
+        "steps": 228,
+        "vocab": 103424,
+        "ties": [],
+        "topk_disagreements": [],
+        "ambiguous_or_not_min": [],
+        "checkpoints": 516,
+        "logits_hash": "ee854120c87c2cbb9140f8fb62950eaa842cd12974e293a7e7a733b7da063ae6"
+      }
+    },
+    {
+      "profile": "f-astra3-paligemma2-profile-20261220.json",
+      "node_id": "tests/test_align/test_template/test_vision.py::test_paligemma2",
+      "params": {
+        "count": 727,
+        "dtypes": {
+          "torch.bfloat16": 727
+        },
+        "digest": "7f3cab0485b08e0def047c6c3ee4109ba958243b259b3cdeb3f6062eca6e6198",
+        "values": "ff471b233030864a48b93437e3e7c53355c59a60ec6fc8e35bc107ce552cbe7d"
+      },
+      "buffers": {
+        "native": {
+          "count": 27,
+          "dtypes": {
+            "torch.int64": 1,
+            "torch.float32": 26
+          },
+          "digest": "b983f3298ebd18af70fab6dc7c016f55905bc18f29cc058c3c5a0425fa87f463",
+          "values": "7faa6d1006e04e1543353158b529dfdba8661f65e8ba15c3cd8d91ae6b4f2644"
+        },
+        "jittor": {
+          "count": 27,
+          "dtypes": {
+            "torch.int64": 1,
+            "torch.float32": 26
+          },
+          "digest": "e07df482383edd0d3c8ce9ca37544b1cde088b5b070e4bb1e0d80315dd5b7bcf",
+          "values": "ef5fcf5e912024b32cc717ebbd83b577fe425db9fa4b71befae6be1c1b99a6c2"
+        }
+      },
+      "native_trace": {
+        "visual_identical_at_all_samples": false,
+        "step": "281911.0",
+        "other": "281915.0",
+        "trace": "982e57bdc6183329b93cb7b9cc72312f325b4be109b06f4f149d4557f533b666",
+        "weight": "e8d9e3284e62c57dc30619de19b951b8facabf25ef6efed208d9062a81e7f87f",
+        "lookups": [
+          [
+            0,
+            "6f6a08e578c5ec2c6103b0003a694e7c74b22f094bca410c7e26fcbc22e49798"
+          ],
+          [
+            1,
+            "3c3b898244c265a3160007a97b51b9be3de0783668c6b1781925ed1a21dc0dc2"
+          ],
+          [
+            6,
+            "547a54db09ab8f3437df070b71b600b5b0d80b0356d9c24127788a45e0180825"
+          ],
+          [
+            7,
+            "f8f9499e78834c850b8b8df2634086c7c7199610107c712b686fb30c4acf9261"
+          ],
+          [
+            8,
+            "63f83ba453f36d2f0b02cee5d127b7b38b5828b97179220683fd662d94ab1adc"
+          ],
+          [
+            9,
+            "d29ae3d301a4427e22cf860498c7a2f08b07018f2dd61a4e99077ac33e3396fc"
+          ],
+          [
+            10,
+            "50aa0be1255edd2b23a07d5f415e6323c624f33fef7d06c7e389e5ea85820c5f"
+          ],
+          [
+            55,
+            "8076d9e4d5b9b6984e92f87aa3b063b6e1ae5ad819eb99f0506ff5b53c2c22e2"
+          ],
+          [
+            56,
+            "00a4841da5f5eed6b38e497fe14451bba04eacbb7ff857c4a508506839be0356"
+          ],
+          [
+            57,
+            "717db7cea1656d96e968b7dcb1cde4d5ab0cc8a2ed337b606fdf4ef54edb9f15"
+          ]
+        ],
+        "rows": [
+          1028,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "visual_records": [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "head_matches": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "cache_setting": null,
+        "softcap": 30.0,
+        "sampled_only": true
+      },
+      "score_review": {
+        "step": "281911.0",
+        "steps": 61,
+        "vocab": 257216,
+        "ties": [
+          3,
+          8,
+          27,
+          30
+        ],
+        "topk_disagreements": [],
+        "ambiguous_or_not_min": [],
+        "checkpoints": 326,
+        "logits_hash": "c049933dc29921d0d78cad0ac4eef3a56ab9f0ba5bae76095a32da72552c8e44"
+      },
+      "offline_rotary": {
+        "native": {
+          "freq": "cc63341a0ac42a60b986ed638fd0d45b838b72fabeffec059c463eac4ed9ea15",
+          "cos": "979a01d198e647351705cce4a87071ef5fbf929fbd5731d940c3deef18f2b196",
+          "sin": "1e7e114d6789364ff54aef19cc8249dcbc0a2161c4975f0b4162adda422718f4"
+        },
+        "jittor": {
+          "freq": "c82b2359721e28d88e0524313d53e30230dda0c24e6c4c59061a5931b33d13ef",
+          "cos": "979a01d198e647351705cce4a87071ef5fbf929fbd5731d940c3deef18f2b196",
+          "sin": "1e7e114d6789364ff54aef19cc8249dcbc0a2161c4975f0b4162adda422718f4"
+        }
+      }
+    }
+  ]
+}

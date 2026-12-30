@@ -4,6 +4,8 @@ Both runtimes executed the original [Swift BERT GPTQ shell script](https://githu
 
 两端在单张 RTX 4090 上使用 cuDNN SDPA，执行 [Swift 原版 BERT GPTQ shell 脚本](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/gptq.sh)。校准沿用原中文 BERT、LoRA 和经过校验的原京东数据快照。[Jittor CUDA 实现](https://github.com/King-Wood-Shen/jittor/commit/ac7c108782e1f37c6a3a02dfe84139b047c793cf)在独立进程中导出和重载。
 
+<a id="cudnn-sdpa"></a>
+
 | Check / 检查 | Result / 结果 |
 |---|---|
 | Independent 4-bit exports / 独立 4-bit 导出 | All 417 persisted tensors matched byte for byte, including 72 groups of qweight, qzeros, scales and g_idx. / 417 个持久化张量全部按字节一致，含 72 组 qweight、qzeros、scales 和 g_idx。 |

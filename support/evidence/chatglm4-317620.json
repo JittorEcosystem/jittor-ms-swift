@@ -1,0 +1,285 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "transformers": "4.56.2",
+  "model": "ZhipuAI/glm-4-9b-chat",
+  "verified_files": 24,
+  "gpu_per_step": 1,
+  "device": "RTX 4090",
+  "cache": "Legacy model-managed KV tuples. Native default DynamicCache failed on the first mask. Cache enabled on both sides.",
+  "candidate": "TorchScript feature guard and requested BF16 rotary cache storage. No FP32 projection override.",
+  "baseline_accepted": false,
+  "l2_passed": false,
+  "agent29": {
+    "nodeid": "tests/test_align/test_template/test_agent.py::test_chatglm4",
+    "source_sha256": "897804002c967799c185b2e73e636900c0fbeb0fabec2d21179d52291aa15909",
+    "steps": [
+      {
+        "step": "317551.0",
+        "exit_code": "1:0",
+        "peak_mib": 18390,
+        "sha256": {
+          "step-full.txt": "2269875d7a6f0a972882e09ce957f922e0ad952e6b56449a4b4824ebe9540933",
+          "cgroup.txt": "e5ad84493ab49d808dc697f535e073c24356d17c2b1ef494d76fdb2faaed5ab0",
+          "raw.log": "28b98b1d0b350a4e91c2595ef9f02a9066e852c2ef9d2504cbf2b881ffd92eb2",
+          "gpu-monitor.csv": "b1c0423e7efcc875bfa8ed023a37eb48755b102c5366284cdd81c75d709229f8"
+        }
+      },
+      {
+        "step": "317620.0",
+        "exit_code": "0:0",
+        "peak_mib": 18544,
+        "sha256": {
+          "step-full.txt": "1416535f6a28604c4f37b58325fea6a683c7540f9c3ccbbc9956a5ac17c5fe21",
+          "cgroup.txt": "414954bb8321be4baf14f15483e0ffa1eb041a53b7ebc5eeaf904b229984d508",
+          "raw.log": "25eec069a64a952231ea97a6c30ca4096c12c291831eacbe2a97a9ed8002a652",
+          "full-trajectory-result.json": "3bef2b484c3998557fe0a4331b3896b8c35af40b085204183f4dd5291a8191d0",
+          "gpu-monitor.csv": "78013388047f636ff822c7d1e7b95c53fdd2d7d53d27cd59116ed32a0091677e"
+        }
+      },
+      {
+        "step": "317550.0",
+        "exit_code": "0:0",
+        "peak_mib": 18558,
+        "sha256": {
+          "step-full.txt": "658d2ddf3e3f0440741a8def414ef7eeb652bcc04ccd6b3d728dfad1d813ce09",
+          "cgroup.txt": "1fbaca1b812f6cb1a00680dab4899efac7e2b316ce101e642b4d635b14304333",
+          "raw.log": "f8688e934e0e02b58ed764c25ca0ebb94fa9562ae2ff13293b251f792a6ac98f",
+          "full-trajectory-result.json": "ca50b81bb569eea12fabb24fc359a8bb1a814348c4992383a0d66c850dd8dc82",
+          "gpu-monitor.csv": "0e84042bafe58b64e0feba32f2132b80ab3c14e3603c7e5cb9519de1b5967682"
+        }
+      }
+    ],
+    "native_adapter_sha256": "5517cad761ae25197184a3c526418cb799f36bec4ac9de1e8a91a940c01aaace",
+    "candidate_fixture_sha256": "96a63385f5aece0273c181fe72b8e46735fb57002d48285d8316b3258bc14bc4",
+    "parameters_equal": 283,
+    "fallback": 0,
+    "inv_freq_values_equal": true,
+    "inv_freq_dtype": [
+      "bfloat16",
+      "float32"
+    ],
+    "sequence_equal": [
+      true,
+      true
+    ],
+    "scope": "Two-turn score capture only. Existing pytest reused.",
+    "messages_equal": true,
+    "tokens": 70,
+    "comparison": {
+      "steps": [
+        "317620.0",
+        "317550.0"
+      ],
+      "issues": [
+        "transformer.rotary_pos_emb.inv_freq",
+        [
+          0,
+          "scores"
+        ],
+        [
+          1,
+          "scores"
+        ]
+      ],
+      "scores": [
+        {
+          "request": 0,
+          "total": 5304320,
+          "bad": 3418233,
+          "max_abs": 0.5894775390625,
+          "first": [
+            0,
+            0
+          ]
+        },
+        {
+          "request": 1,
+          "total": 5304320,
+          "bad": 2748486,
+          "max_abs": 0.65625,
+          "first": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "comparator_sha256": "b02517c71440b5d7600e9aefc8783550ed6a2b652ab1ba76725a096c460b8598",
+    "bounds": [
+      {
+        "rtol": 0.016,
+        "atol": 1e-05
+      },
+      {
+        "atol": 0.01,
+        "rtol": 0.01,
+        "scope": "Additional diagnostic nonrelaxation guard only; previous0.01was a descriptive statistic,not a formal full-model budget."
+      }
+    ]
+  },
+  "chat29": {
+    "nodeid": "tests/test_align/test_template/test_llm.py::test_chatglm4",
+    "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "steps": [
+      {
+        "step": "317540.0",
+        "exit_code": "1:0",
+        "peak_mib": 18390,
+        "sha256": {
+          "step-full.txt": "ef6627609aadb8ac7e52ac7a099ab86d56dd69325c6ea4caf82ed309b523daa6",
+          "cgroup.txt": "b458d3f0303337eaf79db4bab0349f2e868ae6343d7f4c90a82c2586d2239e23",
+          "raw.log": "3585482ce1d1e93d1de807ecb93cf5e6f214e667d0197f4de44b0656e6b73c19",
+          "gpu-monitor.csv": "fb2903978411835bc07d77d941d0c1f395d066f8368195bf483ca2e396ba4cfb"
+        }
+      },
+      {
+        "step": "317621.0",
+        "exit_code": "0:0",
+        "peak_mib": 18526,
+        "sha256": {
+          "step-full.txt": "57577fe807c5a0c7ef434570ac2ce5b68ec5726001e9d34a16584b46334f5006",
+          "cgroup.txt": "4be34dadc61934aa7e6fac1af089f3f796c36729cb8a99b00e7fe94b429fa81b",
+          "raw.log": "c9637e36990a68f111df7d935bc617efe523d885b8ca90a5425f4cf32f76253a",
+          "full-trajectory-result.json": "3938fceb1aad00e680f2cd5ccc48417cd284b8ea21db90ac3f1f088e860b402b",
+          "gpu-monitor.csv": "8333cd2983dbc93d605668f64a7ea3bab2b7601b8af0067698aaed6f014bd65c"
+        }
+      },
+      {
+        "step": "317539.0",
+        "exit_code": "1:0",
+        "peak_mib": 18534,
+        "sha256": {
+          "step-full.txt": "63e8b2391ac6dc66dfbbfef3698c3d0811414c20e6fcd07ff9fc55ba5ff06807",
+          "cgroup.txt": "20e291489ebb25676bdb7b4b3c8be535794d9e72e351375c2f9018c20cf37b36",
+          "original-junit.xml": "2375ee26099c51efdd25bbfa80374c4ca5bcffa020d00d8cbedab0b18c2808e3",
+          "raw.log": "cc7374dff8ef66d36752191d1445f86b4d07595a20c735d87958f5d14d1802bf",
+          "full-trajectory-result.json": "dbbc259e624507d0e866f503a70c99a20aeae02fe3987b261da3b7fb00ac0ba0",
+          "gpu-monitor.csv": "d2ebf3db9b64cda1783e00b512150dfb7087a01a2526e8386fbd288ef22e3687"
+        }
+      }
+    ],
+    "native_adapter_sha256": "5517cad761ae25197184a3c526418cb799f36bec4ac9de1e8a91a940c01aaace",
+    "candidate_fixture_sha256": "96a63385f5aece0273c181fe72b8e46735fb57002d48285d8316b3258bc14bc4",
+    "parameters_equal": 283,
+    "fallback": 0,
+    "inv_freq_values_equal": true,
+    "inv_freq_dtype": [
+      "bfloat16",
+      "float32"
+    ],
+    "sequence_equal": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "scope": "Native score capture only. Candidate original response equality failed. Within-candidate differences only.",
+    "original_candidate_passed": false,
+    "first_divergent_token_one_based": 32,
+    "within_candidate_examples": [
+      {
+        "turn": 0,
+        "step": 1,
+        "different": 129105,
+        "max_abs": 0.25,
+        "a": [
+          [
+            198,
+            30.25
+          ],
+          [
+            319,
+            14.125
+          ],
+          [
+            109377,
+            12.6875
+          ]
+        ],
+        "b": [
+          [
+            198,
+            30.375
+          ],
+          [
+            319,
+            14.1875
+          ],
+          [
+            109377,
+            12.8125
+          ]
+        ]
+      },
+      {
+        "turn": 1,
+        "step": 1,
+        "different": 134397,
+        "max_abs": 0.4375,
+        "a": [
+          [
+            198,
+            31.25
+          ],
+          [
+            1805,
+            13.5625
+          ],
+          [
+            715,
+            13.1875
+          ]
+        ],
+        "b": [
+          [
+            198,
+            31.5
+          ],
+          [
+            1805,
+            13.375
+          ],
+          [
+            715,
+            13.0625
+          ]
+        ]
+      },
+      {
+        "turn": 1,
+        "step": 32,
+        "different": 133032,
+        "max_abs": 0.1875,
+        "a": [
+          [
+            106016,
+            27.5
+          ],
+          [
+            100000,
+            27.375
+          ],
+          [
+            98314,
+            25.375
+          ]
+        ],
+        "b": [
+          [
+            100000,
+            27.375
+          ],
+          [
+            106016,
+            27.375
+          ],
+          [
+            98314,
+            25.375
+          ]
+        ]
+      }
+    ]
+  }
+}

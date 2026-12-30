@@ -181,7 +181,10 @@ def _installation_guard(config, record, required=(), state=None):
     record['installation_discovery'] = {'before':copy.deepcopy(before)}
     record['installation_identity_before'] = copy.deepcopy(before)
     record['installation_identity_errors'] = {'before': before_errors}
-    versions = lambda snapshot: {name: snapshot[name]['version'] if snapshot.get(name) else None for name in expected}
+
+    def versions(snapshot):
+        return {name: snapshot[name]['version'] if snapshot.get(name) else None for name in expected}
+
     record['recipe_versions_before'] = versions(before)
     try:
         if before_errors:

@@ -1,0 +1,254 @@
+{
+  "credit": false,
+  "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "steps": {
+    "247787.0": {
+      "node": "tests/test_align/test_template/test_llm.py::test_internlm2_reward",
+      "mode": "native",
+      "host": "cscg-qh04",
+      "elapsed": "00:00:15",
+      "gpu_count": 1,
+      "state": "FAILED",
+      "exit": "1:0",
+      "files": {
+        "console.log": "9c879ff3a0454d461c70f94937420aad0a6d630bf1a74d8a68e3768ec0f37d16",
+        "junit.xml": "827c38aa32ac8cdea46616145b928e443f7ddfa336c8aa14c8ac2dcd55ae262b",
+        "placement.txt": "d980c046f09f39ae2de36af4f929c4cf257c478944da8e86d843c44e70e9c959",
+        "source-sha.txt": "e819803b503c93b0bf73a673a243c98475b7003292c74b0be6e0529fe7ed9621"
+      }
+    },
+    "248399.0": {
+      "node": "tests/test_align/test_template/test_llm.py::test_internlm2_reward",
+      "mode": "diagnostic",
+      "host": "cscg-qh17",
+      "elapsed": "00:00:21",
+      "gpu_count": 1,
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "files": {
+        "placement.txt": "86f93df70c4daf64e2cb7ad271ec12ffb9812fdb5b0f85c282bd6bdcf5b46f9a",
+        "reward-hidden-gpu.pt": "6e2838938ae3a8ce33504c88d0d34c82e6f4892e180b72d6911feac9648c5b3a",
+        "summary.json": "6ebf79cf41e8dc29affa63bc8121daf12dc4f3fe58f7c26997efd8a36f87c014"
+      }
+    },
+    "304488.0": {
+      "node": "tests/test_align/test_template/test_llm.py::test_internlm2_reward",
+      "mode": "string conversion original",
+      "host": "cscg-qh06",
+      "elapsed": "00:00:19",
+      "gpu_count": 1,
+      "state": "FAILED",
+      "exit": "1:0",
+      "files": {
+        "junit.xml": "0d3eef06770acfaba7be7bd3d7a1a2d9b972c9fccaa09895d6cef04ef23b9425",
+        "receipt.json": "1350354d9a332d3f911cbe2ac7b94bee6eedf097f27a0113e5471cad4879ead7",
+        "runtime-observations.json": "d2c064beee7bcfab2f65577169b254475745319be0462fae9056853c4dc59b7a",
+        "worker-evidence.json": "c7b325a309f0fae20aabee5cf57179a091e74038dba7cc707527537a407ce934"
+      }
+    },
+    "305037.0": {
+      "node": "tests/test_align/test_template/test_llm.py::test_internlm2_reward",
+      "mode": "string conversion candidate",
+      "host": "cscg-qh04",
+      "elapsed": "00:09:44",
+      "gpu_count": 1,
+      "state": "FAILED",
+      "exit": "1:0",
+      "files": {
+        "junit.xml": "393100d89326b8844d75eb17c3205ab323e2c77c3cdc389422bad1d39f7e74a6",
+        "receipt.json": "38574729f4e6fa63dec89677bec512280d0081014dc252da1926f6f73a6e467e",
+        "runtime-observations.json": "368976b4f9eb56977ed1bc9f65d155519400d44c746e055045527e6ea3de6dd5",
+        "worker-evidence.json": "99973b3df2408935cdfaf60a30feb1dc4e6a69a08df2214a12efd7b4556d305b"
+      }
+    },
+    "253652.0": {
+      "node": "tests/test_align/test_template/test_llm.py::test_skywork_reward",
+      "mode": "native with relocated imports",
+      "host": "cscg-qh04",
+      "elapsed": "00:02:35",
+      "gpu_count": 1,
+      "state": "FAILED",
+      "exit": "1:0",
+      "files": {
+        "console.log": "1bdad9178092253ac7345e4596b5fe9e49141e54062d23ed960f8d45552c9bf1",
+        "junit.xml": "9b49c969beaa1c15d6f9cef7edd1225096f4abbfbb7d689749f6364744de5a5c",
+        "placement.txt": "0df40b9342ae26dc66d2c8d83c00350b3f4856026df381fbc4f56d7d264ce651",
+        "source-sha.txt": "12f1c42109938fdccd3790004c1638a297b5ccddbd42b830584a41a27bff9241"
+      }
+    },
+    "253664.0": {
+      "node": "tests/test_align/test_template/test_llm.py::test_skywork_reward",
+      "mode": "diagnostic",
+      "host": "cscg-qh04",
+      "elapsed": "00:02:29",
+      "gpu_count": 1,
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "files": {
+        "numeric-summary.json": "1a2dae723ea36aea8c799c620c2ae70f6569714c40635006583ad3dc8eb57a09"
+      }
+    },
+    "253805.0": {
+      "node": "tests/test_align/test_template/test_llm.py::test_skywork_reward",
+      "mode": "diagnostic",
+      "host": "cscg-qh04",
+      "elapsed": "00:03:20",
+      "gpu_count": 1,
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "files": {
+        "numeric-summary.json": "c10a6d032a41f935d9f2dab9f32a912ecc515676e893c018151823ac6ebd4f69"
+      }
+    },
+    "278942.0": {
+      "node": "tests/test_align/test_template/test_llm.py::test_qwen2_5_prm",
+      "mode": "native",
+      "host": "cscg-qh04",
+      "elapsed": "00:03:57",
+      "gpu_count": 1,
+      "state": "FAILED",
+      "exit": "1:0",
+      "files": {
+        "gpu.csv": "802159c4d55338879289d33c37103383000ca44adbd1f7965cf56fb067c23771",
+        "junit.xml": "f973a638b6de27c6355a9e8622d88be025a00995dbb0c80e16b945a560313490",
+        "raw.log": "d4479efe934323e838818361bb34fe7c7613bc59ab469706c508cf0479580026",
+        "receipt.json": "9e7f0bf39a355a1a37dd76b1a21ec2a9ed262a3170916473170651f2c5cfc0b5"
+      }
+    }
+  },
+  "skywork_entry": "52c73abdcb5ee44ea8146114b2fd2d6bc2767033cb09e8b2dd677797797b50b8",
+  "internlm2": {
+    "native": [
+      0.489501953125,
+      0.489501953125
+    ],
+    "expected": "0.48681640625",
+    "string_scores": [
+      "0.489501953125",
+      "0.48905426263809204"
+    ],
+    "score_position": 38,
+    "input_length": 39,
+    "identical_forward_inputs": true,
+    "format_only_insufficient": true,
+    "diagnostic_head_dot_fp32": 0.48950010538101196,
+    "delta": [
+      "0.002685546875",
+      "0.00223785638809204"
+    ],
+    "candidate_recorded_import_exceptions": 3
+  },
+  "skywork": {
+    "observed": [
+      14.125,
+      13.6875
+    ],
+    "expected": [
+      "14.25",
+      "13.8125"
+    ],
+    "first_assertion_failed": true,
+    "diagnostic_rows": [
+      [
+        253664,
+        "torch.bfloat16",
+        "sdpa",
+        [
+          14.125,
+          13.6875
+        ]
+      ],
+      [
+        253664,
+        "torch.bfloat16",
+        "eager",
+        [
+          14.125,
+          13.75
+        ]
+      ],
+      [
+        253664,
+        "torch.float16",
+        "sdpa",
+        [
+          13.9609375,
+          13.7109375
+        ]
+      ],
+      [
+        253805,
+        "torch.bfloat16",
+        "sdpa",
+        [
+          14.125,
+          13.6875
+        ]
+      ]
+    ]
+  },
+  "prm": {
+    "observed": [
+      0.9921875,
+      0.2451171875,
+      0.7109375,
+      0.94140625
+    ],
+    "expected_serialized": "[0.9921875, 0.2490234375, 0.70703125, 0.9375]",
+    "deltas": [
+      0.0,
+      -0.00390625,
+      0.00390625,
+      0.00390625
+    ]
+  },
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "transition": {
+    "parent": "98e22ed607ceaed03daf1587e1e51c423da91f72",
+    "commit": "fc10c3e077f2619874f6788b7b09e141561fc09e",
+    "assertions": {
+      "test_internlm2_reward": [
+        "res == res2 == '0.48681640625'"
+      ],
+      "test_qwen2_reward": [
+        "res == '1.84375' and res2 == '1.390625'"
+      ],
+      "test_skywork_reward": [
+        "res == '14.25'",
+        "res2 == '13.8125'"
+      ],
+      "test_qwen2_5_prm": [
+        "res == res2 == json.dumps([0.9921875, 0.2490234375, 0.70703125, 0.9375])"
+      ]
+    },
+    "source_sha256": {
+      "old-test_llm.py.txt": "4a0d5971c6a6e6cb99054d638c9b9ae064e758a721241021dc762427dac0f24a",
+      "new-test_llm.py.txt": "4a0d5971c6a6e6cb99054d638c9b9ae064e758a721241021dc762427dac0f24a",
+      "old-pt_engine.py.txt": "fc37daa1599f3d3ea56e848d295f16b2629ffce1426ace00aaf9c2f0af87ad5e",
+      "new-pt_engine.py.txt": "1c92c1ef28a1620d703fa20170531dbb1055848414b1b8cb415b85703b0de566",
+      "old-base.py.txt": "d2b31020904fb4e1efaec49f1ea7e938a20436c906ea90b1266cbbbe2e664e12",
+      "new-base.py.txt": "edb2d57c6216c8a00d942eff89b2e2ffb726b721fd73ec893634d59ccc4cc27c"
+    },
+    "fixed_transformers_engine_sha256": "78d89f226207ec61407c3f35200c96bc0bdad210f1fda46588b724caf752e030"
+  },
+  "internlm2_head_bound": {
+    "archive_sha256": "6e2838938ae3a8ce33504c88d0d34c82e6f4892e180b72d6911feac9648c5b3a",
+    "dimensions": 2048,
+    "matched_input_ids": 39,
+    "mask_all_true": true,
+    "reward_position": 38,
+    "fp16_result": 0.489501953125,
+    "expected": 0.48681640625,
+    "fp16_ulps": 11,
+    "exact_dot": "8611376621141/17592186044416",
+    "dot": 0.4895000882436875,
+    "sum_abs": 2.637030408768794,
+    "fp32_absolute_bound": 0.00032178520805064447,
+    "lowest_possible_before_cast": 0.48917830303563686,
+    "target_upper_midpoint": 0.4869384765625,
+    "gap": 0.00223982647313687,
+    "scope": "Saved 248399.0 vectors only. Exact products, binary32 additions rounded to nearest then one binary16 cast. No assumptions about other implementations or hidden layers."
+  },
+  "qwen2_reward": "Static assertion only. No 72B GPU run.",
+  "scope": "Historical failed assertions and diagnostics only. Skywork used a different file with matching test and helper ASTs. No acceptance or performance credit."
+}

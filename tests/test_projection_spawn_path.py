@@ -10,8 +10,7 @@ import pytest
 
 import runtime_context as runtime
 import runtime_projection as projection
-from _projection_fixture import projection_fixture
-from test_runtime_projection import bind
+from _projection_fixture import bind, projection_fixture
 
 
 def _child_inventory(connection, generated_site):

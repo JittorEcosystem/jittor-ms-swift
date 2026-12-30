@@ -1,0 +1,52 @@
+{
+  "original_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "native_cuda": {
+    "node": "tests/deploy/test_dataset.py::test_lmdeploy",
+    "source": "f163a546b336949f9147c82961a6289124ea1a8e357339eb9f3028ed9d2a82bc",
+    "step": "311470.0",
+    "host": "qh04",
+    "gpu_count": 1,
+    "kv_fraction": 0.5,
+    "windows": 2,
+    "valid": 1000,
+    "prompt": 154531,
+    "generated": 28589,
+    "samples": 13,
+    "peak_MiB": 22533,
+    "loaded_state_proven": false,
+    "candidate_run": false,
+    "hashes": {
+      "receipt.json": "4f13315f386b14aa3e687cc4cfcb85604a640175a05843d3ddd24c997ba49b04",
+      "official.xml": "0a54305e67f3fa21f4b4c9285487ff8a714780c71fd72e4b67df39860e3751c5",
+      "native.log": "2f74c2e0aa3cdfd3cf48c951cc7974fdb722ce0f00af91fb82384d532f0173dd",
+      "samples.csv": "630913ec2fc72d016baa915ad13f9889c5a6063c834308f2ae911d802e62b606"
+    }
+  },
+  "model": "Qwen/Qwen2-7B-Instruct",
+  "revision": "39693e977abe9d530648468641ad032a02ba93f7",
+  "lmdeploy": "0.7.1",
+  "offline_reconstruction": {
+    "official_test_run": false,
+    "device": "CPU",
+    "native_transformers": "4.48.3",
+    "candidate_transformers": "4.56.2",
+    "candidate_jittor": "3d40a89d79fadd223541d183e1ec9f1bc5b1519c",
+    "native_log_sha256": "ba0a3adbb489d94bf1a146f9df6898bd611c87dec4aa9665bd7381bcf9790290",
+    "candidate_log_sha256": "441184cce181017f1621f06b00d7b5c7d2b2782796d8c44b223aa8b5ae7af2d6",
+    "requests": 1000,
+    "seed": 42,
+    "max_tokens": 256,
+    "temperature": 0.8,
+    "full_messages_retained": true,
+    "template_mode": "lmdeploy",
+    "prompt_ids": 154531,
+    "serialization": "SHA256 over ordered UTF-8 JSON lines, sorted keys and ensure_ascii=False for requests and messages. IDs use one JSON list per request. Each line ends with LF.",
+    "matching_sha256": {
+      "requests": "4e5dc41d0dca77adacf3abdfc7a4711d7e2f4741513877127bf1272479d9e07e",
+      "messages": "18bb0909953569fef87ac2ea0c63305d391658e4f50c071868ae8e77287cdb24",
+      "prompt_ids": "020a9174e75f30f513c61f28b15d51279f38e602d963b7b714e440d69aa4cce1"
+    }
+  },
+  "candidate_cuda_verified": false,
+  "score_parity_verified": false
+}

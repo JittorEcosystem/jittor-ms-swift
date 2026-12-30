@@ -1,0 +1,212 @@
+{
+  "node": "tests/train/test_sft.py::test_llm_awq",
+  "source_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+  "revision": "7e2b21e4ac7b2f428a5ecd1c84a122e49a2d5dee",
+  "steps": [
+    "279236.0",
+    "275572.0"
+  ],
+  "host": "cscg-qh04",
+  "gpus_per_step": 1,
+  "device": "RTX 4090",
+  "scope": "Offline comparison of a native checkpoint control and Jittor pytest. No additional training or GPU runs. No inference claims.",
+  "rank": 8,
+  "alpha": 32,
+  "method": "For each of 28 layers and 7 projections, compare the unmerged LoRA weight update 4 BA. Sum squared Frobenius norms in FP64. The inner product of 4 BA with 4 DC equals 16 times the sum of elementwise products of B.T D and A C.T. Check against direct blocked multiplication of layer 0 k_proj for each checkpoint. Relative errors use the native norm. No base weights, dropout or rounding at merge are included.",
+  "fields": {
+    "sha256": "Adapter files in native, candidate order",
+    "factor_rel": "Concatenated A and B tensors",
+    "norms": "Effective updates in native, candidate, difference order",
+    "max_layer": "Zero-based layer with largest squared error",
+    "projection_error_share": "Fraction of squared error across all layers",
+    "different": "Number of projections with nonzero effective difference"
+  },
+  "checkpoints": [
+    {
+      "step": 5,
+      "sha256": [
+        "5944dc01697de34de65fa40649e6e8048bac725e7cabadaff97a43fdd86e9a85",
+        "20b1c1686ad7f290d47b83925edb7042e116c2c197388549365d04375117c8c8"
+      ],
+      "factor_rel": 0.018955049640626054,
+      "A_rel": 0.011231965922235944,
+      "B_rel": 0.3803604895392903,
+      "effective_rel": 0.38005175839937066,
+      "norms": [
+        2.1269445538909033,
+        2.1279775098689164,
+        0.8083490177242029
+      ],
+      "cosine": 0.9278155049797165,
+      "max_layer": 27,
+      "projection_rel": {
+        "q_proj": 0.3845073852519723,
+        "k_proj": 0.3826483571338221,
+        "v_proj": 0.3053536194148533,
+        "o_proj": 0.33356233237001753,
+        "up_proj": 0.37180102943131815,
+        "gate_proj": 0.40396847735942,
+        "down_proj": 0.35768725239222454
+      },
+      "projection_error_share": {
+        "q_proj": 0.07337059036168862,
+        "k_proj": 0.011059313298879995,
+        "v_proj": 0.008384663631342652,
+        "o_proj": 0.06164088127117742,
+        "up_proj": 0.37302807693610035,
+        "gate_proj": 0.4052208788544353,
+        "down_proj": 0.06729559564637508
+      },
+      "different": 196
+    },
+    {
+      "step": 10,
+      "sha256": [
+        "11db0e481228f930ebfcea70444787ca55d48014ab34e9cc67129fe1baedd368",
+        "3ce46dfa6825f28b43fdb2b0dade54a5945fb9e2d3fd473382be481437760251"
+      ],
+      "factor_rel": 0.024616201471312806,
+      "A_rel": 0.016055413423451084,
+      "B_rel": 0.3324654403472947,
+      "effective_rel": 0.331801217889623,
+      "norms": [
+        2.9908692379669906,
+        2.9925469884376783,
+        0.9923740557060562
+      ],
+      "cosine": 0.9449849943190769,
+      "max_layer": 27,
+      "projection_rel": {
+        "q_proj": 0.3376332578524084,
+        "k_proj": 0.33976385789165,
+        "v_proj": 0.25788681504101735,
+        "o_proj": 0.2836525090131062,
+        "up_proj": 0.3240746955525841,
+        "gate_proj": 0.3575240138081348,
+        "down_proj": 0.30108821885691917
+      },
+      "projection_error_share": {
+        "q_proj": 0.07370975564979855,
+        "k_proj": 0.011482040574514844,
+        "v_proj": 0.008365249043230794,
+        "o_proj": 0.060143363618650525,
+        "up_proj": 0.37238512875907276,
+        "gate_proj": 0.4082321204868775,
+        "down_proj": 0.06568234186785454
+      },
+      "different": 196
+    },
+    {
+      "step": 15,
+      "sha256": [
+        "74969d30174a1416d6272d2a2a89fb4c109b28119be0acb2a5029cfac04da046",
+        "712e02e2fd7775db3fe38301be8f5a0eab987951549a155b646fe940e43b310f"
+      ],
+      "factor_rel": 0.027140563048939918,
+      "A_rel": 0.018224990321553936,
+      "B_rel": 0.3194514689667146,
+      "effective_rel": 0.3185625691784283,
+      "norms": [
+        3.3662896715089836,
+        3.3679406853558387,
+        1.0723738863547092
+      ],
+      "cosine": 0.949283938981722,
+      "max_layer": 27,
+      "projection_rel": {
+        "q_proj": 0.3253355244086298,
+        "k_proj": 0.3281682089103003,
+        "v_proj": 0.24625171974585916,
+        "o_proj": 0.2701711245581378,
+        "up_proj": 0.3111660857894301,
+        "gate_proj": 0.34452895020230484,
+        "down_proj": 0.285220998496544
+      },
+      "projection_error_share": {
+        "q_proj": 0.07397348060236565,
+        "k_proj": 0.011654143405309035,
+        "v_proj": 0.008370583798725495,
+        "o_proj": 0.05954300310109484,
+        "up_proj": 0.3723028812800159,
+        "gate_proj": 0.4086520469742156,
+        "down_proj": 0.06550386083827314
+      },
+      "different": 196
+    },
+    {
+      "step": 20,
+      "sha256": [
+        "3a7a6fc6616ad92234c904a005a63754a965fba839385ac9491304ae26a740d3",
+        "e358292236c0cb3297ecbc0e74be897c81fff9e5810b04cc0af8bd84dca4df13"
+      ],
+      "factor_rel": 0.02790384789035801,
+      "A_rel": 0.018910432080719214,
+      "B_rel": 0.31600328752525403,
+      "effective_rel": 0.31502687900807264,
+      "norms": [
+        3.4761288133208694,
+        3.4774889158429785,
+        1.0950740110905086
+      ],
+      "cosine": 0.9503985168351438,
+      "max_layer": 27,
+      "projection_rel": {
+        "q_proj": 0.3221698331442144,
+        "k_proj": 0.32527205013555505,
+        "v_proj": 0.2435941965316473,
+        "o_proj": 0.26670095848894365,
+        "up_proj": 0.307712964472821,
+        "gate_proj": 0.34093372185113596,
+        "down_proj": 0.2812949614382343
+      },
+      "projection_error_share": {
+        "q_proj": 0.07405844461914377,
+        "k_proj": 0.011720354827449386,
+        "v_proj": 0.00837335858217855,
+        "o_proj": 0.059363076995714824,
+        "up_proj": 0.3723291191593293,
+        "gate_proj": 0.40848950135529966,
+        "down_proj": 0.06566614446088448
+      },
+      "different": 196
+    },
+    {
+      "step": 25,
+      "sha256": [
+        "948cace1c853bfacbdeafe2fa9450d118597f17b2bdad0a8b48bad947eea77e8",
+        "2226a7808639132886466f77111bc0f40d205e36af50b04e37864a3f79aa39eb"
+      ],
+      "factor_rel": 0.02799273874665583,
+      "A_rel": 0.01899071777177449,
+      "B_rel": 0.31560843106450615,
+      "effective_rel": 0.314621800558334,
+      "norms": [
+        3.4889184617225477,
+        3.4902383052681007,
+        1.0976898084283608
+      ],
+      "cosine": 0.9505253489182117,
+      "max_layer": 27,
+      "projection_rel": {
+        "q_proj": 0.32180574436668136,
+        "k_proj": 0.32498048802740326,
+        "v_proj": 0.2433398563388286,
+        "o_proj": 0.2663094459344353,
+        "up_proj": 0.30731757317074526,
+        "gate_proj": 0.3405073156515919,
+        "down_proj": 0.2808760656713447
+      },
+      "projection_error_share": {
+        "q_proj": 0.0740753060573619,
+        "k_proj": 0.011727187196160262,
+        "v_proj": 0.00837315798368731,
+        "o_proj": 0.05934045558603833,
+        "up_proj": 0.3723365363596104,
+        "gate_proj": 0.40846219748017437,
+        "down_proj": 0.065685159336967
+      },
+      "different": 196
+    }
+  ],
+  "acceptance_changed": false
+}

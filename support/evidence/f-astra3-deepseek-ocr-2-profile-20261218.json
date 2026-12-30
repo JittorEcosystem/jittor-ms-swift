@@ -1,0 +1,80 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_deepseek_ocr_2",
+  "model": "deepseek-ai/DeepSeek-OCR-2",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276101.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+    "elapsed": "00:06:55",
+    "sampled_peak_mib": 8322,
+    "transformers": "4.46.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "d9362d8032017d261ef40fd7b18cd70db16cdbe7",
+    "manifest_sha256": "c41b4b6c090d914f2a8e009b70c5664f9c7645d08fe32416978256acca1ddc7e",
+    "files_verified": 17,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png",
+        "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "b8edd3aba98e1d3fbeb9222293a885aa044d6ceb5b52225b2c80dfef5eb32a8e",
+      "junit.xml": "87e1b850fc42159a4744cf765a158c069ae5210d00ac2b854f419d3d6add0f67",
+      "receipt.json": "ff14e5e61e7abe4a7c693ec77a4e17bd34fc48ca42ed3e730762f54e6bc518ab",
+      "received.json": "7dfad9f143fcb8bb3f763dd8d312abf8c47bd1db9ca8ee583756e2dbb8f7ad6b",
+      "step": "2cefed1f3ac6048ed710ae6c15139020601cf82630ceaf60771cf32bbd9b6aaf",
+      "acct": "7f6eeee90ca5293e1a55973f92fd5a0960e7e5de286847abffa107a06217297a"
+    }
+  },
+  "jittor": {
+    "step": "276486.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "elapsed": "00:08:02",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 8918,
+    "transformers": "4.46.3",
+    "official_json_sha256": "d36583e08a74c72583d75410934f26dc3f09c4279df1d3cfc151930cd5d41577",
+    "raw_log_sha256": "b61ecf9f5628a394d951f908ced44cf0221cd9a189e7a26df6cea55508bfcc2f",
+    "junit_xml_sha256": "8a748e5e8ac05687098eeb7ec21d21fb72cd57539459bc94308a6253ff87fd26",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "d6f28ba8cb871580f49ffb22760ae7325398a343",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png",
+        "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+      ]
+    ],
+    "receipt_sha256": "79f6039f0c1795e88b8865922ad8387565dc8093fe5d748c3f15fbf7944b961f",
+    "received_sha256": "e07b8038a351a253013ea4f86bd1e40ee555a4c33b18d3d3fa74c2780ee8d827"
+  },
+  "prior_raw_log_sha256": {
+    "276146.0": "aa8407c6e7be1d25012eceb828e16d868d3e0d4fae52640a34b43e160a02cc86",
+    "276205.0": "474620980e5d778f7d2ce7f829c3db8d08e3c8769c7350533eab87f32fb32555",
+    "276283.0": "8d94feb308060fd37ebc27ff92840fde7efa926ee778864c8cced22c6cad9c7f",
+    "276344.0": "f208a0e1262dc1dc94f56331f147c7c338a892510752d00cf8ffaea5609ff70a",
+    "276403.0": "0fdfb2c8515c6b501cccb973de6f8c42548e8d421fbc4ab97f1e5ab81379940f"
+  },
+  "scope": "Both backends used FlashAttention 2, the original ocr.png and a limit of 256 new tokens. Each matched the entire expected Chinese passage exactly. Step 276205.0 lacked 1D linear interpolation for a rank-three relative position tensor. Step 276283.0 allocated CUDA scratch storage when concatenating CPU token types. The fixes reuse single-row bilinear resize and input-scoped concatenation. Steps 276344.0 and 276403.0 timed out during the vision forward pass and extension build. Step 276486.0 reused cached objects and passed in 330.29 seconds of test time."
+}

@@ -1,0 +1,90 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_phi3_vision",
+  "model": "LLM-Research/Phi-3.5-vision-instruct",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276141.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "elapsed": "00:11:53",
+    "sampled_peak_mib": 9552,
+    "transformers": "4.46.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "70e987c0eb10145191286f2a3acc94e0a70086db",
+    "manifest_sha256": "563ddeaf13c50dffb6e4292501d8a4879b5726d677f8ca05fdffcc114fce5808",
+    "files_verified": 22,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "a7dcf199cdeba8329e6c9104b6670548f69431d52ff22dfc19ce899555d012b7",
+      "junit.xml": "f5b07663690050227f586fb0d8c6538d9f76d20fb643687eea4fc6cde32e038d",
+      "receipt.json": "45d3c8071845b0fccc11dee6adbd43bca63a67d7da8babdbf8ec4666b1b5dcef",
+      "received.json": "d88742bdef7a53dc858756656682ea804b36588df80cf36b741c99393209a763",
+      "step": "375dbe5c316ad046caf7d207ec55ae702db42897d0f84b9968e3384e0fbd1304",
+      "acct": "a26fb67d8e0bb1725b76face2db1d1b5b258abba78e708ebb4503cee93715b33"
+    }
+  },
+  "jittor": {
+    "step": "276841.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+    "elapsed": "00:11:03",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 9538,
+    "transformers": "4.46.3",
+    "official_json_sha256": "d368fc9a79ff89eb9243f2c7a47b97e3442e482fa5987f4ed5ff983b2b572f09",
+    "raw_log_sha256": "17de2ada3d0744ff4ad698d982a079e8a721e4fa017608e43846da4fd88fe587",
+    "junit_xml_sha256": "2101aeff1f951398e983de825f1fc82d4c3dd375bd70effc5b6f7df40eb8756f",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "507974bb1b2920ff6788e7221dee438182b9d220",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "dc1ac8a609dca58ca0ecd843cd0a66c28ed256df46cf2e8765a71925ec88fc25",
+    "received_sha256": "3610e70e53f1cea9417db1129c1ae965ca48fec96ce515eb81b6eb59b0704757"
+  },
+  "prior_raw_log_sha256": {
+    "276237.0": "61b2c98ebda2829331f82a6e7dbf899fe6054aeee48bfda3a87dc5547f01c6f0",
+    "276324.0": "f8f76a7ee0c948ed383365a459c9ed7d849ddf8bb8e1aa961cffb9a221b565f6",
+    "276377.0": "3eb4dfdd13efd84586e6038b44b9c9d462f75df1c43e8a7a9e144a035f13e01b",
+    "276452.0": "cf05326ec3201e4f1da3d6c780371aceaacccfc1129d955f3ce008c794b0d864",
+    "276587.0": "59efa479537c6e558eba8c5f2f47397b82b2bf2ca959566279fa794f6f5cf42a",
+    "276688.0": "aa48e472182ea921a410e801e1665d37b7dc92b1d87ec6a1f6cf6649247571a5",
+    "276781.0": "c03db2f03a48a7690db9bc4d3959a872818a2de8f9888aca878ecc82090124c3"
+  },
+  "scope": "The official test runs a text turn and an image follow-up with each of the default and Jinja templates, for four generations. It has no response equality assertion. The processor passes PIL images to torchvision. The original resize path accessed shape and padding accessed ndim. Step 276587.0 reproduced the padding failure. Pillow resize and constant padding passed the separate CUDA regression on 276688.0. The final run reused 64- and 96-wide FlashAttention kernels. Earlier failures and compilation timeouts are recorded."
+}

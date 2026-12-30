@@ -1,0 +1,239 @@
+{
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "device": "RTX 4090",
+  "new_acceptance": false,
+  "scope": "Swift _infer_image, matching input prefixes only",
+  "triton": "3.1.0",
+  "alignment_bytes": 16,
+  "runs": [
+    {
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "source": "7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255",
+      "image_sha": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+      "native": {
+        "step": "282539.0",
+        "steps": 65,
+        "scores": 9875840,
+        "prompt_ids": 754,
+        "sha256": "5224fc49f0687faa0f9beb7c45fa68096379c706fe3b5fc3169bba1cbfaf78f2"
+      },
+      "candidate": {
+        "step": "286500.0",
+        "steps": 65,
+        "scores": 9875840,
+        "prompt_ids": 754,
+        "sha256": "54e185e8a2ef9661736d4d27d4f6a6b513e01a59a0793ea7962eafef8e4693f6"
+      },
+      "scope": "Swift _infer_image",
+      "atol": 0.01,
+      "rtol": 0.01,
+      "same_response": false,
+      "image": {
+        "values": 3429216,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "features": {
+        "values": 1492992,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "same_ids": false,
+      "first_outside": {
+        "row": 2,
+        "column": 1,
+        "native": 7.4375,
+        "candidate": 7.34375
+      },
+      "rows": 46,
+      "scores": 6989056,
+      "different": 5445195,
+      "outside": 2429352,
+      "same_argmax": 45,
+      "max_abs": 0.2890625,
+      "exact_rows": [
+        0,
+        1
+      ],
+      "verified_launches": {
+        "rms_norm_kernel": 130,
+        "add_rms_norm_kernel": 4680
+      },
+      "gpus_per_step": 1,
+      "backend_fallback": 0,
+      "configuration": "norm"
+    },
+    {
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "source": "7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255",
+      "image_sha": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+      "native": {
+        "step": "282539.0",
+        "steps": 65,
+        "scores": 9875840,
+        "prompt_ids": 754,
+        "sha256": "5224fc49f0687faa0f9beb7c45fa68096379c706fe3b5fc3169bba1cbfaf78f2"
+      },
+      "candidate": {
+        "step": "286605.0",
+        "steps": 65,
+        "scores": 9875840,
+        "prompt_ids": 754,
+        "sha256": "54e185e8a2ef9661736d4d27d4f6a6b513e01a59a0793ea7962eafef8e4693f6"
+      },
+      "scope": "Swift _infer_image",
+      "atol": 0.01,
+      "rtol": 0.01,
+      "same_response": false,
+      "image": {
+        "values": 3429216,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "features": {
+        "values": 1492992,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "same_ids": false,
+      "first_outside": {
+        "row": 2,
+        "column": 1,
+        "native": 7.4375,
+        "candidate": 7.34375
+      },
+      "rows": 46,
+      "scores": 6989056,
+      "different": 5445195,
+      "outside": 2429352,
+      "same_argmax": 45,
+      "max_abs": 0.2890625,
+      "exact_rows": [
+        0,
+        1
+      ],
+      "verified_launches": {
+        "rms_norm_kernel": 130,
+        "add_rms_norm_kernel": 4680
+      },
+      "gpus_per_step": 1,
+      "backend_fallback": 0,
+      "configuration": "norm_no_replay"
+    },
+    {
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "source": "7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255",
+      "image_sha": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+      "native": {
+        "step": "282539.0",
+        "steps": 65,
+        "scores": 9875840,
+        "prompt_ids": 754,
+        "sha256": "5224fc49f0687faa0f9beb7c45fa68096379c706fe3b5fc3169bba1cbfaf78f2"
+      },
+      "candidate": {
+        "step": "286815.0",
+        "steps": 65,
+        "scores": 9875840,
+        "prompt_ids": 754,
+        "sha256": "54e185e8a2ef9661736d4d27d4f6a6b513e01a59a0793ea7962eafef8e4693f6"
+      },
+      "scope": "Swift _infer_image",
+      "atol": 0.01,
+      "rtol": 0.01,
+      "same_response": false,
+      "image": {
+        "values": 3429216,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "features": {
+        "values": 1492992,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "same_ids": false,
+      "first_outside": {
+        "row": 2,
+        "column": 1,
+        "native": 7.4375,
+        "candidate": 7.34375
+      },
+      "rows": 46,
+      "scores": 6989056,
+      "different": 5445195,
+      "outside": 2429352,
+      "same_argmax": 45,
+      "max_abs": 0.2890625,
+      "exact_rows": [
+        0,
+        1
+      ],
+      "verified_launches": {
+        "rms_norm_kernel": 130,
+        "add_rms_norm_kernel": 4680,
+        "_fwd_grouped_split_kernel": 2379,
+        "_reduce_split_kernel": 2304
+      },
+      "gpus_per_step": 1,
+      "backend_fallback": 0,
+      "configuration": "norm_paged_attention"
+    },
+    {
+      "model": "Qwen/Qwen2-VL-2B-Instruct",
+      "source": "7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255",
+      "image_sha": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+      "native": {
+        "step": "282514.0",
+        "steps": 76,
+        "scores": 11547136,
+        "prompt_ids": 754,
+        "sha256": "1fcf637bcc5c590546d54181103354cec066fb7ca11b1a17ac4a5138f77905cd"
+      },
+      "candidate": {
+        "step": "286501.0",
+        "steps": 76,
+        "scores": 11547136,
+        "prompt_ids": 754,
+        "sha256": "ab0bc55c3ce07801af4049be001e185f61ea38e61b431d9f2af0a0ed96b815bb"
+      },
+      "scope": "Swift _infer_image",
+      "atol": 0.01,
+      "rtol": 0.01,
+      "same_response": false,
+      "image": {
+        "values": 3429216,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "features": {
+        "values": 1119744,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "same_ids": false,
+      "first_outside": {
+        "row": 1,
+        "column": 2,
+        "native": -0.80859375,
+        "candidate": -0.76953125
+      },
+      "rows": 44,
+      "scores": 6685184,
+      "different": 4846368,
+      "outside": 1476619,
+      "same_argmax": 43,
+      "max_abs": 0.21875,
+      "exact_rows": [
+        0
+      ],
+      "verified_launches": {
+        "rms_norm_kernel": 76,
+        "add_rms_norm_kernel": 4256
+      },
+      "gpus_per_step": 1,
+      "backend_fallback": 0,
+      "configuration": "norm"
+    }
+  ]
+}

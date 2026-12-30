@@ -70,7 +70,19 @@
         "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
         "tests/train/test_sdar_loss.py::test_metrics_keys_present",
         "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
-        "tests/llm/test_custom.py::TestCustom::test_custom_model"
+        "tests/llm/test_custom.py::TestCustom::test_custom_model",
+        "tests/train/test_sample.py::test_sampling",
+        "tests/llm/test_template.py::TestTemplate::test_template",
+        "tests/train/test_sft.py::test_full_sft_minimal",
+        "tests/train/test_sft.py::test_resume_from_checkpoint",
+        "tests/test_align/test_template/test_llm.py::test_qwen3_guard",
+        "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
+        "tests/test_align/test_template/test_llm.py::test_qwen2_5",
+        "tests/test_align/test_template/test_llm.py::test_skywork_o1",
+        "tests/train/test_embedding.py::test_embedding",
+        "tests/test_align/test_template/test_llm.py::test_qwen3",
+        "tests/train/test_sft.py::test_template",
+        "tests/train/test_ppo.py::test_rm"
       ]
     },
     "B": {
@@ -103,7 +115,23 @@
       ],
       "cuda": [
         "tests/test_align/test_template/test_tool.py::test_qwen2_5",
-        "tests/test_align/test_template/test_vision.py::test_internvl2"
+        "tests/test_align/test_template/test_vision.py::test_internvl2",
+        "tests/test_align/test_template/test_vision.py::test_internvl3_hf",
+        "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+        "tests/infer/test_transformers_engine.py::test_batch_infer",
+        "tests/infer/test_transformers_engine.py::test_single_infer_with_system",
+        "tests/infer/test_transformers_engine.py::test_stream_infer",
+        "tests/deploy/test_logprobs.py::test_pt",
+        "tests/models/test_llm.py::test_llama3",
+        "tests/deploy/test_logprobs.py::test_lmdeploy",
+        "tests/export/test_quant.py::test_lora_merge_export_minimal",
+        "tests/test_align/test_lmdeploy_vlm.py::test_internvl2",
+        "tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5",
+        "tests/test_align/test_template/test_vision.py::test_mistral_2512",
+        "tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking",
+        "tests/test_align/test_template/test_vision.py::test_qwen2_5_omni",
+        "tests/test_align/test_template/test_vision.py::test_internvl3_9b",
+        "tests/general/test_model.py::test_qwen2"
       ]
     },
     "C": {
@@ -244,7 +272,20 @@
     "E": {
       "cpu_host": [],
       "cuda": [
-        "tests/test_align/test_template/test_llm.py::test_ernie"
+        "tests/test_align/test_template/test_llm.py::test_ernie",
+        "tests/test_align/test_template/test_llm.py::test_hunyuan",
+        "tests/test_align/test_template/test_llm.py::test_yi_coder",
+        "tests/test_align/test_template/test_llm.py::test_glm_edge",
+        "tests/test_align/test_template/test_llm.py::test_minicpm5",
+        "tests/test_align/test_template/test_llm.py::test_phi4_mini",
+        "tests/test_align/test_template/test_llm.py::test_yi",
+        "tests/test_align/test_template/test_llm.py::test_youtu_llm",
+        "tests/test_align/test_template/test_llm.py::test_internlm2",
+        "tests/test_align/test_template/test_llm.py::test_olmoe",
+        "tests/test_align/test_template/test_llm.py::test_megrez",
+        "tests/test_align/test_template/test_llm.py::test_deepseek_prover_v2",
+        "tests/train/test_multilabel.py::test_reg_mllm",
+        "tests/train/test_multilabel.py::test_reg_llm"
       ]
     },
     "F": {
@@ -264,7 +305,22 @@
         "tests/test_align/test_template/test_video.py::test_qwen3_vl",
         "tests/test_align/test_template/test_audio.py::test_qwen3_asr",
         "tests/test_align/test_template/test_vision.py::test_ovis2_5",
-        "tests/test_align/test_template/test_vision.py::test_qwen2_vl"
+        "tests/test_align/test_template/test_vision.py::test_qwen2_vl",
+        "tests/test_align/test_template/test_video.py::test_mplug3",
+        "tests/test_align/test_template/test_video.py::test_valley",
+        "tests/test_align/test_template/test_video.py::test_qwen2_5_omni",
+        "tests/test_align/test_template/test_audio.py::test_qwen2_audio",
+        "tests/test_align/test_template/test_audio.py::test_midashenglm",
+        "tests/test_align/test_template/test_video.py::test_minicpmv4_5",
+        "tests/test_align/test_template/test_video.py::test_minicpmv",
+        "tests/test_align/test_template/test_video.py::test_qwen2_5_vl",
+        "tests/test_align/test_template/test_video.py::test_keye_vl",
+        "tests/test_align/test_template/test_vision.py::test_minicpmv4_6",
+        "tests/test_align/test_template/test_vision.py::test_minicpmv4_5",
+        "tests/test_align/test_template/test_vision.py::test_minicpmo",
+        "tests/test_align/test_template/test_audio.py::test_step_audio2_mini",
+        "tests/test_align/test_template/test_audio.py::test_qwen_audio",
+        "tests/test_align/test_template/test_audio.py::test_xcomposer2d5_ol"
       ]
     },
     "G": {
@@ -278,7 +334,28 @@
       "cuda": [
         "tests/eval/test_eval.py::test_eval_llm",
         "tests/eval/test_eval.py::test_eval_url",
-        "tests/test_align/test_vllm_vlm.py::test_ovis2"
+        "tests/test_align/test_vllm_vlm.py::test_ovis2",
+        "tests/infer/test_main.py::test_cli",
+        "tests/infer/test_main.py::test_cli_jinja",
+        "tests/test_align/test_template/test_agent.py::test_hunyuan",
+        "tests/test_align/test_template/test_agent.py::test_qwen_en",
+        "tests/test_align/test_template/test_agent.py::test_qwen_zh",
+        "tests/test_align/test_template/test_agent.py::test_qwen_en_parallel",
+        "tests/test_align/test_template/test_agent.py::test_qwen_zh_parallel",
+        "tests/test_align/test_template/test_agent.py::test_react_en",
+        "tests/test_align/test_template/test_agent.py::test_react_zh",
+        "tests/test_align/test_template/test_agent.py::test_hermes",
+        "tests/test_align/test_template/test_agent.py::test_toolbench",
+        "tests/test_align/test_template/test_agent.py::test_glm4",
+        "tests/app/test_app.py::test_llm",
+        "tests/test_align/test_template/test_agent.py::test_youtu",
+        "tests/app/test_app.py::test_mllm",
+        "tests/app/test_app.py::test_audio",
+        "tests/infer/test_main.py::test_dataset",
+        "tests/eval/test_eval.py::test_eval_native",
+        "tests/app/test_app.py::test_lora",
+        "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
+        "tests/test_align/test_template/test_agent.py::test_llama3"
       ]
     }
   }

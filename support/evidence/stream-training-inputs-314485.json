@@ -1,0 +1,125 @@
+{
+  "node": "tests/train/test_sft.py::test_mllm_streaming",
+  "source_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+  "scope": "Offline iterator and training template reconstruction. No model execution or parameter updates. Aggregate agreement does not prove historical per-row identity. Counts are conditional on the reconstructed denominators and displayed rounding.",
+  "numerical_credit": false,
+  "offline_replay": {
+    "profiles": [
+      "native Transformers 4.56.2",
+      "native Transformers 5.13.0",
+      "Jittor Transformers 5.13.0"
+    ],
+    "groups": [
+      989,
+      1168,
+      894,
+      1008,
+      1099,
+      742,
+      761,
+      1381,
+      900,
+      995,
+      586,
+      1469,
+      1223,
+      1437,
+      429,
+      830
+    ],
+    "images": 0,
+    "rows_sha": "2102eaa3b7b20b20709f8b77dd333e945ce26fd1756587b3071909535704158c",
+    "counts_sha": "90f84b7df6e07c18c1ba6cae0fdb68368bfda0c2b2d5b9d30f15167c464522cc",
+    "encoded": "13687df67a1cf708321d5d9a1fe5b9929fcd50afe0d9bd24685bac159f005fe9",
+    "sources": [
+      "AI-ModelScope/alpaca-gpt4-data-en"
+    ],
+    "opened": 1000,
+    "first": [
+      "df1ce358f9830139f7e2c1ae3c4e68084d15a6abceed66f8a1ae203272be542e",
+      "d6478e2e0321b22d505ff7b657de32bf714143082d2da9a41ecd9796b212cf01"
+    ]
+  },
+  "records": [
+    {
+      "step": "294623.0",
+      "log_sha256": "2e2fa96a4dadd5be393133ff13c805e89f9d551430a60b0842232b39e304bc15",
+      "transformers": "4.56.2",
+      "host": "qh06",
+      "gpu_count": 1,
+      "slurm_status": "CANCELLED 0:15",
+      "windows": [
+        {
+          "through_step": 1,
+          "logged_token_accuracy": "0.68149646",
+          "reconstructed_labels": 989,
+          "compatible_correct_count": 674
+        },
+        {
+          "through_step": 5,
+          "logged_token_accuracy": "0.70208683",
+          "reconstructed_labels": 4169,
+          "compatible_correct_count": 2927
+        },
+        {
+          "through_step": 10,
+          "logged_token_accuracy": "0.72441933",
+          "reconstructed_labels": 4779,
+          "compatible_correct_count": 3462
+        },
+        {
+          "through_step": 15,
+          "logged_token_accuracy": "0.67943235",
+          "reconstructed_labels": 5144,
+          "compatible_correct_count": 3495
+        },
+        {
+          "through_step": 16,
+          "logged_token_accuracy": "0.75301205",
+          "reconstructed_labels": 830,
+          "compatible_correct_count": 625
+        }
+      ]
+    },
+    {
+      "step": "314485.0",
+      "log_sha256": "27feab76a4ecc7ab7e688650fad47dc6df0c4b8a598eb95ab8b80e06370941c1",
+      "transformers": "5.13.0",
+      "host": "qh04",
+      "gpu_count": 1,
+      "slurm_status": "OUT_OF_MEMORY 0:125",
+      "windows": [
+        {
+          "through_step": 1,
+          "logged_token_accuracy": "0.04044",
+          "reconstructed_labels": 989,
+          "compatible_correct_count": 40
+        },
+        {
+          "through_step": 5,
+          "logged_token_accuracy": "0.08875",
+          "reconstructed_labels": 4169,
+          "compatible_correct_count": 370
+        },
+        {
+          "through_step": 10,
+          "logged_token_accuracy": "0.1189",
+          "reconstructed_labels": 4779,
+          "compatible_correct_count": 568
+        },
+        {
+          "through_step": 15,
+          "logged_token_accuracy": "0.1215",
+          "reconstructed_labels": 5144,
+          "compatible_correct_count": 625
+        },
+        {
+          "through_step": 16,
+          "logged_token_accuracy": "0.1205",
+          "reconstructed_labels": 830,
+          "compatible_correct_count": 100
+        }
+      ]
+    }
+  ]
+}

@@ -18,3 +18,7 @@ installed and verified. The current acceptance preparation uses a private
 AutoAWQ GELUTanh compatibility commit retaining all original Requires-Dist.
 This source commit has no new finite, whole-model or paired acceptance result
 and adds no passes.
+
+## Lifetime
+
+Opt in from a dedicated CPU candidate process. Repeated installation checks the runtime and both bindings. Once all users have finished, call `uninstall_awq_jittor_cpu()`. This restores the bindings still owned by this installation and reports external replacements without overwriting them. A failed GEMM validation restores the previous version and propagates the original error.

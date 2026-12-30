@@ -1,0 +1,87 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_gemma3n",
+  "model": "google/gemma-3n-E2B-it",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "282507.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "elapsed": "00:03:36",
+    "sampled_peak_mib": 11292,
+    "transformers": "4.56.1",
+    "torch": "2.8.0+cu128",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "0646804ed01fdd9880d5db59d489c6db418a0a35",
+    "manifest_sha256": "57ae786ea998e5ed38e7311a747e2c433ac395deb4bd3da368d2f2e32312bf9c",
+    "files_verified": 17,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "8eebe16ca5ca911d1086ca7715c7a5394f9ec06c29033f54d654e8265e8052d3",
+      "junit.xml": "2e42571b45e1525e093e62a9f077a0f675551c8c7ab5bcb21d51c1e77e555e8a",
+      "receipt.json": "ed24edbb1d285872e338377b67c5d59eb9b57beda5873880c302cd3cec0eb389",
+      "received.json": "996070f266cea3b24b777980ec39bc616391a542d03100ca44203200fa0bed79",
+      "step": "9d3e1fcb23f453b6780e6ff1f83ac153b3b503bfc3e2c894791d3c9d08f24622",
+      "acct": "495d878409446d3cc617247d8108c64250d7b6d7d0750e0a59fd731084354ea2",
+      "layers.jsonl": "fe9f636d8d616efeb9c9b5e4da4131fcc624c424b2273351f3fb429c23155e15"
+    },
+    "timm": "1.0.19"
+  },
+  "jittor": {
+    "step": "282962.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "elapsed": "00:11:12",
+    "sampled_peak_mib": 13388,
+    "transformers": "4.56.1",
+    "torch": "2.0.2",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "0646804ed01fdd9880d5db59d489c6db418a0a35",
+    "manifest_sha256": "57ae786ea998e5ed38e7311a747e2c433ac395deb4bd3da368d2f2e32312bf9c",
+    "files_verified": 17,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "46cfcbe2d0a301ab7217af6d23f37745529a39ced973cc1058d8dcddad0dbc32",
+      "junit.xml": "002f99c9eeed2ab17a1c15972838d7384928e8a0ad4a50c481a3e09b8161fdfe",
+      "receipt.json": "0df5fe21878c560762f9ba87f1110a5c34cde5cd1f30a2461410f7feede947fc",
+      "received.json": "15411474b903cd8fab64ef6f3d386a78a5b3d5259818955a7167a1f03aa958ca",
+      "step": "ed60b43633687ce2509d6ea5ad93f1549c4293fe61f8294bb926fe7a6061f599",
+      "acct": "431fff5c2082b6ec7011ea4787bf735c5cbb666d6edd2cf48f3003366af2e2db",
+      "layers.jsonl": "f16796778ef5560d9779c02346db2724cbb801394e428773c580d58ec71900f1"
+    },
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "af4d7044becbf377229ac93c92e1ba1a19779b0e",
+    "observer_sha256": "51a1baa31f175c7064b81030a171b1b5975f17e022e5fb40d8d91830687b8bf4",
+    "observed_steps": 128,
+    "instrumentation": "Read-only forward hooks copied selected activations and logits to the host. Synchronization can affect execution. The earlier run without layer capture failed.",
+    "timm": "1.0.19"
+  },
+  "prior_raw_log_sha256": {
+    "281888.0": "1bdd6d2d3c9145d48889b76095dcc6b1fcbafa96042ae31ad25e42e75a43cd2e",
+    "281914.0": "a0d0b4cd1fe6985e46773870bb78b49c0e24db3d27689643994cdaa3d42289e6",
+    "281919.0": "b474fe2d90efc35f17580b38333f84db9655b5a9d4d679b7f809f94a4ebbf839",
+    "282615.0": "7fa6aa287025680c51f1335df3bd423789d61e7bbc7e5e6ceebce502ade371c5",
+    "282695.0": "22408ef4f4fbdc89e72127d188eb6cca262d0719296b23fc263b0c6b260a538d",
+    "282757.0": "c14b83e92afbddebc9ad3e823dca331c1dcdcc6c36f4ec3c14194a46bc7b17dc",
+    "282794.0": "94444a5d13b2f76e575a16142af0afc1cc14e6c65e7183ab0002160036a13dd0",
+    "282836.0": "820ddb2f1a0cf4ef329d3410de9744430e161f967eb23762506e0e55e23eab74",
+    "282878.0": "f1932459d4707123eeb584a7cd6d3442021c829d4732b476403c4c15c3a2508c",
+    "282934.0": "3aa1e4c51151ff30440ef1eb11ae7259f16792de41e22a16fbeb6a057b43f82b"
+  },
+  "scope": "Original CUDA assertion under a separate environment profile. No cross-backend logits claim."
+}

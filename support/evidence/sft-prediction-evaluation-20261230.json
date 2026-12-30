@@ -1,0 +1,122 @@
+{
+  "node": "tests/train/test_sft.py::test_predict_with_generate",
+  "training_evidence_sha256": "9d078bd458426779899f0ded8f2188c207fa5c716402c4339dd8b17b873a47b7",
+  "scope": "Existing logged evaluation scores only. Native checkpoint control versus candidate pytest. No new acceptance.",
+  "evaluations": {
+    "5": {
+      "native": {
+        "eval_rouge-1": 53.990088,
+        "eval_rouge-2": 32.476938,
+        "eval_rouge-l": 52.548406,
+        "eval_bleu-4": 23.726739,
+        "state_sha256": "df05b98a18ddcdf1d00ec9b517d444877182742a935371e075d463bce6a33b3c",
+        "predict_sha256": "5958c2b9414bb92135996b2a56c98c464a5238da5859e7a51dd517d9fe2571e3"
+      },
+      "equal_answers": 2,
+      "equal_prompts": 4,
+      "equal_labels": 4,
+      "changed_adapter_tensors": 392,
+      "adapter_relative_error": 0.005558625625650793,
+      "candidate": {
+        "eval_rouge-1": 53.106435,
+        "eval_rouge-2": 31.676938,
+        "eval_rouge-l": 51.964155,
+        "eval_bleu-4": 23.259375,
+        "state_sha256": "4e28d48d45718b7a98b22ad50b2fee725d9a1a843d48ac80c3a530c94c4dadb9",
+        "predict_sha256": "552907e4befc4769ab61b48d6624bc9e024b63aa49a2b023119d5d4ba21d2b3c"
+      },
+      "equal_metrics": []
+    },
+    "10": {
+      "native": {
+        "eval_rouge-1": 52.96483,
+        "eval_rouge-2": 30.69285,
+        "eval_rouge-l": 51.818942,
+        "eval_bleu-4": 22.638911,
+        "state_sha256": "8ae7b4afe2833f98488225c9357da22f3a58633cd9106dae2884739aa832ae82",
+        "predict_sha256": "5fbe15500a7531ea2be9734c7d8ae4400b09c57213f440aebf09b51a388b11e5"
+      },
+      "equal_answers": 3,
+      "equal_prompts": 4,
+      "equal_labels": 4,
+      "changed_adapter_tensors": 392,
+      "adapter_relative_error": 0.006185320858013833,
+      "candidate": {
+        "eval_rouge-1": 52.233069,
+        "eval_rouge-2": 30.292544,
+        "eval_rouge-l": 51.076094,
+        "eval_bleu-4": 22.609192,
+        "state_sha256": "7155252b22d4b30feb3bf0fcea88318b7d9ac6f94ffbdab6890ff76f37eebd29",
+        "predict_sha256": "4acf4a23343e335fe0a3f84dd258456539b7ad920183c4fb15b0e66e46372ae7"
+      },
+      "equal_metrics": []
+    },
+    "15": {
+      "native": {
+        "eval_rouge-1": 52.96483,
+        "eval_rouge-2": 30.69285,
+        "eval_rouge-l": 51.818942,
+        "eval_bleu-4": 22.638911,
+        "state_sha256": "1c588b122aeffb1212c1ff8ee3bab93a2ff24524c51cc67640b522e03e84ea57",
+        "predict_sha256": "5fbe15500a7531ea2be9734c7d8ae4400b09c57213f440aebf09b51a388b11e5"
+      },
+      "equal_answers": 4,
+      "equal_prompts": 4,
+      "equal_labels": 4,
+      "changed_adapter_tensors": 392,
+      "adapter_relative_error": 0.006309409534954052,
+      "candidate": {
+        "eval_rouge-1": 52.96483,
+        "eval_rouge-2": 30.69285,
+        "eval_rouge-l": 51.818942,
+        "eval_bleu-4": 22.638911,
+        "state_sha256": "b51095d4b0bb79c298540f408802f3f1cff6630ded59b6b70a25a3230dbab306",
+        "predict_sha256": "5fbe15500a7531ea2be9734c7d8ae4400b09c57213f440aebf09b51a388b11e5"
+      },
+      "equal_metrics": [
+        "eval_rouge-1",
+        "eval_rouge-2",
+        "eval_rouge-l",
+        "eval_bleu-4"
+      ]
+    },
+    "17": {
+      "native": {
+        "eval_rouge-1": 51.870208,
+        "eval_rouge-2": 30.269459,
+        "eval_rouge-l": 50.716973,
+        "eval_bleu-4": 22.628622
+      },
+      "candidate": {
+        "eval_rouge-1": 52.764984,
+        "eval_rouge-2": 30.292544,
+        "eval_rouge-l": 51.608008,
+        "eval_bleu-4": 22.650091
+      },
+      "equal_metrics": []
+    }
+  },
+  "native": {
+    "step": "279225.0",
+    "kind": "checkpoint control",
+    "slurm": [
+      "COMPLETED",
+      "0:0"
+    ],
+    "raw_log_sha256": "4625d3c22cf42c704edf724bc11f3751d080d7819bfe1f157a460b274338d2b9",
+    "best_checkpoint": 5,
+    "load_best_model_at_end": false
+  },
+  "candidate": {
+    "step": "275414.0",
+    "kind": "pytest",
+    "slurm": [
+      "FAILED",
+      "124:0"
+    ],
+    "raw_log_sha256": "a16cebebae7ab0cef3247cc4d9d397176613651465ca13ff4ff00ea2af99a143",
+    "best_checkpoint": 5,
+    "load_best_model_at_end": false
+  },
+  "limitation": "Step 17 has aggregate scores only. Candidate predictions and final adapter not verified. Candidate Slurm exit 124 retained."
+}

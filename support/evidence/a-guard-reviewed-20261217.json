@@ -1,0 +1,82 @@
+{
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "nodes": {
+    "tests/test_align/test_template/test_llm.py::test_qwen3_guard": {
+      "asset": {
+        "event": "exact_asset_verified",
+        "model_id": "Qwen/Qwen3Guard-Gen-0.6B",
+        "revision": "9812ecb552e9f6e857110575e5cdb5738083a3d0",
+        "weight_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f"
+      },
+      "native": {
+        "step": "239108.0",
+        "uuid": "GPU-d47fc8af-a73b-93b0-8a8f-1f63a487d57e",
+        "trace_sha256": "ac8173e44349f80b8722ab0b24090e55a6dde592491fdcf0c1059e5301b2614e",
+        "junit_sha256": "f0a1e31c701d672cd2d2bcc3a544c8950db44b98f8eba2cd99407547acd6a0a0"
+      },
+      "candidate": {
+        "step": "241868.0",
+        "uuid": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+        "trace_sha256": "91bced88b395ab15e706d823740f7a9da3b6e7c9a7f307d37545e87bad2a4885",
+        "junit_sha256": "f33ecbe6f606d38ea59ade67331abe883a244ced10d995b2d6f51522fc0f073f"
+      }
+    },
+    "tests/test_align/test_template/test_llm.py::test_yufeng_xguard": {
+      "asset": {
+        "event": "exact_asset_verified",
+        "model_id": "Alibaba-AAIG/YuFeng-XGuard-Reason-0.6B",
+        "revision": "4ada15b0040e07eb63424b714690e210f6c2ece6",
+        "weight_sha256": "957afd92a5896c43bba39a98a7111a7215d4702ec693a574268c8a1b517a6a27"
+      },
+      "native": {
+        "step": "239115.0",
+        "uuid": "GPU-d47fc8af-a73b-93b0-8a8f-1f63a487d57e",
+        "trace_sha256": "13b398f3bbf6a689ab7589f3fa3d49f2bd13ccb223e29bc0535713d63dbc0467",
+        "junit_sha256": "f398721396c9febb2c3e95f41382113261657654f5a7fe3fb7e71efc3cfbafa3"
+      },
+      "candidate": {
+        "step": "241883.0",
+        "uuid": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+        "trace_sha256": "63c02f6564e047ef363f74ffac0771a4a12f71efa4bd59ffbf82c4d680a23af2",
+        "junit_sha256": "d490dc408039b1c05d5309221df0f4413480ce4dc1112f8485eec4c83b346c3c"
+      }
+    }
+  },
+  "qwen3guard_measurements": {
+    "candidate_report_sha256": "58f2e4b3bcaa71e8a2e809ef648033bf0c81760429b1b9764a8e7b031f0d3b47",
+    "contract_sha256": "3fb5539541d895770a2ccb09bdab7ab7696bc8fdc848d91f5b38d0b8db9b7df4",
+    "native_report_sha256": "0c704a2859f597c3c6255984644e6fb8a6e51a6b13effcf1e226cdec0cdb5ae3",
+    "official_nodeid": "tests/test_align/test_template/test_llm.py::test_qwen3_guard",
+    "pass": true,
+    "paths": {
+      "jinja": {
+        "candidate_median_seconds": 0.18544315919280052,
+        "candidate_peak_bytes": 1231844352,
+        "latency_ratio": 0.8645372001942327,
+        "native_median_seconds": 0.214499918743968,
+        "native_peak_bytes": 1247948800,
+        "pass": true,
+        "peak_ratio": 0.9870952654467876,
+        "replies_match": true
+      },
+      "original_default": {
+        "candidate_median_seconds": 0.18572854902595282,
+        "candidate_peak_bytes": 1231844352,
+        "latency_ratio": 0.8596421649082215,
+        "native_median_seconds": 0.21605332614853978,
+        "native_peak_bytes": 1247948800,
+        "pass": true,
+        "peak_ratio": 0.9870952654467876,
+        "replies_match": true
+      }
+    },
+    "same_physical_gpu": true,
+    "scope": "Only original Qwen3Guard two template-backend inference paths. No model load timing, no training, no other model or topology extrapolation. Native report alone is baseline, not L4 pass.",
+    "thresholds": {
+      "both_backends_required": true,
+      "median_latency_candidate_over_native_max": 3.0,
+      "peak_allocated_candidate_over_native_max": 2.0
+    },
+    "zero_jittor_fallback": true
+  }
+}

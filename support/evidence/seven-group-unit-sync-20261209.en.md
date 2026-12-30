@@ -75,3 +75,21 @@ The G results add no Jittor CUDA credit. Group E's Llama 3.2 vLLM original at `2
 | F | `tests/test_align/test_template/test_video.py::test_ovis2_5` | The native `254041.0` and Jittor `254419.0` originals each passed on one RTX 4090. Full acceptance covers the tested configuration. |
 | F | `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` | The native `254376.0` and Jittor `254381.0` originals each passed on one RTX 4090. Full acceptance covers the tested configuration. |
 | G | `tests/eval/test_eval.py::test_eval_mllm` | Jittor `254758.0` ran all 10 original RealWorldQA samples on one RTX 4090, generated 85 tokens in total, and recorded one JUnit pass with no worker exception. Native `250619.0` is reused. This update records original-function CUDA L1. |
+
+The five Agent entries above are included in the [original-scope review](g-agent-l1-20261217.en.md).
+
+Group E adds [Hunyuan-4B template parity](e-hunyuan4b-20261217.en.md).
+
+Group G adds [Youtu tool-call acceptance](g-youtu-20261217.en.md).
+
+Group G adds [Qwen/Qwen2-VL-7B-Instruct app startup](g-app-mllm-20261217.en.md).
+
+Group G adds [Qwen/Qwen2-Audio-7B-Instruct app startup](g-app-audio-20261217.en.md).
+
+Group E adds [01ai/Yi-6B-Chat template acceptance](e-astra2-yi6b-20261217.en.md).
+
+Group E adds [allenai/OLMoE-1B-7B-0924-Instruct template acceptance](e-astra2-olmoe-20261217.en.md).
+
+Group E verified the original two-template assertion for [test_megrez](e-megrez-l1-20261217.en.md) (step 275355.0).
+
+Group E verified the original two-template assertion for [test_deepseek_prover_v2](e-prover-v2-l1-20261217.en.md) (step 275356.0).

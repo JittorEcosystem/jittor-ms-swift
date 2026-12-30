@@ -97,7 +97,9 @@ def test_official_runner_uses_external_test_only_tree(monkeypatch,tmp_path):
         Path(json.loads(command[-1])[2]).write_text(json.dumps(dict(receipt,kind='official-tests',exit_code=0)),encoding='utf-8')
         return {'returncode':0, 'worker_process_exit_code':0, 'error':None,
                 'error_type':None, 'process_control':{'closed':True}}
-    monkeypatch.setattr(run_upstream_tests,'run_worker',fake_run);monkeypatch.setenv('PYTEST_ADDOPTS','-k skip');monkeypatch.setenv('PYTEST_PLUGINS','foreign_plugin')
+    monkeypatch.setattr(run_upstream_tests, 'run_worker', fake_run)
+    monkeypatch.setenv('PYTEST_ADDOPTS', '-k skip')
+    monkeypatch.setenv('PYTEST_PLUGINS', 'foreign_plugin')
     monkeypatch.setattr(sys,'argv',['runner','--backend','torch','--suite','sampler-contracts','--output',str(target)])
     assert run_upstream_tests.main()==0 and seen['called']
 
@@ -159,6 +161,36 @@ def test_benchmark_full_state_rejects_missing_backbone(tmp_path):
     path=tmp_path/'state.npz';np.savez(path,lora_A=np.zeros((1,)))
     model=SimpleNamespace(named_parameters=lambda:[('backbone',SimpleNamespace(shape=(1,)))],named_buffers=lambda:[])
     with pytest.raises(ValueError,match='all parameters'):benchmark.transfer_state(model,None,path)
+
+
+@pytest.mark.parametrize('entry', ['read', 'write'])
+@pytest.mark.parametrize('collision', ['parameter', 'buffer', 'both'])
+def test_state_names_cannot_hide_an_entry(tmp_path, entry, collision):
+    # Identical objects still need unambiguous names in both directions.
+    value = SimpleNamespace(device='cpu')
+    item = ('same', value)
+    parameters = {'parameter': [item, item], 'buffer': [], 'both': [item]}[collision]
+    buffers = {'parameter': [], 'buffer': [item, item], 'both': [item]}[collision]
+    model = SimpleNamespace(named_parameters=lambda: iter(parameters), named_buffers=lambda: iter(buffers))
+    with pytest.raises(ValueError, match='Ambiguous state names'):
+        if entry == 'read':
+            benchmark.transfer_state(model, None, tmp_path / 'unopened.npz')
+        else:
+            benchmark.snapshot(model, None, None, 'cpu')
+
+
+def test_snapshot_copies_distinct_names_even_when_they_share_one_value():
+    import numpy as np
+
+    source = np.array([4.0], dtype=np.float32)
+    value = SimpleNamespace(device='cpu', detach=lambda: value, cpu=lambda: value, numpy=lambda: source)
+    model = SimpleNamespace(named_parameters=lambda: [('p', value)], named_buffers=lambda: [('b', value)])
+    arrays = benchmark.snapshot(model, None, None, 'cpu')
+    source[0] = 7.0
+    assert list(arrays) == ['p', 'b']
+    assert arrays['p'].tolist() == arrays['b'].tolist() == [4.0]
+    assert not np.shares_memory(arrays['p'], arrays['b'])
+
 
 def test_output_cannot_overwrite(tmp_path):
     path=tmp_path/'evidence.json';path.write_text('{}')

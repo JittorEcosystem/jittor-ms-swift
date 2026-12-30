@@ -1,0 +1,123 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+  "baseline_accepted": false,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "2c54d5a09e7e92d4f5126b92a5a457448c9593e6",
+  "transformers": "4.56.2",
+  "device": "NVIDIA GeForce RTX 4090",
+  "host": "cscg-qh04",
+  "same_device_uuid": true,
+  "scope": "Repaired CUDA configuration, L1 and L2 only. L3 and L4 inapplicable.",
+  "native": {
+    "step": "257281.0",
+    "allocated_gpu_count": 1,
+    "torch": "2.11.0+cu130",
+    "junit_sha256": "f2e670ae29ac3a051a1b2cf2215fcfc0837a5a589750960ca9955a3912461e42",
+    "parent": "FAILED 21:0 on prior candidate comparison. Reuse only archived native reference validated against 253416.0."
+  },
+  "jittor": {
+    "step": "278082.0",
+    "allocated_gpu_count": 1,
+    "source": "1a4528f8c861879cacf85d27005316df5f27727c",
+    "flash_attention": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "terminal": "COMPLETED 0:0",
+    "junit_passes": [
+      "return_only",
+      "observed"
+    ],
+    "extension_sha256": [
+      "9df0014ac34cfdac9fdb74cd9fd703b7c4761f53ffdbf2dd72f96f44886788a2",
+      "082657b2ff4f30cdff3c4bb1cb56206d365d540e71f2f944df80f637bc4a84aa"
+    ]
+  },
+  "trajectory": [
+    {
+      "request": 0,
+      "Native_forwards": 10,
+      "Candidate_forwards": 10,
+      "compared_same_prefix_forwards": 10,
+      "outside_pinned_Torch_dtype_defaults": 0,
+      "outside_additional_nonrelaxation_guard": 0,
+      "generated_sequence_exact": true,
+      "first_nonmatching_prefix_step": null
+    },
+    {
+      "request": 1,
+      "Native_forwards": 67,
+      "Candidate_forwards": 67,
+      "compared_same_prefix_forwards": 67,
+      "outside_pinned_Torch_dtype_defaults": 0,
+      "outside_additional_nonrelaxation_guard": 0,
+      "generated_sequence_exact": true,
+      "first_nonmatching_prefix_step": null
+    },
+    {
+      "request": 2,
+      "Native_forwards": 10,
+      "Candidate_forwards": 10,
+      "compared_same_prefix_forwards": 10,
+      "outside_pinned_Torch_dtype_defaults": 0,
+      "outside_additional_nonrelaxation_guard": 0,
+      "generated_sequence_exact": true,
+      "first_nonmatching_prefix_step": null
+    },
+    {
+      "request": 3,
+      "Native_forwards": 67,
+      "Candidate_forwards": 67,
+      "compared_same_prefix_forwards": 67,
+      "outside_pinned_Torch_dtype_defaults": 0,
+      "outside_additional_nonrelaxation_guard": 0,
+      "generated_sequence_exact": true,
+      "first_nonmatching_prefix_step": null
+    }
+  ],
+  "state": [
+    {
+      "kind": "parameters",
+      "Native_count": 399,
+      "Candidate_count": 399,
+      "mismatched_names": []
+    },
+    {
+      "kind": "buffers",
+      "Native_count": 1,
+      "Candidate_count": 1,
+      "mismatched_names": []
+    }
+  ],
+  "bf16_logits_per_step": 151936,
+  "strict_different": 0,
+  "all_three_sequences_exact": true,
+  "mode": "greedy_search",
+  "use_model_defaults": false,
+  "comparator_note": "The unchanged comparator copies source_commit from its historical contract. That field identifies the old candidate, not the installed Jittor source above. Its diagnostic result does not itself grant acceptance.",
+  "excluded": [
+    "257115.0",
+    "278047.0"
+  ],
+  "sha256": {
+    "278082/native/full-trajectory-result.json": "f87402c75fc2649cccd648339080cbeec677e1d8af098b0969ef60014640310d",
+    "278082/candidate-control/full-trajectory-result.json": "7205c3a42f06a67f059eb8de9df1fd45588be191cb4674bc8b5bc193e4386d9c",
+    "278082/candidate/full-trajectory-result.json": "2db183ad3e2677693960d9d870ba32861f6356ebbce709c80f98373f4e5b3fe7",
+    "278082/candidate-control/original-junit.xml": "971805f61cf1d7f05bcada7e0e1fcc10dd60d7cec4862adeb7924f0dbaa86d7a",
+    "278082/candidate/original-junit.xml": "6d7f2a289c008dcef0a337c9af544096710d1e7996322e0ae2f92c385f6c2364",
+    "278082/candidate-yufeng-placement": "b05355545ecc6eed9f2026067b80ea2af5c06bc1ee7c56790ba854076ea838e3",
+    "278082/candidate-yufeng-isolation": "5e8b132ad912b2cd3c1a2612af3c7dd56f7740b18ba47f3268bee6fba091d24c",
+    "278082/candidate-yufeng-import.log": "d23486b1891cd9a42a578aac3c41b2fa44e5eac341d045f179ff01a0b61b570c",
+    "278082/control.log": "af9cb31ac3d8804d2b863be0df4316b3a46e979e5eaecc602732cbff962e20d0",
+    "278082/candidate-yufeng.log": "d5acd29bd6860dc8382fb643634b82efe1c8731b2c88340b46e30d2fd91712d1",
+    "278082/full-l2-comparison.json": "bbff21146081f8e0962cfebdd3486dcdab2e6acf052fd5e6432724373d40380c",
+    "278082/extension-check.txt": "6d50920f29d9107b6673b00d5fbcdb4330f2a9ddf56fba0c31e0476d53626178",
+    "278082/signature-native-reference-gate.json": "04e195e0bd7d0cced27a71d848f48ee5d863b10d9d2d4f3139be14505088f04f",
+    "pair.sbatch": "1b7ff35c2ce6bfb04410d42e92ebc29e04dd63fa95b610d0c4e49d66c3dc540c",
+    "pair.sha256": "e77a06e9e3aeabdbd2d8a27600d4190d67a749a5cf4a7475af576c29bbd85a00",
+    "greedy.sha256": "d049bbe4730773d566bf04908b7a47c5c366cb5aca2346c044621752da04c377",
+    "native257281.sha256": "b07c21057f397febef2013f3b2a96d72052bbd02323b84575505786ff015d76b",
+    "278082-accounting.psv": "f8a9b429e689de6a47e9a6014d02c9a5fc335acc53eeb6e4e2b983a40a1d27bb"
+  }
+}

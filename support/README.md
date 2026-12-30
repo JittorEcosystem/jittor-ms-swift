@@ -2,6 +2,8 @@
 
 `tasks.json` 定义官方任务名称与顺序；`public-task-summary.json` 是公开双语表的唯一展示登记源，只收录可公开的设备状态、已核实的去重配置数、模型家族、精度和固定旧版证据链接。内部运行证据留在仓外，不复制到公开登记源。上游任务与测试源码按 `upstream/lock.json` 的 Swift 固定版本链接。
 
+[历史配对索引](representative-history.json)列出代表性单测的设备归属和已配对示例的范围。展示登记源中的 `representative_history` 固定索引摘要和总数。用例按节点 ID 去重，示例按脚本和设备去重。更新时核对冻结台账、上游文件清单和 `tools/task_sources.py`，重新生成两种语言的支持页与验证页。历史记录不提升当前版本状态，原始回执保留在仓库外。
+
 先更新登记源，再运行 `python tools/check_support.py`、`python tools/support_matrix.py --update` 和 `python tools/support_matrix.py`。最后运行公开内容扫描及主机测试。不要手改生成页。表格设备格只显示限定状态与覆盖数，点击进入同任务的验证节；单测覆盖数是选定官方节点，示例覆盖数是可核实的不同配置。未核实的数量不显示。
 
 模型生成数据采样的单卡本地 Transformers 适配记录见[任务验收索引](evidence/SAMPLER-SAMPLE-cuda-bounded-20261107.json)。该条目记录四行 JSONL 的有界执行结果；官方 vLLM/4卡/视觉/PRM 与远程数据配置仍未验收，CUDA 支持矩阵保持未验证。

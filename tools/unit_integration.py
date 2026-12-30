@@ -1,8 +1,8 @@
 """Bind an explicit dependency recipe to real metadata, RECORD and source bytes."""
 import base64
 import csv
-from email.parser import BytesParser
 import hashlib
+from email.parser import BytesParser
 import importlib
 import importlib.util
 from importlib.metadata import PathDistribution
@@ -12,6 +12,9 @@ from pathlib import Path, PurePosixPath
 import re
 import tomllib
 
+from evidence_io import file_sha256 as _sha
+from support_history import matches_results
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'tools/unit_integration.py'
 
@@ -19,14 +22,6 @@ SOURCE = 'tools/unit_integration.py'
 def _require(condition, message):
     if not condition:
         raise ValueError('Unit integration: ' + message)
-
-
-def _sha(path):
-    digest = hashlib.sha256()
-    with path.open('rb') as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b''):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def _root(integration):
@@ -73,11 +68,34 @@ def _requirements(values):
     return result
 
 
+def _validate_observers(marker, historical, guard):
+    # Check the current observers without changing the historical recipe hashes.
+    _require(marker.get('schema') in ('jittor-ms-swift-source-qualification-v1',
+                                       'jittor-ms-swift-source-qualification-v2')
+             and marker.get('status') == 'pending'
+             and marker.get('historical_evidence_reused_for_new_source') is False
+             and matches_results(marker, historical),
+             'observer source bridge differs from historical result')
+    current = hashlib.sha256((ROOT / SOURCE).read_bytes()).hexdigest()
+    expected = {'historical_sha256': guard[SOURCE], 'current_sha256': current}
+    _require(marker.get('workflow_source_updates', {}).get(SOURCE) == expected,
+             'integration tool differs from source guard')
+    for helper in ('tools/evidence_io.py', 'tools/support_history.py'):
+        _require(marker.get('workflow_source_additions', {}).get(helper)
+                 == hashlib.sha256((ROOT / helper).read_bytes()).hexdigest(),
+                 'integration hash helper differs from source guard')
+
+
 def validate_declaration(integration, config):
     root = _root(integration)
     files = source_inventory(integration)
-    guard = json.loads((ROOT / 'support/results.json').read_bytes())['workflow_tool_sha256']
-    _require(guard.get(SOURCE) == _sha(ROOT / SOURCE), 'integration tool differs from source guard')
+    historical = (ROOT / 'support/results.json').read_bytes()
+    guard = json.loads(historical)['workflow_tool_sha256']
+    observers = (SOURCE, 'tools/evidence_io.py')
+    if not all(guard.get(name) == hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+               for name in observers):
+        marker = json.loads((ROOT / 'support/source-qualification.json').read_bytes())
+        _validate_observers(marker, historical, guard)
     _require(files and all(guard.get(name) == digest for name, digest in files.items()),
              'recipe source differs from source guard')
     project = tomllib.loads((root / 'pyproject.toml').read_text(encoding='utf-8'))['project']

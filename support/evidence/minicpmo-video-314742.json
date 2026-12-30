@@ -1,0 +1,102 @@
+{
+  "node": "tests/test_align/test_vllm_vlm.py::test_minicpmo_2_6_video",
+  "accepted": false,
+  "scope": "Archived exact-response failures with a 9 GiB MLP offload budget. Separate offline processor and text checks. Re-encoded IDs are not generation traces.",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "inputs": {
+    "prompt_tokens": 83,
+    "frames": 10,
+    "tiles": 30,
+    "processor_record_sha256": "0e073be844419bb2548d62632d30ac7416b2f8e970b59c0062d249aa4d566131"
+  },
+  "reencoding": {
+    "limit": 64,
+    "expected_tokens": 64,
+    "tokenizer": "MiniCPMOTokenizerFast",
+    "tokenizer_sha": "e035c20fe6e2600ac2e92c828b859062e68d09d2ba93d83c8b851772fd978666",
+    "steps": [
+      {
+        "step": "314741.0",
+        "reencoded_tokens": 64,
+        "common_characters": 51,
+        "common_reencoded_tokens": 11,
+        "expected_token_id": 17247,
+        "observed_token_id": 2922,
+        "text_sha256": "31b2d736ac71abea607dbfb61cb47708310f3ab42500d9acc8166d9b20cfcc7a",
+        "first_expected": " deeply",
+        "first_observed": " eng"
+      },
+      {
+        "step": "314742.0",
+        "reencoded_tokens": 64,
+        "common_characters": 94,
+        "common_reencoded_tokens": 20,
+        "expected_token_id": 11,
+        "observed_token_id": 374,
+        "text_sha256": "4b3db4af3c0898b2591a5542e0ec9cc12022ae26d3ecabcedb9561b9abcf3ef9",
+        "first_expected": ",",
+        "first_observed": " is"
+      }
+    ]
+  },
+  "native": {
+    "node_id": "tests/test_align/test_vllm_vlm.py::test_minicpmo_2_6_video",
+    "step": "314741.0",
+    "host": "cscg-qh04",
+    "gpu_count": 1,
+    "engine": {
+      "dtype": "bfloat16",
+      "model": "OpenBMB/MiniCPM-o-2_6",
+      "offload": 9.0,
+      "max_model_len": 8192,
+      "limit_mm_per_prompt": {
+        "image": 16,
+        "video": 2
+      },
+      "gpu_memory_utilization": 0.6,
+      "enforce_eager": true
+    },
+    "result": "assertion_failed",
+    "files": {
+      "raw.log": "40267ab694b237221c52672a9246c6c196f256b70ffa4717b5d84173c0c9084a",
+      "official-original.xml": "444498a9758d4e596d7fb2d8e044cbc221aa35bc868a36f0e0efc034dd8f6f54",
+      "source-check": "795f112c95a70b0136f906690f9e3291f4483a664162f0286a49ae1ea2cc42ee",
+      "pytest-end.json": "9a85b54a8c95af722a3a2d9444388cb88911de79dd9da3925e8633ceb39b82cc",
+      "gpu-monitor.csv": "947d96c2e1429c09d4224b996753b47ea36c8c8369e37693756c076498c2a2a9",
+      "step-full.txt": "44975693dcf8ee4607d039525489cc433295bc61406e1441ee1f24da6e7d4e3f",
+      "identity.json": "7e71ff96fdbbd163d6983f163c4bcbd2f4f99223b0d1c8c8edea78f8c0267582"
+    },
+    "language_attention": "FLASH_ATTN"
+  },
+  "candidate": {
+    "node_id": "tests/test_align/test_vllm_vlm.py::test_minicpmo_2_6_video",
+    "step": "314742.0",
+    "host": "cscg-qh04",
+    "gpu_count": 1,
+    "engine": {
+      "dtype": "bfloat16",
+      "model": "OpenBMB/MiniCPM-o-2_6",
+      "offload": 9.0,
+      "max_model_len": 8192,
+      "limit_mm_per_prompt": {
+        "image": 16,
+        "video": 2
+      },
+      "gpu_memory_utilization": 0.6,
+      "enforce_eager": true
+    },
+    "result": "assertion_failed",
+    "files": {
+      "raw.log": "defdce4da3ea6b512ae7f8c27cb86f43e6cda6f14155fa7d10681ee8f8e6f168",
+      "official-original.xml": "d1014cfbf00aaff4190f121dbc5136ec23fd99efbe3e49108d53c49c7e26bd73",
+      "source-check": "795f112c95a70b0136f906690f9e3291f4483a664162f0286a49ae1ea2cc42ee",
+      "pytest-end.json": "5ed8fd0830678e579568619ea4652481aae0a556db8fc3be320eca22fec14afc",
+      "gpu-monitor.csv": "4dabf6c7eabd4225c148ba9a83715cc695132550fb2ccc4944964af21118abc4",
+      "step-full.txt": "a9b15c39252e520f0fb87a5f4b52a55be4842af79dd18690271132d5d083cfb8",
+      "identity.json": "44bba0aefff242668704b176bb0014628b335527a27d105351dd8f0c44bf2062"
+    },
+    "frontend_fallback_count": 0,
+    "language_attention": "TRITON_ATTN"
+  }
+}

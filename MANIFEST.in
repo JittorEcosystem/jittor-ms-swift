@@ -1,11 +1,12 @@
 include README.md README.en.md LICENSE.txt AGENTS.md compatibility.json
-include .github/workflows/ci.yml
-graft docs
-graft support
-graft tools
-graft tests
-graft examples
-graft upstream
-graft recipes
+include support/default-framework-archive.json
+include docs/isolated-recipes.md docs/isolated-recipes.en.md
+include docs/cpu-awq-explicit-backend.md docs/cpu-awq-explicit-backend.en.md
+include tools/check_package.py tools/materialize_recipe.py
+# Setuptools includes test*.py by default. Only ship standalone SDK tests.
+prune tests
+include tests/conftest.py
+include tests/test_audio_inputs.py tests/test_awq_cpu_lifecycle.py tests/test_template_registry.py
+include tests/test_recipe_consistency.py tests/test_package_boundaries.py
 global-exclude *.py[cod]
 global-exclude __pycache__

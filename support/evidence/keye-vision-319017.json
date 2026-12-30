@@ -1,0 +1,165 @@
+{
+  "node_id": "tests/test_align/test_vllm_vlm.py::test_keye_vl",
+  "l2_passed": false,
+  "records": [
+    {
+      "node": "tests/test_align/test_vllm_vlm.py::test_keye_vl",
+      "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+      "step": "318992.0",
+      "native_step": "317108.0",
+      "previous_candidate_step": "317109.0",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpu_count": 1,
+      "peak_sampled_mib": 15696,
+      "elapsed": "00:06:03",
+      "exit_code": "0:0",
+      "engine": {
+        "vision": "TORCH_SDPA",
+        "dtype": "bfloat16",
+        "model": "Kwai-Keye/Keye-VL-8B-Preview",
+        "offload": 9.0,
+        "params": [
+          "mlp.down_proj",
+          "mlp.gate_up_proj"
+        ],
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.6,
+        "limit_mm_per_prompt": {
+          "image": 5,
+          "video": 0
+        },
+        "enforce_eager": true
+      },
+      "flash_stats_at_first_token": {
+        "hits": 0,
+        "misses": {
+          "dtype": 54
+        },
+        "casts": {},
+        "backend": null
+      },
+      "backend_fallback_count": 0,
+      "captured_tokens": 64,
+      "comparison": {
+        "steps": 64,
+        "elements": 9723904,
+        "bad": 4002253,
+        "changed": 8170023,
+        "peak": 0.75,
+        "same_text": true,
+        "matching_prefix_tokens": 64
+      },
+      "threshold": "abs(candidate - native) <= 0.01 + 0.01 * abs(native)",
+      "status": "L2 failed",
+      "pytest_rerun": false,
+      "accepted": false,
+      "sha256": {
+        "raw.log": "fde1ddc7154aff0304b7334fc01c030c9c6433622b0bc5f4bfb1a44366b7f41e",
+        "tokens.jsonl": "9ddc87c4c50b183e9f527c72be42a0a81a74a543a719189e399334002ccce19b",
+        "gpu-monitor.csv": "12c7b40aaef4f67ababa9a01c223096428d5b7158e02b8d2ca1831187abeaba2",
+        "l2-end.json": "14c90862ddca51e4ce6ce26bd8ad00d9a89fe341e2bc167384d2e05490883ac0"
+      }
+    },
+    {
+      "node": "tests/test_align/test_vllm_vlm.py::test_keye_vl",
+      "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+      "step": "319017.0",
+      "native_step": "317108.0",
+      "previous_candidate_step": "317109.0",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpu_count": 1,
+      "peak_sampled_mib": 15706,
+      "elapsed": "00:04:09",
+      "exit_code": "0:0",
+      "engine": {
+        "vision": "TORCH_SDPA",
+        "dtype": "bfloat16",
+        "model": "Kwai-Keye/Keye-VL-8B-Preview",
+        "offload": 9.0,
+        "params": [
+          "mlp.down_proj",
+          "mlp.gate_up_proj"
+        ],
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.6,
+        "limit_mm_per_prompt": {
+          "image": 5,
+          "video": 0
+        },
+        "enforce_eager": true
+      },
+      "flash_stats_at_first_token": {
+        "hits": 54,
+        "misses": {},
+        "casts": {},
+        "backend": "flashattn_jittor_official"
+      },
+      "backend_fallback_count": 0,
+      "captured_tokens": 64,
+      "comparison": {
+        "steps": 30,
+        "elements": 4558080,
+        "bad": 2122959,
+        "changed": 3949250,
+        "peak": 0.875,
+        "same_text": false,
+        "matching_prefix_tokens": 29
+      },
+      "threshold": "abs(candidate - native) <= 0.01 + 0.01 * abs(native)",
+      "status": "L2 failed",
+      "pytest_rerun": false,
+      "accepted": false,
+      "sha256": {
+        "raw.log": "a06e94a6efd8ebb621c722dfcdc3f8f2acad9cfd59408cb9fce0d16a17ce328b",
+        "tokens.jsonl": "a2bdf940c299d52d90fee6908c493d4ece1a38564f52ba754976f73e74607a59",
+        "gpu-monitor.csv": "c2be41b2208b242fbfcd731701bbf988cbd116b62a838a09cc81dec3b5786997",
+        "l2-end.json": "14c90862ddca51e4ce6ce26bd8ad00d9a89fe341e2bc167384d2e05490883ac0"
+      }
+    }
+  ],
+  "comparison": {
+    "summary": {
+      "both": 1372054,
+      "recovered": 686838,
+      "lost": 750905
+    },
+    "improved_rows": 16,
+    "unchanged_sdpa_scores": 9723904,
+    "first_token_mismatch": {
+      "position": 30,
+      "both": 39372,
+      "recovered": 24110,
+      "lost": 27892,
+      "tokens": [
+        803,
+        279
+      ],
+      "scores": [
+        [
+          31.75,
+          31.5
+        ],
+        [
+          31.875,
+          31.5
+        ],
+        [
+          31.5,
+          31.75
+        ]
+      ],
+      "ties": [
+        1,
+        1,
+        1
+      ]
+    },
+    "score_order": [
+      "317108.0",
+      "318992.0",
+      "319017.0"
+    ],
+    "common_prefix_elements": 4558080,
+    "scope": "Both counts scores outside tolerance in both runs. Recovered and lost compare 319017.0 against 318992.0 using native 317108.0 as reference. The first differing token is included."
+  }
+}

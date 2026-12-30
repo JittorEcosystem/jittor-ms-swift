@@ -68,6 +68,14 @@ python tools/check_unit_evidence.py --input "$STATE/official-jittor.json" --outp
 
 **代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。以选定配置为验收范围。其他配置保持未验证；部分验证记录已覆盖的配置。
 
+## 交互输入和子进程退出
+
+对需要读取标准输入的官方测试，可在单个明确的 `--node` 后附加 `--stdin-file "$STATE/answers.txt"`。可以选择整个文件，前提是 pytest 实际只收集到一个测试。执行器会拒绝测试套件、多个选择或仅收集模式。请使用仓库外的 UTF-8 文本，并保留原件供复核。启动器和工作进程记录解析后的路径、字节数及 SHA-256 摘要。测试必须读完整份输入才能通过，复核工具会重开原件核对身份。测试本身可能回显内容，请勿写入敏感信息。
+
+Linux 工作进程成功退出后，监管器会在既有宽限期内等待子进程正常关闭管道。超过期限仍有存活子进程时，监管器继续清理并将本次执行记为失败。中断、超时和工作进程失败的处理方式不变。
+
+密封清单可同时包含一个已验证的 `local-model-alias-v1` 模型别名和独立的 `dataset` 回执。模型副本须与原模型标识及来源文件字节一致，各数据集分别核对准备回执及身份信息。清单拒绝重复模型和混用其他模型回执类型。
+
 ## 官方测试的显式在线输入资产
 
 官方 runner 默认将四个 SDK 开关（`HF_HUB_OFFLINE`、`HF_DATASETS_OFFLINE`、`TRANSFORMERS_OFFLINE`、`MODELSCOPE_OFFLINE`）设为 `1`。数据已经缓存时，SDK 仍可能需要实时 Hub 元数据重建带哈希的 builder 配置。审查过的整文件输入流程可显式使用 `--allow-network-assets --asset-manifest "$STATE/inputs.json"`，将 worker 四个开关统一设为 `0`。原测试字节、SDK 调用、断言、安装守卫和张量观测保持完整。父进程与 worker 保存所选策略、实际前后开关、去除凭据的配置 endpoint，以及仓外清单的 SHA256；成功 worker 缺少这些证据仍会被拒绝。

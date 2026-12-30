@@ -1,0 +1,47 @@
+{
+  "node": "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
+  "step": "284288.0",
+  "device": "1 x RTX 4090",
+  "exit": 1,
+  "regression_step": "284147.0",
+  "regression_sha256": "b445e7bf61ccd6435b9d4c88a39704745d5fb3ce6318122f7b57dbabb777dbac",
+  "vision": [
+    {
+      "input_hash": "d3b589ffe716931320c2fc08d184ab255bfb4cf231325529cde64ea8c2c56ade",
+      "output_hash": "739c941dc8d532156a9c2e3c844bd63d194b4f61617b13261b8d18ca405a193e",
+      "fallback": 0,
+      "module": "CLIPVisionTower"
+    },
+    {
+      "input_hash": "739c941dc8d532156a9c2e3c844bd63d194b4f61617b13261b8d18ca405a193e",
+      "output_hash": "f8115011ce052a98f3906cb2ced6624d1f73c008fa8c7a6dbbb4d87dab0bddc5",
+      "fallback": 0,
+      "module": "MlpProjector"
+    },
+    {
+      "input_hash": "d3b589ffe716931320c2fc08d184ab255bfb4cf231325529cde64ea8c2c56ade",
+      "output_hash": "54994d15d35b7020d27e621279bb48a919261ae8155e5c3e59337da4c6322bb9",
+      "fallback": 0,
+      "module": "CLIPVisionTower"
+    },
+    {
+      "input_hash": "54994d15d35b7020d27e621279bb48a919261ae8155e5c3e59337da4c6322bb9",
+      "output_hash": "0550c12061c68658e37e0c7d829bb22f809c0f95f85547a60d399a39f8148db0",
+      "fallback": 0,
+      "module": "MlpProjector"
+    }
+  ],
+  "lengths": [
+    298,
+    324
+  ],
+  "common_prefix": 10,
+  "sha256": {
+    "answer-0.json": "6944be8a5c7e2ae4458d05b1c6395218aaa88e146e17689c3c457296a00972ad",
+    "answer-1.json": "08ee754ea89cbcbfc1ae04b3f8ec779581dc1fbbecc476ace4c6f5d3a88583d9",
+    "vision.jsonl": "f7732efc7c7653e33b22d43b6e76ae7a8be8c41d9b77dd21c57439bbdde003b1",
+    "raw.log": "2bbbb7194440cb4bb27c92a639d45faa4c6a1ba3302204a3b9ff01c135a9167a"
+  },
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "new_acceptance": false
+}

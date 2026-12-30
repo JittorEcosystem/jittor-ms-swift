@@ -6,47 +6,23 @@ from pathlib import Path
 import sys
 import sysconfig
 
+# Preserve the named recipe exports used by existing clients.
+from ._recipes import (
+    CPU_BERT_GPTQ7_RECIPE as CPU_BERT_GPTQ7_RECIPE,
+    CPU_GPTQ_PROFILES,
+    CPU_QUICK_TEACHER_MATH_RECIPE as CPU_QUICK_TEACHER_MATH_RECIPE,
+    RECIPE as RECIPE,
+    RECIPE_PROFILES,
+    profile_version,
+)
+
 try:
     __version__ = version('jittor-ms-swift')
 except PackageNotFoundError:
     __version__ = '2.0.0.dev1'
 
-RECIPE = {'ms-swift':'4.5.2','transformers':'4.56.2','peft':'0.17.1','accelerate':'1.10.1','trl':'0.26.2','msgspec':'0.19.0','numpy':'1.26.4','pyarrow':'19.0.1','datasets':'3.6.0'}
-
-# These are physical Native wheel distributions used only as dependencies;
-# they are not the Jittor backend or the public TorchNamespace version.
-CPU_BERT_GPTQ7_RECIPE = {
-    'ms-swift': '4.5.2',
-    'transformers': '5.4.0',
-    'peft': '0.18.1',
-    'accelerate': '1.16.0',
-    'trl': '0.26.2',
-    'numpy': '2.2.6',
-    'pyarrow': '26.0.1',
-    'datasets': '4.8.4',
-    'torch': '2.10.0+cpu',
-    'torchvision': '0.25.0+cpu',
-    'torchao': '0.16.0',
-    'optimum': '2.3.0',
-    'gptqmodel': '7.0.0',
-}
-CPU_QUICK_TEACHER_MATH_RECIPE = {
-    **CPU_BERT_GPTQ7_RECIPE,
-    'msgspec': '0.23.0',
-    'math-verify': '0.9.0',
-    'latex2sympy2-extended': '1.11.0',
-    'antlr4-python3-runtime': '4.13.2',
-    'sympy': '1.14.0',
-}
-
 CPU_BERT_GPTQ7_SHIM_METADATA = {'torch': '2.11.0', 'torchvision': '0.26.0'}
 CPU_BERT_GPTQ7_NAMESPACE_OWNER = '2.0.2'
-RECIPE_PROFILES = {
-    'default': RECIPE,
-    'cpu-bert-gptq7': CPU_BERT_GPTQ7_RECIPE,
-    'cpu-reward-internlm2-gptq7': CPU_BERT_GPTQ7_RECIPE,
-    'cpu-quick-teacher-math': CPU_QUICK_TEACHER_MATH_RECIPE,
-}
 
 
 def _physical_distribution_version(name):
@@ -88,21 +64,30 @@ def _check_cpu_bert_gptq7_shim_identity():
     }
 
 
-def check_versions(profile='default'):
-    """Validate a named recipe; Candidate checks physical wheels and shim separately."""
+def check_versions(profile=None):
+    """Check installed distributions against the selected integration profile."""
+    base, _, suffix = __version__.partition("+")
+    if suffix.startswith("profile."):
+        selected = suffix[len("profile."):].replace(".", "-")
+        if (profile_version(base, selected) != __version__
+                or (profile is not None and selected != profile)):
+            raise ValueError(f"Installed recipe {selected!r} differs from requested profile {profile!r}")
+        profile = selected
+    elif profile is None:
+        profile = "default"
     try:
         recipe = RECIPE_PROFILES[profile]
     except KeyError as error:
         raise ValueError(f'Unknown ms-swift integration recipe profile: {profile!r}') from error
     installed = {
         name: (_physical_distribution_version(name)
-               if profile in ('cpu-bert-gptq7', 'cpu-reward-internlm2-gptq7', 'cpu-quick-teacher-math') and name in ('torch', 'torchvision')
+               if name in CPU_BERT_GPTQ7_SHIM_METADATA
                else version(name))
         for name in recipe
     }
     if installed != recipe:
         raise RuntimeError(
             f'Installed packages do not match recipe profile {profile!r}: ' + repr(installed))
-    if profile in ('cpu-bert-gptq7', 'cpu-reward-internlm2-gptq7', 'cpu-quick-teacher-math'):
+    if profile in CPU_GPTQ_PROFILES:
         _check_cpu_bert_gptq7_shim_identity()
     return installed

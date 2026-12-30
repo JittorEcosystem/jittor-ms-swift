@@ -1,0 +1,65 @@
+{
+  "runs": [
+    {
+      "step": "315688.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:01:12",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "9d125d1b4ce15f75b6eee0eaa8dba26e10916b066aea507906024100078f3315",
+      "state_sha256": "b79abfe85fb78e8cf626c75a7a5252f587d2346c09d38bf987ff1f01df537de0"
+    },
+    {
+      "step": "315688.1",
+      "host": "cscg-qh04",
+      "elapsed": "00:08:23",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "6e4bb23ea78abfb98b77d5c24104ab16e1fe7115ad5a0cbd8d5d1682980f558e",
+      "state_sha256": "b79abfe85fb78e8cf626c75a7a5252f587d2346c09d38bf987ff1f01df537de0"
+    }
+  ],
+  "parameters": 685,
+  "buffers": 0,
+  "values": 9138793472,
+  "attention": {
+    "use_flash_attn": false,
+    "language": "InternLM2Attention",
+    "vision": false
+  },
+  "inputs_sha256": "23156cb127d0eb3a56c785eb0235eafe549231d2f8c44a4243091e1af7670f67",
+  "prior": {
+    "native": {
+      "step": "280646.0",
+      "files": 10,
+      "model_files": 25,
+      "input_lengths": [
+        51,
+        1355,
+        51,
+        1355
+      ]
+    },
+    "candidate": {
+      "step": "280842.0",
+      "files": 8,
+      "model_files": 25,
+      "input_lengths": [
+        51,
+        1355,
+        51,
+        1355
+      ]
+    },
+    "node": "tests/test_align/test_template/test_vision.py::test_internvl3_9b",
+    "equal_finite_logits": 9226224,
+    "perf_step": "285209.0",
+    "matched_reply_samples": 28
+  },
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "revision": "68add6218116b39337aeb33c303b964e44faf7f2",
+  "transformers": "4.51.3",
+  "dtype": "BF16",
+  "candidate_backend_fallbacks": 0,
+  "headers_sha256": "724dc235df262fe9065342b5ec4806a48f747968eb6b9a61062a3c1c7becdebb"
+}

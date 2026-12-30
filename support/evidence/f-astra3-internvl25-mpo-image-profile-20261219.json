@@ -1,0 +1,307 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "baseline_accepted": false,
+  "model": "OpenGVLab/InternVL2_5-1B-MPO",
+  "native": {
+    "step": "274612.0",
+    "host": "cscg-qh06",
+    "elapsed": "00:00:27",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "uuid": "GPU-deaf0c66-ef84-f611-00d3-dd81224c380d",
+    "allocated_gpu_count": 1,
+    "peak_sample_mib": 3178,
+    "parameters": 637,
+    "model_fp32_sha256": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488",
+    "checkpoint_sha256": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+    "hashes": {
+      "numeric.xml": "2df52e8d7ffe2d82d9cabda1d5c40b2232e66450a3bb978c3880e1e9fbc057c8",
+      "raw.log": "8c03dfa4f717f85b37c0550fc3de14733ee6b0fc42d7731e0210ccc6e6ed7874",
+      "trace.jsonl": "9989207ce5d8da1a73ea7ea0bd7e4298c424ec5e731bc788dcb051aaa33c1e30",
+      "acct": "64605f991c68c12d33fc9b0aff8a2d488ed3b37a58b73c92ffa82d9564466512",
+      "step": "7c5111fdb4bd9917cf31aeb3a680a53a9703fe29a32b932debd59fe1d983feb6",
+      "model-device-audit.json": "13101b28a281a237600d3447734ea909489e476e07bbb2e7acdd8bd9ac831f0a",
+      "loaded-checkpoint-value-verification.json": "1c312ac146f67ce51a0115d2dec41d479ad0629e3fae6d3c2e677c794c7846bf",
+      "memory.csv": "4e7c9e8f4644ed9c2b1df8a6354aca61b08c7c2cacc87c2aa9b25facdec070dd"
+    }
+  },
+  "jittor": {
+    "step": "279267.0",
+    "host": "cscg-qh04",
+    "elapsed": "00:12:32",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "uuid": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+    "allocated_gpu_count": 1,
+    "peak_sample_mib": 3156,
+    "parameters": 637,
+    "model_fp32_sha256": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488",
+    "checkpoint_sha256": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+    "hashes": {
+      "numeric.xml": "021005fa585d615a76f71be94ef70a95fb05dfb9b7a5946c08a34fc265dbf18a",
+      "raw.log": "2366e331f76edf306d5407c8c723d4412c99dccadecfa22cd93378bf47860165",
+      "trace.jsonl": "9989207ce5d8da1a73ea7ea0bd7e4298c424ec5e731bc788dcb051aaa33c1e30",
+      "acct": "efffed343b117d4afc532eb2da3702183d28d8f2319c098657f5d66e4fcfd2d0",
+      "step": "895be573cd5327fa8b245b72614354b928c4ae1996ea17955464ba5e8a3cd1e2",
+      "model-device-audit.json": "13101b28a281a237600d3447734ea909489e476e07bbb2e7acdd8bd9ac831f0a",
+      "loaded-checkpoint-value-verification.json": "1c312ac146f67ce51a0115d2dec41d479ad0629e3fae6d3c2e677c794c7846bf",
+      "memory.csv": "6127872388d6247f743d27d93b14df07edbd47f1651dd27bb7f7d228fa0bfdf0"
+    },
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "fallback_before_inferred_from_monotonic_counter": true,
+    "pixel_direct": [
+      "vision.000.input.pixel_values",
+      [
+        5,
+        3,
+        448,
+        448
+      ],
+      "bfloat16",
+      "cuda:0",
+      "812016bc02ebdee3af2b2cb6750832c90e0ebfb3132e49d100cd7bde0eb27178"
+    ]
+  },
+  "profile": "CUDA BF16, Transformers 4.46.3, CUDA 13, JITTOR_FLASH_ATTN_EXTERNAL_WHEEL_MATH=1, JITTOR_MPO_DENSE_DECODE=1",
+  "jittor_commit": "95525caa70e9b1fc7a0896b005cfee228c0a97d5",
+  "adapter_sha256": "87b0aa1104b3d5e347e40432fff000e258d09776c761cbc27a45d377e2ff48cb",
+  "comparison": {
+    "missing": [],
+    "extra": [],
+    "failures": [],
+    "counts": {
+      "buffer": 25,
+      "inputs": 269,
+      "logits": 67,
+      "vision": 1
+    },
+    "max_abs": {
+      "buffer": 0.0,
+      "inputs": 0.0,
+      "logits": 0.0,
+      "vision": 0.0
+    },
+    "atol": 0.01,
+    "rtol": 0.01,
+    "274612.0": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+    "279267.0": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+    "pass": true
+  },
+  "identical_metadata_and_value_hashes": 362,
+  "comparator_sha256": "3451ca14ee66fbee5224c919e800296b8af181deaaf7a756741fdfd809ef0556",
+  "failed_comparison": {
+    "missing": [],
+    "extra": [],
+    "failures": [
+      [
+        "language.030.logits",
+        57597,
+        151674
+      ],
+      [
+        "language.031.logits",
+        60034,
+        151674
+      ],
+      [
+        "language.032.logits",
+        42177,
+        151674
+      ],
+      [
+        "language.033.logits",
+        52964,
+        151674
+      ],
+      [
+        "language.034.logits",
+        62378,
+        151674
+      ],
+      [
+        "language.035.logits",
+        57541,
+        151674
+      ],
+      [
+        "language.036.logits",
+        69821,
+        151674
+      ],
+      [
+        "language.037.logits",
+        58789,
+        151674
+      ],
+      [
+        "language.038.logits",
+        60944,
+        151674
+      ],
+      [
+        "language.039.logits",
+        88556,
+        151674
+      ],
+      [
+        "language.040.logits",
+        69012,
+        151674
+      ],
+      [
+        "language.041.logits",
+        59946,
+        151674
+      ],
+      [
+        "language.042.logits",
+        70136,
+        151674
+      ],
+      [
+        "language.043.logits",
+        44808,
+        151674
+      ],
+      [
+        "language.044.logits",
+        54609,
+        151674
+      ],
+      [
+        "language.045.logits",
+        76848,
+        151674
+      ],
+      [
+        "language.046.logits",
+        64376,
+        151674
+      ],
+      [
+        "language.047.logits",
+        70491,
+        151674
+      ],
+      [
+        "language.048.logits",
+        65692,
+        151674
+      ],
+      [
+        "language.049.logits",
+        43212,
+        151674
+      ],
+      [
+        "language.050.logits",
+        75002,
+        151674
+      ],
+      [
+        "language.051.logits",
+        62253,
+        151674
+      ],
+      [
+        "language.052.logits",
+        55523,
+        151674
+      ],
+      [
+        "language.053.logits",
+        47262,
+        151674
+      ],
+      [
+        "language.054.logits",
+        79868,
+        151674
+      ],
+      [
+        "language.055.logits",
+        73917,
+        151674
+      ],
+      [
+        "language.056.logits",
+        89347,
+        151674
+      ],
+      [
+        "language.057.logits",
+        50008,
+        151674
+      ],
+      [
+        "language.058.logits",
+        94069,
+        151674
+      ],
+      [
+        "language.059.logits",
+        59766,
+        151674
+      ],
+      [
+        "language.060.logits",
+        46626,
+        151674
+      ],
+      [
+        "language.061.logits",
+        48004,
+        151674
+      ],
+      [
+        "language.062.logits",
+        61152,
+        151674
+      ],
+      [
+        "language.063.logits",
+        51894,
+        151674
+      ],
+      [
+        "language.064.logits",
+        52960,
+        151674
+      ],
+      [
+        "language.065.logits",
+        64422,
+        151674
+      ],
+      [
+        "language.066.logits",
+        71323,
+        151674
+      ]
+    ],
+    "counts": {
+      "buffer": 25,
+      "inputs": 269,
+      "logits": 67,
+      "vision": 1
+    },
+    "max_abs": {
+      "buffer": 0.0,
+      "inputs": 0.0,
+      "logits": 0.3125,
+      "vision": 0.0
+    },
+    "atol": 0.01,
+    "rtol": 0.01,
+    "274612.0": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+    "279013.0": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+    "pass": false
+  },
+  "diagnostic_log_sha256": {
+    "kv11/279117.0": "4f3a70a880bf44058aa8658799254f4dfb60ed285e0290d4d815e450308d998f",
+    "att11/279173.0": "fe192d3bb8666eb34c48a2a388087d57e619b9dbb6104402033577b620a398d5",
+    "dec11/279219.0": "289c65828e1b3bf03e1803c9fa41f1bf3486388f2c9db00f054895f61b0740b9",
+    "n13/279013.0": "fa0293d5c76c2f9999d995875b30c2f1183916d618382f412a08bf463d5107ce"
+  }
+}

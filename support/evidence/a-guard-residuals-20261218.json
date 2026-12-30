@@ -1,0 +1,257 @@
+{
+  "scope": "CUDA diagnostic only, no new acceptance",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_core": "1adf60aee02b15e8f707d183da718eb565bc7abd",
+  "atol": 0.01,
+  "rtol": 0.01,
+  "probe_sha256": "ea8087711d630b25e7350be7a200e509d414da793cdead9a1a0a194b6c19779e",
+  "normalization_audit_sha256": "46fb213b530c691aa6e1a1cbe70972cb9f07e3a1be74ab82615709e729cd3254",
+  "jobs": {
+    "274719": {
+      "state": "FAILED",
+      "exit": "3:0",
+      "node": "cscg-qh04",
+      "gpus": 1,
+      "batch_sha256": "573bcfcaa7edd16f0928cd4b6e5fa0141e2032c2416f45f9ae93ff4aed16b689",
+      "preload_error": {
+        "step": "274719.2",
+        "log_sha256": "bb2c9c7b4eb2951e5c4a43c3313e70299ff9dad8722cef3b73771bc672fe5aca"
+      }
+    },
+    "274728": {
+      "state": "FAILED",
+      "exit": "88:0",
+      "node": "cscg-qh04",
+      "gpus": 1,
+      "batch_sha256": "2998835342675a793fad1458bd097c634700910dee8a44aa307e9f1afc42c912",
+      "gate_sha256": "04059b6c2d15b0d06ec316bf490cad71077050fcae16dccc07a98a1e0897c3f9"
+    },
+    "274796": {
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "node": "cscg-qh04",
+      "gpus": 1,
+      "batch_sha256": "fff35763e238ca2bc74eab6354486f755eeca2f02e02a907c032979772238df5"
+    }
+  },
+  "nodes": {
+    "tests/test_align/test_template/test_llm.py::test_qwen3_guard": {
+      "stage5_coordinate": 401,
+      "same_physical_gpu": true,
+      "zero_based_block4": {
+        "block": 4,
+        "values": {
+          "4-norm-input": {
+            "native": -0.33984375,
+            "candidate": -0.33984375,
+            "delta": 0.0,
+            "over": 0
+          },
+          "4-attn": {
+            "native": 0.0225830078125,
+            "candidate": 0.02880859375,
+            "delta": 0.0062255859375,
+            "over": 0
+          },
+          "4-post-input": {
+            "native": -0.31640625,
+            "candidate": -0.310546875,
+            "delta": 0.005859375,
+            "over": 0
+          },
+          "4-mlp": {
+            "native": 0.228515625,
+            "candidate": 0.234375,
+            "delta": 0.005859375,
+            "over": 0
+          },
+          "5-norm-input": {
+            "native": -0.087890625,
+            "candidate": -0.076171875,
+            "delta": 0.01171875,
+            "over": 1
+          }
+        },
+        "rounding_delta": [
+          -0.0003662109375,
+          0.0
+        ]
+      },
+      "first_norm_crossing": {
+        "block": 1,
+        "module": "post_attention_layernorm",
+        "scale_sha256": "4d0d1392ae5e4c6dd191738f723670c6c44dc7fc416ce9aee4301859945099a5",
+        "input_unequal": 683,
+        "input_bad": 0,
+        "output_bad": 1,
+        "native_vs_ref": 0,
+        "candidate_vs_ref": 0,
+        "ref_bad": 1,
+        "reference_bad_indices_match": true,
+        "first": {
+          "coordinate": 27,
+          "inputs": [
+            -0.11328125,
+            -0.111328125
+          ],
+          "outputs": [
+            -2.578125,
+            -2.53125
+          ],
+          "scale": 4.71875,
+          "ref": [
+            -2.578125,
+            -2.53125
+          ]
+        }
+      },
+      "native_norm_vs_reference": 0,
+      "candidate_norm_vs_reference": 0,
+      "native": {
+        "step": "274719.0",
+        "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+        "physical": "1",
+        "trace_sha256": "a7f72cf215cb12381ea2bef8db0c32193636ef3457f736c5ae95eccc6e0362ad",
+        "placement_sha256": "dd6fe954a28bbd6116acd03dc3f64ca1b3b6ffc979ceb2c40c16fb6a7a0d2142",
+        "isolation_sha256": "8530836aaca661a28b3bc2239d845a1290b2ab5241150383afa135c97fa3ac2a",
+        "prior_stage_mismatches": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "step": "274728.0",
+        "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+        "physical": "1",
+        "trace_sha256": "476d48f93e5aaea250139fccc9866e9472adbe162f89ede6ac7a37e7d992fa59",
+        "placement_sha256": "6e29fbb4d415a0e44a446e301543be83836a6764dc98dae5add299f9077df878",
+        "isolation_sha256": "799d8ba80816bb0a7c77b5995429ab98f0349310f5616823a8b9e9c0fa8319ea",
+        "prior_stage_mismatches": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fallback": [
+          0,
+          0
+        ]
+      }
+    },
+    "tests/test_align/test_template/test_llm.py::test_yufeng_xguard": {
+      "stage5_coordinate": 5,
+      "same_physical_gpu": false,
+      "zero_based_block4": {
+        "block": 4,
+        "values": {
+          "4-norm-input": {
+            "native": -0.005859375,
+            "candidate": -0.0146484375,
+            "delta": -0.0087890625,
+            "over": 0
+          },
+          "4-attn": {
+            "native": -0.0908203125,
+            "candidate": -0.09228515625,
+            "delta": -0.00146484375,
+            "over": 0
+          },
+          "4-post-input": {
+            "native": -0.0966796875,
+            "candidate": -0.10693359375,
+            "delta": -0.01025390625,
+            "over": 4
+          },
+          "4-mlp": {
+            "native": 0.0751953125,
+            "candidate": 0.0751953125,
+            "delta": 0.0,
+            "over": 0
+          },
+          "5-norm-input": {
+            "native": -0.021484375,
+            "candidate": -0.03173828125,
+            "delta": -0.01025390625,
+            "over": 1
+          }
+        },
+        "rounding_delta": [
+          0.0,
+          0.0
+        ]
+      },
+      "first_norm_crossing": {
+        "block": 3,
+        "module": "input_layernorm",
+        "scale_sha256": "34a81edca1e8347fa1028b3f935e19ea392f91d63af79f74285fdc37d4341360",
+        "input_unequal": 721,
+        "input_bad": 0,
+        "output_bad": 1,
+        "native_vs_ref": 0,
+        "candidate_vs_ref": 0,
+        "ref_bad": 1,
+        "reference_bad_indices_match": true,
+        "first": {
+          "coordinate": 22,
+          "inputs": [
+            0.111328125,
+            0.115234375
+          ],
+          "outputs": [
+            0.341796875,
+            0.35546875
+          ],
+          "scale": 1.09375,
+          "ref": [
+            0.341796875,
+            0.35546875
+          ]
+        }
+      },
+      "native_norm_vs_reference": 4,
+      "candidate_norm_vs_reference": 0,
+      "native": {
+        "step": "274719.1",
+        "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+        "physical": "1",
+        "trace_sha256": "d5b71caa97e57dfa36382affed44016ed1b770532230f8306ab57f545dbf0caf",
+        "placement_sha256": "0191cfbb10b62d58fd7d44f69470e5421567df3fe1d0990706212a6311e6ff47",
+        "isolation_sha256": "34cbdbbc633b33f8c028ffe16418e0b80e4cc60d545629118a977728a22f4de8",
+        "prior_stage_mismatches": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "step": "274796.0",
+        "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+        "physical": "5",
+        "trace_sha256": "08a7cedd990570c436b3708800b79dafe499df666d3c13394ad35b48d77650cf",
+        "placement_sha256": "b245dca7fd4a66130c5dde643906b2ed57bd6548cdc06da69acd5a73324551f8",
+        "isolation_sha256": "97e8af68b938cbf2a051468fc94671ea35e31ae98ee463c90a5e51b08ba8486c",
+        "prior_stage_mismatches": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fallback": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

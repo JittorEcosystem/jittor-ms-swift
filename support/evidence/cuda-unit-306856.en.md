@@ -1,0 +1,22 @@
+# CUDA L1 · 306856.0
+
+[tests/deploy/test_logprobs.py::test_vllm_origin](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_logprobs.py#L99)
+
+The original test passed on one RTX 4090 on cscg-qh04. Slurm exited 0:0. JUnit reported one pass in 613.032 seconds with no failures or skips. Model discovery, non-streaming generation and streaming generation each returned HTTP 200.
+
+This result covers only the private Jittor 2.0.2 and vLLM 0.29.0 eager configuration. The [profile notes](https://github.com/JittorEcosystem/jittor-ms-swift/commit/0123e02584de6a71ee4810568775a65210d09428) document child-process resolution. VLLM_USE_FLASHINFER_SAMPLER=0 selected the built-in sampler. The external watchdog was 810 seconds. Inputs, request parameters and test source were unchanged. All 7,615,616,512 worker parameters were Jittor tensors on cuda:0. The worker reported zero fallbacks at first execution and the parent recorded zero before and after the test.
+
+This is an API functionality result only. Both requests returned 28622 for 123 × 234. The correct answer is 28782. The test checks neither the answer nor logprob values. The server forcibly stopped the engine during shutdown. Logs include EngineDeadError and a semaphore cleanup warning. Default compilation, numerical alignment, performance and full acceptance remain unverified.
+
+Qwen/Qwen2-7B-Instruct · 39693e977abe9d530648468641ad032a02ba93f7
+
+SHA-256
+
+- test_logprobs.py 83bdb395a9dfe64b6cd4c54beb1c12bb5896f3d4a9541d235e25f22a5acf4c93
+- official.xml 04290ebb0418edd7d2392266065f1595efaa7cd25e3d7b390ed4f65667bfabb5
+- receipt.json c1f28fd199a404a81b476bda14af477909f6e4bf56daa6741ad11796ddfcddae
+- worker-2386578.json d6a152da12cdcde89b48bb692828f5079a2011d28a28ca14c16fd696a05f94d4
+- candidate.log 4ca19edd58e42975ba37095f76856d86401ee015c2d4dc754b1ef8ff0ad2461d
+- step ca24b1bcb0a66393420c8703b1a808c048ee66c96447d725e91e805a00995a93
+- devices.csv 5b75e280b6eedb4bf1727ce9b12f9751a6d65fc87044a92f9a94fcbee5c2916e
+- archive-status.txt 617089d969652bffac151c9c7a5494e2acd2929ee91aded462e876116ba61d65

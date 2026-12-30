@@ -63,7 +63,7 @@ def assert_closed(record, directory):
     rows = identities(directory)
     assert len({row['pid'] for row in rows}) == 3
     assert all(not alive(row) for row in rows)
-    assert record['process_control']['closed'] is True
+    assert record['process_control']['closed'] is True, record['process_control']
     assert record['process_control']['remaining_pids'] == []
     assert not record['process_control']['cleanup_errors']
 
@@ -136,10 +136,37 @@ def test_spawn_error_is_failure_without_unsupervised_fallback(tmp_path):
     assert record['error_type'] in ('FileNotFoundError','OSError')
 
 
+@pytest.mark.skipif(sys.platform != 'linux', reason='Linux private subreaper exit drain')
+def test_linux_worker_exit_allows_natural_child_pipe_cleanup(tmp_path, sentinel):
+    worker = r'''
+import os
+import subprocess
+import sys
+
+child_code = (
+    "import pathlib, sys, time; print('ready', flush=True); "
+    "sys.stdin.read(); time.sleep(0.15); pathlib.Path('child-finished').touch()"
+)
+child = subprocess.Popen(
+    [sys.executable, '-c', child_code], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+)
+assert child.stdout.readline() == b'ready\n'
+os._exit(0)
+'''
+    record = process.run_worker(
+        [sys.executable, '-c', worker], env=os.environ.copy(), cwd=tmp_path,
+        timeout=5, terminate_grace=2,
+    )
+    assert record['returncode'] == record['worker_process_exit_code'] == 0
+    assert (tmp_path / 'child-finished').is_file()
+    assert record['process_control']['closed'] is True
+    assert not record['process_control']['supervisor_receipt']['actions']
+
+
 def test_simple_real_worker_success_has_closed_scope(tmp_path, sentinel):
     record = process.run_worker([sys.executable,'-c','pass'], env=os.environ.copy(), cwd=tmp_path, timeout=5)
     assert record['returncode'] == record['worker_process_exit_code'] == 0
-    assert record['process_control']['closed'] is True
+    assert record['process_control']['closed'] is True, record['process_control']
     assert record['process_control']['remaining_pids'] == []
 
 
@@ -296,7 +323,6 @@ def test_real_parent_failure_preserves_worker_receipt_identity(tmp_path,sentinel
 @pytest.mark.skipif(os.name != 'nt', reason='Windows containment setup')
 def test_windows_assignment_failure_never_resumes_worker(tmp_path, monkeypatch):
     scope = process._WindowsScope()
-    original = scope.k.AssignProcessToJobObject
     monkeypatch.setattr(scope.k, 'AssignProcessToJobObject', lambda *_:False)
     monkeypatch.setattr(process, '_WindowsScope', lambda:scope)
     marker = tmp_path/'must-not-run'

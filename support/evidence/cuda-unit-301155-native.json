@@ -1,0 +1,44 @@
+{
+  "nodeid": "tests/test_align/test_vllm_vlm.py::test_paddleocr_vl",
+  "official_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "model_revision": "7be429b3f1190ec11211000b0f349f3268cfee40",
+  "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "stage": "native functional control only",
+  "step": "306565.0",
+  "host": "cscg-qh04",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "allocated_gpu_count": 1,
+  "exit_code": "0:0",
+  "slurm": "COMPLETED",
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "torch": "2.9.1+cu128",
+  "vllm": "0.14.1",
+  "transformers": "4.57.3",
+  "parameters": 943350384,
+  "devices": [
+    "cuda:0"
+  ],
+  "jittor_loaded": false,
+  "compared_step": "301155.0",
+  "same_response": false,
+  "numerical_credit": false,
+  "performance_credit": false,
+  "sha256": {
+    "junit.xml": "8f00cf4e31d5bc03d54c06b715906dfc960e1b9b5b77cb1801d9900b2bb83bbf",
+    "receipt.json": "daf9eb80eea5bb80594e5b308004662d2265722df4f6a237e10b521ecd77fb6e",
+    "native-worker-evidence.json": "4fb7124cf800588b33d8130d743591ed5993a03f1c6cb8988c2bb94b3c62d892",
+    "response-trace.jsonl": "c73083af8661828a0a5ee174ab1c87ba8a98f7cc4eb80e9d83f3bb75032764df",
+    "raw.log": "dfa562543cde1e4ccead74be8e77021426dcaee707bbf52291a9589d225651a3",
+    "step": "074f72446e0b48c4d3b52533242b6448636a472c52ae279f06195aba7cde0875",
+    "device": "43e7382684dc7163c9b82d39fae8b65c9b76a7f5d35ec17188bb26e6e347fe93",
+    "source-sha256.txt": "7518b1600f080278fc2dc40764a5102a912ab694785242ddb6ee0837506e6fa1",
+    "asset-verification.json": "95f3973679cd7f2ebedeca30b09c2e353275d261efeaa20a26d1104eff95744e",
+    "pytest-reports.json": "3400215d5b66a49670c3dbf0f79a8e2f5b05e4a5cdad201f821a9110d4b2fc78"
+  }
+}

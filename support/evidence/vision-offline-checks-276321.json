@@ -1,0 +1,83 @@
+{
+  "paligemma": {
+    "node": "tests/test_align/test_template/test_vision.py::test_paligemma",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "steps": [
+      "276173.0",
+      "276321.0"
+    ],
+    "log_sha256": [
+      "9d2ea177f3dea21b288012a37be363e976c9c295c17a10994018e4de6a7cc0fa",
+      "e86ff20e370eef19dfd1b4c2cc69c629b5c46470ac4c26492328675f8a348af3"
+    ],
+    "fields": {
+      "input_ids": [
+        "torch.int64",
+        [
+          1,
+          260
+        ],
+        "2b50f9c0b69f5936f2370128bc079dbb0b1d83efa6c56c2a76ff251c65854b0d"
+      ],
+      "token_type_ids": [
+        "torch.int64",
+        [
+          1,
+          260
+        ],
+        "74ad040475ba3d4aac1053a289121a2c5922daac47e395648debf7165ec7e08f"
+      ],
+      "attention_mask": [
+        "torch.int64",
+        [
+          1,
+          260
+        ],
+        "8b76c7d559c0ffcb7a056198e622f7365457c98d1d706eeff9679289adc05dbe"
+      ],
+      "pixel_values": [
+        "torch.float32",
+        [
+          1,
+          3,
+          224,
+          224
+        ],
+        "4c65dd9544552a234116196c68442c3f3e9ab56c9f99cf2cf39833d9385d5b5f"
+      ]
+    },
+    "eos": 1,
+    "reply_sha256": "0d5b0eb7f323f2f33ce4cf1dfb98f1a5f1d8281147412a34b393eea7602cff3f",
+    "processor_files": 10,
+    "model_forward": false,
+    "official_rerun": false,
+    "credit_added": false,
+    "model": "AI-ModelScope/paligemma-3b-mix-224",
+    "revision": "879d6ae3373c95d0bc846eaba3c22fc1d6ceeb43",
+    "manifest_sha256": "cbc87f7c30767087b507ab888272a8077a8ab850e1d4b8ce5810d31d2c68fd1d",
+    "transformers": "4.56.2",
+    "generated_ids": [
+      256000,
+      256000,
+      257022,
+      257022,
+      4401,
+      1
+    ],
+    "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+    "scope": "Reconstructed processor fields and decoded archived output only. No model weights loaded."
+  },
+  "keye15": {
+    "count": 854,
+    "elements": 8696835648,
+    "digest": "ca50cc0fc8eb222e8b96cd34ecaebd1a0bf94fe8bc07471040bddeb8514222ac",
+    "values": "a8133e489c6d31634255b6cef7be39b07b5a9809c6aa44dcdcd3a09814d249f9",
+    "finite": true,
+    "loaded": false,
+    "head_equals_embed": false,
+    "node": "tests/test_align/test_template/test_vision.py::test_keye_vl_1_5",
+    "manifest_sha256": "0fe2d46bccd3998743b54104864059020771420a44556bc0a4fbfd084458ae69",
+    "method": "SHA-256 of sorted JSON mapping checkpoint names to SHA-256 of their little-endian FP32 values expanded from BF16. The digest field includes dtype and shape.",
+    "credit_added": false
+  }
+}

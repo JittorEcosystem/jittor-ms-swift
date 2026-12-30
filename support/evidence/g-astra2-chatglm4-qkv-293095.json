@@ -1,0 +1,155 @@
+{
+  "node_id": "tests/test_align/test_template/test_agent.py::test_chatglm4",
+  "scope": "Layer 0 prefill diagnostic only. Full L2 unverified.",
+  "reference": "292972.0",
+  "tokens": 161,
+  "device": "RTX 4090",
+  "gpu_per_step": 1,
+  "steps": [
+    {
+      "step": "293074.0",
+      "exit": "0:0",
+      "elapsed": "00:00:17",
+      "host": "cscg-qh04",
+      "fallback": 0,
+      "comparison": {
+        "variance": {
+          "count": 161,
+          "unequal": 0,
+          "first": [],
+          "outside": 0,
+          "max_abs": 0.0
+        },
+        "inv": {
+          "count": 161,
+          "unequal": 53,
+          "first": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              5,
+              0
+            ]
+          ],
+          "outside": 0,
+          "max_abs": 0.000244140625
+        },
+        "norm": {
+          "count": 659456,
+          "unequal": 2,
+          "first": [
+            [
+              0,
+              82,
+              3490
+            ],
+            [
+              0,
+              159,
+              4006
+            ]
+          ],
+          "outside": 0,
+          "max_abs": 1.52587890625e-05
+        },
+        "qkv": {
+          "count": 741888,
+          "unequal": 5,
+          "first": [
+            [
+              0,
+              82,
+              4397
+            ],
+            [
+              0,
+              82,
+              4450
+            ],
+            [
+              0,
+              159,
+              4447
+            ],
+            [
+              0,
+              159,
+              4531
+            ],
+            [
+              0,
+              159,
+              4555
+            ]
+          ],
+          "outside": 0,
+          "max_abs": 6.103515625e-05
+        }
+      },
+      "manifest_sha256": "f6f2bce590920a951d2fb85c3cbf3a0e7332c90e650c6d02dce4d4b9b74a8356",
+      "transfer_sha256": "0f7b22bbd458023b1e3167b147df3bff14a85fc6714e201c276e6401f115847b",
+      "variance_sha256": "9bf9d9a2f01057b97e7872012db7859b94326fa378d2774d3a406a799e0a5eda",
+      "qkv_sha256": "fefac71d0159d6e366ad910bad7fbc1063d06c4b7849902bcafe361d4eb6e466"
+    },
+    {
+      "step": "293095.0",
+      "exit": "0:0",
+      "elapsed": "00:00:12",
+      "host": "cscg-qh04",
+      "fallback": 0,
+      "comparison": {
+        "variance": {
+          "count": 161,
+          "unequal": 0,
+          "first": [],
+          "outside": 0,
+          "max_abs": 0.0
+        },
+        "inv": {
+          "count": 161,
+          "unequal": 0,
+          "first": [],
+          "outside": 0,
+          "max_abs": 0.0
+        },
+        "norm": {
+          "count": 659456,
+          "unequal": 0,
+          "first": [],
+          "outside": 0,
+          "max_abs": 0.0
+        },
+        "qkv": {
+          "count": 741888,
+          "unequal": 0,
+          "first": [],
+          "outside": 0,
+          "max_abs": 0.0
+        }
+      },
+      "manifest_sha256": "900fdb0b78ff80ef8c31f5cd3b279d4e71be6159aba589b381866e397b88c566",
+      "transfer_sha256": "80ec4aa32e998ab1dc2d89e7baa14a0f81acef294fd330eccdb0c5754a8cc8f3",
+      "variance_sha256": "9bf9d9a2f01057b97e7872012db7859b94326fa378d2774d3a406a799e0a5eda",
+      "qkv_sha256": "6a6170e0f749a1380dff6cc0de0dfb5f5b6d623182f5abb6d0981cf11cec1395"
+    }
+  ]
+}

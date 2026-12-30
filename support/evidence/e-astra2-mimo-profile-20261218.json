@@ -1,0 +1,90 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_mimo",
+  "model": "XiaomiMiMo/MiMo-7B-RL-0530",
+  "files_verified": 18,
+  "native": {
+    "node": "tests/test_align/test_template/test_llm.py::test_mimo",
+    "model": "XiaomiMiMo/MiMo-7B-RL-0530",
+    "files": 18,
+    "step": "253602.0",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "source_sha256": "52c73abdcb5ee44ea8146114b2fd2d6bc2767033cb09e8b2dd677797797b50b8",
+    "sampled_peak_mib": 15640,
+    "junit_sha256": "aa5ece831e94307968c6860abe3a7a3c45ce42f9bb11f5faf3efb1dac0aa4ed9"
+  },
+  "jittor": {
+    "allocated_gpu_count": 1,
+    "cgroup_sha256": "cc7f614566154d688ed0e3b1d929462af7a5ef5b0c856251498d82589456817c",
+    "cgroup_visible_index": 0,
+    "framework_source_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+    "job_id": 275377,
+    "junit_sha256": "200e617454b738588f5a5df1c9ffa3e4e5e2ab464acea72cb9b8c3c99fbfffc5",
+    "native_l1_reused_step": "253602.0",
+    "node_id": "tests/test_align/test_template/test_llm.py::test_mimo",
+    "official_json_sha256": "e2bcf3e8f87aa8318e094bea7ce8e4a3fffa1d490c6006edd8f2fa8cef1189e5",
+    "physical_gpu_uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "sacct_job_and_step": "COMPLETED 0:0",
+    "sampled_peak_mib": 18076,
+    "scope": "adapted original assertion; full applicable-stage scope must be adjudicated separately",
+    "slurm_node": "cscg-qh04",
+    "slurm_physical_gpu_index": 4,
+    "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "stage": "adapted_original_Jittor_CUDA",
+    "step_id": "275377.0"
+  },
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "fixture_commit": "b610b757760e356ec629ec9ff9fe7c15bfdaedec",
+  "fixture_sha256": "cae15d6e63737395fb2fcc4179a53b8092650c5777d17629c7e49a3b27ff6918",
+  "projection_samples": [
+    {
+      "top": [
+        102130,
+        87267
+      ],
+      "scores": [
+        19.435123443603516,
+        19.381099700927734
+      ],
+      "gap": 0.05402374267578125
+    },
+    {
+      "top": [
+        102130,
+        87267
+      ],
+      "scores": [
+        19.409542083740234,
+        19.35039520263672
+      ],
+      "gap": 0.059146881103515625
+    }
+  ],
+  "projection_calls": 512,
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "raw_sha256": {
+    "runtime-import.json": "d383de3a6acc7701deb11485fb52477731d039abd4705e9f8656160d7f543ec0",
+    "time-gate.txt": "912788cf0a314dc4b251de8fd7e401154f22f60acc73f6d1af00e6cb7ad11b5e",
+    "model-sbcast.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-preflight.json": "caeca255ec6608c371f122f2225a3062f5343d67461d19a71b97aa6254eb190e",
+    "gpu-memory-mib.csv": "eb533bbccee30fe4aaedc2e6d4b4ad0b744dbe936c2633a7daf760ef746e71d4",
+    "projection.json": "6aaf43996bc42573d08dcd272035a63c9d62b6e4fc5f94a9f5750da1ae274516",
+    "cgroup.txt": "cc7f614566154d688ed0e3b1d929462af7a5ef5b0c856251498d82589456817c",
+    "console.log": "564b59f7b2c657e8fd40da41cdc01335d15ff2df31cfb8a3cf640c45080a65d4",
+    "shared-space-gate.txt": "90f24544d2f4524724d1684b13c75ccfb04db97d4369ff2368d046a99e9afd24",
+    "isolation.txt": "f1625ee56a391b07bbe2c0662afd1eaf9fe0febc60657861204fdcff38d9f88a",
+    "receiver-exit.txt": "d2d77d1fb13eb46b4cf613fa075311915b3be4d9a13bc3daf8c28e4dbca22b3c",
+    "receiver.log": "40262f37bf3ed013037570df39b7b2f592ca98ba65cff640220482405ac6195f",
+    "sender-finished.json": "45fa572b145625b5bc73878e89950eb5bfad79f166957b3e1242da4d53c7c533",
+    "sender-source-preflight.json": "a6636b29962529ebfb5e69ba7fb273d9bba69d8cffe713cd870386d9b14ae9ee",
+    "sender-exit.txt": "46d691262fca440b5f43932b3f016ede932cb43e640904b5f1f448210d06feb5",
+    "receiver-ready.txt": "686123dfbf39a4674d92b67ba2ea3659759392af482d3acd3447ad653ae12e3b",
+    "compute-exit.txt": "f1463d89d494daa0358330df4f5d6d977335df7a92859fd1df28c753d75e0f83",
+    "official.json": "e2bcf3e8f87aa8318e094bea7ce8e4a3fffa1d490c6006edd8f2fa8cef1189e5",
+    "receiver.json": "40262f37bf3ed013037570df39b7b2f592ca98ba65cff640220482405ac6195f",
+    "runtime-build.log": "60764bc1899818470ac5fa8e52f94a6079e0ff1c1bfc3d4071a86857aa2dfa55",
+    "junit.xml": "200e617454b738588f5a5df1c9ffa3e4e5e2ab464acea72cb9b8c3c99fbfffc5",
+    "placement.txt": "845f8cec2875dc490d32449fe8be3096a1e6a13989af45d1a857ed86ed0aa587"
+  }
+}

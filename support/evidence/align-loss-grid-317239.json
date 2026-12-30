@@ -1,0 +1,114 @@
+{
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "source_sha256": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "label_evidence_sha256": "66b46d551945e4e8808d1b031034f32fb82a8cadb84a7e2114c91649e59ae65f",
+  "scope": "Conditional scalar reconstruction from archived first forwards. No new model run. No numerical or performance credit.",
+  "formula": "FP32(FP32(sum / valid) * FP32(valid / group))",
+  "domain": "BF16 bit patterns 0x0000 through 0x7f7f, inclusive",
+  "runs": [
+    {
+      "step": "315641.0",
+      "host": "qh04",
+      "gpu_count": 1,
+      "backend": "native",
+      "valid": 30,
+      "group": 146,
+      "loss": 0.5713046193122864,
+      "compatible_sums": [],
+      "nearest_sum": 83.5,
+      "nearest_scaled": 0.5719178318977356,
+      "neighbour_sums": [
+        83.0,
+        84.0
+      ],
+      "single_division": 0.5719178318977356
+    },
+    {
+      "step": "315713.0",
+      "host": "qh04",
+      "gpu_count": 1,
+      "backend": "candidate",
+      "valid": 449,
+      "group": 1280,
+      "loss": 2.700000047683716,
+      "compatible_sums": [
+        3456.0
+      ],
+      "nearest_sum": 3456.0,
+      "nearest_scaled": 2.700000047683716,
+      "neighbour_sums": [
+        3440.0,
+        3472.0
+      ],
+      "single_division": 2.700000047683716
+    },
+    {
+      "step": "316395.0",
+      "host": "qh15",
+      "gpu_count": 1,
+      "backend": "candidate",
+      "valid": 30,
+      "group": 146,
+      "loss": 1.794520616531372,
+      "compatible_sums": [
+        262.0
+      ],
+      "nearest_sum": 262.0,
+      "nearest_scaled": 1.794520616531372,
+      "neighbour_sums": [
+        260.0,
+        264.0
+      ],
+      "single_division": 1.7945204973220825
+    },
+    {
+      "step": "316578.0",
+      "host": "qh04",
+      "gpu_count": 1,
+      "backend": "candidate",
+      "valid": 30,
+      "group": 146,
+      "loss": 1.808219313621521,
+      "compatible_sums": [
+        264.0
+      ],
+      "nearest_sum": 264.0,
+      "nearest_scaled": 1.808219313621521,
+      "neighbour_sums": [
+        262.0,
+        266.0
+      ],
+      "single_division": 1.8082191944122314
+    },
+    {
+      "step": "317239.0",
+      "host": "qh06",
+      "gpu_count": 1,
+      "backend": "candidate",
+      "valid": 30,
+      "group": 146,
+      "loss": 0.5753424763679504,
+      "compatible_sums": [
+        84.0
+      ],
+      "nearest_sum": 84.0,
+      "nearest_scaled": 0.5753424763679504,
+      "neighbour_sums": [
+        83.5,
+        84.5
+      ],
+      "single_division": 0.5753424763679504
+    }
+  ],
+  "observed_gap": 0.0040378570556640625,
+  "nearest_rounding_gap": 0.0006132125854492188,
+  "kernel_execution_verified": false,
+  "diagnostic_only": true,
+  "numerical_credit": false,
+  "native_compatible_fp32_sums": [
+    83.41046905517578
+  ],
+  "rounded_native_sum": 83.5,
+  "minimum_sum_increase_to_round_to_84": 0.33953094482421875,
+  "conclusion": "Under the stated formula, final BF16 rounding of the native sum alone cannot reproduce 317239.0. Earlier differences remain unresolved."
+}

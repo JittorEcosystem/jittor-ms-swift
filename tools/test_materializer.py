@@ -5,6 +5,7 @@ import os
 from pathlib import Path, PurePosixPath
 import shutil
 
+from asset_files import checked_file
 from upstream_inventory import ROOT, check, inventory
 
 ASSETS = (
@@ -138,7 +139,8 @@ def verify_materialized_assets(destination,nodes,expected=None,root=ROOT):
 
 def materialize_tests(destination,nodes,root=ROOT,existing_inputs=None):
     """Materialize pinned tests beside explicitly inventoried external input files."""
-    root=Path(root); destination=Path(destination)
+    root = Path(root)
+    destination = Path(destination)
     if not destination.exists() and existing_inputs is None:
         destination.mkdir(parents=True)
     if (destination.is_symlink() or destination.resolve()==root.resolve()
@@ -154,7 +156,8 @@ def materialize_tests(destination,nodes,root=ROOT,existing_inputs=None):
         raise ValueError('Only pinned official test files may be materialized')
     allow_existing_inputs=existing_inputs is not None
     existing_inputs={} if existing_inputs is None else dict(existing_inputs)
-    actual={};actual_directories=set()
+    actual = {}
+    actual_directories = set()
     for folder,directories,names in os.walk(destination,followlinks=False):
         parent=Path(folder)
         if parent.is_symlink() or (allow_existing_inputs and parent.resolve()!=parent):
@@ -179,12 +182,10 @@ def materialize_tests(destination,nodes,root=ROOT,existing_inputs=None):
     if actual_directories!=required_directories:
         raise ValueError('External input working directory contains empty or unbound directories')
     for relative,item in actual.items():
-        expected_file=existing_inputs[relative]
-        digest=hashlib.sha256()
-        with item.open('rb') as stream:
-            for block in iter(lambda:stream.read(8*1024*1024),b''):digest.update(block)
-        if (item.stat().st_size!=expected_file['bytes'] or digest.hexdigest()!=expected_file['sha256']):
-            raise ValueError('External input working directory file differs: '+relative)
+        expected_file = existing_inputs[relative]
+        observed = checked_file(item)
+        if any(observed[key] != expected_file[key] for key in ('bytes', 'sha256')):
+            raise ValueError('External input working directory file differs: ' + relative)
     selected_paths=set(selected)
     conflicts={'tests','pytest.ini','LICENSE'}|set(required)|selected_paths
     for relative in set(actual)|actual_directories:

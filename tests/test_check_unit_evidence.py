@@ -37,8 +37,12 @@ def evidence(tmp_path, backend='jittor', body=None, closed=False, test_frames_on
 
 
 def close_launcher(run, path):
-    child = {key:value for key, value in run.items() if key not in (
-        'launcher_exit_code', 'worker_reported_exit_code', 'worker_receipt')}
+    # A real worker publishes its file before the parent appends its own observations.
+    parent_fields = {'worker_reported_exit_code', 'worker_process_exit_code', 'worker_receipt',
+                     'process_control', 'generated_outputs', 'test_materialization',
+                     'audited_working_directory', 'worker_receipt_error', 'missing_worker_receipt'}
+    child = {key: value for key, value in run.items()
+             if not key.startswith('launcher_') and key not in parent_fields}
     payload = (json.dumps(child, indent=2) + '\n').encode('utf-8')
     path.write_bytes(payload)
     run.update(launcher_exit_code=0, worker_reported_exit_code=child['exit_code'],
@@ -83,6 +87,32 @@ def test_direct_legacy_record_has_no_current_ascend_launch_qualification(tmp_pat
     assert result['launch_closure']['verified'] is False
     assert result['nodes'][NODE]['eligible_for_device_claim'] is False
     assert result['device_eligible_node_count'] == 0
+
+
+def test_audit_reopens_interactive_input(tmp_path):
+    from run_upstream_tests import interactive_input, run_interactive_pytest
+
+    transcript = tmp_path/'input.txt'
+    transcript.write_bytes('你好\nexit\n'.encode())
+    identity, text = interactive_input(transcript)
+    assert text == '你好\nexit\n'
+    source = tmp_path/'test_interactive.py'
+    source.write_text('def test_interactive():\n    assert input() == "你好"\n    assert input() == "exit"\n',
+                      encoding='utf-8')
+    original_stdin = sys.stdin
+    run, expected, _ = evidence(tmp_path)
+    assert run_interactive_pytest(pytest, ['-q', str(source)], object(), identity, run) == 0
+    assert sys.stdin is original_stdin and run['interactive_input']['fully_read']
+    close_launcher(run, tmp_path/'worker.json')
+    assert audit_run(run, expected)['interactive_input'] == run['interactive_input']
+
+    run['interactive_input']['fully_read'] = False
+    with pytest.raises(EvidenceAuditError, match='did not consume'):
+        audit_run(run, expected)
+    run['interactive_input']['fully_read'] = True
+    transcript.write_bytes(b'retry\nexit\n')
+    with pytest.raises(EvidenceAuditError, match='Persisted interactive input differs'):
+        audit_run(run, expected)
 
 
 def test_test_frame_scope_closes_execution_without_device_qualification(tmp_path):

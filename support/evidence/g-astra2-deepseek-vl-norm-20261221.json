@@ -1,0 +1,78 @@
+{
+  "diagnostic": true,
+  "previous": {
+    "step": "285205.0",
+    "observations": 481,
+    "changed": 0,
+    "first": [],
+    "same_input_different_output": [],
+    "baseline_reproduced": false
+  },
+  "step": "285243.0",
+  "gpus": 1,
+  "probe_sha256": "e0047a46f5e2b2b4f77c1df068e52e4d60a3fd6e544d6fda6fa2667011309465",
+  "summary_sha256": "e514ae75f43548eefa568d4d2e39abcadc3e0b7c5f06ea705de1d9889c354e20",
+  "comparisons": {
+    "norm_x": {
+      "first": "c521be3c99c2961596d37474a99322c6e64ed2ff20ae6b9a03b9299c2048c895",
+      "second": "1f69b53c3cd9427e10f96fc93cbbef825221aa75b1f9e477bec6b67be29b9272",
+      "values": 589824,
+      "different": 533086,
+      "max_abs": 0.6875
+    },
+    "norm_y": {
+      "first": "739c941dc8d532156a9c2e3c844bd63d194b4f61617b13261b8d18ca405a193e",
+      "second": "68ed80e6b01247fdf73dfaa75d1a876bdb573f1e87ec1aff628ef4ce74ab3bb5",
+      "values": 589824,
+      "different": 540776,
+      "max_abs": 0.375
+    },
+    "before": {
+      "first": "739c941dc8d532156a9c2e3c844bd63d194b4f61617b13261b8d18ca405a193e",
+      "second": "68ed80e6b01247fdf73dfaa75d1a876bdb573f1e87ec1aff628ef4ce74ab3bb5",
+      "values": 589824,
+      "different": 540776,
+      "max_abs": 0.375
+    },
+    "vision": {
+      "first": "739c941dc8d532156a9c2e3c844bd63d194b4f61617b13261b8d18ca405a193e",
+      "second": "68ed80e6b01247fdf73dfaa75d1a876bdb573f1e87ec1aff628ef4ce74ab3bb5",
+      "values": 589824,
+      "different": 540776,
+      "max_abs": 0.375
+    },
+    "projection": {
+      "first": "f8115011ce052a98f3906cb2ced6624d1f73c008fa8c7a6dbbb4d87dab0bddc5",
+      "second": "79b241804a4676acf366bfa9749f231c156cea2162d95640d2791d16c838a904",
+      "values": 1179648,
+      "different": 1073228,
+      "max_abs": 0.1763916015625
+    }
+  },
+  "isolated_replays": [
+    {
+      "input_index": 0,
+      "iteration": 0,
+      "sha256": "956ab8651424f9a8fe27cbb063b9e814f5632a46cdc1e044bcde8fa3b0ba542e",
+      "different": 0
+    },
+    {
+      "input_index": 0,
+      "iteration": 1,
+      "sha256": "956ab8651424f9a8fe27cbb063b9e814f5632a46cdc1e044bcde8fa3b0ba542e",
+      "different": 0
+    },
+    {
+      "input_index": 1,
+      "iteration": 0,
+      "sha256": "50ad1414fbabad5bfeba10e49cbe207fae308d5d9ea419d6b1a23f1bb3b6c8a1",
+      "different": 0
+    },
+    {
+      "input_index": 1,
+      "iteration": 1,
+      "sha256": "50ad1414fbabad5bfeba10e49cbe207fae308d5d9ea419d6b1a23f1bb3b6c8a1",
+      "different": 0
+    }
+  ]
+}

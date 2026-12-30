@@ -44,34 +44,73 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
+    supplemental = registry['unit_tests']['additional_cuda_l1']
+    new_nodes = {r['nodeid'] for r in supplemental if r['evidence'].startswith('support/evidence/cuda-unit-')}
+    for test in ('deepseek_ocr', 'paddleocr_vl'):
+        assert 'tests/test_align/test_vllm_vlm.py::test_' + test in new_nodes
+    qwen2 = 'tests/general/test_model.py::test_qwen2'
+    assert qwen2 not in {r['nodeid'] for r in supplemental}
+    assert sum(r['nodeid'] == qwen2 for r in registry['unit_tests']['additional_cuda_l2']) == 1
+    l1 = 219 + len(new_nodes)
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': 149, 'L2': 91, 'L3': 5, 'L4': 21}
+        'cpu_host': 32, 'L1': l1, 'L2': 137, 'L3': 10, 'L4': 33}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
         page = report.validation(registry, titles, lock, english)
+        state_file = 'a-full-sft-state-20261217.en.md' if english else 'a-full-sft-state-20261217.md'
+        assert '../support/evidence/' + state_file in page
         first, examples = page.split('<a id="examples-train-tuners-lora"></a>', 1)
         device = '| Device | Selected scope | Result | Evidence | Not covered |' if english else '| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |'
         scenario = '| Test scope | Selected nodes | Device record |' if english else '| 测试场景 | 选定节点数 | 设备记录 |'
         configuration = '| Configuration / device | Selection and reproducibility | State / limitation |' if english else '| 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |'
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
-        assert '| NVIDIA / CUDA | 149' in first
-        assert 'L1 149, L2 91, L3 5, L4 21' in first
+        assert f'| NVIDIA / CUDA | {l1}' in first
+        assert f'L1 {l1}, L2 137, L3 10, L4 33' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
-        assert '| 634 | 231 | 123 | 108 | 149 | 91 | 5 | 21 |' in summary
+        rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
+        assert first.count(f'(../support/evidence/{rm_file})') == 2
+        assert f'| 634 | 308 | 200 | 108 | {l1} | 137 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
+        agent_file = 'g-agent-l1-20261217.en.md' if english else 'g-agent-l1-20261217.md'
+        assert first.count(f'(../support/evidence/{agent_file})') == 7
         ledger_file = 'unit-acceptance-ledger-20261209.en.md' if english else 'unit-acceptance-ledger-20261209.md'
         matrix = report.support(registry, titles, lock, english)
         unit_row = next(line for line in matrix.splitlines() if '](testing' in line and line.startswith('| ['))
         _, task_cell, cuda_cell, *_ = unit_row.split('|')
         assert 'CPU /' not in task_cell
         assert ('CPU / host fully accepted: 108' if english else 'CPU / 主机完整验收 108 项') in cuda_cell
-        assert '123/634' in cuda_cell
-        assert 'L1 149 · L2 91 · L3 5 · L4 21' in cuda_cell
-        assert '231/634' in cuda_cell
+        assert '#host-test_dataset_info' in cuda_cell
+        assert 'host-template-batch-1225' in first
+        assert 'test_deepseek_v4_flash_thinking' in first
+        assert 'test_preserve_thinking' in first
+        assert '303483.0' in first and 'host-unit-303483' in first
+        assert len(report.repaired_l2_steps(lock)) == 5
+        assert ('including 5 L2 passes' if english else '其中 L2 通过 5 项') in cuda_cell
+        assert 'cuda-unit-313154' in first
+        assert 'cuda-unit-317143' in first
+        assert all(model != 'Qwen3-4B' for model, *_ in report.repaired_templates(lock))
+        assert '#prefix-scores-312319' in cuda_cell and 'prefix-scores-312319.json' in first
+        for counts in ('1,434,798 / 8,896,000', '5,317,579 / 23,793,664', '986,395 / 2,275,185'):
+            assert counts in first
+        assert '#gpt-oss-check-313733' in cuda_cell and 'gpt-oss-check-313733.json' in first
+        assert '9,916,611' in first and '9,913,633' in first and '2,978' in first
+        assert '#qvl-lmdeploy-311553' in cuda_cell and 'qvl-lmdeploy-311553.json' in first
+        assert '1,210,165 / 1,975,168' in first and '118,577' in first
+        assert 'valley-image-318087.json' in first and '522,078' in first
+        assert 'telechat2-l2-318178.json' in first and '678,243' in first
+        assert '#telechat2-318125' in cuda_cell and 'telechat2-318125.json' in first
+        assert 'chatglm4-317820.json' in first and '7,278,364' in first
+        assert 'r1-tool-l2-317722' in first
+        for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
+                            ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
+            assert first.count(f'`{left}` → `{right}`') == 1
+        assert '200/634' in cuda_cell
+        assert f'L1 {l1} · L2 137 · L3 10 · L4 33' in cuda_cell
+        assert '308/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -92,7 +131,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
 
 def test_original_execution_batches_are_linked_and_not_added_to_coverage():
     data = report.load_records()
-    assert len(data['batches']) == 93
+    assert len(data['batches']) == 130
     assert len(data['performance']) == 4
     assert any(row['failed'] and row['exit_code'] == 1 for row in data['batches'])
     assert any(row['collection_errors'] and row['exit_code'] == 2 for row in data['batches'])
@@ -249,6 +288,8 @@ def test_ollama_modelfile_record_stays_cpu_only():
         assert 'cuda-evidence/ollama-cpu-modelfile-local.md' not in cuda
         assert ('program GPUs: 0' if english else '程序实际用卡 0') in cpu
         assert 'GGUF' in section
+        assert 'Qwen/Qwen2.5-1.5B-Instruct' in cpu
+        assert '489' in section and '516' in section
 
 
 def test_self_cognition_support_links_to_all_four_default_installation_results():
@@ -286,3 +327,699 @@ def test_qwen3_vl_cuda_coverage_links_only_two_verified_scripts():
         evidence = 'qwen3-vl-training-4090.md' if english else 'qwen3-vl-training-4090.zh.md'
         assert f'cuda-evidence/{evidence}#mixed' in validation
         assert f'cuda-evidence/{evidence}#zero3' in validation
+
+
+def test_historical_device_pairs_are_linked_without_changing_release_counts():
+    registry, titles, lock = report.inputs()
+    history = report.load_history(registry, titles, lock)
+    ref = registry['representative_history']
+    assert ref['unit_nodes'] == {'cpu': 295, 'ascend': 117, 'overlap': 89}
+    assert ref['ascend_not_passed'] == 4
+    assert ref['workflow_pairs'] == {'cpu': 9, 'ascend': 28}
+    assert len(history) == 25
+    for english in (False, True):
+        suffix = '.en' if english else ''
+        matrix = report.support(registry, titles, lock, english)
+        page = report.validation(registry, titles, lock, english)
+        assert f'(validation{suffix}.md#representative-history)' in matrix
+        link = ('Historical coverage · CPU 295 · Ascend 117 · 37 workflow pairs'
+                if english else '历史覆盖 · CPU 295 项 · 昇腾 117 项 · 配对场景 37 项')
+        assert f'[{link}](validation{suffix}.md#representative-history)' in matrix.split('|---', 1)[0]
+        assert page.count('<a id="representative-history"></a>') == 1
+        assert ('323 distinct node IDs' if english else '去重后 323 项') in page
+        assert ('texts differed' if english else '文本不同') in page
+        assert ('No uninterrupted run passed' if english else '未连续跑通') in page
+        for task, rows in history.items():
+            target = 'history-' + report.anchor(task)
+            assert page.count(f'<a id="{target}"></a>') == 1
+            section = page.split(f'<a id="{target}"></a>')[1].split('### ', 2)[1]
+            row = next(line for line in matrix.splitlines()
+                       if line.startswith('| [') and f']({report.task_url(task, lock)})' in line)
+            assert f'(validation{suffix}.md#{target})' in row.split(' | ')[-1]
+            for item in rows:
+                assert item['script'] in section and item['en' if english else 'zh'] in section
+
+
+def test_historical_device_pairs_reject_duplicates_drift_and_unowned_scripts(monkeypatch):
+    import hashlib
+    import json
+    from copy import deepcopy
+
+    import pytest
+
+    registry, titles, lock = report.inputs()
+    ref = registry['representative_history']
+    source = ROOT / 'support' / ref['index']
+    payload = json.loads(source.read_bytes())
+    original = Path.read_bytes
+    for change in ('duplicate', 'device', 'unowned', 'overlap', 'digest', 'upstream'):
+        changed = deepcopy(payload)
+        current = deepcopy(registry)
+        if change == 'duplicate':
+            changed['workflows'][1] = changed['workflows'][0]
+        elif change == 'device':
+            changed['workflows'][0]['device'] = 'cuda'
+        elif change == 'unowned':
+            changed['workflows'][0]['script'] = 'examples/unreviewed.sh'
+        elif change == 'overlap':
+            current['representative_history']['unit_nodes']['overlap'] += 1
+        elif change == 'upstream':
+            changed['upstream'] = '0' * 40
+        raw = json.dumps(changed).encode()
+        if change != 'digest':
+            current['representative_history']['sha256'] = hashlib.sha256(raw).hexdigest()
+        monkeypatch.setattr(Path, 'read_bytes', lambda path: raw if path == source else original(path))
+        with pytest.raises(ValueError):
+            report.load_history(current, titles, lock)
+
+
+def test_minicpmv25_native_comparison_keeps_l2_open():
+    import json
+
+    evidence = ROOT / 'support' / 'evidence'
+    record = json.loads((evidence / 'minicpmv25-scores-317251.json').read_text())
+    audit = record['native_cross_check']
+    old = json.loads((evidence / audit['prior_evidence']).read_text())
+    assert not record['l2_passed'] and not record['baseline_accepted']
+    assert audit['reference_steps'] == [old['native']['step'], record['native']['step']]
+    assert audit['candidate_step'] == old['candidate']['step'] == record['candidate']['step']
+    rows = audit['per_step']
+    assert [row[0] for row in rows] == list(range(64))
+    for i, _, same, both, failed in rows:
+        assert 0 <= failed <= min(same, both)
+        assert both <= min(old['comparison']['rows'][i]['outside_001'], record['rows'][i]['outside_001'])
+    totals = [sum(col) for col in list(zip(*rows))[1:]]
+    assert totals == [3291, 1157251, 548, 7]
+    assert totals == [audit[key] for key in audit['per_step_columns'][1:]]
+
+
+def test_gemma3_template_replay_is_separate_from_cross_backend_results():
+    import json
+
+    record = json.loads((ROOT / 'support/evidence/gemma3-turns-306559.json').read_text())
+    assert record['node'] == 'tests/test_align/test_template/test_llm.py::test_gemma3'
+    assert not record['accepted'] and record['exit_code'] == '1:0'
+    pair = record['native_pair']
+    rows = pair['first_turn_rows']
+    assert [r[0] for r in rows] == list(range(16))
+    assert sum(r[2] for r in rows) == pair['first_turn_outside'] == 1832069
+    assert all(r[4] == 0 for r in rows) and pair['second_turn_different'] == 0
+    cross = record['cross_framework']
+    assert [r['same_prefix_steps'] for r in cross] == [16, 38, 16, 38]
+    assert [r['reply_equal'] for r in cross] == [True, False] * 2
+    assert sum(r['scores'] for r in cross) == 28311552
+    assert sum(r['outside'] for r in cross) == 14491849
+    for suffix in ('', '.en'):
+        assert '#gemma3-306559' in (ROOT / 'docs' / f'support{suffix}.md').read_text()
+        assert 'gemma3-turns-306559.json' in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_full_aligner_loss_reconstruction_keeps_the_original_gap():
+    import hashlib
+    import json
+    import struct
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'align-loss-grid-317239.json').read_text())
+    source = (evidence / 'align-label-counts-315641.json').read_bytes()
+    assert hashlib.sha256(source).hexdigest() == data['label_evidence_sha256']
+    assert data['node'] == json.loads(source)['node'] == 'tests/train/test_freeze.py::test_full_aligner'
+    assert data['diagnostic_only'] and not data['numerical_credit'] and not data['kernel_execution_verified']
+
+    def fp(x):
+        return struct.unpack('>f', struct.pack('>f', x))[0]
+
+    def scaled(total, count, group):
+        return fp(fp(total / count) * fp(count / group))
+
+    values = [struct.unpack('>f', struct.pack('>I', i << 16))[0] for i in range(0x7f80)]
+    rows = data['runs']
+    assert [r['step'] for r in rows] == ['315641.0', '315713.0', '316395.0', '316578.0', '317239.0']
+    for row in rows:
+        matches = [s for s in values if scaled(s, row['valid'], row['group']) == row['loss']]
+        assert matches == row['compatible_sums']
+    native, = data['native_compatible_fp32_sums']
+    assert 83.25 < native < 83.75 and native == fp(native)
+    assert scaled(native - 2**-17, 30, 146) < rows[0]['loss'] < scaled(native + 2**-17, 30, 146)
+    assert scaled(native, 30, 146) == rows[0]['loss']
+    assert scaled(83.5, 30, 146) < rows[-1]['loss'] == scaled(84, 30, 146)
+    for suffix in ('', '.en'):
+        assert 'align-loss-grid-317239.json' in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_qwen2_vl_v2_score_review_keeps_streaming_failure():
+    import json
+    import math
+
+    name = 'qwen2-vl-v2-318315.json'
+    record = json.loads((ROOT / 'support/evidence' / name).read_text())
+    assert record['accepted'] is False and not record['official_test_repeated']
+    assert record['candidate_step'] == '318315.0' and record['fallback_count'] == 0
+    assert record['nonstream']['same_tokens'] and record['nonstream']['lengths'] == [26, 26]
+    stream = record['stream']
+    assert not stream['same_tokens'] and stream['compared'] == 7 and stream['lengths'] == [29, 24]
+    replay = record['shared_noise_replay']
+    a, b = (-math.log1p(-u) for u in replay['uniforms'])
+    boundary = replay['temperature'] * math.log(a / b)
+    assert math.isclose(boundary, replay['threshold'])
+    assert replay['gaps'][0] < boundary < replay['gaps'][1]
+    for suffix in ('', '.en'):
+        assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_sft_supervision_windows_are_conditional():
+    import hashlib
+    import json
+    from fractions import Fraction
+
+    name = 'sft-label-windows-20261230.json'
+    root = ROOT / 'support/evidence'
+    record = json.loads((root / name).read_bytes())
+    metrics = (root / record['training_report']).read_bytes()
+    assert hashlib.sha256(metrics).hexdigest() == record['training_report_sha256']
+    reference = json.loads(metrics)
+    replay = record['replay']
+    assert replay['source'] == reference['source_sha256']
+    assert record['numerical_credit'] is False and replay['offline']
+    assert replay['windows'] == [1078, 4623, 5755, 5465, 3913, 5257]
+    assert replay['val_labels'] == 205 and sum(record['rows_per_window']) == 198
+
+    def verify(correct, count, logged):
+        assert 0 <= correct <= count < 100000000
+        assert abs(Fraction(correct, count) - Fraction(str(logged))) < Fraction(1, 200000000)
+
+    indexed = {p['node']: p for p in reference['pairs'] if p['training_steps'] == 25}
+    assert len(record['pairs']) == len(indexed) == 5
+    total = ties = 0
+    for pair in record['pairs']:
+        ref = indexed.pop(pair['node'])
+        for role in ('native', 'candidate'):
+            r = pair[role]
+            assert r['step'] == ref[role]['step']
+            for hits, n, m in zip(r['training_correct'], replay['windows'], ref[role]['metrics'], strict=True):
+                verify(hits, n, m['token_acc'])
+                total += 1
+            assert [int(x['step']) for x in r['validation']] == [5, 10, 15, 20, 25]
+            for row in r['validation']:
+                verify(row['correct'], 205, row['accuracy'])
+        for a, b in zip(pair['native']['validation'], pair['candidate']['validation'], strict=True):
+            ties += a['correct'] == b['correct']
+            assert a['loss'] != b['loss']
+    assert ties == 12 and total == 60
+    assert set(record['additional']) == {'epoch', 'eval_strategy'}
+    for key, case in record['additional'].items():
+        assert [r['planned'] for r in case['runs']] == ([36, 39] if key == 'epoch' else [25, 25])
+        for run in case['runs']:
+            prev = 0
+            for end, acc, hits in run['training']:
+                assert prev < end <= run['planned']
+                verify(hits, sum(case['groups'][prev:end]), acc)
+                prev = end
+                total += 1
+    assert total == 88
+    for suffix in ('', '.en'):
+        assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_embedding_review_covers_native_samples_only():
+    import json
+    root = ROOT / 'support' / 'evidence'
+    name = 'vision-template-lookups-20261230.json'
+    data = json.loads((root / name).read_text())
+    assert data['offline_load'] and not data['cuda_load_verified'] and not data['new_acceptance']
+    expected = {'281890.0': (1092, 510, 220), '281891.0': (1093, 608, 228), '281911.0': (1028, 727, 61)}
+    assert len(data['tests']) == 3
+    for row in data['tests']:
+        profile = json.loads((root / row['profile']).read_text())
+        trace = row['native_trace']
+        assert row['node_id'] == profile['node_id']
+        assert trace['step'] == profile['native']['step'] and trace['other'] == profile['jittor']['step']
+        assert trace['trace'] == profile['native']['hashes']['layers.jsonl']
+        prompt, count, steps = expected.pop(trace['step'])
+        assert row['params']['dtypes'] == {'torch.bfloat16': count}
+        indices = [0, 1, 6, 7, 8, 9, 10, 55, 56, 57]
+        assert [i for i, h in trace['lookups'] if re.fullmatch('[a-f0-9]{64}', h)] == indices
+        assert trace['sampled_only'] and row['score_review']['steps'] == steps
+        if prompt == 1093:
+            assert trace['cache_setting'] is False and trace['visual_identical_at_all_samples']
+            assert trace['rows'] == [prompt + i for i in indices] and trace['visual_records'] == [30] * 10
+        else:
+            assert trace['rows'] == [prompt] + [1] * 9 and not any(trace['visual_records'][1:])
+        if prompt == 1028:
+            assert trace['softcap'] == 30 and not any(trace['head_matches'])
+            a, b = (row['offline_rotary'][side] for side in ('native', 'jittor'))
+            assert a['freq'] != b['freq'] and a['cos'] == b['cos'] and a['sin'] == b['sin']
+        else:
+            assert row['buffers']['native'] == row['buffers']['jittor'] and all(trace['head_matches'])
+    assert not expected
+    for suffix in ('', '.en'):
+        assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_qwen_vl_insertion_control_stays_offline():
+    import json
+    evidence = ROOT / 'support/evidence'
+    pair = json.loads((evidence / 'qwen-vl-turns-295410.json').read_text())
+    ctrl = json.loads((evidence / 'qwen-vl-insertion-313979.json').read_text())
+    assert ctrl['node'] == pair['node']
+    assert ctrl['input_sha'] == pair['native']['inputs'][1]['digest'] == pair['candidate']['inputs'][1]['digest']
+    assert ctrl['offline'] and ctrl['device'] == 'CPU' and not ctrl['credit']
+    assert ctrl['pixels']['data'][0]['sha'] == ctrl['pixels']['data'][1]['sha']
+    a, b = ctrl['clone']['data']
+    assert a['left'] == b['left'] == b['tests'][0]['digest']
+    assert [x['form'] for x in b['tests']] == ['model', 'int_batch', 'joint']
+    for row in (a, b):
+        assert row['interval'] == [38, 294] and row['fixture_only']
+        for test in row['tests']:
+            full = row is a or test['form'] != 'model'
+            assert test['outside'] == 0 and test['inserted'] == (256 * 4096 if full else 0)
+            assert (test['digest'] == a['tests'][0]['expected']) == full
+
+
+def test_reward_history_keeps_native_failures_and_diagnostics_separate():
+    import ast
+    import hashlib
+    import json
+
+    record = json.loads((ROOT / 'support/evidence/reward-contract-305037.json').read_text())
+    source = (ROOT / 'upstream/snapshot/tests/test_align/test_template/test_llm.py').read_bytes()
+    assert hashlib.sha256(source).hexdigest() == record['test_sha256']
+    functions = {f.name: f for f in ast.parse(source).body if isinstance(f, ast.FunctionDef)}
+    for name, expressions in record['transition']['assertions'].items():
+        checks = [stmt.test for stmt in functions[name].body if isinstance(stmt, ast.Assert)]
+        assert [ast.dump(expr) for expr in checks] == [ast.dump(ast.parse(expr, mode='eval').body) for expr in expressions]
+    assert record['credit'] is False
+    assert record['transition']['source_sha256']['old-test_llm.py.txt'] == record['transition']['source_sha256']['new-test_llm.py.txt']
+    assert len(record['transition']['assertions']) == 4
+    assert len(record['steps']) == 8
+    for step in record['steps'].values():
+        assert step['gpu_count'] == 1
+        assert step['state'] == ('COMPLETED' if step['mode'] == 'diagnostic' else 'FAILED')
+        assert not step['node'].endswith('::test_qwen2_reward')
+    bound = record['internlm2_head_bound']
+    assert bound['archive_sha256'] == record['steps']['248399.0']['files']['reward-hidden-gpu.pt']
+    assert bound['lowest_possible_before_cast'] > bound['target_upper_midpoint']
+    for suffix in ('', '.en'):
+        assert '#reward-contract-305037' in (ROOT / 'docs' / f'support{suffix}.md').read_text()
+        page = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+        assert 'reward-contract-305037.json' in page and record['transition']['commit'] in page
+
+
+def test_streaming_resume_keeps_failed_candidate_and_has_no_test_credit():
+    import json
+
+    r = json.loads((ROOT / 'support/evidence/streaming-split-319156.json').read_text())
+    assert r['credit'] is False and r['full_candidate_pytest'] is False
+    assert [(s['step'], s['exit_code'], s['gpu_count']) for s in r['stages']] == [
+        ('313664.0', 0, 1), ('319065.0', 1, 1), ('319156.0', 0, 1)]
+    assert r['train']['microbatches'] == r['train']['candidate_releases'] == 64
+    assert r['train']['steps'] == 16 and r['train']['entries'] == 20185088
+    assert r['response_equal'] is False and r['inference']['replies'] == 1
+    cache = r['inference']['cache']
+    spans = cache['intervals']
+    assert len(spans) == cache['windows'] == 39
+    assert all(a['to_main_s'] <= b['from_main_s'] for a, b in zip(spans, spans[1:]))
+    assert abs(sum(s['elapsed_s'] for s in spans) - cache['seconds']) < 0.001
+    assert cache['seconds'] < cache['main_s']
+    for suffix in ('', '.en'):
+        assert '#streaming-split-319156' in (ROOT / 'docs' / f'support{suffix}.md').read_text()
+        assert 'streaming-split-319156.json' in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_streaming_loss_precedes_first_update_and_adapter_norms_reconcile():
+    import json
+    import math
+
+    record = json.loads((ROOT / 'support/evidence/streaming-split-319156.json').read_text())
+    audit = record['train']['adapter_update_comparison']
+    assert audit['steps'] == [stage['step'] for stage in record['stages'][:2]]
+    for stage in record['stages'][:2]:
+        assert audit['sha256'][stage['step']]['train.jsonl'] == stage['sha256']['train.jsonl']
+    for key in ('adapter_config.json', 'adapter_model.safetensors'):
+        assert audit['sha256']['319065.0'][key] == record['train']['candidate_checkpoint_sha256'][key]
+    first = audit['first_accumulation']
+    assert [(v['microbatch'], v['completed_updates']) for v in first] == [(i, 0) for i in range(1, 5)]
+    assert first[0]['native'] > first[0]['candidate']
+    groups = audit['by_projection']
+    assert set(groups) == {p + '_proj' for p in ('q', 'k', 'v', 'o', 'gate', 'up', 'down')}
+    total = audit['total']
+    assert all(v['pairs'] == 28 for v in groups.values())
+    for group in groups.values():
+        assert math.isclose(group['a_term'] + group['b_term'] + group['interaction'],
+                            group['difference'], rel_tol=1e-12)
+    for key, value in total.items():
+        assert math.isclose(sum(v[key] for v in groups.values()), value, rel_tol=1e-12)
+    assert math.isclose(audit['relative_frobenius'] ** 2, total['difference'] / total['reference'])
+    for suffix in ('', '.en'):
+        text = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+        for value in (f"{first[0]['native']:.8f}", f"{first[0]['candidate']:.8f}",
+                      f"{audit['relative_frobenius']:.2%}", f"{total['b_term']/total['difference']:.2%}"):
+            assert value in text
+
+
+def test_xcomposer_vision_loading_separates_cuda_failures_from_offline_probe():
+    import hashlib
+    import json
+
+    name = 'xcomposer-vision-loading-311375.json'
+    evidence = json.loads((ROOT / 'support/evidence' / name).read_text())
+    assert evidence['node_id'] == 'tests/test_align/test_template/test_vision.py::test_xcomposer2_5'
+    path = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == evidence['official_test_sha256']
+    assert evidence['credit'] is False
+    assert [(s['step'], s['gpu_count'], s['exit_code']) for s in evidence['steps']] == [
+        ('311375.0', 1, 1), ('311376.0', 1, 1)]
+    clip = evidence['clip']
+    assert clip['keys'] - clip['overridden_by_main'] == len(clip['inf_counts']) == 2
+    assert sum(clip['inf_counts'].values()) == 1269
+    assert all('vit.vision_tower.' + key in evidence['missing_keys'] for key in clip['inf_counts'])
+    assert evidence['offline']['repacked_metadata_entries'] == 1333
+    for suffix in ('', '.en'):
+        assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_bnb_shape_evidence_matches_training_and_replay():
+    import json
+
+    root = ROOT / 'support/evidence'
+    data = json.loads((root / 'bnb-padded-rows-20261230.json').read_bytes())
+    training = json.loads((root / 'sft-training-metrics-20261230.json').read_bytes())
+    replay = json.loads((root / 'sft-label-windows-20261230.json').read_bytes())['replay']
+    pair, = [x for x in training['pairs'] if x['node'] == 'tests/train/test_sft.py::test_llm_bnb']
+    assert data['node'] == pair['node'] and data['acceptance_changed'] is False
+    assert data['step'] == pair['candidate']['step'] == '275501.0'
+    assert data['raw_log_sha256'] == pair['candidate']['raw_log_sha256']
+    assert data['source_sha256'] == training['source_sha256'] == replay['source']
+    for key in ('train_sha', 'order_sha', 'validation_sha', 'tokenizer', 'datasets'):
+        assert data[key] == replay[key]
+    rows = data['train_padded_rows']
+    assert len(rows) == 99 and len(set(rows)) == 88 and all(n > 0 and n % 2 == 0 for n in rows)
+    assert data['eval_padded_rows'] == 440 and 440 not in rows
+    assert data['output_widths'] == [512, 3584] and data['matched_per_width'] == 89
+    windows = []
+    for step in (1, 5, 10, 15, 20, 25):
+        shapes = set(rows[:4 * step])
+        windows.append([step, 'train', len(shapes) + int(step > 5)])
+        if step >= 5:
+            windows.append([step, 'eval', len(shapes) + 1])
+    assert data['windows'] == windows
+
+
+def test_qwen7_tokenizer_replay_matches_qwen2_on_recorded_examples():
+    import json
+
+    root = ROOT / 'support/evidence'
+    data = json.loads((root / 'qwen7-tokenizer-replay-20261230.json').read_bytes())
+    replay = json.loads((root / 'sft-label-windows-20261230.json').read_bytes())['replay']
+    training = json.loads((root / 'sft-training-metrics-20261230.json').read_bytes())
+    pair, = [x for x in training['pairs'] if x['node'] == 'tests/train/test_sft.py::test_llm_transformers_4_33']
+    assert data['node'] == pair['node'] and data['revision'] == pair['revision']
+    assert data['native_step'] == pair['native']['step'] and data['step'] == pair['candidate']['step']
+    assert data['raw_log_sha256'] == pair['candidate']['raw_log_sha256']
+    assert data['processor'] == 'QWenTokenizer' and data['transformers'] == '4.56.2'
+    assert data['verified_files']['qwen.tiktoken'][1] == data['tokenizer'] != replay['tokenizer']
+    assert data['source_sha256'] == replay['source'] == training['source_sha256']
+    for key in ('datasets', 'first', 'train_sha', 'validation_sha', 'order_sha'):
+        assert data[key] == replay[key]
+    assert data['windows_supervised'] == replay['windows'] and data['validation_supervised'] == 205
+    bnb = json.loads((root / 'bnb-padded-rows-20261230.json').read_bytes())
+    for key in ('train_padded_rows', 'eval_padded_rows', 'windows', 'matched_per_width'):
+        assert data[key] == bnb[key]
+    assert data['input_width'] == 4096 and data['output_widths'] == [12288]
+    assert data['acceptance_changed'] is False
+
+
+def test_omni_sdpa_comparison_keeps_native_reference_and_offline_scope():
+    import json
+
+    name = 'omni-sdpa-319002.json'
+    data = json.loads((ROOT / 'support/evidence' / name).read_bytes())
+    assert data['node'] == 'tests/test_align/test_vllm_vlm.py::test_qwen2_5_omni'
+    assert (data['native_step'], data['previous_candidate_step'], data['step']) == (
+        '316067.0', '316017.0', '319002.0')
+    assert data['gpu_count'] == 1 and data['backend_fallback_count'] == 0
+    assert data['engine']['vision'] == 'TORCH_SDPA'
+    assert data['status'] == 'L2 failed' and not data['accepted'] and not data['pytest_rerun']
+    new, old = data['comparison'], data['previous_vs_native']
+    assert new['elements'] == old['elements'] == 13 * 152064
+    assert new['first_token_mismatch']['tokens'] == old['first_mismatch_tokens'] == [11, 323]
+    assert new['bad'] == 1338765 and old['bad'] == 1124801
+    assert data['previous_candidate_comparison']['steps'] == 34
+    assert data['offline_control']['cuda'] is False
+    checks = data['offline_control']['comparisons']
+    assert all(checks[k]['changed'] == 0 for k in ('f32', 'bf16', 'bfcos', 'bfsin', 'idx', 'ends'))
+    assert checks['patch'] == checks['ordered']
+    assert checks['patch']['changed'] == 6689 and checks['patch']['bad'] == 0
+    assert checks['norm_fixed']['changed'] == 62
+    for page in ('validation.md', 'validation.en.md'):
+        assert (ROOT / 'docs' / page).read_text().count('../support/evidence/' + name) == 1
+
+
+def test_kimi_expanded_kv_functional_scope():
+    import json
+
+    doc = ROOT / 'support/evidence/cuda-unit-319377.json'
+    data = json.loads(doc.read_bytes())
+    assert data['node_id'] == 'tests/test_align/test_vllm_vlm.py::test_kimi_vl'
+    assert not data['baseline_accepted'] and not data['l2_passed']
+    native, candidate = data['native'], data['candidate']
+    assert (native['step_id'], candidate['step_id']) == ('315247.0', '319377.0')
+    assert candidate['engine'] == dict(native['engine'], mla_disabled=True, attention={'backend': 'TRITON_ATTN'})
+    assert native['allocated_gpu_count'] == candidate['allocated_gpu_count'] == 1
+    assert native['pytest_exit'] == candidate['pytest_exit'] == 0
+    assert native['usage'] == candidate['usage'] == 'UsageInfo(prompt_tokens=808, completion_tokens=64, total_tokens=872)'
+    assert native['response_sha256'] != candidate['response_sha256']
+    assert candidate['parent_exit_fallback_count'] == 0 and candidate['worker_exit_fallback_count'] is None
+    for suffix in ('', '.en'):
+        assert '#offload-319377' in (ROOT / f'docs/support{suffix}.md').read_text()
+        assert f'cuda-unit-319377{suffix}.md' in (ROOT / f'docs/validation{suffix}.md').read_text()
+        assert 'VLLM_MLA_DISABLE=1' in doc.with_suffix(suffix + '.md').read_text()
+
+
+def test_stream_rotary_initialization_is_a_separate_control():
+    import hashlib
+    import json
+
+    root = ROOT / 'support/evidence'
+    data = json.loads((root / 'stream-rotary-lifecycle-20261230.json').read_bytes())
+    base = json.loads((root / 'stream-adapter-comparison-20261230.json').read_bytes())
+    for key in ('node', 'source_sha256', 'adapter_sha256'):
+        assert data[key] == base[key]
+    assert data['target_selection']['selected'] == base['comparison']['nonzero_delta'] == 196
+    assert data['target_selection']['regex_order_only'] and data['acceptance_changed'] is False
+    native, candidate = data['native'], data['candidate']
+    assert native['config_sha256'] == candidate['config_sha256']
+    assert native['helper_sha256'] == candidate['helper_sha256']
+    for side, device, phase in [(native, 'meta', 'load'), (candidate, 'cpu', 'construction')]:
+        assert side['tensor_device'] == side['default_device'] == side['zeros_device'] == device
+        assert side['explicit_cpu'] == 'cpu'
+        assert side['module_initialized_before_replacement'] == (phase == 'construction')
+        assert side['calls'] == [[phase, name] for name in ('VisionRotaryEmbedding', 'Qwen2VLRotaryEmbedding')]
+        assert sorted(v['shape'] for v in side['historical_buffers'].values()) == [[20], [64], [64]]
+        for name, item in side['historical_buffers'].items():
+            assert side['replaced'][name] and item['dtype'] == 'torch.float32'
+            blank = hashlib.sha256(bytes(4 * item['shape'][0])).hexdigest()
+            assert (item['sha'] == blank) == (side is candidate)
+
+
+def test_ovisocr2_offline_decode_matches_pinned_assertion():
+    import ast
+    import hashlib
+    import json
+
+    data = json.loads((ROOT / 'support/evidence/ovisocr2-template-inputs-20261230.json').read_bytes())
+    source = (ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py').read_bytes()
+    replay = data['output_replay']
+    assert data['baseline_accepted'] is False and data['gpu_count'] == 0
+    assert hashlib.sha256(source).hexdigest() == replay['test_sha256']
+    fn, = [n for n in ast.parse(source).body if getattr(n, 'name', None) == 'test_ovis_ocr2']
+    check, = [n.test for n in fn.body if isinstance(n, ast.Assert) and isinstance(n.test, ast.Compare)
+              and getattr(n.test.left, 'id', None) == 'response']
+    assert isinstance(check.ops[0], ast.Eq)
+    text = ast.literal_eval(check.comparators[0])
+    row = replay['sides']['native']
+    assert row == replay['sides']['candidate'] and row['exact'] and row['eos']
+    assert row['n'] == len(text) == 480 and row['answer'] == hashlib.sha256(text.encode()).hexdigest()
+    assert row['unmasked'] == 226 and row['hit'] == [226]
+    cases = data['keyword_control']['cases']
+    assert [c['shape'] for c in cases] == [None, [1, 933], [3, 1, 933], [4, 1, 933]]
+    assert all(c['preserved'] and not c['removed'] and c['added'] == ['stopping_criteria'] for c in cases)
+
+
+def test_kimi_score_report_stops_at_first_different_token():
+    import json
+
+    path = ROOT / 'support/evidence/vlm-score-319395.json'
+    data = json.loads(path.read_bytes())
+    assert not data['pinned_acceptance'] and not data['l2_passed']
+    assert data['native']['step'] == '319395.0' and data['candidate']['step'] == '319392.0'
+    assert data['candidate']['fallback'] == 0
+    for side in ('native', 'candidate'):
+        assert data[side]['rows'] == 64 and data[side]['matches_functional_response']
+    report = data['comparison']
+    assert report['first_token_difference'] == 49
+    assert len(report['rows']) == report['comparable_steps'] == 50
+    assert all(row['token_equal'] for row in report['rows'][:-1])
+    assert not report['rows'][-1]['token_equal']
+    assert report['elements'] == 50 * 163840
+    assert report['outside_001'] == sum(row['outside_001'] for row in report['rows']) == 3504467
+    assert report['rows'][0]['outside_001'] == 140611
+    assert data['first_divergence']['candidate'] == [15.75, 15.75]
+    for suffix in ('', '.en'):
+        assert path.name in (path.parent / f'cuda-unit-319377{suffix}.md').read_text()
+
+
+def test_keye_visual_dispatch_checks_both_directions():
+    import json
+
+    path = ROOT / 'support/evidence/keye-vision-319017.json'
+    data = json.loads(path.read_bytes())
+    before, after = data['records']
+    assert not data['l2_passed'] and not before['accepted'] and not after['accepted']
+    assert before['flash_stats_at_first_token']['misses'] == {'dtype': 54}
+    assert after['flash_stats_at_first_token']['hits'] == 54
+    pair = data['comparison']
+    assert pair['unchanged_sdpa_scores'] == 64 * 151936
+    assert pair['common_prefix_elements'] == 30 * 151936
+    counts = pair['summary']
+    assert counts['both'] + counts['recovered'] == 2058892
+    assert counts['both'] + counts['lost'] == after['comparison']['bad'] == 2122959
+    assert pair['first_token_mismatch']['ties'] == [1, 1, 1]
+    assert pair['first_token_mismatch']['tokens'] == [803, 279]
+    for page in ('validation.md', 'validation.en.md'):
+        assert path.name in (ROOT / 'docs' / page).read_text()
+
+
+def test_kimi_expanded_reference_preserves_original_comparison():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'kimi-expanded-319416.json').read_bytes())
+    earlier = json.loads((evidence / data['prior_evidence']).read_bytes())
+    assert data['reference']['engine'] == earlier['candidate']['engine']
+    assert data['reference']['response_sha256'] == earlier['candidate']['response_sha256']
+    assert not data['l2_passed'] and not data['pinned_acceptance'] and not data['pytest_rerun']
+    assert data['order'] == ['319395.0', '319416.0', '319392.0']
+    pair = data['matched_native_vs_candidate']
+    assert pair['text_equal'] and pair['first_token_difference'] is None
+    assert pair['elements'] == 64 * 163840 and pair['outside_001'] == 4179600
+    assert data['native_vs_native']['first_token_difference'] == 49
+    assert data['shared_steps'] == 50
+    totals = data['shared_totals']
+    assert totals['both'] + totals['recovered'] == earlier['comparison']['outside_001']
+    assert totals['both'] + totals['lost'] == pair['common_bad'] == 3579975
+    for suffix in ('', '.en'):
+        assert 'kimi-expanded-319416.json' in (evidence / f'cuda-unit-319377{suffix}.md').read_text()
+
+
+def test_ui_tars_archived_reply_scope():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    check = json.loads((evidence / 'ui-tars-input-rotary-20261230.json').read_text())
+    profile = json.loads((evidence / 'f-astra3-ui-tars-profile-20261218.json').read_text())
+    assert check['node'] == profile['node_id']
+    assert check['raw_sha256'] == [profile[k]['raw_log_sha256'] for k in ('native', 'jittor')]
+    reply = check['archived_reply']
+    assert reply['records'] == 4 and reply['templates'] == ['swift', 'jinja']
+    assert reply['matched'] and reply['tokens'] == 75 and reply['last'] == reply['eos'] == 151645
+    assert reply['action'] == 'click' and reply['point'] == [246, 113]
+    assert reply['decoded_sha'] == '2b09624ca52dd9259b69115ce7cb3d0b73faa12358fd9f019fc547b6c32418a5'
+    assert not any(reply[k] for k in ('model_forward', 'gui_executed', 'verified_cuda_scores', 'acceptance_added'))
+    for page, scope in [('validation.md', 'CUDA 分数仍待核对'), ('validation.en.md', 'CUDA score parity remains unverified')]:
+        line, = [s for s in (ROOT / 'docs' / page).read_text().splitlines() if 'ui-tars-input-rotary-' in s]
+        assert '(246, 113)' in line and scope in line
+
+
+def test_offline_vision_checks_keep_original_scope():
+    import hashlib
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'vision-offline-checks-276321.json').read_text())
+    p, k = data['paligemma'], data['keye15']
+    profile = json.loads((evidence / 'f-astra3-paligemma-profile-20261218.json').read_text())
+    assert p['node'] == profile['node_id'] and p['manifest_sha256'] == profile['native']['manifest_sha256']
+    assert p['steps'] == [profile[s]['step'] for s in ('native', 'jittor')]
+    assert p['fields']['pixel_values'][:2] == ['torch.float32', [1, 3, 224, 224]]
+    assert p['generated_ids'] == [256000, 256000, 257022, 257022, 4401, p['eos']]
+    assert p['reply_sha256'] == hashlib.sha256(b'<loc0000><loc0000><loc1022><loc1022> cat').hexdigest()
+    assert not (p['credit_added'] or p['model_forward'] or p['official_rerun'])
+    original = json.loads((evidence / 'keye15-template-inputs-20261230.json').read_text())
+    assert k['manifest_sha256'] == original['manifest_sha256'] and k['node'] == original['node']
+    assert k['count'] == 854 and k['elements'] == 8696835648 and k['finite']
+    assert not (k['credit_added'] or k['loaded'] or k['head_equals_embed'])
+    for page, limit in [('validation.md', '未测量 CUDA 实载状态'), ('validation.en.md', 'Neither check measured CUDA')]:
+        row, = [s for s in (ROOT / 'docs' / page).read_text().splitlines() if 'vision-offline-checks-276321' in s]
+        assert '150,528' in row and limit in row
+
+
+def test_audio_v1_reference_change():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'audio-v1-319426.json').read_text())
+    prior = json.loads((evidence / data['earlier_comparison']).read_text())
+    assert not any(data[k] for k in ('pinned_acceptance', 'l2_passed', 'pytest_rerun'))
+    assert data['native']['step'] == '319426.0'
+    assert data['candidate_step'] == prior['candidate']['step'] == '316112.0'
+    assert data['native']['engine'] == prior['candidate']['engine']
+    pair = data['comparison']
+    assert pair['text_equal'] and pair['tokens_equal_through_eos']
+    assert pair['lengths'] == [17, 17] and pair['post_eos_rows'] == [[], []]
+    changes = data['reference_change']
+    assert len(changes['rows']) == changes['steps'] == 17
+    for key, total in changes['totals'].items():
+        assert total == sum(row[key] for row in changes['rows'])
+    t = changes['totals']
+    assert t['persistent'] + t['resolved'] == prior['comparison']['outside_001']
+    assert t['persistent'] + t['introduced'] == pair['outside_001'] == 1283823
+    assert t['stable_native_outside'] == 227050
+    for suffix in ('', '.en'):
+        assert 'audio-v1-319426.json' in (evidence / f'cuda-unit-315681{suffix}.md').read_text()
+
+
+def test_llama32_dated_prompt_scope():
+    import json
+
+    base = ROOT / 'support/evidence'
+    check = json.loads((base / 'llama32-prompt-311527.json').read_text())
+    assert check['node'] == 'tests/test_align/test_template/test_llm.py::test_llama'
+    assert check['native_step'] == '253777.0' and not check['independent_native_trace']
+    assert not check['credit_added'] and not check['elapsed_date_controlled']
+    runs = {r['step']: r for r in check['steps']}
+    assert len(runs) == 7 and all(r['first_ids_equal'] for r in runs.values())
+    assert [runs[s]['day_id'] for s in ('311348.0', '311527.0')] == [1544, 1591]
+    assert [s for s in runs if runs[s]['first_reply_equal']] == ['311527.0']
+    assert check['matching_unscored_and_jinja'] == 49 and check['changed_on_repeat'] == 48
+    assert check['first_changed'] == ['layer00.0', 'layer00.1']
+    for suffix in ('', '.en'):
+        receipt = (base / f'cuda-unit-311527{suffix}.md').read_text()
+        assert 'llama32-prompt-311527.json' in receipt and '1544' in receipt and '1591' in receipt
+        assert f'cuda-unit-311527{suffix}.md' in (ROOT / f'docs/validation{suffix}.md').read_text()
+
+
+def test_omni_v1_tie_and_prefix_boundary():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'omni-v1-319431.json').read_text())
+    old = json.loads((evidence / data['earlier_comparison']).read_text())
+    assert not any(data[k] for k in ('pinned_acceptance', 'l2_passed', 'pytest_rerun'))
+    assert data['native']['engine'] == old['candidate']['engine']
+    a, b = data['top_scores']
+    assert a['rows'][1]['tied'] == [2922]
+    assert b['rows'][1]['tied'] == [1602, 2922]
+    pair = data['comparison']
+    assert pair['first_token_difference'] == data['first_mismatch']['index'] == 26
+    assert len(pair['rows']) == 27 and not pair['text_equal']
+    assert sum(r['outside_001'] for r in pair['rows']) == pair['outside_001'] == 2050207
+    changes = data['reference_change']
+    assert changes['steps'] == len(changes['rows']) == 13
+    t = changes['totals']
+    assert t['persistent'] + t['resolved'] == old['comparison']['outside_001']
+    assert t['persistent'] + t['introduced'] == sum(r['outside_001'] for r in pair['rows'][:13]) == 982885
+    audio = json.loads((evidence / 'audio-v1-319426.json').read_text())
+    assert all(row['engine_core_forced_exit'] for row in audio['cleanup'].values())
+    for suffix in ('', '.en'):
+        assert 'omni-v1-319431.json' in (evidence / f'cuda-unit-315450{suffix}.md').read_text()

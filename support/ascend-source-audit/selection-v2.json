@@ -1,0 +1,1086 @@
+{
+  "schema_version": 2,
+  "scope": "independent-ascend-vendor-source-selection",
+  "claims": {
+    "selected_vendor_recipe_only": true,
+    "public_default_installation_or_device_acceptance_claimed": false,
+    "public_vendor_core_equivalence_claimed": false,
+    "historical_results_promoted": false
+  },
+  "sdk": {
+    "base": "bab7f6841363cde5ad8ab2578917d8037f63beee",
+    "proposal": "a133ad345396e741d3799d6b75de5a6cbd4dbb00",
+    "swift_upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+  },
+  "public_source": {
+    "commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+    "tree": "8236269bea07f4d8023104756beb7d27c9161b0f",
+    "parent": "0d92c923943ac3887c3dc9ccfe2ee5133bb3eb5d",
+    "archive_sha256": "563f2a4bed6bc11b92363abb63cfe98024697642a7f23e12ab0350cb907fb70b",
+    "verified_archive_files": 3472,
+    "original_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "original_tree": "b4b2e2ce5875b800b9f48cfc86cc0abb2d0c39c6",
+    "changed_entries": {
+      "MANIFEST.in": [
+        "100644 ec791718f7489b3b52ae501580d61926103a316f",
+        "100644 74c4d6970b119972e14a7c216e4f3415b9c9bbd2"
+      ],
+      "adapters/jittor_adapters/transformers_loading/tests/test_transformers_loading_adapter.py": [
+        "100644 9b1f62fc8286994dd72903ad53d9f6e8078ca84c",
+        "100644 1e050f859a1d3791260a216ea20a9b33ba1e68c4"
+      ],
+      "agent/manuals/known-issues.md": [
+        "100644 8ad9183d9285f3a25037d444cc111103943de67b",
+        "100644 732984c711b75e4bf2978331c13a77637bab9172"
+      ],
+      "agent/skills/ms-swift-torch-compat/SKILL.md": [
+        "100644 716dc28c879ccc3d575f2ebd13b50f437ca95376",
+        "100644 eb97c9f5278b47d425ab6985335d4e303d36e210"
+      ],
+      "agent/skills/ms-swift-torch-compat/scripts/run_pretrain_amp_root_cause.sbatch": [
+        null,
+        "100644 4c1e1c4e5820cb9954a94750f60e80206ac2bba2"
+      ],
+      "agent/skills/ms-swift-torch-compat/scripts/run_pretrain_grad_diagnostic.sbatch": [
+        null,
+        "100644 d67a158c341c59fe371dc84356c6d42f78aca152"
+      ],
+      "agent/skills/ms-swift-torch-compat/scripts/test_embedding_checkpoint.py": [
+        null,
+        "100644 e312e4fb7300fd28184aa2525ff6c22da8153106"
+      ],
+      "agent/skills/ms-swift-torch-compat/scripts/test_identity_fallback.py": [
+        null,
+        "100644 61cf19b2a606eb880c60eef3dfe65cd259024552"
+      ],
+      "agent/skills/ms-swift-torch-compat/scripts/test_pretrain_amp_root_cause.py": [
+        null,
+        "100644 e73c789b538501630846462b2b483a102deae6c6"
+      ],
+      "agent/skills/ms-swift-torch-compat/scripts/test_pretrain_grad_diagnostic.py": [
+        null,
+        "100644 ffc2113cc21eafb4c38d86dc0d7cf951764b452d"
+      ],
+      "agent/skills/ms-swift-torch-compat/scripts/test_seq_cls_checkpoint.py": [
+        null,
+        "100644 0faaac146b3a959affcb5ca188e09aaadeac846b"
+      ],
+      "backends/cuda/kernels/cub/cub_where_op.cc": [
+        "100644 405be8228079e592ea1b57856b58c41e23a70555",
+        "100644 3d40a70889a692993e5a677ac3244a0b764b2437"
+      ],
+      "backends/cuda/kernels/cublas/cublas_acc_matmul_op.cc": [
+        "100644 4686cc0479c4f67dba190ece55db9190ec5fab79",
+        "100644 8c8746298dc6622307a1c240367a7071fa6fd006"
+      ],
+      "backends/cuda/kernels/cublas/cublas_batched_matmul_op.cc": [
+        "100644 25f518098eff9db591731ca10c39c35e4c13b78c",
+        "100644 983b7b8217e1cb6614ca54492fa25c1f6d9c5938"
+      ],
+      "backends/cuda/kernels/cublas/cublas_matmul_op.cc": [
+        "100644 fc8f95b2a19c6bf64d394394b008b2aec01fbd1d",
+        "100644 205307b9c89d25b3170b1298b7c16b99dc0b17fd"
+      ],
+      "backends/cuda/kernels/cublas/lt_linear_cuda.py": [
+        "100644 61085b445e22842f968926cac71d6275f8122aba",
+        "100644 117ab663bbb6241c50353aef2423e3377a2e4c9f"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv3d_backward_w_op.cc": [
+        "100644 981dfa1d4d6025556d09941dd005ce136297e6df",
+        "100644 c56077956c28ba4e672f8fe02d736e073a639a75"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv3d_backward_w_op.h": [
+        "100644 7b16d888a471895772633e1bbd68432f75133056",
+        "100644 fd66a05034a4950dcbe05fcec1159af919d79aee"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv3d_backward_x_op.cc": [
+        "100644 8d48aabdc4aba4638ede699a624d649bc65314a7",
+        "100644 1bf83c3e7563c1dfaa8ade6dc4e99fc0aa70a9c3"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv3d_backward_x_op.h": [
+        "100644 4f339874a11d77617dcd381640b13cdac7d06d80",
+        "100644 f9591d4f5aabdd64f6b1deef8820fdde483bb76c"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv3d_op.cc": [
+        "100644 27c4e80fe758621fcd7f006fec451cf88e0825b1",
+        "100644 709e8c684fb373d67c0f44bce49340e0d7cc27c8"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv3d_op.h": [
+        "100644 32796ecffebcff7f13e2a69653ae585c77c9211f",
+        "100644 f06382258b8d8d9fb9162a23cfbfda0155d77189"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv_backward_w_op.cc": [
+        "100644 211c7f78350a7c1cc31e50d92a31906e2d6c23ea",
+        "100644 45ca98cbabf36cf579a9d7197353ec27a4ebb702"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv_backward_w_op.h": [
+        "100644 bf0df2a5cc6e45f782d27ab07b4403204ef00816",
+        "100644 daa6547ce2894695e463d772d3384aaec966b2df"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv_backward_x_op.cc": [
+        "100644 a35d8d8fc175b65eafdf2e705e9ce48e7ed000e8",
+        "100644 acd8ec3e335dfdbfb066782a5510f9aaeba839f7"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv_backward_x_op.h": [
+        "100644 dab7044a6aa69a3d7b6f9688e52aad887c875ec6",
+        "100644 69d57668e4e1f3d9d357dadf5a0d09f8948259da"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv_op.cc": [
+        "100644 611756c649ad4efd6aa215267f1d5d7ce62ce1da",
+        "100644 090a7678c953b3e51dfc7894d70f38d2d52c1e70"
+      ],
+      "backends/cuda/kernels/cudnn/cudnn_conv_op.h": [
+        "100644 7b1323bf860e6590dd54078f88d7b4f1e0df4283",
+        "100644 9dca618f011ca7df1610d0331d6e36432f6dac05"
+      ],
+      "backends/cuda/kernels/curand/curand_dropout_keep_op.cc": [
+        null,
+        "100644 40f28f4feb866a833207cd4f4044e4d74a73ebe9"
+      ],
+      "backends/cuda/kernels/curand/curand_dropout_keep_op.h": [
+        null,
+        "100644 329757c6fc53dc5f3ee6a3cd86a52113e99a43aa"
+      ],
+      "backends/cuda/kernels/nn/cross_entropy_cuda.py": [
+        null,
+        "100644 cdb943cd4a38d780ade798ab5826b82b7bc08065"
+      ],
+      "backends/cuda/kernels/nn/cudnn_attention_cuda.py": [
+        "100644 c841e614cea0eabae9d1f7e2959bcaf1a66a68ec",
+        "100644 75b3f4d4c14a4c6d3e64ebf1ca24cc2fb7436813"
+      ],
+      "backends/cuda/kernels/nn/layer_norm_cuda.py": [
+        "100644 e8b8ad5d6956f2479479073143e37c5087df0b53",
+        "100644 61ab0444cebcc74fd5e19bd8a936f09fb7dce2af"
+      ],
+      "backends/cuda/kernels/nn/rms_norm_cuda.py": [
+        "100644 25dcfbe202cb400eb781d68b6988c1fe05a74e0e",
+        "100644 9402f0857ee59bb5890a32518fcc5dc32579c3f2"
+      ],
+      "backends/cuda/kernels/nn/rms_norm_training_cuda.py": [
+        "100644 6807a81f700c36f9738cea3d6dac97542ce6d6a4",
+        "100644 0a1a3d87441dc9722d100e087d882239c113ab8d"
+      ],
+      "backends/cuda/kernels/nn/silu_training_cuda.py": [
+        null,
+        "100644 38ee2c86bf2b5307400f73487db548e3bfb31c6f"
+      ],
+      "backends/cuda/kernels/nn/softmax_cuda.py": [
+        "100644 b764c7530efe06a2425dcd2aaa38038699401207",
+        "100644 63d4eb8768db8ebe0dcbf5976a84f7bd27cc94b4"
+      ],
+      "backends/cuda/libraries/cublas/include/cublas_reduction_policy.h": [
+        null,
+        "100644 e0df4a0f93ff970fe1d1794219da457872546cf5"
+      ],
+      "backends/cuda/libraries/cudnn/include/cudnn_conv_algo_key.h": [
+        "100644 8ac729d749c0073f6a96294f24b20106155c7b7e",
+        "100644 61854b568ac0f42ddee8569ad197e08b318553c8"
+      ],
+      "backends/cuda/libraries/cudnn/include/cudnn_conv_plan.h": [
+        "100644 33a5bc2e5633da93ef23fab71d39db5bded2ef6d",
+        "100644 c515d8fce966ad97dccb8557ccdab7c205f05025"
+      ],
+      "compat/MANIFEST.in": [
+        "100644 425d17df75533e68d5f29dc3cb488f4877a5536b",
+        "100644 9b9976f41c4c504aa7327831ec13ee71aa7e1ddc"
+      ],
+      "compat/shim/backends/flash_attention/adapter.py": [
+        "100644 91dc013e0f35aac180c1c50115ba0d9ab8f33a9e",
+        "100644 668cf79fb3603bfe6d88f204e39fdf3b9a4566fd"
+      ],
+      "compat/shim/backends/flash_attention/official_build.py": [
+        "100644 129195b0d8d79e778d6c642f80f9554a6e7531ae",
+        "100644 b5f3048ec294c0c631fc0a2ba76434cf423f14f2"
+      ],
+      "compat/shim/backends/flash_attention/official_codegen.py": [
+        "100644 471bebe42f69afe99d05bbe12e056b4b96f6b67e",
+        "100644 54e8b4e3099eb7de76060ef44ef46757d85f8d24"
+      ],
+      "compat/shim/cpp_extension/include/ATen/ATen.h": [
+        "100644 a13f86f8a8bb69dd5ca71334b91eddff889d62d3",
+        "100644 518ef2c01640ce506bd764dcaf11e9cf59c4ba34"
+      ],
+      "compat/shim/cpp_extension/include/ATen/Dispatch.h": [
+        null,
+        "100644 e47d7bfc95bcbb2235435f3f359f6c1451d15639"
+      ],
+      "compat/shim/cpp_extension/include/c10/util/Half.h": [
+        "100644 a13f86f8a8bb69dd5ca71334b91eddff889d62d3",
+        "100644 4624c067d2e1f65e1efd7a3ee64c04d44299c8f7"
+      ],
+      "compat/shim/cpp_extension/include/torch/extension.h": [
+        "100644 329420f93429dd069a625c90dd88222ca5421993",
+        "100644 35dd1c3880f0de54c49e25fee62b75030cb6465a"
+      ],
+      "compat/shim/cpp_extension/src/jtorch_aten.cu": [
+        "100644 76e026ecea893ea46bfb49ea5e52aabb348b5b83",
+        "100644 23de6808eaa0584d7556e546d7218cc8a17d095e"
+      ],
+      "compat/shim/deploy.py": [
+        "100644 43f2f460c646e69f95674f2b48cd9690632c0e7a",
+        "100644 71ca1c8271491b2ea13561ca5dd7c07a971ddf3c"
+      ],
+      "compat/shim/resources/stubs/flash_attn/__init__.py": [
+        "100644 1af0d870b44bf8a9fed4c686a88df8027cca39e4",
+        "100644 4986f6a0b3573c254ee69d50b857d3d7fa05b5f2"
+      ],
+      "compat/shim/resources/stubs/torchvision/__init__.py": [
+        "100644 1928da4dbb8d9859b95396cfec82443c895b200d",
+        "100644 e1dc446d12f25a14e84de8bcbb3a2a4d56eac906"
+      ],
+      "compat/shim/resources/torchvision_dist_info/METADATA": [
+        null,
+        "100644 51c5d9867dbb5b7cc8b1682c9cee9a0dd52d14b0"
+      ],
+      "compat/shim/resources/torchvision_dist_info/top_level.txt": [
+        null,
+        "100644 e35531e566f2a925d851b9d3b8fa99645838e6e0"
+      ],
+      "compat/tests/structure/test_dropout_install_owner.py": [
+        null,
+        "100644 54b105e7eef398f87c4461acc3349e22b2a2abb1"
+      ],
+      "compat/tests/structure/test_factory_install_owners.py": [
+        "100644 6ef959779fab954d65e5fde87ef5bb7fd3311a13",
+        "100644 901524e74e82f0a206b14c7f1c99d63451468474"
+      ],
+      "compat/tests/structure/test_flash_attn_public_window_contract.py": [
+        null,
+        "100644 bf84a2df7ee59370ad84eef536074d70ca537869"
+      ],
+      "compat/tests/structure/test_nn_frontend_owners.py": [
+        "100644 3376710d8149e545d05047f0472ce5d6a4fbc065",
+        "100644 77478c34931ff552022201c5ae47b04fd1a9156c"
+      ],
+      "compat/tests/structure/test_torch_shim_deploy.py": [
+        "100644 d1066c09fc73c4efdf718396531df44407d76e09",
+        "100644 ce80532bee2651fcc14b1da6700a457d404e76dc"
+      ],
+      "compat/tests/structure/test_torch_shim_structure.py": [
+        "100644 21d1187b550a5eee2fda7b35c8a65302928f267d",
+        "100644 6deffba37b1d705cb6ea6f141178302c5e1417c1"
+      ],
+      "compat/tests/torch/test_activation_checkpoint.py": [
+        "100644 a69904e3746aab40e66580c7eec0824acb502f8d",
+        "100644 b32605c9d98c5464ac2e82389562818b94d91df9"
+      ],
+      "compat/tests/torch/test_activation_rematerialization.py": [
+        "100644 3f1613c84c63eab5082eaebf0702b6b63ce60b69",
+        "100644 866ae346da568c453d0f52df9ab263bb8d487be8"
+      ],
+      "compat/tests/torch/test_adapter_tensor_protocol.py": [
+        null,
+        "100644 d609f424eeab699fbfe4e91e23a6205e969a67f1"
+      ],
+      "compat/tests/torch/test_bfloat16_cpu_accumulators.py": [
+        "100644 1a08b1675714bd09943c4845fda2e4df18e0955c",
+        "100644 05f2d2f6412dda626e53fed26d8409ba4a74924d"
+      ],
+      "compat/tests/torch/test_bfloat16_gradient_accumulation_cuda.py": [
+        null,
+        "100644 5191ef7454651a9696c8b46718ce31a63101cb7b"
+      ],
+      "compat/tests/torch/test_bfloat16_linear_autocast_storage_cuda.py": [
+        null,
+        "100644 b3a18473a8a81e3974f7c46f053eec4bf1759b63"
+      ],
+      "compat/tests/torch/test_bfloat16_linear_bias_input_adjoint_lt_cuda.py": [
+        null,
+        "100644 0605d0dd1426e1894958dc9efd6f72e7c66d0667"
+      ],
+      "compat/tests/torch/test_bfloat16_linear_biasless_cuda.py": [
+        null,
+        "100644 d82c49eb9b0dd5a4534d8a1d6933091854329383"
+      ],
+      "compat/tests/torch/test_bfloat16_linear_input_adjoint_lt_cuda.py": [
+        null,
+        "100644 f7c50ce2f2ba6ed31746d1270919bbb26751ed51"
+      ],
+      "compat/tests/torch/test_bfloat16_linear_warm_module_route.py": [
+        null,
+        "100644 122f3e14933c3b80871683e36d60c194319d474e"
+      ],
+      "compat/tests/torch/test_bfloat16_linear_weight_adjoint_cuda.py": [
+        null,
+        "100644 0ed0485196c5af9f14fdd6da85e7f2712450550c"
+      ],
+      "compat/tests/torch/test_bfloat16_reduction_policy.py": [
+        null,
+        "100644 0f951c7af9c838e23025a57a7d81d305fa0bafae"
+      ],
+      "compat/tests/torch/test_bfloat16_rms_norm_training_cuda.py": [
+        null,
+        "100644 0f995908caae1f97a7395cbfbe5949e165c1280b"
+      ],
+      "compat/tests/torch/test_bfloat16_silu_module_route.py": [
+        null,
+        "100644 1812f61158e7239647d09c946b8290340d866bfa"
+      ],
+      "compat/tests/torch/test_bfloat16_silu_training_cuda.py": [
+        null,
+        "100644 24bc006a6503e3a37865fa41c988970c1aabdc4f"
+      ],
+      "compat/tests/torch/test_conv_benchmark_deferred_cuda.py": [
+        null,
+        "100644 a44262ea8ee3552443afd46874e667d4ed8721e0"
+      ],
+      "compat/tests/torch/test_conv_benchmark_owner_policy.py": [
+        null,
+        "100644 477dd69ea9d1a80068fa9c122482400b7f8ad621"
+      ],
+      "compat/tests/torch/test_conv_construction_dtype.py": [
+        null,
+        "100644 0b18253c9872008eaa7ee0eaa55b08ee02b0110a"
+      ],
+      "compat/tests/torch/test_cpp_extension_dispatch.py": [
+        null,
+        "100644 ebddc04ea3b57b9771e95647885c309e1d8a0fcb"
+      ],
+      "compat/tests/torch/test_cpp_extension_sum_out_cuda.py": [
+        null,
+        "100644 2320f5d7f4830e08a179fab89bf8d85d174c1cb6"
+      ],
+      "compat/tests/torch/test_cross_entropy_cuda_autocast.py": [
+        null,
+        "100644 53c9dbeed6343abab7b664f04f3079672fd0025f"
+      ],
+      "compat/tests/torch/test_cuda_dropout_philox.py": [
+        null,
+        "100644 1fd4d39cd5ceea5f68a235783c68a13c5aba7676"
+      ],
+      "compat/tests/torch/test_cuda_python_scalar_division.py": [
+        null,
+        "100644 7e6a743f126317e51b8cff97afd560a03fad7614"
+      ],
+      "compat/tests/torch/test_cudnn_flags.py": [
+        "100644 a97962c03697fb15cdf6096acfc0242798e61377",
+        "100644 223c224196fafad3b990963e061e72f2758a82c3"
+      ],
+      "compat/tests/torch/test_dataloader_single_worker_grad_cuda.py": [
+        null,
+        "100644 f64df20ac238408764ca4b96a0b82cbd10c9835f"
+      ],
+      "compat/tests/torch/test_dropout_owner_cpu.py": [
+        null,
+        "100644 fe16898f212bf81cc7d65186677d6261a3a7ff92"
+      ],
+      "compat/tests/torch/test_factory_redundant_cast.py": [
+        "100644 21bae11cea90bc8950b52bbc140676cc259626e6",
+        "100644 2aab0ea9f9c83faaba87324d791092caa8ac6e31"
+      ],
+      "compat/tests/torch/test_flash_attn_causal_window.py": [
+        null,
+        "100644 aee37effcd44bf17bca5cb9ed240328a66046d5d"
+      ],
+      "compat/tests/torch/test_flash_attn_packed_frontend_cuda.py": [
+        null,
+        "100644 cc66a45eb5a0758963fd3ef1164dd022fe4d6712"
+      ],
+      "compat/tests/torch/test_generator_native_contract.py": [
+        "100644 f47fc0e69a4376f9d22dd9874514689878eb642f",
+        "100644 170d55cc6a4883bef8bc1f8d29ff52b66cde70f8"
+      ],
+      "compat/tests/torch/test_hf_tensor_frontend_cuda_contract.py": [
+        null,
+        "100644 b8ec5a36262bbb0e8edd160f797e7c18f42bf75d"
+      ],
+      "compat/tests/torch/test_image_antialias_cuda_contract.py": [
+        null,
+        "100644 79474f4284964af785f87d34447e57cbff52778c"
+      ],
+      "compat/tests/torch/test_layer_norm_construction_dtype.py": [
+        null,
+        "100644 537dee54e3e8c2581c5f277db0659444e34a50f7"
+      ],
+      "compat/tests/torch/test_legacy_cpu_rng_state.py": [
+        "100644 8c1249b3ca2f6ed81d3d30d886822203dbb917a7",
+        "100644 dc58f624996ddb4b769a183482e834006f6421c1"
+      ],
+      "compat/tests/torch/test_meta_device_factory.py": [
+        "100644 2af7433d95fc052d77308e0bbcf4f446c74280ce",
+        "100644 6a7a4ae505b9c372180062761bf3a1ebfd750ba5"
+      ],
+      "compat/tests/torch/test_module_registry_update.py": [
+        null,
+        "100644 643751ad6b484678d4009e6245117df14e2f6ec9"
+      ],
+      "compat/tests/torch/test_noinit_layer_construction.py": [
+        null,
+        "100644 97c7668905195aba02ed69a49ed1735a6a044c82"
+      ],
+      "compat/tests/torch/test_optimizer_subclass_protocol.py": [
+        "100644 2406af632630948cbc1265e0f5c324756b70a3d2",
+        "100644 9e279d2529ff32f468d77ad8479e8d547ee7a4c8"
+      ],
+      "compat/tests/torch/test_serialization_object_scope.py": [
+        "100644 4c5889f2262d0b60b5c2bfa18055c8a9e5e681f0",
+        "100644 50b4185662f02fdcca3bbf083c8705fbcfc34331"
+      ],
+      "compat/tests/torch/test_sqrt_integer_promotion.py": [
+        "100644 9b5de4887e3836407cf5f9a91338f80fc9afcdd1",
+        "100644 522977bfed58eb7a20c42f793669189f2fcdeb5a"
+      ],
+      "compat/tests/torch/test_tensor_shared_memory_epoch.py": [
+        null,
+        "100644 69ed189741d1270405c81a7eeccf25c96cc87003"
+      ],
+      "compat/tests/torch/test_torch_amp_boundaries.py": [
+        "100644 42956a0abc9b62fb8b2ffa3ce4fcf2f428453044",
+        "100644 56e1879b135850c45a54f71ac9dab770e57d1c8d"
+      ],
+      "compat/tests/torch/test_torch_backends_tf32.py": [
+        "100644 16951b3c1e5caa9861e346caef12d6a043d50eaf",
+        "100644 34b66a1db14aab967bb96adafac94a04b2d48a1f"
+      ],
+      "compat/tests/torch/test_torch_bootstrap.py": [
+        "100644 e9ceafdbb92be48ef36fd2b6cc7d8322659c8c01",
+        "100644 544eb641a4f6d49d5f51a189fd9a8c751e4b7ee5"
+      ],
+      "compat/tests/torch/test_torch_compat_cuda_streams.py": [
+        "100644 df186d5fd9480e563ef0fc2e5ca8ba4fd6e3965a",
+        "100644 712a2f720ea5da8145cfc9ab0c97570a3a97c6e1"
+      ],
+      "compat/tests/torch/test_torch_compat_dtype.py": [
+        "100644 0cd379d436b128314b64325fa1f48fd669ef4b97",
+        "100644 a40579d666fa2fd14289475e6268dadeb06e588d"
+      ],
+      "compat/tests/torch/test_torch_compat_fsdp2.py": [
+        "100644 d6bc065470c6c11d386c93fb1444c4fa58b6bb8d",
+        "100644 46b17553135bbd734e5456b2aa93c5accba8b9af"
+      ],
+      "compat/tests/torch/test_torch_compat_unimplemented.py": [
+        "100644 253238835c923fc52522c5c3c6b1be528f0fdb44",
+        "100644 f6c0dadcc018c6c8e1e4a69b97987e1b42bd6138"
+      ],
+      "compat/tests/torch/test_torch_cpp_extension.py": [
+        "100644 240e1b15544ca521135cd6df20cf9fbbf3acaf4d",
+        "100644 dd373e803bbd6e8d23ae8fdbe0d863cceb98496e"
+      ],
+      "compat/tests/torch/test_torch_distributed_run.py": [
+        "100644 bfdeabce4a53ff163967dc936221a72d3f3444b6",
+        "100644 7edb119f7528575721988dd7c8756826fbf4f655"
+      ],
+      "compat/tests/torch/test_torch_shim_aliases.py": [
+        "100644 3a5e38b1ec4216ba87d76e140009b1e9a108d555",
+        "100644 2daf61c8ddf20161779f4672d5e62ee18e5133af"
+      ],
+      "compat/tests/torch/test_torchvision_image_io.py": [
+        null,
+        "100644 3a6b850d074ad9349bdc948fbe4b8040e47d5440"
+      ],
+      "compat/torch/amp.py": [
+        "100644 c769ef6c85113d607346a43347eedf7982318abf",
+        "100644 9a91c06796d1281141941cf34faa0bbc66a67523"
+      ],
+      "compat/torch/autograd.py": [
+        "100644 d55f1d16737bdf49706236e527d3a543dc580f87",
+        "100644 f44dc9936d5afeb9349c4f360fa7642b519075bc"
+      ],
+      "compat/torch/distributed_cli/run.py": [
+        "100644 165415c4d162984d10532ab0b6bf9b29ee67ba3b",
+        "100644 d8a9a639073ff9cce4b2c0c826b0b500f053de2e"
+      ],
+      "compat/torch/factory_placement.py": [
+        null,
+        "100644 e0fd6d7dc13ed1673d408a6e76f0aeca3c3a73e7"
+      ],
+      "compat/torch/frontend.py": [
+        "100644 e836226b1c09cc49aba736ac62ebfaaf6aec456e",
+        "100644 e81c5255858e7986a0a09882d7ab25a546b5588b"
+      ],
+      "compat/torch/generator.py": [
+        "100644 47df7654f2a97c0d95464f21a43b0b746757df6f",
+        "100644 f9332a448d4c07a2c0ac4ee687664ab2ebb3940c"
+      ],
+      "compat/torch/installers/compiler.py": [
+        "100644 4419b04488dd946a2a9ae7e73834a3cd9688499c",
+        "100644 cf43786e9cc5e22692272350b17e9657733e699e"
+      ],
+      "compat/torch/installers/core.py": [
+        "100644 bc4b73efa533776993c6d4175ea5f6c2460eedbc",
+        "100644 f846b779c7d8adf57458cc1ebb929d0a1f7482b5"
+      ],
+      "compat/torch/installers/cuda/api.py": [
+        "100644 2f4a8a60866c558ebc82302b8d94c1b92756e886",
+        "100644 420822880a43674661c8a1d13203353ed9112dc8"
+      ],
+      "compat/torch/installers/data.py": [
+        "100644 dc0fe9ea99e6c72bde600b890a84690e9635ad47",
+        "100644 3e56a2d04b0aa5d06728ea32fac15a3efe95f1a9"
+      ],
+      "compat/torch/installers/factories.py": [
+        "100644 f174bc1967d29c6b9aad236bf950adcc38cec72b",
+        "100644 ba7ca4e8a44521fceaa66cc9faea7ad794c2d988"
+      ],
+      "compat/torch/installers/nn/attention.py": [
+        "100644 fe1d3df3d143e8c61536b46aadc4abf45525a28b",
+        "100644 848abb48efa0ddbcd79fbb24c4d10cbfccacc5dc"
+      ],
+      "compat/torch/installers/nn/dropout.py": [
+        null,
+        "100644 edbfc52be4fd53fc17f92b2a493d4e059d751026"
+      ],
+      "compat/torch/installers/nn/extra_api.py": [
+        "100644 21cc0c3e67c9dcc586a152f2ab966d7273102034",
+        "100644 bfab28063e8753be178a36871090a611505508b5"
+      ],
+      "compat/torch/installers/nn/extras.py": [
+        "100644 4c22fa661f84402a0ac6ba263ec11f4bc1fcf96d",
+        "100644 29776bd8f2830ae9653bf7e7f7c62f147d1d451d"
+      ],
+      "compat/torch/installers/nn/functional.py": [
+        "100644 cb3f124970be81cd7b906fb774d2142a171e6c57",
+        "100644 3fdd60a9e527bc7b54ca6b384b2e3dae045f3577"
+      ],
+      "compat/torch/installers/nn/loss_modules.py": [
+        "100644 c826e2fdb6ec217dc1e13cde8ef8164f1287bc76",
+        "100644 25ffd2639ff355adbe90dbeaa081572ca54850d2"
+      ],
+      "compat/torch/installers/nn/module_methods.py": [
+        "100644 f2ebd54064b99eb283333ace27764cf460665376",
+        "100644 a9dd9152a4b0d437bd13a88fc0529e29404d08f2"
+      ],
+      "compat/torch/installers/nn_init.py": [
+        "100644 a9dca4fe440c76690b58bd68d3960c693be65df6",
+        "100644 b1cabba87fda025744a2ab0c607d163f5e4d2dee"
+      ],
+      "compat/torch/installers/numerical/elementwise.py": [
+        "100644 4f5c626811e0dda12b7e24b42f9449cfb4b77236",
+        "100644 9b231cdc33e306167af36fe00405bcd2d7532f4c"
+      ],
+      "compat/torch/installers/numerical/factories.py": [
+        "100644 39af0e4767081a9441705caee532e8c1c7f38c40",
+        "100644 9917386d7266915a0bcbe568a912e175bf393b44"
+      ],
+      "compat/torch/installers/numerical/linalg.py": [
+        "100644 94bb5a724f3038c714f42ca4850787a899a17044",
+        "100644 83474d8d413f6afcfa68bf3cccad4b769f4ac2d8"
+      ],
+      "compat/torch/installers/numerical/shape.py": [
+        "100644 f02fc58cc42a58cf4f7245530c7181176794febc",
+        "100644 9fa858b1697141d1a2bcd3629c794afef4185f2a"
+      ],
+      "compat/torch/installers/tensor/__init__.py": [
+        "100644 3ea3e95da9237cd1055629e7f85fb75ae277b0e2",
+        "100644 644a58c852ad9b52a1aca917b00b931fe468ea21"
+      ],
+      "compat/torch/installers/tensor/autograd_api.py": [
+        "100644 54837b3580d679ce7d26d6af01dee2dc7d583414",
+        "100644 73174df61f92574ecc6fd1c3b752ab81082b83ec"
+      ],
+      "compat/torch/installers/tensor/method_api.py": [
+        "100644 5ca3c2dae45c156ff1fa77f9e5557c3e03f4ed32",
+        "100644 d393c80e1fff9edebef1af8a2473f6609c10ac04"
+      ],
+      "compat/torch/installers/tensor/methods.py": [
+        "100644 ed671a7daae1f97b9a205d9f80b88bc04e2c9530",
+        "100644 28cffc823cc3f59cec091f523c02e659e89c2c05"
+      ],
+      "compat/torch/installers/tensor/shape_api.py": [
+        "100644 40d12c6cf2167efdb47fddb1a4025eb45868e211",
+        "100644 1334e331ec0d61d84fa47aad0cb25c4474c0bfec"
+      ],
+      "compat/torch/nn_frontend.py": [
+        "100644 9836258b6715b8445c227adc6bf948721df5f4a3",
+        "100644 cb65c6583d75713da847e97ccd0d48b74a358008"
+      ],
+      "compat/torch/shared_memory.py": [
+        null,
+        "100644 987c2a78463461b2e391e0c9b75155707610fd74"
+      ],
+      "compat/torch/types.py": [
+        "100644 53a7bdd9cd0b5ae05489a0535a4bd8cdcddd304b",
+        "100644 5908913c8d145db04cedd363e9c587d57de2259a"
+      ],
+      "docs/compatibility/torch-shim.en.md": [
+        "100644 fa7cd63c2a6a2156343ef1070a6526666c6ff474",
+        "100644 2409beda59bff1f0c3f864d81c4bf3420bc27640"
+      ],
+      "docs/compatibility/torch-shim.md": [
+        "100644 38389b3f26f02007e13d2605272a13a916ade738",
+        "100644 b2ed7ad97929598b42b2ebbba69cfaa0f3d5faa2"
+      ],
+      "docs/results/2026-11-06-custom-torch-optimizer-compat.en.md": [
+        null,
+        "100644 a80859f177f8297f5c58aeca14c44b6c2f30da76"
+      ],
+      "docs/results/2026-11-06-custom-torch-optimizer-compat.md": [
+        null,
+        "100644 12d5bd9d26068c062c6b755b147d8fd3ed5f2528"
+      ],
+      "docs/results/2026-11-17-fused-adamw-fa124-mixed-dtype-cuda.en.md": [
+        null,
+        "100644 4e44c949d109b578bbd86396e1d88a06955249bd"
+      ],
+      "docs/results/2026-11-17-fused-adamw-fa124-mixed-dtype-cuda.md": [
+        null,
+        "100644 8b36471a5d52452cbb09f2573f016a72d0f67530"
+      ],
+      "docs/results/2026-11-17-swift-loss-scale-qwen2-bounded-cuda.en.md": [
+        null,
+        "100644 cf204486c2225d9b75f06b0f2041dcb4bccd75aa"
+      ],
+      "docs/results/2026-11-17-swift-loss-scale-qwen2-bounded-cuda.md": [
+        null,
+        "100644 57637ba395cfb3ae6d725900a6d8760e44687bfe"
+      ],
+      "docs/results/2026-12-12-cuda-bf16-two-step-training.en.md": [
+        null,
+        "100644 bdfca612e4b9fac03a6ce7127f432b1f61ebc86c"
+      ],
+      "docs/results/2026-12-12-cuda-bf16-two-step-training.md": [
+        null,
+        "100644 08b780c5865149ffb58cd3b9dc96b102b5c6192e"
+      ],
+      "docs/results/2026-12-16-cuda-python-scalar-division.en.md": [
+        null,
+        "100644 8687bd860a880f968fc839b0e5e98ec364807563"
+      ],
+      "docs/results/2026-12-16-cuda-python-scalar-division.md": [
+        null,
+        "100644 11e9758511ad1eb7e4c836ece5c26e6b952e03ef"
+      ],
+      "docs/results/2026-12-16-fa2-bf16-bounded-src.en.md": [
+        null,
+        "100644 c9d42a2ab7d66b57cbf35e609f95b948bf40a94b"
+      ],
+      "docs/results/2026-12-16-fa2-bf16-bounded-src.md": [
+        null,
+        "100644 60310956d40e4f86d5921367b02c05c8381e606a"
+      ],
+      "docs/results/2026-12-16-noinit-cpu-mt-cuda-dropout.en.md": [
+        null,
+        "100644 12d0d572fc7b08c1236aaee0e89c88bb273fe2f0"
+      ],
+      "docs/results/2026-12-16-noinit-cpu-mt-cuda-dropout.md": [
+        null,
+        "100644 b255937299f64a267367364d92cbe9f2b3eed7ee"
+      ],
+      "docs/results/2026-12-16-public-flash-window-nvrtc.en.md": [
+        null,
+        "100644 eedf484a22629c609a8577737e4f0971032211fb"
+      ],
+      "docs/results/2026-12-16-public-flash-window-nvrtc.md": [
+        null,
+        "100644 d30777e71ed0fc496eaf8a1067a381bbcd8c7e5e"
+      ],
+      "docs/results/index.en.md": [
+        "100644 e2910bc22474cfaaf4881333f4109c1d9329cff2",
+        "100644 c69f66d539d2ccf062aacec2e9b4b987463419c0"
+      ],
+      "docs/results/index.md": [
+        "100644 0830fa82ef7bbcb502419eae22f9a74e5ba8052b",
+        "100644 18c427fe7ebc623496456b357888b4061ffc6b51"
+      ],
+      "python/jittor/_core/module.py": [
+        "100644 5d764b29b209207d7e3225c500cf437df3cff15e",
+        "100644 d2e38fee4d5b73c4c2124a3cfb07016f0f74d5e4"
+      ],
+      "python/jittor/_core/var.py": [
+        "100644 5c3a5d7d18faa6cbb775d003d0504882c28f8852",
+        "100644 23ad5e9b1246662d76d73b7af6ab765fc25b7252"
+      ],
+      "python/jittor/_runtime/env_report.py": [
+        "100644 431b831e1a3ea61e50c6a40b651749d2c5de7323",
+        "100644 a3a038f9cd6a088f110fc309c4f90f497e46ae7b"
+      ],
+      "python/jittor/autograd/checkpoint.py": [
+        "100644 8fcdd58803d62e06fb0141fe7105850f4b7fbfc1",
+        "100644 37fbfe46abd83e5e848381253dd5f181a4c63a03"
+      ],
+      "python/jittor/build/compiler.py": [
+        "100644 b8fafde54e0f4492770f281db9e6c7565031b276",
+        "100644 b5e02d21bbc1330eb0a63145aa876af6818f41f2"
+      ],
+      "python/jittor/build/pyjt_compiler.py": [
+        "100644 804a5bc1291f290b0cd1a53a40c8ca0a1daef64e",
+        "100644 2bc90f5e3d2a629e55eb6cba118873384747925e"
+      ],
+      "python/jittor/nn/functional/activation.py": [
+        "100644 155107282a14283d772a35ab97639c4ad1cb3e96",
+        "100644 7f1121602d0b8cb83946652118b313da68eec659"
+      ],
+      "python/jittor/nn/functional/convolution.py": [
+        "100644 c6e31de97ddb8db059ac6f42754857efdadb6111",
+        "100644 908a716e97f03b5acb7abd306eaf1969763d9efe"
+      ],
+      "python/jittor/nn/functional/embedding.py": [
+        "100644 bb1911afa027f7cf29fcbcc231620038fc96b4b7",
+        "100644 49d57c6ef1ed999d1bb6dbe4fb6bca22fb0a7c5c"
+      ],
+      "python/jittor/nn/functional/interpolation.py": [
+        "100644 34db07555748e3a75d8440b73dd8ead4c8d3ab78",
+        "100644 ec97cc73d59a9e63c373b9e1fe951ce15c3cd8ea"
+      ],
+      "python/jittor/nn/functional/linear.py": [
+        "100644 fc34f0c705b340f4ccdd027db4b20457fd32c1e2",
+        "100644 99b3bfe223ebf1084115251856fef2e590f7c1a2"
+      ],
+      "python/jittor/nn/functional/loss.py": [
+        "100644 e1c4e0a03a89acffd9b29945373e51be8fd4ee54",
+        "100644 be539164cad600c28d59dfd76d5dbe54f6bd1e0c"
+      ],
+      "python/jittor/nn/functional/normalization.py": [
+        "100644 834a8c67308a62fe5a0f2c565ecdb96873c03a94",
+        "100644 fb842ea5d3e8740df9df1b155ce8949265082e32"
+      ],
+      "python/jittor/nn/modules/convolution.py": [
+        "100644 007162a3654bdd093ce10ee25f028222035ff41f",
+        "100644 f5ad7ab748597688aca01ad9c4b5ac75d2521cf1"
+      ],
+      "python/jittor/ops/random.py": [
+        "100644 9bd19d28761b008b1b33b8c026f15ea8959bf2ca",
+        "100644 2e0ddf8f75ee01880e7c396d31096f2b1267bc21"
+      ],
+      "python/jittor/ops/tensor_protocol.py": [
+        "100644 7d5d1f04826606c1f3d34f02b282a0b172fbed79",
+        "100644 bfbc554297e2b114ca2a59ea73f709ea252842fa"
+      ],
+      "src/bindings/pybind/core.cc": [
+        "100644 f980d1610268195271312eee39446d9f3321ccf2",
+        "100644 b010ddbe671622086d4385c5e9fad7826b8190d3"
+      ],
+      "src/bindings/pyjt/py_array_op.cc": [
+        "100644 71ca6a11b9407f94f2e71f8fb3b52a2dd34127c7",
+        "100644 f99649ab47dbe64356d6a60776b046143248450c"
+      ],
+      "src/bindings/pyjt/py_kernel_select.cc": [
+        "100644 98868b7eef24c4d75ea59b74192b1b11b298dc82",
+        "100644 230cc50d061d6b577e0ee50fe13d1013e8c9c99b"
+      ],
+      "src/bindings/pyjt/py_module_call.cc": [
+        "100644 ad6f1ae2586b7f2461365619a98d020834829c10",
+        "100644 3d83e94946e448c7b5f1f0769ec42e221aefa030"
+      ],
+      "src/bindings/pyjt/py_tensor_frontend.cc": [
+        "100644 e87c8298fe8a652ecbaaf31ece190dcd9389beaa",
+        "100644 8ecedbbf180ee66be98e0271bf1597517b543466"
+      ],
+      "src/bindings/pyjt/py_tensor_frontend.h": [
+        "100644 970bedb7c07da293311c8143b3b25f342422be07",
+        "100644 18223c18cd3a94c2bc7dffeeb52d2a7e832cf64b"
+      ],
+      "src/codegen/opt/pass_manager.cc": [
+        "100644 8b48434a0d0c8728c232dbe4df02f89a3b0ceec6",
+        "100644 71a0198534ffbc41c3565cc93f8874e8865557ec"
+      ],
+      "src/core/core.h": [
+        "100644 f6fd84876a7e48942574615e3d493e845ee58bff",
+        "100644 9dc18f8975185421a6d54eac55fb4b22120d494d"
+      ],
+      "src/core/exec_plan.cc": [
+        "100644 557cc5843b90c7c38ed9e24d93510d95496ee79d",
+        "100644 f03a967305e1522057edf4cc3c60164d39c984fd"
+      ],
+      "src/core/exec_plan.h": [
+        "100644 a80c20ed5168742599f8f6c2e6911d507e194062",
+        "100644 cbd10db404bd29755a05bbbac38f71af141a9fc3"
+      ],
+      "src/core/exec_runner.cc": [
+        "100644 94aed31d7c04487671b0f33f8ba092bbcf375173",
+        "100644 c3ad0bbb54e81ff99171df4a59ef9f5dc06ff074"
+      ],
+      "src/core/executor.cc": [
+        "100644 4a02ab2de9f4a5b491eac774371bbf3d5599ac2b",
+        "100644 f9cfb712081065aea05a7f316f3cf3e40966d304"
+      ],
+      "src/core/fused_op.cc": [
+        "100644 41cd8b4e40617206132d0e0f86f03129da3e8a91",
+        "100644 a67310274853bb9dabd84d5b0bbe6351e999337e"
+      ],
+      "src/core/grad.cc": [
+        "100644 005a5b42f33efa65c4778a04d48b5c5c80b674fe",
+        "100644 64c5aa4fec4d0b151de8381ef3a522a6a49c27fa"
+      ],
+      "src/core/grad.h": [
+        "100644 40e02f85b1d86c1fb1589f189e79057140ed2891",
+        "100644 ab369fd2cf96a6cdb87dfdd2ad5a56934c26dba1"
+      ],
+      "src/core/node.cc": [
+        "100644 95ee742f19498eab459643d115e6058d9969ce05",
+        "100644 e668620a99f8fcdc6e875ce2b48455b8ceb085f6"
+      ],
+      "src/core/node.h": [
+        "100644 f70a595e3eb68c373d22017c0af09f28019c24f9",
+        "100644 92aae2ca8e5b922cf003e1fa8a6d461420b221c2"
+      ],
+      "src/core/op.cc": [
+        "100644 ea39c4aebaa253131a39e7a029a642c1337a1d5e",
+        "100644 55a5752a1a30c3db4184779072a58deb256feb7e"
+      ],
+      "src/core/var_holder.cc": [
+        "100644 d44a8be56eb92fd9d3f78f3a24944774bf87de34",
+        "100644 8a68dff1255432b46d43492fcaf2b649743fdfca"
+      ],
+      "src/core/var_holder.h": [
+        "100644 4c827a429a2c7f6754784283ae77ce31073d7754",
+        "100644 aa633cbefffe67406b7739d57aac42b1e6e68121"
+      ],
+      "src/mem/allocator/foreign_allocator.cc": [
+        "100644 8d5f2d3bf9b9274af6ba61c79cf2b43f15d73050",
+        "100644 2d224dfe7156b488e7f0aca50766976f9c932e25"
+      ],
+      "src/mem/allocator/foreign_allocator.h": [
+        "100644 a2a21a328d19d0bd4ab1499c39650f081e7ad9b6",
+        "100644 e50cc44ce30325854cb8c95aee8df92169bb2402"
+      ],
+      "src/ops/composite/cpu_randperm_op.cc": [
+        null,
+        "100644 bb1773b0580f99305b49de1a30f43bf30ad949df"
+      ],
+      "src/ops/composite/cpu_randperm_op.h": [
+        null,
+        "100644 cfa6c3f63e85c5215eef6cc205bf780eb5877fbe"
+      ],
+      "src/ops/composite/random_op.cc": [
+        "100644 ff7b78c12512201f548a842b8af7b4e7fff62fa1",
+        "100644 ebf2b983932e8548763ee81bc95da504887db95a"
+      ],
+      "src/ops/composite/random_op.h": [
+        "100644 bb9a1959501d7c0dfcecaf9c48a912625bfc37b1",
+        "100644 5793aa71cc0858e278761d572d2faf8c9121bcc1"
+      ],
+      "src/runtime/conv_benchmark_policy.cc": [
+        null,
+        "100644 2a78629392990aa683eae7f68d792948383d7b15"
+      ],
+      "src/runtime/conv_benchmark_policy.h": [
+        null,
+        "100644 48487cf13c212d7f8e73b5d770ffa7068a69709d"
+      ],
+      "src/runtime/float32_precision.cc": [
+        "100644 33546326391b73a040fb205dc44fbaebc2a8f122",
+        "100644 d7611a401a9c3de12e87dc3ee39f2e744b4cd69d"
+      ],
+      "src/runtime/float32_precision.h": [
+        "100644 7c47ecfcd34938cd4e0b8e7d7b8a87ce56ff1f85",
+        "100644 5c100ec1721fd2da75a5e6f795cefa86b714dee5"
+      ],
+      "src/runtime/init.cc": [
+        "100644 b8491661e1ac47b1c8be5854244665185c69ba59",
+        "100644 0e0b60651547c64d105c882166a7e51410ba82c9"
+      ],
+      "src/runtime/init.h": [
+        "100644 5239e77eb6e9218febaaec4e1aa94a28a656418d",
+        "100644 bedb83e53ee7774c59863955f72f22b40ffa60f0"
+      ],
+      "src/runtime/random_generator.cc": [
+        "100644 d8ede9d99887f73e8e72b1e75939a3b3620944e5",
+        "100644 d0e7a053b92040e551eb44887ca15dce63c2acdb"
+      ],
+      "src/runtime/random_generator.h": [
+        "100644 eaadacbcf36d8f0576cc036f948e86c86d6883c9",
+        "100644 e73bbf7b74d9c5e3c25a88800616f0a81469018b"
+      ],
+      "src/runtime/rng_state.cc": [
+        "100644 092a3c6ae0c995420c9ba042234b5a591d5be562",
+        "100644 d9354ab8b34dee292ca52b58dc9dc57f31bde12d"
+      ],
+      "src/runtime/rng_state.h": [
+        "100644 4ed7c04dc5734bebd14f3750a3ebcf0a33c21566",
+        "100644 398298aabc2afe3eb29ffcc5d17a1e34cb71fcf2"
+      ],
+      "tests/_helpers/bf16_linear_reference.py": [
+        null,
+        "100644 f22ac9d06cff6b25a76bd8c0867cb35183699c10"
+      ],
+      "tests/_helpers/cuda_tensor_values.py": [
+        null,
+        "100644 f8f679b1b7f7ca921c92d650a6b7218720474c7e"
+      ],
+      "tests/_helpers/gate_scope.py": [
+        "100644 a13e77d403cfcc0e97ac20ad8822f953d6404e76",
+        "100644 71083687d06e008fbdaa52c46c3b1a44eaa55d56"
+      ],
+      "tests/_helpers/precision_reference.py": [
+        null,
+        "100644 007115d0292442ef89e32c784b6b1ee5607354d0"
+      ],
+      "tests/_helpers/pytest_policy.py": [
+        "100644 b2aebf272d69ce8f49ab4b884d31ccdcf073cfac",
+        "100644 86cf420f00203f3c19befc5d0f51984ac10531fe"
+      ],
+      "tests/_helpers/runtime_policy.py": [
+        "100644 511c5aef1718f5f4471b003bfc0a2257b6cc4274",
+        "100644 a70b97c8594d75bc54fec03247311bf8b5a94af0"
+      ],
+      "tests/backends/comm/hccl/test_hccl_backend_status.py": [
+        "100644 36f9f95e9f62c21bb579726c481a196330452d8d",
+        "100644 55fba80fe4b4cf7b7d727448e6afa282ece732c5"
+      ],
+      "tests/backends/cuda/test_bfloat16_linear_biasless_route.py": [
+        null,
+        "100644 6197ef9a67f0a2b341e7884d9bf2dc4bb0b2b339"
+      ],
+      "tests/backends/cuda/test_bfloat16_linear_reduction_route.py": [
+        null,
+        "100644 8715c7a5ca6e3611541ea85ce1e02a347dec44f9"
+      ],
+      "tests/backends/cuda/test_bfloat16_linear_single_row_bias.py": [
+        null,
+        "100644 9b8e0254630bf2b3c46d974439772912882bba1a"
+      ],
+      "tests/backends/cuda/test_bfloat16_rms_norm_inference_cuda.py": [
+        null,
+        "100644 67264a0991bffe7c6cf81599f7db85ef88502f89"
+      ],
+      "tests/backends/cuda/test_bfloat16_softmax_opmath.py": [
+        null,
+        "100644 37058fe6b6d718ad7f00357fe94cea27ad715965"
+      ],
+      "tests/backends/cuda/test_cudnn_conv_algo_key.py": [
+        "100644 9330caa0d4e639713a3d626c10eb5ae82e9f51aa",
+        "100644 f4e452486da9036652fc1486e437b5b4c7cc4a25"
+      ],
+      "tests/backends/cuda/test_layer_norm_inference.py": [
+        "100644 e2e99dc4861be90ccb8958f337c8216a0e7f4319",
+        "100644 e867f38c941eb8b4847adc97adb7e5047b903a8d"
+      ],
+      "tests/backends/parity/backend_contract_matrix.py": [
+        "100644 8e72e1456375ea5259985cb704b8d96814ca7c1d",
+        "100644 780c1e642a524cb0df4778b93b68bc2150239d27"
+      ],
+      "tests/bindings/test_pyjt_compiler_parser.py": [
+        "100644 1c355b9c3029522f6a3126a88feddca2f0b578f8",
+        "100644 3f1fc5aa6ba3ed5d33a007f7b712f7f44535a6eb"
+      ],
+      "tests/codegen/test_cuda_scalar_materialization.py": [
+        null,
+        "100644 8fc7292df20b54505f50ff9395d03c63250e9fa6"
+      ],
+      "tests/core/test_array.py": [
+        "100644 1f29d3762fba007d96f0abcc0fc1a6cdff095b3d",
+        "100644 3fd544271e42e1b67dc6b5e19af356ff308af08a"
+      ],
+      "tests/core/test_setitem.py": [
+        "100644 051c05332a09e1559d63800acc8ee2bd1a9a89b1",
+        "100644 d61556afa04fadaa0c4a6db7e4229bd4e1ffbde4"
+      ],
+      "tests/nn/test_bfloat16_layer_norm_cuda.py": [
+        null,
+        "100644 3d7567b1f1738af89172815c170127f08a34fe55"
+      ],
+      "tests/nn/test_conv_parity.py": [
+        "100644 bbf43e4f4ff90df0408960019b52a3864d8e8389",
+        "100644 9f008a6b812e62ffd941d715b1804210b6d10083"
+      ],
+      "tests/ops/fixtures/cpu_mt_native_permutations.json": [
+        null,
+        "100644 a84ae737d3ff91f3df89690abfbba34008ca2e76"
+      ],
+      "tests/ops/test_complex_matmul_relays.py": [
+        "100644 b5d121696ddf8da898ec447847cdc153c00c8105",
+        "100644 9c1ecc90506f1c05b35d4e94a92272084ed6ac43"
+      ],
+      "tests/ops/test_cpu_mt_permutation.py": [
+        null,
+        "100644 b6c6dadd8d0fb1d6d99942974b9b1b06410960a5"
+      ],
+      "tests/ops/test_where_op.py": [
+        "100644 fce790a3fb3f16af6e74da41775e6bbbb520426b",
+        "100644 80bf94e1ddd65e4e47d6b7ef1d7db1a65c37df22"
+      ],
+      "tests/structure/build/test_cuda_library_preload.py": [
+        null,
+        "100644 ad80bdb29ba52481d3790bbbd08309dfc40a0faa"
+      ],
+      "tests/structure/core/test_error_categories.py": [
+        "100644 c362b634d56cfd72e0d0e1eefbe684477afe2e99",
+        "100644 22827722068bc73692590be735af98e65d06a2c1"
+      ],
+      "tests/structure/test_backend_grad_contract.py": [
+        "100644 1fa5b841bd4dd9995210411a7cd9e2b85d1b0196",
+        "100644 ccb76260ceb122197163d7002ef40396c0b51d90"
+      ],
+      "tests/structure/test_flash_attention_nox_gate.py": [
+        "100644 c70bf01df7d2793caa02a2e46f29bd928bd56236",
+        "100644 c91fe35cde7eee821e684be99602ad669f25de01"
+      ],
+      "tests/structure/test_gate_scope.py": [
+        "100644 bcf51baf522dc126f3643b2f2c9f9fb2e3b51a78",
+        "100644 47ace030e4f129fcd3f281c489532a4ccd2b2b59"
+      ],
+      "tests/structure/test_nox_environment.py": [
+        "100644 6e151c18e949c02814aa933e1c24c589da04c874",
+        "100644 6e843e08a229c121bd8ef412b9ad5e2b7b23edca"
+      ],
+      "tests/structure/test_pytest_contract.py": [
+        "100644 e34056a2af1c6f192762949bb5f7139b78146889",
+        "100644 ab62a21f1feded699beef824ccd2603a6bf32289"
+      ],
+      "tests/structure/torch_api_manifest.json": [
+        "100644 2ad454d502780344a542a5e2e37d618e4d794952",
+        "100644 b015327b0e37504944dc2c2b04adbc7bfd40b5c5"
+      ],
+      "tests/tools/test_openmmlab_gate.py": [
+        "100644 9374d93f90520147b570decc5844baa39b7ce061",
+        "100644 7c1dffc1e115cbd913922f5e9a9978daf2ab9e2a"
+      ],
+      "tools/release/baselines/torch-shim-resources-stage7.txt": [
+        "100644 83e57e89e271d79c84b3698b3220f8e080a8eb67",
+        "100644 aef4cca0568b30635b6d6dcf3404c4210724d58d"
+      ],
+      "tools/release/baselines/wheel-contents-compat-final.txt": [
+        "100644 fe57466d63aac376a2b9a4ff5122bcc19893f781",
+        "100644 141ef127c7b779dc9bd2505e6da6899718a2f376"
+      ],
+      "tools/release/baselines/wheel-contents-final.txt": [
+        "100644 fc9354c54a89e82ff5de4b751673cdb10bcf5347",
+        "100644 1a67ec8a8158b4e808d27df581b0aef5958e8da1"
+      ],
+      "tools/run_test_suite.py": [
+        "100644 bd458615668396193a7878794b851faba3ce1803",
+        "100644 935fb66cd317adfbc487608dac5b569ecc9a2039"
+      ]
+    }
+  },
+  "vendor_source": {
+    "commit": "818f2c06dc745f16cd02787dd3336436c87f1c14",
+    "tree": "2594de66cf4e87076e1314f96a73f85abae692f9",
+    "parent": "9c01810a73178ba2b73ab97b33416674dcd25f65",
+    "merge_base_with_original": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "bundle": {
+      "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-checkpoint-release-public-delta-v1.bundle",
+      "distribution": "public-base-git-delta-bundle",
+      "prerequisite_commit": "2684e972f833ad54a32ca0089370202d0564a2bb",
+      "sha256": "aa38098e370e8cd673f7974aa5f3044d2699d922ef50a30a6fd2eed72f452ef4",
+      "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
+    },
+    "prerequisite_is_ancestor": true,
+    "verified_source_sha256": {
+      "backends/acl/include/acl_jittor.h": "81cb5f2816024b0824e5fd86df8bcd428cabb0dcaf2e4e98966bb805e521e60f",
+      "backends/acl/include/aclops/acl_code_attributes.h": "924fbae30869f3025f80686a8d6d85b317482c5fc4fb82b54652de0122b0b437",
+      "backends/acl/kernels/native/flashattention_op_acl.cc": "8c651787ef5362eea1a0172ee75284dd35edbd28f7cbdafa21ff98429b9bf314",
+      "backends/acl/kernels/ops/_attributes.py": "5b6009094c041d62a65562ba4f32e91c4938afab35ca8c31da2e52b3192a84a0",
+      "backends/acl/kernels/ops/flashattention_op.py": "fec5d23e61fa42f4fb15c83aac44ba7cf3738a94b704ef9868fcbb7f875b17f8",
+      "backends/acl/kernels/ops/getitem_op.py": "d852c2007546ed7c2217e0e8356f88b8677f402ad7f7447caf0a9caaa694163d",
+      "compat/tests/torch/test_npu_device_protocol.py": "9a11ebacbb02dc5ecc659a13b113fec3c7be8c948baef26167bec59795c61f3c",
+      "compat/tests/torch/test_torch_compat_autograd_semantics.py": "5b6fc999836657b887b7f4f15b2013d1a5e7a250f4415c468be574b87cd9a3c5",
+      "compat/tests/torch/test_torch_compiler_fidelity.py": "66c27274912203b58a31aae2f3702a897445507d35c27a50c0ab5ce5bd8be9e0",
+      "compat/torch/frontend.py": "ecc1a63aea2c4b0b6b66f8e7412da38e07189e532d298f0f500de27570afd358",
+      "compat/torch/grad.py": "616dede54648084a16c4fcab0abe4cf89aaff42a4c1158caa57904b4b2ca9ca8",
+      "compat/torch/installers/compiler.py": "4ee7aa67bde867645cd6ff9b840e4a7c4ea3df2400cf3a06e50a01150f455e27",
+      "compat/torch/installers/core.py": "646315f4c638fd0a207852612721b0ffec97014dd6539b5e479a48723cc8aa61",
+      "compat/torch/installers/cuda/api.py": "54c778f5f54fffb22dd381fa2a8a4647e805f40b7f522f2be73b2fe1d4e83c93",
+      "compat/torch/installers/nn/functional.py": "0c3613dec16eda4b958486437e0d40a40da5f28958cfb82857369a17b9638947",
+      "compat/torch/installers/npu.py": "29f815d5c783fe76d7bfccab02a6bf2b05ae7b3335e461ec465968d695b9ed83",
+      "compat/torch/optimizer_adam.py": "b3a1643a45d0d8bba2b306b44fb3bf2069eba8a6dcab93736a04fa4b05743ac0",
+      "compat/torch/optimizers.py": "14edf14801309dee19789896adfa607de17b28849df87296bd9190851b10c21c",
+      "python/jittor/autograd/checkpoint.py": "bfd845b6f79263e5445b3a9f07c77e411a0febdd981790c9789519c241eb86d7",
+      "src/mem/mem_info.cc": "0facc175e76df780509d66fa8daa524dc5e17520c1b1cd59f447b5bf9cb8f57e",
+      "src/mem/mem_info.h": "5c48f06cd51d00c60d48cabed2fd65191e02d4f624a1b9c9554ca7197e1876a9",
+      "src/ops/unary_op.cc": "fd79e770b1a05bb6ef0ca574be2a08aca7d8b055995798116d206dc45e17e38a",
+      "tests/backends/acl/test_acl_torch_compat.py": "04a1e760b75a8d120c109740228b5095551e02d81d408d0af223fbc3ea998ac9"
+    },
+    "recipe_sha256": "e26ed28e23f1b4cc8f1f415dd10d90eb03e75f413cea05424c85507d57e45912"
+  },
+  "overlapping_paths": [
+    "compat/torch/frontend.py",
+    "compat/torch/installers/compiler.py",
+    "compat/torch/installers/core.py",
+    "compat/torch/installers/cuda/api.py",
+    "compat/torch/installers/nn/functional.py",
+    "python/jittor/autograd/checkpoint.py"
+  ]
+}

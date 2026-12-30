@@ -1,0 +1,106 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_keye_vl",
+  "model": "Kwai-Keye/Keye-VL-8B-Preview",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "277854.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-deaf0c66-ef84-f611-00d3-dd81224c380d",
+    "elapsed": "00:02:28",
+    "sampled_peak_mib": 18178,
+    "transformers": "4.52.4",
+    "torch": "2.11.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "ff5af2ad5bf07c273b54e6a38380b4dd9584ebb7",
+    "manifest_sha256": "ef4854d851b394274d212e3f9f3795e90e2432207987a7b217ef0f4f9cb53902",
+    "files_verified": 29,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/animal.png",
+        "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/animal.png",
+        "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "c811dab45bcb156c5415b089de0dca297524c16d14c34db30ae6f98d9bf8c84f",
+      "junit.xml": "c7a60d8faa106980b725f1e04af2a546439c8b1d340c4c2d2eed7f006ae373be",
+      "receipt.json": "db5822d0830f7eeb710cacb4b9675e137ec90adc7d52116c9461cf1cbc17e989",
+      "received.json": "2a31773f111ff03c5da186bb22402836f40d504929c9ed689d36f0fcc15b8db8",
+      "step": "77ff3d5f39722c73232f067add55c796201c9607b485e0021b03d3fd4dfe6d19",
+      "acct": "daac9899e87bdf51d026c279ea71b31e308c12da847c7907647b896e0043e0a2"
+    },
+    "swift_commit": "3453a0de4f97dc034dafd99cdd2b47f2ad6cf21d"
+  },
+  "jittor": {
+    "swift_commit": "3453a0de4f97dc034dafd99cdd2b47f2ad6cf21d",
+    "step": "277911.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+    "elapsed": "00:07:59",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 18492,
+    "transformers": "4.52.4",
+    "official_json_sha256": "f26e6074ddd5543b4e8047a51e8703703a41c731631890873c9bd88713131754",
+    "raw_log_sha256": "4a4b2f10599806abf39fe64ff867391d0fae6d91c6379611722a594f01e254c9",
+    "junit_xml_sha256": "61d9552c88661e5ba7c0f8efe2ad84f7e56e0eb0f20bba3c637de9e9b1f512a1",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.52.4",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "d4e37439c383c42aa25ce241eb411d9bb89cdb99",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/animal.png",
+        "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/animal.png",
+        "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+      ]
+    ],
+    "receipt_sha256": "8c07551016e912b9a07bdca3a0a40b7b000a79a87ff70d22aa90aaaab6d9766d",
+    "received_sha256": "d5b47e8aecd9384cb51077ad3113978895a9e6e59eeb3d3a999516e5d1813e8c"
+  },
+  "prior_raw_log_sha256": {
+    "277787.0": "b7c724f04c818e38ea13d2da4ec9d4fef719520e886deb39a293dae2f2d64693",
+    "277816.0": "13418e292fd1f21bcc37abc421cf07c974cc29f9d857532ceb9c7aaaf12473c7",
+    "277867.0": "73a36e87fbd7c114b1dba0b00f732709b2f3cc010d1e6e27b60a36e3de3888a7",
+    "277891.0": "2348aa8d9dbab463ff3e4d3bdc1fa99872fcd3f994ef10897610bbd3992d8a07"
+  },
+  "scope": "The memory guard stopped 277787.0 on the original source and 277816.0 on the first profile before allocating explicit two-image attention scores. Both backends used KEYE_VISION_SDPA=1 with 3453a0d to select SDPA for the vision tower after model loading. Jittor used lazy_execution=0 with optional FlashAttention disabled. In 277891.0 the two replies under lazy execution differed from character 124. All four input token sequences matched in this verification. Swift and Jinja produced identical replies within each backend as required by the original assertion. Wording differed across frameworks.",
+  "loader_commit": "3453a0de4f97dc034dafd99cdd2b47f2ad6cf21d"
+}

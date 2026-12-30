@@ -1,0 +1,40 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_olmoe",
+  "model": "allenai/OLMoE-1B-7B-0924-Instruct",
+  "files_verified": 13,
+  "native": {
+    "step_id": "253859.0",
+    "physical_gpu_uuid": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+    "sampled_peak_mib": 13732,
+    "source_sha256": "52c73abdcb5ee44ea8146114b2fd2d6bc2767033cb09e8b2dd677797797b50b8",
+    "junit_sha256": "9fc0b91f6ba710ee19d2a6a83c37e2a1b387ac03851c0c2705f9317f29f5940b",
+    "placement_sha256": "6f47c991f4613cd8349a3952bbc1202995144e47656387710b62ef8edad93b6f",
+    "target_and_helper_ast_equal": true,
+    "node": "cscg-qh04"
+  },
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "jittor": {
+    "allocated_gpu_count": 1,
+    "cgroup_sha256": "dd588dee2381006de7cf5b9ea406cdf86f6983c4ec6dd5ae493386fec7b81782",
+    "cgroup_visible_index": 0,
+    "framework_source_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+    "job_id": 274092,
+    "junit_sha256": "7b366692462fd5b808beae399639c7cb093f62d329410edd3a441476a06b93e0",
+    "native_l1_reused_step": "253859.0",
+    "node_id": "tests/test_align/test_template/test_llm.py::test_olmoe",
+    "official_json_sha256": "f3d6ec4b04b2d2ee3517f20d3e70baa36d15746f5005ead1feb8f59dbe980ef3",
+    "physical_gpu_uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "sacct_job_and_step": "COMPLETED 0:0",
+    "sampled_peak_mib": 14550,
+    "scope": "adapted original assertion; full applicable-stage scope must be adjudicated separately",
+    "slurm_node": "cscg-qh04",
+    "slurm_physical_gpu_index": 1,
+    "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "stage": "adapted_original_Jittor_CUDA",
+    "step_id": "274092.0"
+  },
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "sender_receipt_sha256": "7ba352d6438a6e92d92266c0356453fd2f31ceeecca8830f508fae19608236cb",
+  "isolation_sha256": "a3b8a28dfc3fcdb85ed59ab213eba374f504c656a9069a8dad27b52a501c030e"
+}

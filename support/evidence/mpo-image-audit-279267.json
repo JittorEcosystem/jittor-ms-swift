@@ -1,0 +1,34 @@
+{
+  "arrays": {
+    "buffer": [
+      25,
+      800
+    ],
+    "input": [
+      269,
+      4304021
+    ],
+    "logits": [
+      67,
+      10162158
+    ],
+    "vision": [
+      1,
+      5248000
+    ]
+  },
+  "trace": "9989207ce5d8da1a73ea7ea0bd7e4298c424ec5e731bc788dcb051aaa33c1e30",
+  "weights": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488",
+  "check": "finite-and-hashed",
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "steps": [
+    "274612.0",
+    "279267.0"
+  ],
+  "parameters": 637,
+  "parameter_elements": 938193024,
+  "inventory_sha256": "1c312ac146f67ce51a0115d2dec41d479ad0629e3fae6d3c2e677c794c7846bf",
+  "scope": "image only, repaired configuration",
+  "baseline_accepted": false
+}

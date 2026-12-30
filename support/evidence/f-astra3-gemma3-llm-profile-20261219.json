@@ -1,0 +1,63 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_gemma3",
+  "model": "LLM-Research/gemma-3-1b-it",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "247822.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "sampled_peak_mib": 2544,
+    "manifest_sha256": "b8830a5c922909030b15a1d35f1ce5d59f9499fcc7973199ee8e1f0a26ffa3d4",
+    "files_verified": 11,
+    "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "junit_sha256": "d2dd446a5bfcf571d5635450f9514a9b6dae8cbe8020a4e056c511a866246ce8",
+    "placement_sha256": "c311b31c4b52196ae12dff08c5c696e041f140510a2927e88a87821880631d88"
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "278070.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+    "elapsed": "00:02:45",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 2446,
+    "transformers": "4.56.2",
+    "official_json_sha256": "ac19765cc5d77978f37407d93ec8b2469fb71d5f23dae159b2220832cad91878",
+    "raw_log_sha256": "2555427a83f9f6547f32742e4919476bf3f66092afeca3590114f8e497d97210",
+    "junit_xml_sha256": "0b00e61042a402e80115c24b69e17c9cb76584fd5afb859c6fc6d53c7d53d3a2",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.56.2",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+    "manifest_sha256": "b8830a5c922909030b15a1d35f1ce5d59f9499fcc7973199ee8e1f0a26ffa3d4",
+    "files_verified": 11,
+    "compile_options": {
+      "cuda_thread_num": 1024,
+      "use_shared_reduce": 2
+    },
+    "lazy_execution": 0
+  },
+  "prior_raw_log_sha256": {
+    "278003.0": "f32b2925ec9c7db02434efd6843bc0d7189c38006beec4faee26b12a32cd5071",
+    "278036.0": "dcef640695481609e1584f03a81bc00ac44c5bc44228aea336a91d5e54260337",
+    "278043.0": "dc4ef35a7a8c6989f9f5eb745ad1115cf3d700dee0575b9c051e4c2d201a4226",
+    "278048.0": "20c3e17dedf9e7373066e4846f67a61b718e6b47cc712fdcd67a7115a163a805"
+  },
+  "scope": "Both the default and Jinja templates completed two turns and produced identical second replies under the original assertion. Step 278036.0 observed two mean-square results for identical inputs and weights at layer 23. With `cuda_thread_num=1024` and `use_shared_reduce=2`, step 278043.0 recorded a single hash each for the mean squares and normalized outputs over 32 repetitions. The official test used both compiler options with immediate execution and optional FlashAttention disabled. It took 158.98 seconds with a warm cache."
+}

@@ -1,0 +1,166 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_telechat2",
+  "source_sha": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "functional_steps": [
+    "254126.0",
+    "318125.0"
+  ],
+  "native_flash": "2.8.3.post2",
+  "scope": "Independent FP16 score capture only. Adapted loader. Automatic graph replay disabled on candidate. Native FlashAttention version differs from historical functional run.",
+  "steps": [
+    {
+      "side": "native",
+      "step": "318177.0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "peak_mib": 18110,
+      "elapsed": "00:00:51",
+      "identical_template_scores": true,
+      "matches_318125": [
+        true,
+        true
+      ],
+      "sha256": {
+        "receipt.json": "68d48d2b3eb37f6d2e1a071634274e09cf25ae7dffd9d9652ea6a50333f03ba0",
+        "state.json": "a92bca1f70f7b09c061b312757dab770da51979419374f4f806da160311e7bba",
+        "raw.log": "74dcc7ae84da67e4a4d19ee588a2761199dd69d41d8721f158ad239a2dae1bf6",
+        "step-full.txt": "0bd7daadaedfeb78f9a1cadb890928edbbee51ad3bb6c09a48ab3356150d5583",
+        "gpu.csv": "435a54a0a32dd128421a0d3c0bf8598be93c385eb6cdfdef76a568a668a6965e",
+        "gpu-monitor.csv": "80da79ff5ec49cd90d0c4f654b1e6715ca8d4a75f24cb035e3cb3140ff415eb9",
+        "logits-0.npy": "72c0710b4bdc0f461e4999eabfa3699dbb4852a5bde9d7b872577fc798dee46b",
+        "logits-1.npy": "72c0710b4bdc0f461e4999eabfa3699dbb4852a5bde9d7b872577fc798dee46b"
+      }
+    },
+    {
+      "side": "candidate",
+      "step": "318836.0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "peak_mib": 17382,
+      "elapsed": "00:14:47",
+      "identical_template_scores": true,
+      "matches_318125": [
+        true,
+        true
+      ],
+      "sha256": {
+        "receipt.json": "592a9db7b8b3129fbec4e24de4b2ff9baee8f056a3ca406f033c55175c2bd814",
+        "state.json": "a92bca1f70f7b09c061b312757dab770da51979419374f4f806da160311e7bba",
+        "raw.log": "965c54f97bb685de373a3cb631458ea4382750697e2617a91d837f67de6ce6a3",
+        "step-full.txt": "08b487dc1a079b74b518f3a5831882f9954f153089d0efd4a3a91712894684e1",
+        "gpu.csv": "da3f310bef37b58468e63e92034694c8e2a751bc1a676ab966783c3454398cfc",
+        "gpu-monitor.csv": "fa18b124b515588c5b303be8e56a2e1636cc1a17c64402ea6ca04936d84bda5c",
+        "logits-0.npy": "83120b0b08cb310385b9e92e95d38a63b1161e8f5bc3013b1e087bdbff021d79",
+        "logits-1.npy": "83120b0b08cb310385b9e92e95d38a63b1161e8f5bc3013b1e087bdbff021d79"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "shared_prefix_steps": 9,
+      "same_tokens": true,
+      "same_reply": true,
+      "total": 1179648,
+      "over": 688025,
+      "over_by_step": [
+        104213,
+        61125,
+        81439,
+        72712,
+        59087,
+        65049,
+        80655,
+        81290,
+        82455
+      ],
+      "max_abs": 0.0361328125,
+      "same_argmax": true
+    },
+    {
+      "shared_prefix_steps": 9,
+      "same_tokens": true,
+      "same_reply": true,
+      "total": 1179648,
+      "over": 688025,
+      "over_by_step": [
+        104213,
+        61125,
+        81439,
+        72712,
+        59087,
+        65049,
+        80655,
+        81290,
+        82455
+      ],
+      "max_abs": 0.0361328125,
+      "same_argmax": true
+    }
+  ],
+  "parameters_equal": 303,
+  "parameters_different": [],
+  "thresholds": [
+    {
+      "rtol": 0.001,
+      "atol": 1e-05
+    },
+    {
+      "rtol": 0.01,
+      "atol": 0.01
+    }
+  ],
+  "archive": {
+    "elements": 7617351680,
+    "nonfinite32": 0,
+    "nonfinite16": 0,
+    "max_abs": 3.3891916275024414
+  },
+  "archive_to_fp16_matches_both": true,
+  "candidate_fallback": 0,
+  "all_logits_finite": true,
+  "score_runner_sha256": "301803eaaa0041038e09ebf80688684f5ee6c817107908b4aa9a4243c2096f97",
+  "configuration": "FP16 RMS ordered, King-Wood-Shen 4dbe5b8",
+  "result": "failed",
+  "kernel": {
+    "source_sha256": "029f45391a6bc5ea512a24f26dbaf80500a49301fa4013f3092fe4e9aa6ae28e",
+    "elf_sha256": "f5bf40bf6d0c130fb81c4a4dfdd141db13fce2c5b46b11a18d6e47fbc0d03fdd"
+  },
+  "switch": "JT_CUDA_ORDERED_FP16_RMS=1",
+  "baseline_candidate": "318178.0",
+  "per_template_changes_by_step": {
+    "fixed": [
+      16556,
+      22490,
+      22109,
+      20898,
+      20199,
+      21241,
+      18499,
+      22528,
+      23043
+    ],
+    "new": [
+      16042,
+      21196,
+      21916,
+      23333,
+      20614,
+      21748,
+      26090,
+      22658,
+      23748
+    ],
+    "unchanged_scores": [
+      10293,
+      28710,
+      18293,
+      22806,
+      31332,
+      27356,
+      20736,
+      18420,
+      15922
+    ]
+  },
+  "cast_overflow_warning": true
+}

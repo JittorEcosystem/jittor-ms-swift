@@ -1,0 +1,158 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_doc_owl2",
+  "model": "iic/DocOwl2",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "278338.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "elapsed": "00:02:28",
+    "sampled_peak_mib": 21068,
+    "transformers": "4.46.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "a2a02581f1caf8402198938a05164e25a0f4d8ae",
+    "manifest_sha256": "adf39f9819336b40cc354a3fa4b1b3f462d31716782a924cc379b3426af8cd6f",
+    "files_verified": 23,
+    "media": [
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page0.png",
+        "07097850fe5461295c3aec9f13836f659fec082bf82335d0934491da31bbc36a"
+      ],
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page1.png",
+        "67d255616f5e57ee64e07f1f25463c63fe4f97546ba3f5d8f120b24f37029042"
+      ],
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page2.png",
+        "053d27bef8ed0a8ba0d269812d7291ae992758e5dd735db3574883146ceb7ec0"
+      ],
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page3.png",
+        "b67271103a4a048985ef02e19a35ace9e158c2696fa74a2f124950d541b9db61"
+      ],
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page4.png",
+        "fdaa733e454b84de1d0f0de280fbe896fb0e674673825f61601b6fd5533ea3bd"
+      ],
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page5.png",
+        "9cd7f4a79226440c6d84ca368a4fb57a5cc25023e68534b57f2690073637f122"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "83b9fb3efbb696c9c98ee7b1388246424c437f7c1477b024f7e98ef57986f9e7",
+      "junit.xml": "048087627d44c4960b6ae2f15c70093480164448774a83e4ae1adb75e997e5b2",
+      "receipt.json": "545e340452677fe97bfe8a2a6f8ff31155938bce0859bee2678f8401325d304f",
+      "received.json": "e9d1644d6bb52ed40acb9614e7d5bce48f4452263b9286a4d3958b7789f36b4b",
+      "step": "3ff7bc8c8e33164322286c889faa566cedf3fc7ef5baabb6ad147d66b6ec6e63",
+      "acct": "4164346ead37081bbd93922176ca0bbc5d580b79d928d2ec6859df9163f60c2e"
+    },
+    "batch_equivalence": {
+      "sizes": [
+        13
+      ],
+      "batches": [
+        13
+      ],
+      "step": "278327.0",
+      "attention_batch_limit": 4,
+      "layers": 24,
+      "vision": [
+        [
+          13,
+          1297,
+          1024
+        ],
+        0,
+        0.0
+      ],
+      "compressed": [
+        [
+          1,
+          325,
+          4096
+        ],
+        0,
+        0.0
+      ],
+      "peak": 18866505216,
+      "log_sha256": "8c18bfd7d882fd14d1786c836e6fc9b3ff2d8d05cbbd252748b409da604c4a61"
+    },
+    "swift_commit": "1b4c728ecb9b69f715ef6e85f57a1df307c2981a"
+  },
+  "jittor": {
+    "swift_commit": "1b4c728ecb9b69f715ef6e85f57a1df307c2981a",
+    "step": "278567.0",
+    "host": "cscg-qh09",
+    "uuid": "GPU-84923f1e-ce04-5893-0e80-a1bf47897553",
+    "elapsed": "00:08:15",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 20462,
+    "transformers": "4.46.3",
+    "official_json_sha256": "025ede95e6a3240e175f1ee33bc2fec6289c1445da1e5c07e2efd5fd8ab952f2",
+    "raw_log_sha256": "66751c17ee194c941017e0ba28eba0ad02d6603fd5b0ff9531f24f3fe3b1b33a",
+    "junit_xml_sha256": "3fbec8c01770d0b611b70cc318b201d0ba82dd22c406b47eac10f17be99d4723",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "9796c1199d4af4b35b43f869e48180b675af51b6",
+    "media": [
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page0.png",
+        "07097850fe5461295c3aec9f13836f659fec082bf82335d0934491da31bbc36a"
+      ],
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page1.png",
+        "67d255616f5e57ee64e07f1f25463c63fe4f97546ba3f5d8f120b24f37029042"
+      ],
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page2.png",
+        "053d27bef8ed0a8ba0d269812d7291ae992758e5dd735db3574883146ceb7ec0"
+      ],
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page3.png",
+        "b67271103a4a048985ef02e19a35ace9e158c2696fa74a2f124950d541b9db61"
+      ],
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page4.png",
+        "fdaa733e454b84de1d0f0de280fbe896fb0e674673825f61601b6fd5533ea3bd"
+      ],
+      [
+        "https://modelscope.cn/models/iic/DocOwl2/resolve/master/examples/docowl2_page5.png",
+        "9cd7f4a79226440c6d84ca368a4fb57a5cc25023e68534b57f2690073637f122"
+      ]
+    ],
+    "receipt_sha256": "470b375b402f7fc621aa7ad38468c463bf97ddb59f42b86beac413312cb47f67",
+    "received_sha256": "283a0465e111a87b3e7426f7793c78167c778d53de4354beadba4ad6f699c062",
+    "einops_adapter": "c83a849532d834a80c28878cb186b827643224ad",
+    "preprocessing_step": "278510.0",
+    "preprocessing_sha256": "1bcfa0976057aea52985455d543b799b20d0d54cd8caa7b0468a845f7fdbeb2b"
+  },
+  "prior_raw_log_sha256": {
+    "277041.0": "9e6f4876b1f17268b79499deb533504debc8f0c56651b1f988c4fa1a5266b271",
+    "278322.0": "62509ee4c341ea88017ba6cd37e8f8d42aaa90f1ed8a43408c32691d3a3e5e4f",
+    "278395.0": "bf312653ae8fb148c8e6995111f04454501c9eab35a18f10bf8f9719852cdecb",
+    "278476.0": "29e9942292dcef520ef801989a1afa952efc4276b085f985ef7af7bb5c7ab685",
+    "278495.0": "95632e116f232a106536bb61bf4be071172d0c6cbd24127dd1666c5ba88cf7bd",
+    "278527.0": "c8699af4ea43435c5a994f8b19b9faa998b471829274f4965f58ebfe67080100"
+  },
+  "scope": "The loader uses AutoTokenizer and the original DocProcessor. Full six-page attention ran out of memory in 277041.0. Batching the whole tower failed equivalence in 278322.0. With `DOCOWL2_VISION_BATCH_SIZE=4`, only attention scores, softmax and the product with V use crop batches in the 24 vision layers. Projections retain the full batch. In 278327.0 the maximum absolute difference was zero for both vision and compressor outputs across 13 crops of page one. In 278510.0 pixel and position hashes matched for all 78 crops across six pages. Jittor loads the [einops adapter](https://github.com/King-Wood-Shen/jittor/commit/c83a849532d834a80c28878cb186b827643224ad). Model files, weights and both original assertions are unchanged.",
+  "loader_commit": "1b4c728ecb9b69f715ef6e85f57a1df307c2981a"
+}

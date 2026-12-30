@@ -1,0 +1,47 @@
+{
+  "node_id": "tests/test_align/test_template/test_agent.py::test_youtu",
+  "original": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "Tencent-YouTu-Research/Youtu-LLM-2B",
+  "model_revision": "f4d857762064a93d67e1bf745c17614d0bf3e13f",
+  "native": {
+    "step": "255722.0",
+    "node": "cscg-qh04",
+    "gpu_uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "model_sha256": "52c42dbf37e0430ef1f176cb8e7a1dd52f5fd66ac1b583721bb4f32698b39f39",
+    "dataset_sha256": "f5b3ffc73c552e0b35bc4cafe6fabf8583f36231fa23de0886691dd6ea1029b4",
+    "transformers_version": "5.2.0",
+    "tool": "get_current_weather",
+    "arguments": {
+      "location": "Beijing, CN",
+      "unit": "celsius"
+    },
+    "response": "The current weather in Beijing is **32°C** with **Sunny** conditions and **50% humidity**. Enjoy the warmth! ☀️",
+    "junit_sha256": "39edd4df5fd1f0d1aa479c37107d36fcefbcd44af3b40b282111c28491bc39c3",
+    "log_sha256": "726df83e2f8a6929b2377597b32704135dc8772246d68c1607149b7d4d2e6ac2",
+    "runtime_sha256": "7cedef000b70b7e38992eb7ae376052acc700d408cbf2d7e4499f32453874dc9",
+    "peak_sampled_mib": 4264
+  },
+  "jittor": {
+    "step": "273926.0",
+    "node": "cscg-qh04",
+    "gpu_uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "model_sha256": "52c42dbf37e0430ef1f176cb8e7a1dd52f5fd66ac1b583721bb4f32698b39f39",
+    "dataset_sha256": "f5b3ffc73c552e0b35bc4cafe6fabf8583f36231fa23de0886691dd6ea1029b4",
+    "transformers_version": "5.2.0",
+    "tool": "get_current_weather",
+    "arguments": {
+      "location": "Beijing, CN",
+      "unit": "celsius"
+    },
+    "response": "The current weather in Beijing is **32°C** with **Sunny** conditions and **50% humidity**. Let me know if you'd like additional details! ☀️",
+    "junit_sha256": "83f7f59a26fdff6715cf52c8652e4cd877ab0cb8364ddb242ca2fdf297ee7762",
+    "log_sha256": "9458df0d8f8eede900079c7957fedc169ef9bf88f1f90251fd1218409b604bc3",
+    "runtime_sha256": "bcf0328dc0ad6450a65b3d7cf12a1bc968743e7fd24b19e88295804ff8c42101",
+    "peak_sampled_mib": 4304
+  },
+  "first_error": {
+    "step": "273865.0",
+    "receipt_sha256": "1353f480cb6b7c33d57c772aa9142d659049f58c5342f5b6f2da97b8dd0abd81",
+    "failure": "ImportError(\"cannot import name '_dtype' from 'torch.types' (unknown location)\")"
+  }
+}

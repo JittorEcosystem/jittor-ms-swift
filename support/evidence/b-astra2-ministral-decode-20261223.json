@@ -1,0 +1,190 @@
+{
+  "instruct": {
+    "node": "tests/test_align/test_template/test_vision.py::test_mistral_2512",
+    "scope": "Configured replay only",
+    "status": "L2 failed",
+    "atol": 0.01,
+    "rtol": 0.01,
+    "flash_hits": 4352,
+    "fallback": 0,
+    "runs": [
+      {
+        "step": "280659.0",
+        "gpu_count": 1,
+        "source_sha": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+        "receipt_sha256": "fd2aa546b4dfe56d6794e087de38dacc979498f79e2e2d26bf366f8d403982fd",
+        "junit_sha256": "dfb9e12d9a562e0baae42f015e471b97c72c8a84a80153939ce7a7b99490ae27",
+        "logits_sha256": [
+          "f0f80f8564274432d87b3507af4467d9689832fe3219006d19259b1283912aef"
+        ]
+      },
+      {
+        "step": "291972.0",
+        "gpu_count": 1,
+        "source_sha": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+        "receipt_sha256": "6423427fdb4a55f672502cb5b5ca685c3aad754a9ff342f818fdbce7f4d9c25d",
+        "junit_sha256": "a16dc071d8fa5c76cf239da4fe058badfe27d0c4ab59f4c8ee2c4b1081fc4741",
+        "logits_sha256": [
+          "f353b3da2af34ec04be547ce947b7a0ec70d6d2eb3b813af12ef8194f40e0086"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "template": "swift",
+        "mismatch": [],
+        "rows": 128,
+        "max_abs": 0.25,
+        "outside": 2678239,
+        "first": [
+          1,
+          1010
+        ],
+        "identical_prefix_rows": 1,
+        "prompt_sha256": "a4113952968d6976fbd02f70db1017e5ea5f95cd861e3d664c6bfd227d49eff5"
+      }
+    ],
+    "first": [
+      {
+        "template": "swift",
+        "common_rows": 128,
+        "first_token": null,
+        "first_bad_row": 2,
+        "first_bad_id": 1010,
+        "values": [
+          1.8984375,
+          1.9296875
+        ],
+        "bad_in_row": 28519
+      }
+    ],
+    "prompt_date": "2026-12-20",
+    "probe": "281032.0",
+    "points": 148,
+    "different": [
+      "model.language_model.rotary_emb.inv_freq",
+      "model.language_model.rotary_emb.original_inv_freq"
+    ],
+    "points_sha256": [
+      "1cc08a3063dade37f52e765636614f585cb858cd757b811c918bb4efa91d2392",
+      "4db60ccbbdfeafcf9ca0272c94f91e8f4e08e94a11b451bb3777c6f2f71cf6ec"
+    ]
+  },
+  "reasoning": {
+    "node": "tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking",
+    "scope": "Configured replay only",
+    "status": "L2 failed",
+    "atol": 0.01,
+    "rtol": 0.01,
+    "flash_hits": 8704,
+    "fallback": 0,
+    "runs": [
+      {
+        "step": "281257.0",
+        "gpu_count": 1,
+        "source_sha": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+        "receipt_sha256": "ba6bfe0d09ce420a26c1f20460f14be68c68664a7fe89fc339eaf2290c795f2e",
+        "junit_sha256": "07ef26594e1b15794a5dcce9ec04ece536bdf0d36a337b53883ac2e207903579",
+        "logits_sha256": [
+          "0a723b85ed07ea42879e914381054ec42da5622e036fc6930de888546b4c9996",
+          "0a723b85ed07ea42879e914381054ec42da5622e036fc6930de888546b4c9996"
+        ]
+      },
+      {
+        "step": "291835.0",
+        "gpu_count": 1,
+        "source_sha": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+        "receipt_sha256": "99ad318105a751f0a1a2d2fbacbb541b6b3903554ce98ef1ad4d4d1fb07a3102",
+        "junit_sha256": "99927bd9e451584ac67ed7f28005758e6fe2779dbe7913bf2a10e1a34d4693a5",
+        "logits_sha256": [
+          "63f3303b52cfefa022fb845cfecadc6c19cd17636af6919e492ef12ad325a41b",
+          "63f3303b52cfefa022fb845cfecadc6c19cd17636af6919e492ef12ad325a41b"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "template": "swift",
+        "mismatch": [
+          "reply",
+          "tokens"
+        ],
+        "rows": 56,
+        "max_abs": 0.21875,
+        "outside": 547935,
+        "first": [
+          8,
+          9
+        ],
+        "identical_prefix_rows": 8,
+        "prompt_sha256": "85c0f648bedb7443bf40ddedb6dac010951f7ecb34826e39ca2f7949625b0609"
+      },
+      {
+        "template": "jinja",
+        "mismatch": [
+          "reply",
+          "tokens"
+        ],
+        "rows": 56,
+        "max_abs": 0.21875,
+        "outside": 547935,
+        "first": [
+          8,
+          9
+        ],
+        "identical_prefix_rows": 8,
+        "prompt_sha256": "85c0f648bedb7443bf40ddedb6dac010951f7ecb34826e39ca2f7949625b0609"
+      }
+    ],
+    "first": [
+      {
+        "template": "swift",
+        "common_rows": 56,
+        "first_token": 56,
+        "ids": [
+          29025,
+          3435
+        ],
+        "native": [
+          15.75,
+          15.6875
+        ],
+        "candidate": [
+          15.6875,
+          15.6875
+        ],
+        "first_bad_row": 9,
+        "first_bad_id": 9,
+        "values": [
+          -3.125,
+          -3.171875
+        ],
+        "bad_in_row": 9453
+      },
+      {
+        "template": "jinja",
+        "common_rows": 56,
+        "first_token": 56,
+        "ids": [
+          29025,
+          3435
+        ],
+        "native": [
+          15.75,
+          15.6875
+        ],
+        "candidate": [
+          15.6875,
+          15.6875
+        ],
+        "first_bad_row": 9,
+        "first_bad_id": 9,
+        "values": [
+          -3.125,
+          -3.171875
+        ],
+        "bad_in_row": 9453
+      }
+    ]
+  }
+}

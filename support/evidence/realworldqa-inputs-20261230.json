@@ -1,0 +1,292 @@
+{
+  "node": "tests/eval/test_eval.py::test_eval_mllm",
+  "original_source": "c2ba0a428b88d19e48dd53a10f3bd5c48d51f5f6ad4ab375918bcf16e661677c",
+  "quality_record": "g-astra2-realworldqa-20261220.json",
+  "quality_sha256": "52440ea96db15345c27e804e85e1c8f9508c37497ddf80c0ec446a11d72d92a0",
+  "dataset_sha256": "77ed7d5adff8522a3b6c28d3a3df5830473901c9c2c0768ad5b0b26151813816",
+  "model_manifest_sha256": "aacfdbedc8b930ff68365e71771b63de68a328ac68c5cc42c0b928002fa51b6f",
+  "scope": "Offline reconstruction in both interpreter environments. No model forward, test rerun, scoring or GPU use. Historical per-request pixels, generated IDs and logits were not captured.",
+  "method": "Decode each TSV image to a JPEG file and encode it again with the VLMEvalKit client at img_size=-1. Apply Qwen fetch_image, then Qwen2VLImageProcessorFast with do_resize=False. The control bypasses the second JPEG encoding. Each pixel record gives the zero-based row, SHA256 of contiguous FP32 pixels, and element count.",
+  "source_order": [
+    "vlmeval/config.py",
+    "vlmeval/api/gpt.py",
+    "vlmeval/dataset/image_base.py",
+    "vlmeval/smp/vlm.py",
+    "qwen_vl_utils/vision_process.py"
+  ],
+  "pixels": [
+    {
+      "side": "native",
+      "processor": "Qwen2VLImageProcessorFast",
+      "pixels": [
+        [
+          0,
+          "392565e6461a0e440a698fcfac5ee570b0771ade4f922d03b9ecf2cb96810ade",
+          8316672
+        ],
+        [
+          1,
+          "ce38a2f68d57dcc3994d14ee3d1a7a9eab96d7cd2ac36c4f6efbaf2ec144b200",
+          10607520
+        ],
+        [
+          2,
+          "bf47cd57f74ad3e5a93fd43867f2ac44bafec39cdbe9897066e7af66ddff2d4a",
+          8316672
+        ],
+        [
+          3,
+          "eceb0e45615976ea134a1a29f4426cb9c025636a6bd5225b63d51fe32670f2d1",
+          8316672
+        ],
+        [
+          4,
+          "41caa8f5baff22c8bf672011544141fd9906d2bc3c9845cd3f229d37c3e81879",
+          8316672
+        ],
+        [
+          5,
+          "5a24808d55f24df17f51e5a1aaddf5d7e50641bd3b88f0ac1b308cd6ad8f7874",
+          3104640
+        ],
+        [
+          6,
+          "fcbd31582ab287e3edd7e42b82df9f579a9849d99548051ce709655870d0a6d3",
+          8316672
+        ],
+        [
+          7,
+          "24c2e4d15e565332df2356bcf2575250921664b27b89a987910e20da3df58e87",
+          8316672
+        ],
+        [
+          8,
+          "b85894613bbd1fee1aaa4962fa4b1709d18bb43ec8ef28bd885aea2c7df048e9",
+          10607520
+        ],
+        [
+          9,
+          "48e086030bbdb1bf1a28dc1bb7c1f59a394607244c76fb485c56692936341c30",
+          8316672
+        ]
+      ],
+      "torch": "2.11.0+cu130",
+      "tf": "4.56.2",
+      "runtime_verified": false
+    },
+    {
+      "side": "candidate",
+      "processor": "Qwen2VLImageProcessorFast",
+      "pixels": [
+        [
+          0,
+          "392565e6461a0e440a698fcfac5ee570b0771ade4f922d03b9ecf2cb96810ade",
+          8316672
+        ],
+        [
+          1,
+          "ce38a2f68d57dcc3994d14ee3d1a7a9eab96d7cd2ac36c4f6efbaf2ec144b200",
+          10607520
+        ],
+        [
+          2,
+          "bf47cd57f74ad3e5a93fd43867f2ac44bafec39cdbe9897066e7af66ddff2d4a",
+          8316672
+        ],
+        [
+          3,
+          "eceb0e45615976ea134a1a29f4426cb9c025636a6bd5225b63d51fe32670f2d1",
+          8316672
+        ],
+        [
+          4,
+          "41caa8f5baff22c8bf672011544141fd9906d2bc3c9845cd3f229d37c3e81879",
+          8316672
+        ],
+        [
+          5,
+          "5a24808d55f24df17f51e5a1aaddf5d7e50641bd3b88f0ac1b308cd6ad8f7874",
+          3104640
+        ],
+        [
+          6,
+          "fcbd31582ab287e3edd7e42b82df9f579a9849d99548051ce709655870d0a6d3",
+          8316672
+        ],
+        [
+          7,
+          "24c2e4d15e565332df2356bcf2575250921664b27b89a987910e20da3df58e87",
+          8316672
+        ],
+        [
+          8,
+          "b85894613bbd1fee1aaa4962fa4b1709d18bb43ec8ef28bd885aea2c7df048e9",
+          10607520
+        ],
+        [
+          9,
+          "48e086030bbdb1bf1a28dc1bb7c1f59a394607244c76fb485c56692936341c30",
+          8316672
+        ]
+      ],
+      "torch": "2.0.2",
+      "tf": "4.56.2",
+      "runtime_verified": false
+    }
+  ],
+  "transport": [
+    {
+      "side": "native",
+      "model_files": 12,
+      "swift_python_files": 517,
+      "swift_digest": "9b2947d482e4274f927f469af35ed71505b9dc87caf533014827433c0f0f34af",
+      "pil": "11.3.0",
+      "libjpeg": "6.2",
+      "source": [
+        "04af7a3ba22ce762f4a6a2824d581e8f05abfc3e98b8d607a6272f5a7f32ea68",
+        "ebd8c573d055f53c243241b2d14094d580e196d32161e40f6aecc282b8ef4944",
+        "526bb6d96032f09351c5b23a7340f534681fb1236e3c99970a2a816e6fc28c1d",
+        "78bb090856e26735ce1fb2936b8e223327b3e8a7b1fe1587223ed8360f6aa6a6",
+        "f3710ced8ffe735da57d08cf5236cf9d326ff646ed1bdad2e62593a7801adc33"
+      ],
+      "images": [
+        1768,
+        2255,
+        1768,
+        1768,
+        1768,
+        660,
+        1768,
+        1768,
+        2255,
+        1768
+      ],
+      "digest": "aa4a531d20085caa7e448b97a6b5d5e6a0a7b8ffed20e09ddd31a2eaf55cc562",
+      "changed_vs_single_jpeg": 9,
+      "runtime_pixels_verified": false
+    },
+    {
+      "side": "candidate",
+      "model_files": 12,
+      "swift_python_files": 517,
+      "swift_digest": "9b2947d482e4274f927f469af35ed71505b9dc87caf533014827433c0f0f34af",
+      "pil": "11.3.0",
+      "libjpeg": "6.2",
+      "source": [
+        "04af7a3ba22ce762f4a6a2824d581e8f05abfc3e98b8d607a6272f5a7f32ea68",
+        "33802ad1cc93f35b31865cb2d5548209acbe9df447eea001215e024156a3567e",
+        "526bb6d96032f09351c5b23a7340f534681fb1236e3c99970a2a816e6fc28c1d",
+        "78bb090856e26735ce1fb2936b8e223327b3e8a7b1fe1587223ed8360f6aa6a6",
+        "f3710ced8ffe735da57d08cf5236cf9d326ff646ed1bdad2e62593a7801adc33"
+      ],
+      "images": [
+        1768,
+        2255,
+        1768,
+        1768,
+        1768,
+        660,
+        1768,
+        1768,
+        2255,
+        1768
+      ],
+      "digest": "aa4a531d20085caa7e448b97a6b5d5e6a0a7b8ffed20e09ddd31a2eaf55cc562",
+      "changed_vs_single_jpeg": 9,
+      "runtime_pixels_verified": false
+    }
+  ],
+  "prompt_counts": [
+    1832,
+    2346,
+    1825,
+    1832,
+    1831,
+    750,
+    1818,
+    1825,
+    2324,
+    1845
+  ],
+  "usage": {
+    "node": "tests/eval/test_eval.py::test_eval_mllm",
+    "manifest": "aacfdbedc8b930ff68365e71771b63de68a328ac68c5cc42c0b928002fa51b6f",
+    "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "versions": "0.22.2",
+    "diagnostic_only": true,
+    "common_sources": {
+      "metrics/utils.py": "8478d5a98399c3b88816f78befb6bc32b6dc8f67da1756cee889a25e71c19e88",
+      "pipelines/infer/deploy.py": "d001bd0ca04adbe756da28a36c12e0849a8e47f174365b61f83788e7881cb32d",
+      "infer_engine/transformers_engine.py": "78d89f226207ec61407c3f35200c96bc0bdad210f1fda46588b724caf752e030"
+    },
+    "quality": {
+      "step": "280202.0",
+      "windows": [
+        [
+          1,
+          1845,
+          8
+        ],
+        [
+          4,
+          7828,
+          37
+        ],
+        [
+          3,
+          4906,
+          29
+        ],
+        [
+          2,
+          3649,
+          10
+        ]
+      ],
+      "retokenized": [
+        3,
+        20,
+        4,
+        4,
+        5,
+        15,
+        3,
+        5,
+        8,
+        7
+      ],
+      "id_sha256": "15f14d5909340630cf42999cf30f036c6364e20ceb2d57d414201b53660021d3",
+      "unaccounted": 10
+    },
+    "native_item_check": {
+      "step": "284026.0",
+      "windows": [
+        [
+          10,
+          18228,
+          84
+        ]
+      ],
+      "retokenized": [
+        3,
+        20,
+        4,
+        4,
+        5,
+        15,
+        3,
+        5,
+        8,
+        7
+      ],
+      "id_sha256": "15f14d5909340630cf42999cf30f036c6364e20ceb2d57d414201b53660021d3",
+      "unaccounted": 10
+    }
+  },
+  "probe_sha256": "5628ed22c02910b4a3545aa5fd05f5084efa3f1dc01a9fe89ea8df7b66787bdf",
+  "logs_sha256": [
+    "8d8eb0eecde5883fd500eac1b6793dee0e99060f581cd7058de8f0f501c99fa7",
+    "54ae7018a8fffbcfe60f13fda536d5a3a822a321492ccc21e63e4971e1a56665"
+  ],
+  "acceptance_changed": false
+}

@@ -57,9 +57,13 @@ def test_source_failure_still_writes_a_new_external_failure_record(tmp_path, mon
     assert record['selected_file_count'] == 1
     assert record['file_collection']['tests/missing.py']['execution'] == 'not_executed'
     assert set(record['measurement_source_sha256']) == {
+        'tools/upstream_launch.py','tools/upstream_receipts.py','tools/upstream_worker.py',
         'tools/run_upstream_tests.py','tools/runtime_context.py','tools/runtime_projection.py','tools/device_runtime.py',
         'tools/unit_evidence.py','tools/unit_recipe.py','tools/worker_process.py','tools/posix_worker.py',
-        'tools/test_materializer.py','tools/asset_access.py','tools/processor_inputs.py','support/processor-input-profiles.json','tools/unit_profiles.py','support/unit-profiles.json','tools/argument_inputs.py','support/argument-input-profiles.json','upstream/test-assets.json','upstream/snapshot/LICENSE',
+        'tools/test_materializer.py','tools/asset_access.py','tools/asset_files.py','tools/asset_model_receipts.py',
+        'tools/asset_policy.py','tools/asset_snapshot.py','tools/asset_verification.py',
+        'tools/asset_working_directory.py','tools/evidence_io.py','tools/generated_outputs.py',
+        'tools/processor_inputs.py','support/processor-input-profiles.json','tools/unit_profiles.py','support/unit-profiles.json','tools/argument_inputs.py','support/argument-input-profiles.json','upstream/test-assets.json','upstream/snapshot/LICENSE',
         'upstream/test-assets/examples/ray/gkd/rollout_colocate_teacher_colocate.yaml',
         'upstream/test-assets/examples/ray/gkd/rollout_colocate_teacher_standalone.yaml',
         'upstream/test-assets/examples/ray/gkd/rollout_separate_teacher_colocate.yaml'}

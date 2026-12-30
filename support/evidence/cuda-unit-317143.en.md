@@ -1,0 +1,9 @@
+# Qwen3-4B · CUDA L1 / L2
+
+`tests/test_align/test_template/test_llm.py::test_qwen3` · [ff512877](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py#L47-L52) · [JSON](cuda-unit-317143.json) · [257281.0](a-qwen3-greedy-reference-20261212.en.md) · [278082.0](a-astra2-qwen3-4b-profile-20261219.en.md)
+
+Native 257281.0 and pinned candidate 317143.0 each used one RTX 4090 on qh04. The native JUnit passed. The earlier job exited 21 during a comparison with an older candidate, so only the native phase is reused. Candidate 316925.0 timed out rebuilding FlashAttention. Step 317143.0 loaded two digest-verified extensions read-only through the original SDPA interface. Both runs mapped one instance of each of four libraries with matching digests. The candidate took 792 seconds including compilation and peaked at 8200 MiB sampled.
+
+Qwen/Qwen3-4B revision 2c54d5a ran in BF16 with Transformers 4.56.2. The original Swift/Jinja response equality assertion passed both without forward hooks and with score capture, with zero fallbacks. The four greedy requests took 10, 67, 10 and 67 steps. Actual inputs, prefixes and generated sequences matched, with 23,398,144 bitwise identical finite scores and 399 identical parameters. The only buffer difference was 2.9103830456733704e-11 at inv_freq index 37, below the declared FP32 absolute tolerance of 1e-5. The initializer was unchanged. L1 and L2 passed. This inference test has no training, backward or performance assertion, so L3 and L4 do not apply.
+
+The comparator retained fa1a497 from a legacy contract. Both core and compat were built from the pinned ece4bfbc0 tree. Installed files, runtime paths and loaded libraries were verified separately. The earlier repaired profile remains in the history. The official node counts once.

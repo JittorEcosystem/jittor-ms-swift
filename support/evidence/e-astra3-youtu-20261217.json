@@ -1,0 +1,33 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_youtu_llm",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "Tencent-YouTu-Research/Youtu-LLM-2B",
+  "verified_files": 14,
+  "device": "NVIDIA GeForce RTX 4090",
+  "gpus_per_step": 1,
+  "native": {
+    "step": "249096.0",
+    "host": "cscg-qh13",
+    "uuid": "GPU-47aa9ed3-c3cd-c68a-15af-c3fd65e992e5",
+    "junit_sha256": "fd9647054b6101b50b621c7b4c35ff7348782190abede6e836c3f566dd756c55",
+    "source_sha256": "52c73abdcb5ee44ea8146114b2fd2d6bc2767033cb09e8b2dd677797797b50b8",
+    "sampled_peak_mib": 4240
+  },
+  "jittor": {
+    "step": "274115.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-3250e799-714f-2b11-3dab-5200f92d28f9",
+    "physical_gpu": 3,
+    "transformers": "5.2.0",
+    "private_checkout_head": "3b0820a72c425e63ba23642c4f4318d0496121f3",
+    "staged_core_sha256": "1f571e4269dc0b3b29bd4a87d01a1dbd10f7c4e89de7b33fede1e7b0bd343c70",
+    "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "junit_sha256": "dd78d2d49c69f2b49b8d0378e15d986a8160e371eca91712227f61ee1fa69a00",
+    "raw_log_sha256": "d73b74843e2ed15b2d75fe1be2b07f8f2aa35847125bef0a0a3eae74f6b6d3e5",
+    "runtime_receipt_sha256": "52f5a666bf2b0b95dad8d7e387952c1ed811333a81220cbcd6f6e5c3d2d4b70f",
+    "isolation_sha256": "7a3ab9075b8c97b561b883553da3aee468f9a9b01c03d20107e8efc8302a1874",
+    "sampled_peak_mib": 4284,
+    "fallback_before": 0,
+    "fallback_after": 0
+  }
+}

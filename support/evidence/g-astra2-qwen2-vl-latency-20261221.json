@@ -1,0 +1,44 @@
+{
+  "step": "286945.0",
+  "reply_sha256": "58b9ffe49c4aa23a1f9b06d467c0b3833eb3eafbb48c6bb92cb6424543c70b59",
+  "native": {
+    "seconds": [
+      8.313865945,
+      1.446323449,
+      1.44482125,
+      1.445774802,
+      1.444968969,
+      1.444192081,
+      1.446395495
+    ],
+    "median": 1.444968969,
+    "peak_mib": 14072,
+    "samples": 2502,
+    "monitor_sha256": "8f0ca931dfbfaf5d85a5212ca6eea2b1fbf4b09fc857dc23c5e52368547a2a90"
+  },
+  "candidate": {
+    "seconds": [
+      15.142104776,
+      7.98912163,
+      7.864573961,
+      7.750459522,
+      7.902296087,
+      7.735894704,
+      7.935886434
+    ],
+    "median": 7.864573961,
+    "peak_mib": 13824,
+    "samples": 5765,
+    "monitor_sha256": "239b4716d28d583b98a915e66adfea1688919ce9ec0f294cf3594febe52b42ad"
+  },
+  "host": "cscg-qh06",
+  "median_ratio": 5.4427286189008806,
+  "peak_mib_ratio": 0.9823763501989767,
+  "limits": {
+    "median_ratio": 3,
+    "peak_mib_ratio": 2
+  },
+  "warmups": 2,
+  "measured": 5,
+  "passed": false
+}

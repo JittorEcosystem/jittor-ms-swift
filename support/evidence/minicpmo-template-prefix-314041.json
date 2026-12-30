@@ -1,0 +1,58 @@
+{
+  "node": "tests/test_align/test_template/test_video.py::test_minicpmo",
+  "source_sha256": "95ce44fb6829114965e3a8f5c15865bcc2726d5d65c2a50a206369b57d5d6067",
+  "model": "OpenBMB/MiniCPM-o-2_6",
+  "engine": "TransformersEngine",
+  "accepted": false,
+  "device": "RTX 4090",
+  "gpus_per_step": 1,
+  "native_steps": [
+    {
+      "step": "313971.0",
+      "receipt_sha256": "501ae6edc3d6d57e1259c292ce34a677b11d6b502b8e6e2ddd6cf56deebfd29b",
+      "exit_code": 1,
+      "scope": "Original exact-text assertion failed. Both templates agreed with each other."
+    },
+    {
+      "step": "314037.0",
+      "receipt_sha256": "d45fa7a32bb61f489b2e9ebf4caae6a954bc2b67bde0b055a9753c9d0cf8e5b4",
+      "exit_code": 1,
+      "scope": "Prefix probe stopped at a tied maximum. Top-k ordering did not establish a different argmax."
+    },
+    {
+      "step": "314041.0",
+      "receipt_sha256": "b65b2977bb1b3ce37fb894e47a20b17fb5204bae6ff782a17a2defaa0f75ac1c",
+      "exit_code": 0,
+      "scope": "Read-only prefix probe through token 65. No official pytest rerun."
+    }
+  ],
+  "input_tokens": 2022,
+  "common_generated_tokens": 64,
+  "observed_token": 432,
+  "expected_token": 279,
+  "token_65": {
+    "scores_examined": 151700,
+    "observed_score": 89.0,
+    "expected_score": 88.5,
+    "attention": {
+      "methods": [
+        "SDPA",
+        "eager"
+      ],
+      "same_qkv_per_layer": true,
+      "layers": 28,
+      "different": 67034,
+      "total": 100352,
+      "largest_absolute_difference_layer_zero_based": 27
+    }
+  },
+  "offline_only": {
+    "asset_revision": "e6da914adef31de63b70309b86d851c222640efa",
+    "files_verified": 41,
+    "index_labels_checked": 7246848,
+    "visual_rows": 1920,
+    "text_rows": 102,
+    "model_forward": false
+  },
+  "limits": "The per-layer comparison does not establish what an end-to-end eager run would generate. No Jittor equivalence or CUDA support claim."
+}

@@ -1,0 +1,330 @@
+{
+  "nodeid": "tests/test_align/test_vllm_vlm.py::test_paddleocr_vl",
+  "official_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "model_revision": "7be429b3f1190ec11211000b0f349f3268cfee40",
+  "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "stage": "Read-only comparison with a 30-token observation limit",
+  "numerical_credit": false,
+  "performance_credit": false,
+  "official_rerun": false,
+  "original_request_limit": 64,
+  "diagnostic_generation_limit": 30,
+  "expanded_prompt_length": 743,
+  "expected_prefix_length": 29,
+  "steps": [
+    {
+      "step": "316013.0",
+      "host": "cscg-qh10",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "gpu": "RTX 4090",
+      "allocated_gpu_count": 1,
+      "worker": {
+        "count": 943350384,
+        "version": "0.14.1",
+        "device": "cuda:0"
+      },
+      "logits18": {
+        "tag": "logits18",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          103424
+        ],
+        "sha": "4148cf9a1ee94c54e9a185a6efef760f48d673ed47c84b23a1196c6f8dc5631c"
+      },
+      "observations": [
+        {
+          "argmax": 700,
+          "end": 8.6875,
+          "therefore": 1.4609375
+        },
+        {
+          "argmax": 3618,
+          "end": 6.65625,
+          "therefore": 0.1767578125
+        },
+        {
+          "argmax": 3003,
+          "end": 4.1875,
+          "therefore": -1.3359375
+        },
+        {
+          "argmax": 357,
+          "end": 4.84375,
+          "therefore": 3.046875
+        },
+        {
+          "argmax": 274,
+          "end": 4.90625,
+          "therefore": -3.21875
+        },
+        {
+          "argmax": 38309,
+          "end": 4.0625,
+          "therefore": -3.640625
+        },
+        {
+          "argmax": 3733,
+          "end": 4.40625,
+          "therefore": -2.15625
+        },
+        {
+          "argmax": 326,
+          "end": 4.40625,
+          "therefore": -1.0625
+        },
+        {
+          "argmax": 1441,
+          "end": 2.546875,
+          "therefore": 3.421875
+        },
+        {
+          "argmax": 516,
+          "end": 5.1875,
+          "therefore": 0.94921875
+        },
+        {
+          "argmax": 6966,
+          "end": 0.412109375,
+          "therefore": -1.6640625
+        },
+        {
+          "argmax": 852,
+          "end": 0.796875,
+          "therefore": 0.546875
+        },
+        {
+          "argmax": 11921,
+          "end": 1.234375,
+          "therefore": -1.640625
+        },
+        {
+          "argmax": 93938,
+          "end": 5.0625,
+          "therefore": 4.3125
+        },
+        {
+          "argmax": 5875,
+          "end": 7.03125,
+          "therefore": 1.7109375
+        },
+        {
+          "argmax": 93938,
+          "end": 4.625,
+          "therefore": 1.4375
+        },
+        {
+          "argmax": 467,
+          "end": 6.1875,
+          "therefore": 1.5
+        },
+        {
+          "argmax": 821,
+          "end": 1.859375,
+          "therefore": 0.41796875
+        }
+      ],
+      "sha256": {
+        "raw.log": "0c0f3e9000920bd558354723932b6e9037613f829d36fa9b2233aaa9b3824fef",
+        "step": "c0879c418355f854e3b36c0337f67fee65f80428a187769049ac34b6149fd6de",
+        "device": "444017d45d2e839ff40094c21f509c918d19a3cfda3588b69ef27b05fe5ad182",
+        "cgroup": "49bd0c17a60ac539b54f02038409890b0d1d6679eda4c058df3e325473880177",
+        "scores.jsonl": "13a84bf6f1d2e1f6722953fef15a8c3b4f13e6a6200ba9e69c3c7dfc6a43fd16",
+        "tensors.jsonl": "77ff167362840691e0b110c390249a5ac143c418a5bda60e909b95cb907144a7",
+        "parameter-shapes.json": "7a05215626e7065479dc81b693b56285215fa379b9c02cbbb1b114088562d94b",
+        "tokens.json": "95f55d3228cac470cc90352ffe01bbea1ce2036f2b0fffd29df16ed25ec0623e",
+        "request.json": "6076fc8d467f67f979a2562a955c10b015adae00cfbe0e4fbd57e69f52664937",
+        "worker.json": "9908e633b9a4c4482b966d7c599666391d961daf2dd33e77e4fa98cd1db7632b",
+        "summary.json": "ad2dd1d73f30a419ef67582e26e7a591caca7adc3746b9daab63161cbcbad572"
+      }
+    },
+    {
+      "step": "316020.0",
+      "host": "cscg-qh17",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "gpu": "RTX 4090",
+      "allocated_gpu_count": 1,
+      "worker": {
+        "count": 905601648,
+        "version": "0.29.0",
+        "device": "cuda:0"
+      },
+      "logits18": {
+        "tag": "logits18",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          103424
+        ],
+        "sha": "c79bb3ce96ce66667a91dc0ad635d631f2f131944fc53d06e390e29edaf3c0ed"
+      },
+      "observations": [
+        {
+          "argmax": 700,
+          "end": 8.6875,
+          "therefore": 1.4140625
+        },
+        {
+          "argmax": 3618,
+          "end": 6.625,
+          "therefore": 0.1552734375
+        },
+        {
+          "argmax": 3003,
+          "end": 4.21875,
+          "therefore": -1.2890625
+        },
+        {
+          "argmax": 357,
+          "end": 4.375,
+          "therefore": 4.28125
+        },
+        {
+          "argmax": 274,
+          "end": 5.90625,
+          "therefore": -1.65625
+        },
+        {
+          "argmax": 38309,
+          "end": 5.1875,
+          "therefore": -3.03125
+        },
+        {
+          "argmax": 3733,
+          "end": 4.5625,
+          "therefore": -1.9921875
+        },
+        {
+          "argmax": 326,
+          "end": 4.5625,
+          "therefore": -0.2431640625
+        },
+        {
+          "argmax": 1441,
+          "end": 3.0,
+          "therefore": 3.984375
+        },
+        {
+          "argmax": 516,
+          "end": 6.71875,
+          "therefore": 0.2158203125
+        },
+        {
+          "argmax": 6966,
+          "end": 0.435546875,
+          "therefore": -1.6171875
+        },
+        {
+          "argmax": 852,
+          "end": 1.3125,
+          "therefore": 0.52734375
+        },
+        {
+          "argmax": 11921,
+          "end": 1.6171875,
+          "therefore": -0.9375
+        },
+        {
+          "argmax": 93938,
+          "end": 4.9375,
+          "therefore": 4.28125
+        },
+        {
+          "argmax": 5875,
+          "end": 6.8125,
+          "therefore": 1.8046875
+        },
+        {
+          "argmax": 93938,
+          "end": 5.25,
+          "therefore": 1.203125
+        },
+        {
+          "argmax": 467,
+          "end": 6.34375,
+          "therefore": 1.6484375
+        },
+        {
+          "argmax": 22496,
+          "end": 2.359375,
+          "therefore": 1.0625
+        }
+      ],
+      "sha256": {
+        "raw.log": "5607940bfcbece43dbe89674ba74a826f39e061aeaaddd55576a3bc43acd35b2",
+        "step": "f90baef46943a98335b8fad32330c558675ebc4c8aa8eb07a6d9b80ba135e4e6",
+        "device": "72f2cae443308ff5e56b6c2475f676c5200e52d8b7e588f76990eb0bde95a873",
+        "cgroup": "e2ab4bc3507c90f5ae80d47eb1eb70561e12d73d36a0a000e9a59239fc137e9a",
+        "scores.jsonl": "d95c721662d912de36683765cf8ccee729e2d357e5a0796267243af2b94983a2",
+        "tensors.jsonl": "1dd3c51be16aecfc1d34e51213e8cc63e8ab051b9785f2307c529b2c1ff5128a",
+        "parameter-shapes.json": "1f038b98ee619ed613c050d99e22c2cbfa5592beee2cd45d000192efb49566ab",
+        "tokens.json": "16ecbc6ec7133ce183c2c0905fdbab8a00fb8558cb8839a561ac35c50bfe2f8d",
+        "request.json": "d8cf7410cb2a0127c3fbc5b9767a9ef2e4734f76ca9042c3fdc5855d583cf241",
+        "worker.json": "e48eee56b28d8daf55bfaa4c8e5bb903ceb64c71a26e618741401e0489026942",
+        "summary.json": "dfb62399fe6b6a1c2946695905a3796aaa514775100982135600ed6a0e7239d6",
+        "guarded-worker.json": "e465a919748d678608f022d1d5c9b14f753462d559f4e15e5f789b5455d6359c"
+      }
+    }
+  ],
+  "comparison": {
+    "matching_prefix": 17,
+    "matches": [
+      "prompt",
+      "expanded",
+      "pixels",
+      "grid",
+      "positions",
+      "stop settings"
+    ],
+    "vision": [
+      {
+        "tag": "vision",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          2916,
+          1152
+        ],
+        "sha": "9a18640ea7d20531b7f2b9da33cce6ea98cd8da3f4ad42f7460f385cacb0786f"
+      },
+      {
+        "tag": "vision",
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          2916,
+          1152
+        ],
+        "sha": "b04fa0a87a8e2f2ee1958fac3d7a3048ebfdbcf70461210df851051095b8afed"
+      }
+    ],
+    "embedding_equal": false,
+    "first_score_diff": 1,
+    "first_divergent_choice": [
+      {
+        "argmax": 821,
+        "end": 1.859375,
+        "therefore": 0.41796875
+      },
+      {
+        "argmax": 22496,
+        "end": 2.359375,
+        "therefore": 1.0625
+      }
+    ],
+    "generated": [
+      30,
+      27
+    ],
+    "post_eos_observations": 1,
+    "native_only": [
+      "visual.vision_model.embeddings.packing_position_embedding.weight"
+    ],
+    "candidate_only": [],
+    "shape_diff": []
+  },
+  "candidate_failure": "Expected 30 IDs with a 29-token common prefix. Observed 27 generated IDs and a 17-token common prefix. No candidate score was observed at step 30."
+}

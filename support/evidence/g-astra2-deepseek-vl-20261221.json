@@ -1,0 +1,36 @@
+{
+  "node": "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
+  "scope": "isolated vision replay, not L2",
+  "native_output": "278161.0",
+  "native_parameters": "281673.0",
+  "candidate": "283191.0",
+  "previous_timeout": "283098.0",
+  "device": "1 x RTX 4090 per step, different GPUs",
+  "cudnn": "9.1.0.70",
+  "weights": 310,
+  "buffers": 0,
+  "weights_file_sha256": "860805ef7e7a6b3bdf7e5218a65bab257aa54111510204c98339e9714efaafa1",
+  "native_trace_sha256": "b5854cc4daa2372870d233f4ed3b4e9d17a14edf53416e5b88fb608a2ea2cf98",
+  "matched_trace_entries": 23,
+  "unobserved_native_entries": [
+    "vision_model.vision_tower.blocks.0.attn.proj-input"
+  ],
+  "flash_hits": 24,
+  "flash_misses": 0,
+  "fallback": 0,
+  "summary_sha256": "0920509380462936d0a200752f5a407466ec85cbda9a069896247ab950064f21",
+  "vision": {
+    "size": 589824,
+    "unequal": 0,
+    "max_abs": 0.0,
+    "same_bytes": true,
+    "npy_sha256": "956ab8651424f9a8fe27cbb063b9e814f5632a46cdc1e044bcde8fa3b0ba542e"
+  },
+  "projection": {
+    "size": 1179648,
+    "unequal": 0,
+    "max_abs": 0.0,
+    "same_bytes": true,
+    "npy_sha256": "e969bb1704cdc3c17a182c0a6c1aaa11c69d5d08f2140ca4fed8561c1efa1eed"
+  }
+}

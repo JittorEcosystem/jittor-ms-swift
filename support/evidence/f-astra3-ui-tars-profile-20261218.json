@@ -1,0 +1,82 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_ui_tars",
+  "model": "bytedance-research/UI-TARS-2B-SFT",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "275432.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+    "elapsed": "00:00:27",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 5488,
+    "transformers": "5.13.0",
+    "official_json_sha256": "46a88eb82e3b05ac31a5d5397f7acfb6acdee758ac43c8d9e5ebe9397dd8047a",
+    "raw_log_sha256": "8d75e5d509a6a328fc39036d83b15f39e274a743219886e855daa8f0a46e5867",
+    "junit_xml_sha256": "5097d75c3da650d3f1ed3497d1d60b2657b31fa8f0a9565d88cda97752650e30",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "5.13.0",
+      "peft": "0.19.1",
+      "accelerate": "1.16.0",
+      "trl": "0.26.2",
+      "msgspec": "0.22.0",
+      "numpy": "2.3.5",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "image_sha256": "3e691fa590097c0fcea444fae039638986086b4a1493def4fd2efd2b29f7f48b"
+  },
+  "jittor": {
+    "step": "275619.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "elapsed": "00:26:41",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 5500,
+    "transformers": "5.13.0",
+    "official_json_sha256": "97cedf507a94f6bb3b7e8a27c32106a107701b8134913d54640aea6542492348",
+    "raw_log_sha256": "8a131fd5007167c8275c780f3625752e82d16eae0c0792a71f92ffc3cb7ab35f",
+    "junit_xml_sha256": "911a778966ee44ad705faa85c08f5a205aef0462030ae964f02e6c0f1b8fb418",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "5.13.0",
+      "peft": "0.19.1",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "image_sha256": "3e691fa590097c0fcea444fae039638986086b4a1493def4fd2efd2b29f7f48b",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "835fcbf1b9a253a4ea2850cdb42cdc7e02d4174c"
+  },
+  "files_verified": 14,
+  "prior_raw_log_sha256": {
+    "275417.0": "9bd86acd38d2149cd6f611da19fa9f687b80aaae53d27e0728de70497dabdb5e",
+    "275425.0": "ae11b25b4897e09be8a6aee833f7b53efd61c709fbfe841e50c9f1a72ca64a56",
+    "275426.0": "c6d99cb3bdd1ca71b91a6fa2655d861c179641f815a14b02b2caaaf9d20d1c0c",
+    "275442.0": "1b0e38bcc5c892d999163a17a93f5057c02509ec3a995d812e0312b2d53c7016",
+    "275461.0": "b7e8c8c66d15c3fc184f2548f40d7b6332284a6133222a2cb3409e6da6d1fee7",
+    "275478.0": "e1e2271040fca693dc24b0de5aefa2b591889cac873eeaf1e73b8d544801cdcf",
+    "275508.0": "a4eeb4b64819628da9623e4e76a3577ff7dfa0df93bbc68e43b552881989c82a",
+    "275547.0": "50f9dc8680de4f20badd21e7495842525f855ff3431cc2db11d9370c336ad0c5"
+  },
+  "scope": "CUDA functional check only. Original default and Jinja response equality within each backend.",
+  "asset_repository": "ByteDance-Seed/UI-TARS-2B-SFT",
+  "asset_revision": "f366a1db3e7f29635f5b236d6a71dea367a0a700",
+  "scalar_fix": "941f8a09a3d8902e64776f395bbb0dfed63729f7",
+  "cuda_checks": {
+    "275478.0": "META_SCALAR_ROPE_CUDA_OK",
+    "275547.0": "META_CLONE_CUDA_OK"
+  }
+}

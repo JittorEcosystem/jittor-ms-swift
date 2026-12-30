@@ -1,0 +1,185 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "baseline_accepted": false,
+  "model": "OpenGVLab/Mini-InternVL-Chat-4B-V1-5",
+  "native": {
+    "step": "269091.0",
+    "allocated_gpu_count": 1,
+    "host": "cscg-qh04",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "job_state": "FAILED",
+    "native_pytest_exit": 0,
+    "native_control_exit": 0,
+    "old_candidate_observer_fidelity": false,
+    "hashes": {
+      "scores.npz": "bf300a329388238aa76beea597f099c5e6ada2991e06ef87abac4a24dbd2184e",
+      "consumed-prefixes.json": "8ac6dbb879fd43c6aad0ee972132f81d72393f1b57b9e27cb9a1e51168d96a7e",
+      "capture-metadata.json": "c07bfb95d44f6260a14f790dd17e2bb79a8f63f172777f998059585e8582d835",
+      "receipt.json": "2974d654898d316e518c2b6230e2f0210fe6e75cc5d2700dc3657043359dd592",
+      "plain.json": "240a53874c55b92a1341f2f1f6ef072611c3a79a2577b128d557bf2592a2207f",
+      "native-acct": "b93d37b094dc2b2a2cedd4af6eec00dd2f6386ee10234ed62480422796064a63",
+      "independent-terminal-audit-v1.json": "e558149704c20b16054021b76ec0146cf9b3beb2e1984ea0bee43d55a105fc39",
+      "device-visible.csv": "515586776bffd2dcbf6aa8b4706885aabb4c44693f0cef2cd4e89ee1c2ea55ed",
+      "native-weights.json": "dbb504c1a9138a52911564c93241fcbc81f81394a8e5524c54c6f3de0c7eeaa8"
+    }
+  },
+  "jittor": {
+    "step": "279445.0",
+    "host": "cscg-qh04",
+    "elapsed": "00:02:16",
+    "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "allocated_gpu_count": 1,
+    "peak_mib": 9956,
+    "assets": {
+      "added_tokens.json": "e71a94a0bd27f373bf0be1eefa963aeba6a8fd59fe5495b8cea5214f83f7c439",
+      "config.json": "b8c520caff7ad388982391d9f23ae91d7604d98091970da729e75e9de6b803ee",
+      "configuration.json": "af4c166b06ce60b95004f39375a8f373f7dda8acb99aaedaf1cbbb5849755363",
+      "configuration_intern_vit.py": "22dd687a5f142985407675fc6b1dc688c2ded93e54192543ecf28ef495a6efa8",
+      "configuration_internvl_chat.py": "44f65dfc124bb2b70283575d44e26d3bddce39befe824d33545d0475679a1091",
+      "configuration_phi3.py": "708af17dfd7133bad59f97d5ccc934a98583845ed38b055a055fb02513166e6a",
+      "conversation.py": "c7b11feef6e2397da1adde518ca34a2f530cc84e56066b56d02114388f6a0e4e",
+      "generation_config.json": "cd453b41e3432e40e51224c4d77e1f17d352ee46bb50a387f9ab30b970e1ac0b",
+      "model-00001-of-00002.safetensors": "ceea2c6af60bead02f2d1f7c54fd0195906e59bc496589de8ca603562e586ca7",
+      "model-00002-of-00002.safetensors": "0191d413ddd6d67b2f2a5c626c5cf957ce6760d4a7a4848b06609072a600a20e",
+      "model.safetensors.index.json": "8d6b962de4a7d496ae79de35b471af79f40cb7e7b41cb5a0c157548f771f2d8c",
+      "modeling_intern_vit.py": "1978e330ea5533dda4d1379096aded271fc741347fc48cb4924846b56a2a6a4b",
+      "modeling_internvl_chat.py": "5896247856744a783efcdd5f27d4276b1c2e5227e594cfc702909a3978d9f6a5",
+      "modeling_phi3.py": "102b0184a7869cba039af52fe650319aa9521af87ea4dcc1a33568b659f9b431",
+      "preprocessor_config.json": "0658115064c561026539aeeead9ed3b1a8e0cc90967df8c142849199f955d2b4",
+      "special_tokens_map.json": "f877c545fc2db4e95a6afb134d6f3072ae9207af1c8160f7ebbb627e5f5da4ad",
+      "tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+      "tokenizer_config.json": "1b2b12d860f811e4603fa3f83a865efc4b82c1edd08da8c10fea56bc0c6c1733"
+    },
+    "calls": [
+      {
+        "template": "default",
+        "kind": "text",
+        "count": 21,
+        "ids_sha256": "fc434240e87d97af990e64e96c537cff7c2599693cf328437ca87e11cc8c4865",
+        "prompt_sha256": "da2e0f2985b5003ae5f6cb6576657d8250a3b296d11f8bf0dda2d55d5bfc79a5",
+        "scores_fp32_sha256": "b39b1760dd0d2bfa9381a7e0a24b674cd4e8e33cded485b0d5bcdbf2dc08e4e1"
+      },
+      {
+        "template": "default",
+        "kind": "image",
+        "count": 104,
+        "ids_sha256": "25770ae9dd38d9783a506643b31f10d22bdab2ce2fd3b3018fc488b91f0c2b80",
+        "prompt_sha256": "2d7572ec1da5adb685f052e9a3d844a5d0914d5f6f4d9d41b94d22bcb8cf2348",
+        "scores_fp32_sha256": "878c546a1c5d7e4ad134a28940044b73684c98ac20ab5cbdf64583a65824a42a"
+      },
+      {
+        "template": "jinja",
+        "kind": "text",
+        "count": 21,
+        "ids_sha256": "fc434240e87d97af990e64e96c537cff7c2599693cf328437ca87e11cc8c4865",
+        "prompt_sha256": "da2e0f2985b5003ae5f6cb6576657d8250a3b296d11f8bf0dda2d55d5bfc79a5",
+        "scores_fp32_sha256": "b39b1760dd0d2bfa9381a7e0a24b674cd4e8e33cded485b0d5bcdbf2dc08e4e1"
+      },
+      {
+        "template": "jinja",
+        "kind": "image",
+        "count": 128,
+        "ids_sha256": "bd62a951068315dcf9964393005b1ce240d8ef7c81e2a8cf2adc2852a88dae76",
+        "prompt_sha256": "9e2fbc985c647b347dcad3eae57ee734233f68dab76f0d7316442f9c7ff3d2eb",
+        "scores_fp32_sha256": "83a3d955f088789efb5a71c9b8e4f3ed5f18ca9043ff0914d758c9db92b0b041"
+      }
+    ],
+    "hashes": {
+      "acct": "25a5d62ce5372ed6df6cd6c32fe87a4d5f6cf22d5dfbea95816816a70a5a7423",
+      "numeric.xml": "08ea4d80f33bb3a33557c3a7fa494c22a0106df242d03a357e622f384a717af6",
+      "raw.log": "cf21f430db980a35655f9269ae2d98999ebc078a758db281d008264c7f1bae38",
+      "step": "7e933e2be819c9438fb300a4ef4cd6cdedb5c38194dab3293d1ad93dd97e2f8a",
+      "media-proxy.log": "be19f266671cebf5c0a88681634946c5b770d22fd468119d78f3e9c5a351034b"
+    },
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "fallback_before_inferred_from_monotonic_counter": true
+  },
+  "control": {
+    "step": "279549.0",
+    "host": "cscg-qh04",
+    "elapsed": "00:01:50",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "allocated_gpu_count": 1,
+    "peak_mib": 9952,
+    "assets": {
+      "added_tokens.json": "e71a94a0bd27f373bf0be1eefa963aeba6a8fd59fe5495b8cea5214f83f7c439",
+      "config.json": "b8c520caff7ad388982391d9f23ae91d7604d98091970da729e75e9de6b803ee",
+      "configuration.json": "af4c166b06ce60b95004f39375a8f373f7dda8acb99aaedaf1cbbb5849755363",
+      "configuration_intern_vit.py": "22dd687a5f142985407675fc6b1dc688c2ded93e54192543ecf28ef495a6efa8",
+      "configuration_internvl_chat.py": "44f65dfc124bb2b70283575d44e26d3bddce39befe824d33545d0475679a1091",
+      "configuration_phi3.py": "708af17dfd7133bad59f97d5ccc934a98583845ed38b055a055fb02513166e6a",
+      "conversation.py": "c7b11feef6e2397da1adde518ca34a2f530cc84e56066b56d02114388f6a0e4e",
+      "generation_config.json": "cd453b41e3432e40e51224c4d77e1f17d352ee46bb50a387f9ab30b970e1ac0b",
+      "model-00001-of-00002.safetensors": "ceea2c6af60bead02f2d1f7c54fd0195906e59bc496589de8ca603562e586ca7",
+      "model-00002-of-00002.safetensors": "0191d413ddd6d67b2f2a5c626c5cf957ce6760d4a7a4848b06609072a600a20e",
+      "model.safetensors.index.json": "8d6b962de4a7d496ae79de35b471af79f40cb7e7b41cb5a0c157548f771f2d8c",
+      "modeling_intern_vit.py": "1978e330ea5533dda4d1379096aded271fc741347fc48cb4924846b56a2a6a4b",
+      "modeling_internvl_chat.py": "5896247856744a783efcdd5f27d4276b1c2e5227e594cfc702909a3978d9f6a5",
+      "modeling_phi3.py": "102b0184a7869cba039af52fe650319aa9521af87ea4dcc1a33568b659f9b431",
+      "preprocessor_config.json": "0658115064c561026539aeeead9ed3b1a8e0cc90967df8c142849199f955d2b4",
+      "special_tokens_map.json": "f877c545fc2db4e95a6afb134d6f3072ae9207af1c8160f7ebbb627e5f5da4ad",
+      "tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+      "tokenizer_config.json": "1b2b12d860f811e4603fa3f83a865efc4b82c1edd08da8c10fea56bc0c6c1733"
+    },
+    "calls": [
+      {
+        "template": "default",
+        "kind": "text",
+        "count": 21,
+        "ids_sha256": "fc434240e87d97af990e64e96c537cff7c2599693cf328437ca87e11cc8c4865",
+        "prompt_sha256": "da2e0f2985b5003ae5f6cb6576657d8250a3b296d11f8bf0dda2d55d5bfc79a5"
+      },
+      {
+        "template": "default",
+        "kind": "image",
+        "count": 104,
+        "ids_sha256": "25770ae9dd38d9783a506643b31f10d22bdab2ce2fd3b3018fc488b91f0c2b80",
+        "prompt_sha256": "2d7572ec1da5adb685f052e9a3d844a5d0914d5f6f4d9d41b94d22bcb8cf2348"
+      },
+      {
+        "template": "jinja",
+        "kind": "text",
+        "count": 21,
+        "ids_sha256": "fc434240e87d97af990e64e96c537cff7c2599693cf328437ca87e11cc8c4865",
+        "prompt_sha256": "da2e0f2985b5003ae5f6cb6576657d8250a3b296d11f8bf0dda2d55d5bfc79a5"
+      },
+      {
+        "template": "jinja",
+        "kind": "image",
+        "count": 128,
+        "ids_sha256": "bd62a951068315dcf9964393005b1ce240d8ef7c81e2a8cf2adc2852a88dae76",
+        "prompt_sha256": "9e2fbc985c647b347dcad3eae57ee734233f68dab76f0d7316442f9c7ff3d2eb"
+      }
+    ],
+    "hashes": {
+      "acct": "e83638ccf715e286e858be5aa115c9743c68a877fa4d099c470b8c2df1d5e9bd",
+      "numeric.xml": "daf184d2cf988bf56a805d16b99a2328fdd3a2105552c74785aec08c9818e76f",
+      "raw.log": "5d7c3340a1d1c762b0f6a3212f5c78058456f1822cff20bcd37307289994459d",
+      "step": "a1c9f740b87401e626ce527f651551c4bea9d76d66a6f7681a852bea30e6d035",
+      "media-proxy.log": "be19f266671cebf5c0a88681634946c5b770d22fd468119d78f3e9c5a351034b"
+    },
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "fallback_before_inferred_from_monotonic_counter": true
+  },
+  "jittor_commit": "8f5eb88d2c51c84e08aeb154c9071403cadaa96b",
+  "profile": "CUDA 13, BF16, Phi3Attention eager, vision flash disabled",
+  "comparison": {
+    "parameters": 541,
+    "elements": 4146855936,
+    "weight_digest_match": true,
+    "control_weights_sha256": "d43a31c3786462ddec27a07c6428bce543f18030c711bf5f3b24915a5e0c6eb8",
+    "exact_fp32_score_arrays": 274,
+    "shape": [
+      1,
+      32020
+    ],
+    "prefixes_and_generated_ids_exact": true
+  }
+}

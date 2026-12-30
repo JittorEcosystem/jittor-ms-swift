@@ -32,6 +32,71 @@ def default_framework_archives(pin, root=ROOT):
     }
 
 
+# The original one-commit review remains valid only for that public base.
+# The current archive has a different parent and changes outside src/.
+_SELECTION_AUDIT = 'ascend-source-audit/selection-v2.json'
+
+
+def _verify_selection_audit(root, lock, profile, claims):
+    """Bind the independent vendor selection to a reviewed pair of Git trees."""
+    source = lock['source_audit']
+    path = Path(root) / 'support' / _SELECTION_AUDIT
+    if (source['artifact'] != _SELECTION_AUDIT or path.parent.is_symlink()
+            or path.is_symlink() or not path.is_file()):
+        raise ValueError('Missing Ascend source selection audit')
+    payload = path.read_bytes()
+    if hashlib.sha256(payload).hexdigest() != source['sha256']:
+        raise ValueError('Ascend source selection audit digest differs')
+    audit = json.loads(payload)
+    review = lock['source_review']
+    sdk = {
+        'base': review['authenticated_sdk_main'],
+        'proposal': review['integrated_sdk_base'],
+        'swift_upstream_commit': lock['swift_upstream_commit'],
+    }
+    vendor = {
+        'commit': lock['vendor_framework_source_commit'],
+        'tree': review['vendor_framework_tree'],
+        'parent': review['vendor_parent_commit'],
+        'merge_base_with_original': review['original_default_and_vendor_merge_base'],
+        'bundle': profile['source_bundle'],
+        'prerequisite_is_ancestor': True,
+        'verified_source_sha256': profile['changed_files_sha256'],
+        'recipe_sha256': lock['ascend_unit_recipe_sha256'],
+    }
+    if (not isinstance(audit, dict) or audit.get('schema_version') != 2
+            or audit.get('scope') != 'independent-ascend-vendor-source-selection'
+            or audit.get('sdk') != sdk or audit.get('claims') != claims
+            or audit.get('vendor_source') != vendor):
+        raise ValueError('Ascend source selection identity differs')
+
+    commit = lock['public_framework_source_commit']
+    archives = default_framework_archives(commit, root)
+    public = audit.get('public_source')
+    if (not archives or not isinstance(public, dict) or public.get('commit') != commit
+            or public.get('tree') != review['public_framework_tree']
+            or public.get('parent') != review['public_framework_parent_commit']
+            or public.get('archive_sha256') != archives['jittor']['sha256']
+            or public.get('original_commit') != lock['original_default_framework_source_commit']
+            or public.get('original_tree') != review['original_default_framework_tree']
+            or type(public.get('verified_archive_files')) is not int
+            or public['verified_archive_files'] <= 0):
+        raise ValueError('Ascend public archive identity differs')
+    changes = public.get('changed_entries')
+    if (not isinstance(changes, dict) or not changes
+            or sorted(changes) != review.get('public_default_changed_paths')
+            or sorted(changes.keys() & profile['changed_files_sha256'].keys())
+            != audit.get('overlapping_paths')):
+        raise ValueError('Ascend public source delta differs')
+    for name, pair in changes.items():
+        if (not name or any(part in ('', '.', '..') for part in name.split('/'))
+                or '\\' in name or ':' in name or not isinstance(pair, list) or len(pair) != 2
+                or pair[0] == pair[1] or any(
+                    item is not None and not re.fullmatch(r'100(?:644|755) [0-9a-f]{40}', str(item))
+                    for item in pair)):
+            raise ValueError('Malformed Ascend public source change')
+
+
 def _public_base_compatibility(root, config, profile, profile_sha256):
     relative = 'support/ascend-unit-public-base-compatibility.json'
     path = Path(root) / relative
@@ -40,8 +105,10 @@ def _public_base_compatibility(root, config, profile, profile_sha256):
     payload = path.read_bytes()
     lock = json.loads(payload)
     independent_bundle = profile['source_bundle']
+    schema = lock.get('schema_version') if isinstance(lock, dict) else None
+    if type(schema) is not int or schema not in (1, 2):
+        raise ValueError('Invalid Ascend source review schema')
     expected = {
-        'schema_version': 1,
         'scope': 'independent-ascend-public-base-compatibility',
         'public_framework_source_commit': config['framework_source_commit'],
         'original_default_framework_source_commit': profile['base_framework_source_commit'],
@@ -76,15 +143,21 @@ def _public_base_compatibility(root, config, profile, profile_sha256):
     if (not isinstance(review, dict)
             or any(re.fullmatch('[0-9a-f]{40}', str(lock[key])) is None for key in pins)
             or any(re.fullmatch('[0-9a-f]{40}', str(review.get(key, ''))) is None for key in tree_fields)
-            or review.get('public_framework_parent_commit') != lock['original_default_framework_source_commit']
+            or re.fullmatch('[0-9a-f]{40}', str(review.get('public_framework_parent_commit', ''))) is None
             or review.get('vendor_bundle_prerequisite_is_ancestor') is not True
             or review.get('original_default_is_vendor_ancestor') is not False
             or review.get('vendor_is_original_default_ancestor') is not False):
         raise ValueError('Invalid independent Ascend public-base source review')
-    changed = review.get('public_default_changed_paths')
-    if (not isinstance(changed, list) or not changed
-            or any(not isinstance(value, str) or not value.startswith('src/') for value in changed)):
-        raise ValueError('Missing reviewed public core changes')
+    if schema == 2:
+        _verify_selection_audit(root, lock, profile, evidence_scope)
+    else:
+        if (review['public_framework_parent_commit'] != lock['original_default_framework_source_commit']
+                or (Path(root) / 'support' / _SELECTION_AUDIT).exists()):
+            raise ValueError('Invalid independent Ascend public-base source review')
+        changed = review.get('public_default_changed_paths')
+        if (not isinstance(changed, list) or not changed
+                or any(not isinstance(value, str) or not value.startswith('src/') for value in changed)):
+            raise ValueError('Missing reviewed public core changes')
     return {'lock': lock, 'path': relative, 'sha256': hashlib.sha256(payload).hexdigest()}
 
 

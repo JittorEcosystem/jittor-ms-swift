@@ -17,6 +17,8 @@ import sys
 import types
 from importlib.metadata import PathDistribution
 
+from evidence_io import payload_sha256 as _digest
+
 _CODE = ('shim/runtime.py','shim/deploy.py','shim/preflight.py','shim/build.py','torch/context.py')
 _RESOURCE = ('shim/resources/torch/__init__.py',
              'shim/resources/torch_dist_info/METADATA',
@@ -28,10 +30,6 @@ _TIMES = ('mtime_ns','ctime_ns')
 def _require(condition, message):
     if not condition:
         raise ValueError('Runtime metadata projection: ' + message)
-
-
-def _digest(value):
-    return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 
 
 def _stable_file(value):

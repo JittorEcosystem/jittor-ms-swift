@@ -1,0 +1,49 @@
+# PaddlePaddle/PaddleOCR-VL · CUDA L1 · 2026-12-24
+
+[`tests/test_align/test_vllm_vlm.py::test_paddleocr_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_vllm_vlm.py)
+
+The isolated adapter used Q/K slices and spawned workers.
+
+One RTX 4090 ran the original test in Step `301155.0` (exit 0). JUnit recorded one pass, no failures, errors or skips. The worker reported 905,601,648 parameters as Jittor Vars on cuda:0. Parent and worker fallback counts were zero. This verifies execution in the recorded environment only. Numerical parity and performance remain unverified.
+
+- Model revision `7be429b3f1190ec11211000b0f349f3268cfee40`
+- Image SHA256 `c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da`
+- JUnit SHA256 `c71402c6679f1702b53b958cbe067ad15040029e1d04fa77c4a3ea06b579cfec`
+- Receipt SHA256 `9cc4082dafc2f7c9f098c42e1522ebddf4bcad6d8461e395f3f517cc70163394`
+- Worker evidence SHA256 `bc0f5b8b7b3249b9fa97c138d4666474601330606cf1dcbcbb9f023d5e22ed91`
+
+## Native functional control · 2026-12-26
+
+Step `306565.0` completed on cscg-qh04 with one RTX 4090 and exit status `0:0`. The unchanged test passed once with no failures, errors or skips. The native worker reported 943,350,384 PyTorch parameters on cuda:0 without loading Jittor. A private alias preserved the original model name for Swift registration. All 16 snapshot files were verified.
+
+PyTorch 2.9.1+cu128, vLLM 0.14.1 and Transformers 4.57.3 were used for this control. The earlier Jittor run used vLLM 0.29.0 and Transformers 5.13.0. The official test prints the response without asserting its content. The native response stopped after 30 tokens. The Jittor response continued beyond that text. The parameter counts differ as well. After evidence collection, shutdown logged an NCCL cleanup warning and an engine exit error. Both the worker receipt and Slurm exit status were successful.
+
+[Control record and SHA-256 hashes](cuda-unit-301155-native.json). This adds no unit count, numerical alignment or performance credit.
+
+## Vision output and token divergence
+
+Native step `316013.0` on qh10 and Jittor step `316020.0` on qh17 each used one RTX 4090. The probes recorded the original 64-token limit and set the diagnostic generation limit to 30 tokens. The prompt, 743 expanded positions, pixels, grid and stopping settings matched. Both vision outputs had shape 1 × 2916 × 1152. The native output used BF16 and the Jittor output used FP32. Their value digests differed, as did the first logit vectors. The evidence does not isolate the effects of version, precision or kernel choice.
+
+The first 17 generated IDs matched. At token 18 the native model selected 821 and Jittor selected 22496. Both stopped on ID 2 after 30 and 27 tokens respectively. One additional score observation after the candidate stopped was excluded from the generated length. The candidate probe exited with `1:0` because the expected 29-token prefix did not hold. No candidate score exists at step 30. The official tests were not rerun. Numerical, performance and full acceptance counts remain unchanged.
+
+[Scores, placement and raw file digests](paddle-prefix-316020.json)
+
+## Visual position interpolation
+
+Native step `316285.0` on qh10 and Jittor step `316278.0` on qh04 each used one RTX 4090. Each run observed 196 tensors using the saved pixels and grid and reproduced its earlier visual output. All 329 shared parameters matched after conversion to FP32, with 110 storage dtype differences. Only the native model listed an additional packing position table.
+
+All 3,359,232 patch projection values matched. The first difference occurred in bilinear interpolation from 27 × 27 to 54 × 54. Native returned BF16 and Jittor returned FP32, with 3,130,356 differing values. Rounding the saved interpolation result to BF16 using nearest even and rounding again after adding the patch projection reproduced both native digests offline. Subsequent layers and generation still need verification. These probes generated no text and leave acceptance counts unchanged.
+
+[Device records, layer differences and tensor digests](paddle-vision-316278.json)
+
+## Interpolation output precision
+
+[Isolated step 316452.0](paddle-position-316452.json) used one RTX 4090 on qh11. Only the interpolation result was cast back to the BF16 dtype of the position table. The value before casting matched 316278.0. All 3,359,232 values in each of the patch projection, position and combined embedding tensors matched 316285.0.
+
+The first difference moved to the first LayerNorm of block 0, with 1,551 unequal values and maximum absolute error 0.00390625. All 27 visual block outputs differed. The final output returned to BF16 but still differed numerically. This run generated no text and leaves full acceptance counts unchanged.
+
+## Vision normalization and attention
+
+[Reduction probe 317127.0 and vision pass 317167.0](paddle-layernorm-317167.json) ran on qh06 and qh04 respectively, each with one RTX 4090. Both retained the BF16 interpolation profile from 316452.0. Of 36 reduction orders, only mode 1 matched the first LayerNorm output from native step 316285.0 bit for bit.
+
+In the vision pass, all 3,359,232 first LayerNorm values and 10,077,696 QKV projection values matched. Among 196 observation points, the first mismatch occurred at the attention output of block 0. All 27 block outputs and the final vision features differed. The backend recorded zero fallbacks. These probes generated no text, did not rerun the official test and receive no full acceptance credit.

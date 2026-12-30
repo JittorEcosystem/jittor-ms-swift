@@ -15,6 +15,8 @@ import math
 from pathlib import Path, PurePosixPath
 import re
 
+from evidence_io import canonical_json, file_sha256 as _file_sha
+
 
 ROOT = Path(__file__).resolve().parents[1]
 _BASE = {'event', 'nodeid', 'pid', 'thread_id', 'time_ns'}
@@ -48,7 +50,7 @@ def _digest(value):
 
 def _canonical(value):
     try:
-        return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)
+        return canonical_json(value)
     except (TypeError, ValueError) as error:
         raise EvidenceAuditError('Evidence contains a non-JSON value') from error
 
@@ -83,12 +85,24 @@ def _loads(payload):
         raise EvidenceAuditError('Invalid complete UTF-8 JSON evidence') from error
 
 
-def _file_sha(path):
-    digest = hashlib.sha256()
-    with Path(path).open('rb') as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b''):
-            digest.update(block)
-    return digest.hexdigest()
+def _interactive_input(record):
+    if 'interactive_input' not in record:
+        return None
+    transcript = record['interactive_input']
+    _require(len(record['collected']) == 1, 'Interactive input requires exactly one collected test')
+    _require(type(transcript) is dict and set(transcript) == {'before', 'after', 'fully_read'},
+             'Invalid interactive input record')
+    before = transcript['before']
+    _require(type(before) is dict and set(before) == {'path', 'sha256', 'bytes'}
+             and type(before['path']) is str and _digest(before['sha256']) and _integer(before['bytes']),
+             'Invalid interactive input identity')
+    _equal(transcript['after'], before, 'Interactive input changed during execution')
+    from upstream_receipts import interactive_input
+    current, _ = interactive_input(before['path'])
+    _equal(current, before, 'Persisted interactive input differs')
+    _require(type(transcript['fully_read']) is bool and (record['exit_code'] != 0 or transcript['fully_read']),
+             'Successful interactive test did not consume its transcript')
+    return transcript
 
 
 def _test_file(nodeid):
@@ -193,11 +207,15 @@ def _launcher(record):
     _require(type(receipt) is dict and type(receipt.get('path')) is str and _digest(receipt.get('sha256')),
              'Invalid immutable worker receipt')
     path = Path(receipt['path'])
-    _require(path.is_file(), 'Immutable worker receipt is unavailable')
+    _require(path.is_file() and not path.is_symlink(), 'Immutable worker receipt is unavailable or aliased')
     payload = path.read_bytes()
     _require(hashlib.sha256(payload).hexdigest() == receipt['sha256'], 'Immutable worker receipt SHA256 differs')
     child = _loads(payload)
-    _require(type(child) is dict and not (set(child) & _LAUNCH_FIELDS), 'Invalid original worker report')
+    _require(type(child) is dict and not (set(child) & _LAUNCH_FIELDS)
+             and not any(name.startswith('launcher_') for name in child)
+             and not set(child).intersection({'process_control', 'worker_process_exit_code', 'generated_outputs',
+                                              'audited_working_directory', 'test_materialization'}),
+             'Invalid original worker report')
     _require(type(child.get('exit_code')) is int, 'Original worker exit code is not an integer')
     _require(type(record.get('launcher_exit_code')) is int, 'Launcher exit code is not an integer')
     _equal(record.get('worker_reported_exit_code'), child['exit_code'], 'Worker-reported exit code differs')
@@ -206,6 +224,12 @@ def _launcher(record):
             _require(key in record, 'Final report removed a worker field: ' + key)
             _equal(record[key], value, 'Final report changed an original worker field: ' + key)
     expected_exit = record['launcher_exit_code'] or child['exit_code']
+    if expected_exit == 0 and 'process_control' in record:
+        control = record['process_control']
+        _require(type(control) is dict and control.get('closed') is True and not control.get('remaining_pids')
+                 and not control.get('cleanup_errors') and type(record.get('worker_process_exit_code')) is int
+                 and record['worker_process_exit_code'] == 0,
+                 'Successful launcher contradicts process closure evidence')
     _equal(record.get('exit_code'), expected_exit, 'Final/launcher/worker exit codes contradict')
     _require(not record.get('missing_worker_receipt') and not record.get('worker_receipt_error'),
              'Final report declares a missing or unreadable worker receipt')
@@ -424,6 +448,7 @@ def audit_run(record, expected_test_sources=None):
         working_directory = verify_working_directory_record(record)
         from generated_outputs import verify_record as verify_generated_outputs
         generated_diagnostics = verify_generated_outputs(record)
+        transcript = _interactive_input(record)
         if unit_profile is not None:
             from runtime_context import installation_receipt_valid
             _require(installation_receipt_valid(record), 'Unit profile installation identity is invalid')
@@ -456,6 +481,7 @@ def audit_run(record, expected_test_sources=None):
     for node in nodes.values():
         node['eligible_for_device_claim'] = bool(node['node_device_pass_eligible'] and execution_passed and launch_passed)
     return {'schema_version':1, 'kind':'official-test-trace-audit', 'audit_status':'integrity_verified',
+            **({'interactive_input': transcript} if transcript is not None else {}),
             **({'tensor_trace_scope':record['tensor_trace_scope']} if 'tensor_trace_scope' in record else {}),
             'backend':record['backend'], 'device':record['device'], 'upstream_commit':record['upstream_commit'],
             'expected_source_mode':source_mode, 'launch_closure':launch, 'execution_passed':execution_passed,

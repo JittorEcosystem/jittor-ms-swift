@@ -1,0 +1,182 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_qwen2_5_omni",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "Qwen/Qwen2.5-Omni-7B",
+  "revision": "966424e71a6ef4669fbba56d958f0ed23a5d17ab",
+  "transformers": "4.56.2",
+  "gpu_per_step": "1 × RTX 4090",
+  "native": {
+    "step": "258540.1",
+    "host": "qh10",
+    "exit": "0:0",
+    "junit_sha256": "9fbc4ac84fb82bd52cf3476ba3d07fdd108e0309e6478a20393d6781c32a8380",
+    "parameters_manifest_sha256": "4c940a9c253212e23fc0e883a9262696e065bbdc5f3f0557166e3b3b6385849e"
+  },
+  "candidate": {
+    "step": "313090.0",
+    "host": "qh06",
+    "exit": "0:0",
+    "fallback": 0,
+    "parameter_groups": {
+      "thinker/bfloat16": 8931813888,
+      "talker/bfloat16": 1351360256,
+      "token2wav/float32": 449051264
+    },
+    "buffers": 275,
+    "sha256": {
+      "raw.log": "ab73e8ae62cd178b4f7a0f9e46352cd9988cf9387e5094e480aef987ee28b612",
+      "junit.xml": "1b94600e7bebc3b5ff03b2c2d51bceba60c3faa0617f9c36fc61daba954f27e0",
+      "parameters-engine-0.json": "71042d8e20514dcd69da0c5c0a383a9fccb34eb961f86aee7e77a8403664b551",
+      "logits-capture-receipt.json": "3c37ae6a995db6bbe020ba1814e81c1025a109b23e50b343e509815b430c62cc",
+      "comparison.json": "a84cace4824c28ca8295f6521015bb8e6b6fd004a2db1121c91a66874b23d664",
+      "gpu-monitor.csv": "de9ec27b6785ecbdad05919df603bc5feb25f55d638277c9a4e0ca303a9af772"
+    }
+  },
+  "paired_npy_sha256": [
+    "ea855535863d05c09b3179746d94e28c90e230047de374cd8ffde6f26626ab58",
+    "4143f6965afc33a89a5daf70776d36f033eb6fe81509af409804ecdf898bd104",
+    "ea855535863d05c09b3179746d94e28c90e230047de374cd8ffde6f26626ab58",
+    "4143f6965afc33a89a5daf70776d36f033eb6fe81509af409804ecdf898bd104"
+  ],
+  "comparator_sha256": "1a80138458e0451d11a282c0474e1da6ce822dd10c74451f84049d7419a190db",
+  "requests": [
+    {
+      "index": 0,
+      "vectors": 9,
+      "shape": [
+        9,
+        152064
+      ],
+      "actual_input_metadata_and_values_equal": true,
+      "elements": 1368576,
+      "outside_tolerance": 0,
+      "max_finite_absolute_error": 0.0,
+      "per_vector_outside_tolerance": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "index": 1,
+      "vectors": 25,
+      "shape": [
+        25,
+        152064
+      ],
+      "actual_input_metadata_and_values_equal": true,
+      "elements": 3801600,
+      "outside_tolerance": 0,
+      "max_finite_absolute_error": 0.0,
+      "per_vector_outside_tolerance": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "index": 2,
+      "vectors": 9,
+      "shape": [
+        9,
+        152064
+      ],
+      "actual_input_metadata_and_values_equal": true,
+      "elements": 1368576,
+      "outside_tolerance": 0,
+      "max_finite_absolute_error": 0.0,
+      "per_vector_outside_tolerance": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "index": 3,
+      "vectors": 25,
+      "shape": [
+        25,
+        152064
+      ],
+      "actual_input_metadata_and_values_equal": true,
+      "elements": 3801600,
+      "outside_tolerance": 0,
+      "max_finite_absolute_error": 0.0,
+      "per_vector_outside_tolerance": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passed": true
+    }
+  ],
+  "atol": 0.01,
+  "rtol": 0.01,
+  "accepted_levels": [
+    "L1",
+    "L2"
+  ],
+  "not_applicable": [
+    "L3",
+    "L4"
+  ]
+}

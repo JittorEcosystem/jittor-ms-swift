@@ -1,0 +1,281 @@
+{
+  "missing": [],
+  "extra": [],
+  "failures": [
+    [
+      "vision.000.input.pixel_values",
+      "metadata",
+      [
+        [
+          5,
+          3,
+          448,
+          448
+        ],
+        "torch.bfloat16",
+        "cuda:0"
+      ],
+      [
+        [
+          5,
+          3,
+          448,
+          448
+        ],
+        "bfloat16",
+        "cuda:0"
+      ]
+    ],
+    [
+      "vision.000.vision",
+      1529431,
+      5248000
+    ],
+    [
+      "language.029.input.inputs_embeds",
+      291603,
+      1191680
+    ],
+    [
+      "language.029.logits",
+      86431,
+      151674
+    ],
+    [
+      "language.030.logits",
+      80899,
+      151674
+    ],
+    [
+      "language.031.logits",
+      69621,
+      151674
+    ],
+    [
+      "language.032.logits",
+      79188,
+      151674
+    ],
+    [
+      "language.033.logits",
+      80212,
+      151674
+    ],
+    [
+      "language.034.logits",
+      72692,
+      151674
+    ],
+    [
+      "language.035.logits",
+      57978,
+      151674
+    ],
+    [
+      "language.036.logits",
+      82185,
+      151674
+    ],
+    [
+      "language.037.logits",
+      62855,
+      151674
+    ],
+    [
+      "language.038.logits",
+      86131,
+      151674
+    ],
+    [
+      "language.039.logits",
+      78484,
+      151674
+    ],
+    [
+      "language.040.logits",
+      57769,
+      151674
+    ],
+    [
+      "language.041.logits",
+      61726,
+      151674
+    ],
+    [
+      "language.042.logits",
+      75723,
+      151674
+    ],
+    [
+      "language.043.logits",
+      83871,
+      151674
+    ],
+    [
+      "language.044.logits",
+      60943,
+      151674
+    ],
+    [
+      "language.045.logits",
+      71100,
+      151674
+    ],
+    [
+      "language.046.logits",
+      61025,
+      151674
+    ],
+    [
+      "language.047.logits",
+      69588,
+      151674
+    ],
+    [
+      "language.048.logits",
+      72746,
+      151674
+    ],
+    [
+      "language.049.logits",
+      63421,
+      151674
+    ],
+    [
+      "language.050.logits",
+      74858,
+      151674
+    ],
+    [
+      "language.051.logits",
+      74525,
+      151674
+    ],
+    [
+      "language.052.logits",
+      58981,
+      151674
+    ],
+    [
+      "language.053.logits",
+      61821,
+      151674
+    ],
+    [
+      "language.054.logits",
+      66708,
+      151674
+    ],
+    [
+      "language.055.logits",
+      71097,
+      151674
+    ],
+    [
+      "language.056.logits",
+      80228,
+      151674
+    ],
+    [
+      "language.057.logits",
+      67842,
+      151674
+    ],
+    [
+      "language.058.logits",
+      67087,
+      151674
+    ],
+    [
+      "language.059.logits",
+      69218,
+      151674
+    ],
+    [
+      "language.060.logits",
+      57057,
+      151674
+    ],
+    [
+      "language.061.logits",
+      62642,
+      151674
+    ],
+    [
+      "language.062.logits",
+      61799,
+      151674
+    ],
+    [
+      "language.063.logits",
+      65081,
+      151674
+    ],
+    [
+      "language.064.logits",
+      74428,
+      151674
+    ],
+    [
+      "language.065.logits",
+      71319,
+      151674
+    ],
+    [
+      "language.066.logits",
+      79755,
+      151674
+    ]
+  ],
+  "counts": {
+    "buffer": 25,
+    "inputs": 269,
+    "logits": 67,
+    "vision": 1
+  },
+  "max_abs": {
+    "buffer": 0.0,
+    "inputs": 5.2314453125,
+    "logits": 0.375,
+    "vision": 26.0
+  },
+  "atol": 0.01,
+  "rtol": 0.01,
+  "274612.0": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+  "275978.0": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+  "pass": false,
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+  "candidate_step": "275978.0",
+  "native_step": "274612.0",
+  "audit": {
+    "parameter_device_dtype_histogram": {
+      "cuda:0/torch.bfloat16": 938193024
+    },
+    "total_parameters": 938193024,
+    "model_class": "InternVLChatModel",
+    "module_forward_hooks": true,
+    "tensor_hooks": false,
+    "scope": "numerical replay with model hooks",
+    "checkpoint": {
+      "parameters": 637,
+      "all_values_match": true,
+      "model_sha256": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488",
+      "checkpoint_sha256": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488"
+    }
+  },
+  "framework_commit": "8f5eb88d2c51c84e08aeb154c9071403cadaa96b",
+  "device_uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+  "gpu_count": 1,
+  "hardware": "RTX 4090",
+  "host": "cscg-qh04",
+  "fallback": 0,
+  "exact_text_logits_steps": 29,
+  "additional_accepted_nodes": 0,
+  "sha256": {
+    "numeric.xml": "42a7e51542ca2b417aaefecbc72888164b29cf8ca54c28d293d5bcd2f77d0314",
+    "trace.jsonl": "fd824f6cc9d9b4ba99f979814b6b15e4448bbe7398be7e0a48f3c551f043c369",
+    "official-source.py.txt": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "comparison.json": "28235e6702e1405c324a278fbbbd0bc27839d1b14fe6c7a094a5f0e83994f628",
+    "raw.log": "f25c67dcd4ad668e84584ed6e615bcde9ad4db69606323b3703f8d3696d9e8c1"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "scope": "Standalone CUDA kernels only. No Jittor or official test acceptance.",
+  "reference": "281468.0 native default initialization",
+  "steps": {
+    "291939.0": {
+      "node": "cscg-qh04",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "elapsed": "00:00:01",
+      "exit": "0:0",
+      "accounting_sha256": "880dfa5077134277fa20b1fe70ad4995e5d19daea53e23017401e4396a50f049",
+      "manifest_sha256": "2b0d364c3bdc7c1feb457e008fbeab949f3844cf21408b7410a72bd7e817ad9e",
+      "output_sha256": "18cd5339c195a7fd258d5c3dd3fc8b356c1fb475614ed669ade3682cd5c2babc",
+      "comparison": {
+        "sinc": {
+          "exact": true,
+          "different": 0,
+          "sha": "cb6aa16ccb26581ff7d1c606d69a29ed2ff7c4223f5fcc5859bc2e84e2804c6b",
+          "elements": 12,
+          "reference_npy_sha256": "d6272e4fb8aed35c13adc0937bea654affcf500a1f53d235a33102023858bfd0"
+        },
+        "filter": {
+          "exact": true,
+          "different": 0,
+          "sha": "9b528a1f118bffe8b752331b14ffa2dbc33aa13c4ab430183f875ec6590f242b",
+          "elements": 12,
+          "reference_npy_sha256": "13a06e2af1ed2c7a0b154ff2d5d845921a13a7b74839bda5028729a866eabe55"
+        }
+      }
+    },
+    "291977.0": {
+      "node": "cscg-qh06",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "elapsed": "00:00:01",
+      "exit": "0:0",
+      "accounting_sha256": "e5cb441c9fa7db9eeb813277a758243ff4e17c32a30af5463e30eeac05440a20",
+      "manifest_sha256": "9bc8d2d5f6154a110df0deef6a8752b0ae4a80ea6accd4ef9a4ff88d04731e34",
+      "output_sha256": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+      "comparison": {
+        "inv_freq": {
+          "exact": true,
+          "different": 0,
+          "sha": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+          "elements": 64,
+          "reference_npy_sha256": "2e515831f0c14466976c2f486410ba482661afc7bdb8ae12d9a1f7d6f070cfeb"
+        }
+      }
+    }
+  }
+}

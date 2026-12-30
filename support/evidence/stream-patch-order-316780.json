@@ -1,0 +1,49 @@
+{
+  "targets": [
+    "07471aa418568cef6609d549da67d957cc1de292322162aef7b70ce73fd9c866",
+    "2620d9231353317f32bfe34c08893db96b65b8a402c5a59f11e39dc2762a5e1c"
+  ],
+  "checks": [
+    {
+      "layout": "CDHW",
+      "precision": "fp32",
+      "output": "2620d9231353317f32bfe34c08893db96b65b8a402c5a59f11e39dc2762a5e1c",
+      "match": true
+    },
+    {
+      "layout": "CDHW",
+      "precision": "bf16",
+      "output": "97f1c790f35086126e8e74766450e98fe0ea84a1c123b80bcfa771c1784de248",
+      "match": false
+    },
+    {
+      "layout": "DHWC",
+      "precision": "fp32",
+      "output": "2afd8fb612481077960c481144cbaf3500b9386bc6a50f4fca0871de9613a526",
+      "match": false
+    },
+    {
+      "layout": "DHWC",
+      "precision": "bf16",
+      "output": "2459b2a8555ca2d5c94768a3f0fa5697933e8ab0e46f871b23ba62c47c8dd464",
+      "match": false
+    }
+  ],
+  "input": "9ce677557b010c6f84d687ca3e993ceb3ba33f3d012871dde63937f22856c54f",
+  "weight": "98e9825b0f13cde9125b12655bc3c44da4a5a8118ccc274d7e450c1b18bf9ab8",
+  "nodeid": "tests/train/test_sft.py::test_mllm_streaming",
+  "official_rerun": false,
+  "numerical_credit": false,
+  "scope": "Offline arithmetic using the original patch weights and reconstructed image. No generation or training. A digest match does not identify the runtime kernel.",
+  "target_steps": [
+    "316775.0",
+    "316780.0"
+  ],
+  "source_sha256": {
+    "stream_order.c": "e9a57ddd63af936d431a6cca8becf0b5651497991c4f2be0220aeaa6bfbfe536",
+    "stream_order.py": "ea5bdcd23e2cd403e08c8c0b8a06506687f485c976537d11ae8c513be47f36df",
+    "stream_order.sh": "ba5ec222c1396d089a284f7cd7fa1a73fa3501482d0216e0295329b8501b18ad"
+  },
+  "method": "View each input patch as [3,2,14,14] in CDHW order. For each of 1280 filters, accumulate 1176 products from zero by FP32 fused multiply-add in the listed order, last axis fastest. For BF16 checks round pixels and final outputs to nearest even BF16. The original BF16 weights are exactly representable as FP32. Hash 1380 x 1280 contiguous little-endian FP32 values with SHA-256.",
+  "remaining": "The native BF16 projection digest remains unmatched. The diagnostic does not resolve rotary buffers, language weights or end-to-end generation."
+}

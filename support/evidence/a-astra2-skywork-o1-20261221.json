@@ -1,0 +1,59 @@
+{
+  "model": "AI-ModelScope/Skywork-o1-Open-Llama-3.1-8B",
+  "revision": "66e84281bc81615126d6ec7c1324c2adfcac5d2d",
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_skywork_o1",
+  "source_sha": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "device": "NVIDIA GeForce RTX 4090",
+  "transformers": "4.51.3",
+  "fallback": 0,
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": [
+    "CUDA L1",
+    "CUDA L2"
+  ],
+  "gpus": 1,
+  "verified_files": 13,
+  "bytes": 16069744244,
+  "transfer_sha256": "2721257c23e3f72d953b95485772bbf6f76e3fe70fa9a8a2cabf7b8c187c88ef",
+  "extensions_manifest_sha256": "f554d29c30a4a4a457b28c2b74ac10d634920e65d7a735dcd43a4f2935dedfeb",
+  "flash_hits": 4096,
+  "flash_misses": {},
+  "atol": 0.01,
+  "rtol": 0.01,
+  "comparison": {
+    "same_inputs": true,
+    "mismatches": [],
+    "values": 16416768,
+    "max_abs": 0.0,
+    "outside": 0,
+    "different": 0
+  },
+  "runs": [
+    {
+      "step": "284545.0",
+      "version": "2.13.0+cu130",
+      "junit_seconds": "19.346",
+      "peak_bytes": 16112252416,
+      "reply_sha256": "8760cb627fd017e2f7f2f4def5ccaaf816ec14d0cb59c2a0313f16e882913482",
+      "sha256": {
+        "junit.xml": "4ccc03214e3bdf9dbd014e6d91962038eb51c0d5da00f768f75f193e6d5c8e92",
+        "ids-0.npy": "548b0feaa1c3d58558f2219319903dd81d177c63c9ee4daf469a16a757184684",
+        "logits-0.npy": "30e2e48a3fd213d94001b83288fdf45dcfab63b4daa2a2da584f35ef555d9a0e",
+        "receipt.json": "54fa1937852134796b0768d0310b2e2c0639e4fbe57cb353a5f68cd6377430dd"
+      }
+    },
+    {
+      "step": "284545.1",
+      "version": "2.0.2",
+      "junit_seconds": "39.312",
+      "peak_bytes": 16108163584,
+      "reply_sha256": "8760cb627fd017e2f7f2f4def5ccaaf816ec14d0cb59c2a0313f16e882913482",
+      "sha256": {
+        "junit.xml": "29e8db2be05aad951a50730aef08816948a6c6e02f25f90962097d690961f1db",
+        "ids-0.npy": "548b0feaa1c3d58558f2219319903dd81d177c63c9ee4daf469a16a757184684",
+        "logits-0.npy": "30e2e48a3fd213d94001b83288fdf45dcfab63b4daa2a2da584f35ef555d9a0e",
+        "receipt.json": "c0be1e2625419517cf3c37a60ccd54f7bc0e7d36b2876444cb318e38711a1830"
+      }
+    }
+  ]
+}

@@ -21,6 +21,8 @@ import types
 import unittest
 import weakref
 
+from evidence_io import file_sha256 as _sha
+
 try:
     import orjson as _orjson
 except ImportError:
@@ -46,14 +48,6 @@ LIFECYCLE_SCOPE = "lifecycle"
 
 def _under(path, root):
     return path == root or root in path.parents
-
-
-def _sha(path):
-    digest = hashlib.sha256()
-    with Path(path).open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def _audit(event, args):

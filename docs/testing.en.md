@@ -70,6 +70,14 @@ Local `tool-contracts` cases cover controlled fixtures and tooling negative test
 
 **Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. The selected configuration defines the acceptance scope. Other configurations remain unverified; partial verification records the covered configurations.
 
+## Interactive input and worker shutdown
+
+For one official test that reads standard input, pass `--stdin-file "$STATE/answers.txt"` alongside one explicit `--node`. An entire file is allowed if pytest collects exactly one test. Suites, multiple selections and collection-only runs are rejected. Supply an external UTF-8 text file and retain it for audit. The launcher and worker bind its resolved path, byte count and SHA-256 digest. A passing test must consume the complete input. The audit reopens the original and checks the recorded identity. Avoid secrets in the input because the test itself may echo them.
+
+After a successful Linux worker exits, its supervisor lets children finish closing pipes within the existing grace period. Children that outlive the deadline still trigger cleanup and a failed result. Interruption, timeout and failed workers retain their original failure handling.
+
+A sealed `local-model-alias-v1` manifest may contain one verified model alias plus independent `dataset` receipts. The model copy must match the original model ID and donor bytes. Every dataset retains its own preparation receipt and identity checks. The manifest rejects duplicate models and mixed model receipt types.
+
 ## Explicit live input assets for official tests
 
 The official runner defaults all four SDK flags (`HF_HUB_OFFLINE`, `HF_DATASETS_OFFLINE`, `TRANSFORMERS_OFFLINE`, `MODELSCOPE_OFFLINE`) to `1`. A fully cached dataset can still require live Hub metadata to reconstruct a hashed builder configuration. For a reviewed whole-file input workflow, use `--allow-network-assets --asset-manifest "$STATE/inputs.json"`; this explicitly sets all four flags to `0` in the worker. Original test bytes, SDK calls, assertions, installation guards and tensor observations remain intact. Parent and worker retain the selected policy, actual before/after flags, configured endpoints with credentials removed, and the external manifest's SHA256. A successful worker missing this evidence is rejected.

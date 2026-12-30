@@ -1,0 +1,57 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+  "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "before": "unknown-model-type",
+  "loader": "InternVLLoader",
+  "requests": [
+    {
+      "length": 51,
+      "ids": "d768d323998755329377ca54920ba4c42e922a1865265f053271dc68ac1f9a89",
+      "mask": "0dff5abdc80d72cb4acb00c2e5e0279c4f201a47a9fcffff4d990877776b8e3d"
+    },
+    {
+      "length": 1330,
+      "ids": "c41989a8af55667eafc6167d77750f978bc2fcd0b2c2b239518d8d495a21eaa1",
+      "mask": "21f523f9219c317aeceb3b5f15f1c712ac50fca2c6845727c371129b65dccbb0",
+      "fp32": "812016bc02ebdee3af2b2cb6750832c90e0ebfb3132e49d100cd7bde0eb27178",
+      "native_bf16_sha256": "da2980b707db5cc3869bca0ace9ca158aeb873c32d22cddbb17541325b9390c0"
+    }
+  ],
+  "files": {
+    "alias.py": "05949c1479798b3aa4a618c6b79a73bc8be7cca267eca86e1ef7dcf51ba80a85",
+    "run.sh": "bf9c14ee729fc59a1e0dff6bd2f60dd6a9617012a529cfc66bd96e8f7e62a187",
+    "probe.py": "a8c9fa2ac2348eef86d929f5a3dc362b375c7b05935f1dbf25e1b158998946f9"
+  },
+  "compared": [
+    "274612.0",
+    "279267.0"
+  ],
+  "offline_only": true,
+  "candidate_files": {
+    "candidate.py": "6af711bd8b343b8754058622910f202eb8b77d058ffa226b271034a5dc12183b",
+    "candidate.sh": "89a265d00fa39ccb604c1647ca68e96df9fc81e25f9e9d67abf09475a26a2cff"
+  },
+  "candidate_matching_fields": [
+    "requests",
+    "loader",
+    "ids",
+    "mask",
+    "fp32"
+  ],
+  "model": "OpenGVLab/InternVL2_5-1B-MPO",
+  "historical_logs": [
+    "8c03dfa4f717f85b37c0550fc3de14733ee6b0fc42d7731e0210ccc6e6ed7874",
+    "2366e331f76edf306d5407c8c723d4412c99dccadecfa22cd93378bf47860165"
+  ],
+  "alias": {
+    "internvl2_5": "internvl_chat"
+  },
+  "transformers": "4.46.3",
+  "image_shape": [
+    5,
+    3,
+    448,
+    448
+  ],
+  "scope": "Offline alias resolution for the 1B MPO image model only. Pixel hashes match after conversion to FP32. No forward pass or new CUDA credit."
+}

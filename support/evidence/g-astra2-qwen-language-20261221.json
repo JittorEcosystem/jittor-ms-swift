@@ -1,0 +1,162 @@
+{
+  "scope": "Isolated language block 1 replay only. No L2 upgrade.",
+  "dtype": "BF16",
+  "digest_format": "SHA-256 of contiguous FP32 expansions",
+  "tokens": 754,
+  "image_positions": 729,
+  "triton": "3.1.0",
+  "divisible_by_16": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+  ],
+  "runs": {
+    "283538.0": {
+      "node": "cscg-qh07",
+      "device": "1 x RTX 4090",
+      "sha256": {
+        "raw.log": "5bf856ae8833456d547e7d9b6058a0aa86f4ffc8633381676fe8689baa959382",
+        "dqrn.py": "0e11de28918fbc95d239d843e443133f76cc10ca3e725642d90dd314f02f4eaa",
+        "283538-accounting.psv": "630e2c9914805e873ae2de7cdc5018b544d5f32d9f041b40c6da75f5810273db"
+      }
+    },
+    "283551.0": {
+      "node": "cscg-qh04",
+      "device": "1 x RTX 4090",
+      "sha256": {
+        "raw.log": "df923f46673920b623588c45ed9b16aa1b0fe75ccd50cf097d2e93bf98e8f17e",
+        "dqrc.py": "42af51af00c5ca20f5fe8a65c66b827de77bf227670a87a0bc9c25b67112c2c3",
+        "283551-accounting.psv": "3e48399d46e4122bb6aa4d01573f9b1adf60003a679b2e1e0d8060a2496c0de5"
+      }
+    }
+  },
+  "models": {
+    "Qwen2.5-VL-3B": {
+      "inputs": {
+        "hidden": "df9557098faa200cc5153b6a256b92bf345aee8bbcb4d424a990d1723ea79d27",
+        "norm_weight": "998fd3d13a73795f3b0ea0eaeea059199c46d9c92b3bc52e03e8f0965e2c111e",
+        "qkv_weight": "cb4b2fa9866950db507fc234290761f149f8fe55995fb6fcb7f48c5a3008c5cb",
+        "qkv_bias": "8631236a48ed1068f5aa15c3e6e32fccfaa9d1b7cbb6810d320815a112451586"
+      },
+      "norm": {
+        "native": {
+          "sha256": "d1399a82d68c0cd8c729c9c24cf19ed9f5e195f6743c2e966e7858c414f67d1d",
+          "shape": [
+            754,
+            2048
+          ]
+        },
+        "plain": {
+          "sha256": "d1399a82d68c0cd8c729c9c24cf19ed9f5e195f6743c2e966e7858c414f67d1d",
+          "shape": [
+            754,
+            2048
+          ],
+          "unequal": 0,
+          "max_abs": 0.0
+        },
+        "aligned": {
+          "sha256": "d1399a82d68c0cd8c729c9c24cf19ed9f5e195f6743c2e966e7858c414f67d1d",
+          "shape": [
+            754,
+            2048
+          ],
+          "unequal": 0,
+          "max_abs": 0.0
+        }
+      },
+      "qkv": {
+        "native": {
+          "sha256": "4ee1c1330ce818b595d1218c660a23de4eb874289ab3a12724c6c3b160919009",
+          "shape": [
+            754,
+            2560
+          ]
+        },
+        "plain": {
+          "sha256": "4ee1c1330ce818b595d1218c660a23de4eb874289ab3a12724c6c3b160919009",
+          "shape": [
+            754,
+            2560
+          ],
+          "unequal": 0,
+          "max_abs": 0.0
+        },
+        "aligned": {
+          "sha256": "4ee1c1330ce818b595d1218c660a23de4eb874289ab3a12724c6c3b160919009",
+          "shape": [
+            754,
+            2560
+          ],
+          "unequal": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    "Qwen2-VL-2B": {
+      "inputs": {
+        "hidden": "67e47c61570f40f71d729fd7743d11f74031fbd0dcaaf7ac6053bcda563d71f1",
+        "norm_weight": "5f9c53e21c4f5918962ebfafb13206b44bcd60e161f607fa5801f8cc57f14709",
+        "qkv_weight": "9042f27756982aa4aa3a713df338e79a0ce0caf22f61ebfbf8c25c5ed73a1efc",
+        "qkv_bias": "619a29c8e6bc6b224f652742cf62bf6f513ab19241f217aa664241e0275fbe1b"
+      },
+      "norm": {
+        "native": {
+          "sha256": "a928a2fef9dcb16c7204fea6990daec973d589bb1d8bd0ec6dfd07224073bfb0",
+          "shape": [
+            754,
+            1536
+          ]
+        },
+        "plain": {
+          "sha256": "8c2474374a47823e72dace9e515f0698b3ec41b15ddebb45616a34ac23889e10",
+          "shape": [
+            754,
+            1536
+          ],
+          "unequal": 1,
+          "max_abs": 0.00012207031
+        },
+        "aligned": {
+          "sha256": "a928a2fef9dcb16c7204fea6990daec973d589bb1d8bd0ec6dfd07224073bfb0",
+          "shape": [
+            754,
+            1536
+          ],
+          "unequal": 0,
+          "max_abs": 0.0
+        }
+      },
+      "qkv": {
+        "native": {
+          "sha256": "5c8f2bd63bc5f4a244545ac9fc5bb0ea633245ca478974d0a999b8ffaabb0622",
+          "shape": [
+            754,
+            2048
+          ]
+        },
+        "plain": {
+          "sha256": "d42bc696ea4ec2da785144292937d09e5bf25fe2d2c2741b8f82ec821047c188",
+          "shape": [
+            754,
+            2048
+          ],
+          "unequal": 8,
+          "max_abs": 0.001953125
+        },
+        "aligned": {
+          "sha256": "5c8f2bd63bc5f4a244545ac9fc5bb0ea633245ca478974d0a999b8ffaabb0622",
+          "shape": [
+            754,
+            2048
+          ],
+          "unequal": 0,
+          "max_abs": 0.0
+        }
+      }
+    }
+  }
+}

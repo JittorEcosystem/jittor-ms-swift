@@ -2,10 +2,12 @@
 
 Raw run receipts and their machine identities are intentionally outside this source.
 """
+import hashlib
 import json
 import re
 from pathlib import Path
 from public_unit_executions import load_records, batch_links, execution_lines
+from public_representative_history import load_history, history_overview, workflow_lines
 from public_task_details import load_details, field as detail_field
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -288,7 +290,7 @@ def inputs():
     titles={task['id']:task['title'] for task in discovered[1:]}
     if registry.get('schema_version')!=1 or set(registry['tasks'])!=set(titles):
         raise ValueError('Public task registry differs from official task order')
-    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories','additional_cuda_l1','additional_cuda_l2'}:
+    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories','additional_host_l1','additional_cuda_l1','additional_cuda_l2','additional_cuda_l3','additional_cuda_l4'}:
         raise ValueError('Invalid official unit inventory')
     batches = load_records()['batches']
     existing_cuda = {
@@ -297,6 +299,37 @@ def inputs():
         for outcome in batch['node_outcomes'] if outcome['call'] == 'passed'
     }
     pinned_sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
+    seen_host = set()
+    for record in registry['unit_tests']['additional_host_l1']:
+        node = record['nodeid']
+        batch = 'run' in record
+        step = record['run' if batch else 'step']
+        fields = {'nodeid', 'evidence', 'run' if batch else 'step'}
+        if not batch and 'native_junit_sha256' in record:
+            fields.add('native_junit_sha256')
+            if not re.fullmatch(r'[0-9a-f]{64}', record['native_junit_sha256']):
+                raise ValueError('Invalid native JUnit digest: ' + node)
+        if set(record) != fields:
+            raise ValueError('Invalid host receipt')
+        if (node in seen_host or node.split('::')[0] not in pinned_sources or
+                not re.fullmatch(r'tests/[\w/]+[.]py::test_\w+', node) or
+                not re.fullmatch(r'host-[a-f0-9]{12}' if batch else r'[0-9]+[.]0', step)):
+            raise ValueError('Invalid or duplicate host node: ' + node)
+        seen_host.add(node)
+        stem = ('support/evidence/host-template-batch-1225' if batch else
+                'support/evidence/host-unit-' + step.split('.')[0])
+        if batch and record['evidence'] == 'support/evidence/host-batch-' + step[5:] + '.md':
+            stem = record['evidence'].removesuffix('.md')
+        for suffix in ('.md', '.en.md'):
+            text = (ROOT / (stem + suffix)).read_text()
+            if batch:
+                section = text.partition('## ' + step + '\n')[2].split('\n## ')[0]
+                if f'`{node}`' not in section or not re.search(r'JUnit SHA256 `' + step[5:] + r'[0-9a-f]{52}`', section):
+                    raise ValueError('Mismatched host batch: ' + node)
+            if 'native_junit_sha256' in record and f"| PyTorch junit.xml | `{record['native_junit_sha256']}` |" not in text:
+                raise ValueError('Missing native JUnit evidence: ' + node)
+            if record['evidence'] != stem + '.md' or node not in text or step not in text:
+                raise ValueError('Host evidence mismatch: ' + node)
     for record in registry['unit_tests']['additional_cuda_l1']:
         if set(record) != {'nodeid', 'evidence'}:
             raise ValueError('Invalid supplemental CUDA unit record')
@@ -320,6 +353,32 @@ def inputs():
         if not evidence.startswith(('docs/', 'support/evidence/')) or not (ROOT / evidence).is_file():
             raise ValueError('Missing reviewed CUDA L2 evidence: ' + evidence)
         seen_l2.add(nodeid)
+    seen_l3 = set()
+    for record in registry['unit_tests']['additional_cuda_l3']:
+        if set(record) != {'nodeid', 'evidence'}:
+            raise ValueError('Invalid supplemental CUDA L3 record')
+        nodeid = record['nodeid']
+        if nodeid in seen_l3 or nodeid not in existing_cuda or nodeid not in seen_l2:
+            raise ValueError('Duplicate CUDA L3 node or missing L1/L2 evidence: ' + nodeid)
+        evidence = record['evidence']
+        if (not evidence.startswith('support/evidence/') or not evidence.endswith('.md')
+                or '..' in evidence.split('/')
+                or not all((ROOT / (evidence[:-3] + suffix)).is_file() for suffix in ('.md', '.en.md'))):
+            raise ValueError('Missing paired CUDA L3 evidence: ' + evidence)
+        seen_l3.add(nodeid)
+    seen_l4 = set()
+    for record in registry['unit_tests']['additional_cuda_l4']:
+        if set(record) != {'nodeid', 'evidence'}:
+            raise ValueError('Invalid supplemental CUDA L4 record')
+        nodeid = record['nodeid']
+        if nodeid in seen_l4 or nodeid not in existing_cuda or nodeid not in seen_l2:
+            raise ValueError('Duplicate CUDA L4 node or missing L1/L2 evidence: ' + nodeid)
+        evidence = record['evidence']
+        if (not evidence.startswith('support/evidence/') or not evidence.endswith('.md')
+                or '..' in evidence.split('/')
+                or not all((ROOT / (evidence[:-3] + suffix)).is_file() for suffix in ('.md', '.en.md', '.json'))):
+            raise ValueError('Missing paired CUDA L4 evidence: ' + evidence)
+        seen_l4.add(nodeid)
     for task,row in registry['tasks'].items():
         if set(row)!={'devices'} or not set(row['devices'])<=set(DEVICES):raise ValueError('Invalid public device row')
         for device,record in row['devices'].items():
@@ -360,6 +419,8 @@ def unit_totals(unit):
         total[level]=sum(x['cuda'][level] for x in cats)
     total['L1'] += len(unit['additional_cuda_l1'])
     total['L2'] += len(unit['additional_cuda_l2'])
+    total['L3'] += len(unit['additional_cuda_l3'])
+    total['L4'] += len(unit['additional_cuda_l4'])
     return total
 
 
@@ -423,6 +484,16 @@ def cuda_4090_lines(key, rows, lock, english):
 
 def support(registry,titles,lock,english):
     suffix='.en' if english else ''
+    history = load_history(registry, titles, lock)
+    ref = registry['representative_history']
+    total_pairs = sum(ref['workflow_pairs'].values())
+    counts = ref['unit_nodes']
+    label = (
+        f'Historical coverage · CPU {counts["cpu"]} · Ascend {counts["ascend"]} · {total_pairs} workflow pairs'
+        if english else
+        f'历史覆盖 · CPU {counts["cpu"]} 项 · 昇腾 {counts["ascend"]} 项 · 配对场景 {total_pairs} 项'
+    )
+    history_link = f'[{label}](validation{suffix}.md#representative-history)'
     total=unit_totals(registry['unit_tests'])
     limits = cuda_4090_limits(titles)
     audit_link = '[RTX 4090 audit by script](cuda-4090-audit.en.md)' if english else '[RTX 4090 全量逐脚本盘点](cuda-4090-audit.md)'
@@ -432,7 +503,7 @@ def support(registry,titles,lock,english):
            ('CUDA acceptance v2 records workflow, task quality, training/resume, and performance separately. Acceptance follows fixed upstream examples and explicitly requested configurations; optional extensions do not block completion. Device cells and counts change only after task evidence review; see [testing rules](testing.en.md#cuda-acceptance-v2).' if english else 'CUDA 验收 v2 分别记录流程、任务质量、训练/恢复与性能。验收按固定上游原例及用户明确要求的配置，额外扩展不阻塞原例结项；设备格和计数仅在逐任务证据复核后更新。见[测试规则](testing.md#cuda-acceptance-v2)。'),'',
            ('RTX 4090 limits assume up to eight 24 GB cards per job. A script is marked when its model and recipe exceed the memory or runtime budget, or require an unavailable CUDA kernel. Layout notes flag scripts that need a different GPU split. Unmarked scripts still need runtime verification.'
             if english else 'RTX 4090 按每任务最多 8 张 24 GB 卡核算。标注超出显存或运行时长预算，或需要本机不具备的 CUDA 内核的脚本。原并行配置需调整的脚本单独列出。未标注的脚本仍需实跑验证。'),'',
-           '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md) · '+audit_link,'' ,
+           '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md) · '+audit_link+' · '+history_link,'' ,
            '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
     accepted = accepted_unit_totals(lock)
     coverage = f"{accepted['cuda']}/{accepted['collected']}"
@@ -447,13 +518,118 @@ def support(registry,titles,lock,english):
     overall = (f"Fully accepted {complete}/{accepted['collected']} (all devices)" if english
                else f"完整验收合计 {complete}/{accepted['collected']} 项")
     cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (overall, host_label, unit, levels))
+    host_cases = registry['unit_tests']['additional_host_l1']
+    for row in host_cases[:1]:
+        name = row['nodeid'].split('::')[-1]
+        label = 'Host L1 passed' if english else '主机 L1 通过'
+        cuda_cell += f'<br>[{label} · {len(host_cases)} '+('additional cases' if english else '项（另列）')+f']({validation}#host-{name})'
     snapshot_label = 'December 13 rerun status' if english else '12 月 13 日复测进度'
     cuda_cell += f'<br>[{snapshot_label}](validation-status-20261213{suffix}.md)'
+    count = len(repaired_templates(lock))
+    paired = len(repaired_l2_steps(lock))
+    profile_label = (f'CUDA with fixes · {count} functional passes, including {paired} L2 passes (separate)' if english
+                     else f'CUDA 修复配置功能通过 {count} 项，其中 L2 通过 {paired} 项（单列）')
+    cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
+    review_label = 'OCR model state and array checks, aligner loss differences' if english else 'OCR 模型状态、数组复核与对齐层训练损失差异'
+    cuda_cell += f'<br>[{review_label}]({validation}#ocr-aligner-review)'
+    audit_label = 'InternVL2.5 MPO image · state and logits review' if english else 'InternVL2.5 MPO 图像配置 · 模型状态与分数复核'
+    cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
+    vl_label = 'Qwen2-VL deployment with fixes · functional pass, V2 scores differ' if english else 'Qwen2-VL 部署修复配置 · 功能通过，V2 分数有差异'
+    cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
+    streaming_label = 'Qwen2 streaming SFT · separate stages, first loss differs' if english else 'Qwen2 流式训练 · 分阶段记录，首批损失有差异'
+    cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
+    pt_split = 'Qwen2-7B pretraining · separate stages only' if english else 'Qwen2-7B 预训练 · 仅分阶段记录'
+    cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
+    janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
+    cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
+    gemma_turns = 'Gemma 3 1B · state matched, L2 incomplete' if english else 'Gemma 3 1B · 状态一致，L2 未完成'
+    cuda_cell += f'<br>[{gemma_turns}]({validation}#gemma3-306559)'
+    prefix_label = 'Yi-VL, CodeGeeX4 and Valley · score differences, CodeGeeX4 CUDA 13 comparison' if english else 'Yi-VL、CodeGeeX4 和 Valley · 分数差异及 CodeGeeX4 CUDA 13 对照'
+    cuda_cell += f'<br>[{prefix_label}]({validation}#prefix-scores-312319)'
+    mx_label = 'GPT-OSS · score differences and offline compilation' if english else 'GPT-OSS · 分数差异与离线编译'
+    cuda_cell += f'<br>[{mx_label}]({validation}#gpt-oss-check-313733)'
+    qvl_lm = 'Qwen-VL · LMDeploy score differences' if english else 'Qwen-VL · LMDeploy 分数差异'
+    cuda_cell += f'<br>[{qvl_lm}]({validation}#qvl-lmdeploy-311553)'
+    valley_label = 'Valley image · matching replies, scores differ' if english else 'Valley 图像 · 回复一致，分数仍有差异'
+    cuda_cell += f'<br>[{valley_label}]({validation}#valley-image-318087)'
+    tele_label = 'TeleChat2 · adapted template passed, both FP16 comparisons failed L2' if english else 'TeleChat2 · 模板修复配置通过，两次 FP16 对照均未通过 L2'
+    cuda_cell += f'<br>[{tele_label}]({validation}#telechat2-318125)'
+    glm_label = 'ChatGLM4 · template tokens match, agent tool differs, L2 failed' if english else 'ChatGLM4 · 模板词元一致，工具选择有分歧，L2 未通过'
+    cuda_cell += f'<br>[{glm_label}]({validation}#chatglm4-317620)'
+    mimo_label = 'MiMo-7B · CUDA 13 scores matched on both turns' if english else 'MiMo-7B · CUDA 13 两轮分数一致'
+    cuda_cell += f'<br>[{mimo_label}]({validation}#mimo-317410)'
+    offload_label_314602 = 'MiniCPM-V 2.5 · adapted functional pass, L2 failed' if english else 'MiniCPM-V 2.5 · 修复配置功能通过，L2 超差'
+    cuda_cell += f'<br>[{offload_label_314602}]({validation}#offload-314602)'
+    candidate_label_314744 = 'Keye-VL-8B-Preview · functional checks passed, L2 failed' if english else 'Keye-VL-8B-Preview · 双端功能通过，L2 超差'
+    cuda_cell += f'<br>[{candidate_label_314744}]({validation}#candidate-314744)'
+    reward_label = 'Reward models · assertion failures' if english else '奖励模型 · 原始断言失败'
+    cuda_cell += f'<br>[{reward_label}]({validation}#reward-contract-305037)'
+    video_label_314742 = 'MiniCPM-o 2.6 · both video replies failed the assertion' if english else 'MiniCPM-o 2.6 · 双端视频回复均未通过断言'
+    cuda_cell += f'<br>[{video_label_314742}]({validation}#minicpmo-video-314742)'
+    candidate_label_314748 = 'MiniCPM-V 2.6 · candidate only' if english else 'MiniCPM-V 2.6 · 仅候选通过'
+    cuda_cell += f'<br>[{candidate_label_314748}]({validation}#candidate-314748)'
+    offload_label_315396 = 'GLM-4V-9B · adapted functional pass, scores differ' if english else 'GLM-4V-9B · 修复配置功能通过，分数有差异'
+    cuda_cell += f'<br>[{offload_label_315396}]({validation}#offload-315396)'
+    offload_label_315450 = 'Qwen2.5-Omni · adapted functional pass, scores differ' if english else 'Qwen2.5-Omni · 修复配置功能通过，分数有差异'
+    cuda_cell += f'<br>[{offload_label_315450}]({validation}#offload-315450)'
+    paddle_label = 'PaddleOCR-VL · position interpolation and token 18 differ' if english else 'PaddleOCR-VL · 位置插值和第 18 个词元有差异'
+    cuda_cell += f'<br>[{paddle_label}]({validation}#paddle-316020)'
+    offload_label_315681 = 'Qwen2-Audio · adapted functional pass, scores differ' if english else 'Qwen2-Audio · 修复配置功能通过，分数有差异'
+    cuda_cell += f'<br>[{offload_label_315681}]({validation}#offload-315681)'
+    offload_label_319377 = 'Kimi-VL-A3B-Instruct · adapted tokens match, L2 failed' if english else 'Kimi-VL-A3B-Instruct · 修复配置词元一致，L2 未通过'
+    cuda_cell += f'<br>[{offload_label_319377}]({validation}#offload-319377)'
+    guard_label = 'Guard last-token L2 (2 repaired)' if english else 'Guard 末位 L2（修复配置 2 项）'
+    cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
+    sft_pair_label = 'SFT shared-weight logits' if english else 'SFT 共享权重末位对照'
+    cuda_cell += f'<br>[{sft_pair_label}]({validation}#sft-paired-logits)'
+    state_label = 'SFT checkpoint checks' if english else 'SFT 检查点核验'
+    cuda_cell += f'<br>[{state_label}]({validation}#sft-state-readback)'
+    gsm_label = 'GSM8K during training' if english else '训练中 GSM8K 逐题对照'
+    cuda_cell += f'<br>[{gsm_label}]({validation}#gsm8k-paired)'
+    gptq_label = 'GPTQ attention replay' if english else 'GPTQ 注意力回放'
+    cuda_cell += f'<br>[{gptq_label}]({validation}#gptq-attention-replay)'
+    dpo_label = 'DPO adapter comparison' if english else 'DPO 适配器对照'
+    cuda_cell += f'<br>[{dpo_label}]({validation}#dpo-frozen)'
+    prefix_label = 'Qwen2-7B prefix scores' if english else 'Qwen2-7B 前缀分数'
+    cuda_cell += f'<br>[{prefix_label}]({validation}#qwen2-prefix-scores)'
+    keye_label = 'Keye video scores' if english else 'Keye 视频分数'
+    gemma_audio_label = 'Gemma 3n audio scores' if english else 'Gemma 3n 音频得分'
+    cuda_cell += f'<br>[{gemma_audio_label}]({validation}#gemma3n-audio-scores)'
+    cuda_cell += f'<br>[{keye_label}]({validation}#keye-video-scores)'
+    merge_label = 'LoRA merge training' if english else 'LoRA 合并前训练'
+    cuda_cell += f'<br>[{merge_label}]({validation}#merge-training)'
+    classification_label = 'Classifier adapters' if english else '分类适配器'
+    cuda_cell += f'<br>[{classification_label}]({validation}#classification-adapters)'
+    embedding_label = 'Embedding and ModernBERT inputs' if english else '向量模型与 ModernBERT 输入'
+    cuda_cell += f'<br>[{embedding_label}]({validation}#embedding-inputs)'
+    regression_label = 'Regression checkpoints' if english else '回归训练检查点'
+    cuda_cell += f'<br>[{regression_label}]({validation}#regression-checkpoints)'
+    archive_label = 'Reward model and GKD checkpoints' if english else '奖励模型与 GKD 检查点'
+    cuda_cell += f'<br>[{archive_label}]({validation}#reward-gkd-checkpoints)'
+    quant_label = 'AWQ and GPTQ adapter checks' if english else 'AWQ 和 GPTQ 适配器对照'
+    cuda_cell += f'<br>[{quant_label}]({validation}#quantized-adapter-logits)'
+    arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
+    cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
+    qvl_label = 'Qwen-VL vision, language and generation checks' if english else 'Qwen-VL 视觉、语言首层与生成对照'
+    cuda_cell += f'<br>[{qvl_label}]({validation}#qwen-vl-replay)'
+    ds_label = 'DeepSeek-VL image request L2' if english else 'DeepSeek-VL 图像请求 L2'
+    omni_label = 'Omni component and reduction checks' if english else 'Omni 组件与求和对照'
+    cuda_cell += f'<br>[{omni_label}]({validation}#omni-text-component)'
+    realworld_label = 'RealWorldQA per-item agreement' if english else 'RealWorldQA 十题逐题核对'
+    cuda_cell += f'<br>[{realworld_label}]({validation}#realworldqa-ten)'
+    cuda_cell += f'<br>[{ds_label}]({validation}#deepseek-vl-response)'
+    extra = 'GOT-OCR HF L1 and 12 vision layers' if english else 'GOT-OCR HF 补充 L1 与 12 层视觉对照'
+    cuda_cell += f'<br>[{extra}]({validation}#got-ocr-supplement)'
+    ovis_label = 'OvisOCR2 vision checks' if english else 'OvisOCR2 视觉对照'
+    cuda_cell += f'<br>[{ovis_label}]({validation}#ovisocr2-vision)'
+    historical_count = ref['unit_nodes']['ascend']
+    old_runs = f'{historical_count} historical nodes' if english else f'历史验证 {historical_count} 项'
     task_label = 'Unit tests' if english else '单测'
     task_cell = f'[{task_label}](testing{suffix}.md)'
     lines.append('| ' + task_cell + ' | '
                  + cuda_cell + ' | [' + status(None,english) + '](' + validation + '#unit-tests) | ['
-                 + status(None,english) + '](' + validation + '#unit-tests) |')
+                 + status(None,english) + '](' + validation + '#unit-tests)'
+                 + f'<br>[{old_runs}]({validation}#representative-history) |')
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -477,6 +653,10 @@ def support(registry,titles,lock,english):
                 value = 'Verified · 1 single-GPU configuration' if english else '已验证 · 1 单卡配置'
                 target = 'adaptation-execution-qwen3-reasoning-parser-201895'
             cell = '['+value+'](validation'+suffix+'.md#'+target+')'
+            if key == QUANTIZE_TASK and dev == 'cuda':
+                configs = 'BERT GPTQ (cuDNN SDPA) · Qwen2.5-3B FP8'
+                prefix = 'Verified configurations' if english else '已验证配置'
+                cell += f'<br>[{prefix} · {configs}]({validation}#quantization-entrypoint-evidence)'
             if dev == 'cuda' and key in limits:
                 for kind in ('blocked', 'repartition', 'pending'):
                     paths = [
@@ -498,12 +678,18 @@ def support(registry,titles,lock,english):
                         name = path.removeprefix(key + '/') if path.startswith(key + '/') else path.removeprefix('examples/')
                         scripts.append(f'[`{name}`]({task_url(path, lock)})')
                     cell += f'<br>[{label}]({resource_link}) · ' + ', '.join(scripts)
+            if dev == 'ascend' and key in history:
+                count = sum(row['device'] == dev for row in history[key])
+                if count:
+                    label = (f'{count} historical ' + ('pair' if count == 1 else 'pairs')
+                             if english else f'历史配对 {count} 项')
+                    cell += f'<br>[{label}]({validation}#history-{anchor(key)})'
             cells.append(cell)
         task_cell='['+title['en' if english else 'zh']+']('+task_url(key,lock)+')'
         if key=='examples/export/ollama.sh':
             task_cell+=(' (Export does not require a GPU)' if english else '（导出不需要 GPU）')
         lines.append('| '+task_cell+' | '+' | '.join(cells)+' |')
-    lines += ['', ('The linked [Ollama export case](validation.en.md#examples-export-ollama-sh) is complete for CPU Modelfile generation with zero program GPUs; its NVIDIA/CUDA cell remains unverified. Ollama create/run and GGUF conversion are separate workflows.' if english else '固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已在 CPU 上完成 Modelfile 生成，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。')]
+    lines += ['', ('The linked [Ollama export case](validation.en.md#examples-export-ollama-sh) passed with the original CLI arguments on CPU/meta with zero program GPUs; its NVIDIA/CUDA cell remains unverified. Ollama create/run and GGUF conversion are separate workflows.' if english else '固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已按原始 CLI 参数在 CPU/meta 上生成 Modelfile，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。')]
     lines += ['', ('[Reward GPTQ bounded 8192 artifact: L1 and frozen 500-pair L2](validation.en.md#d-reward-gptq-fixed-500-20261208); private branch conditions, no duplicate count.' if english else '[Reward GPTQ 限定8192产物：L1 与冻结 500 对 L2](validation.md#d-reward-gptq-fixed-500-20261208)；限定私有分支，不重复计数。')]
     lines += ['', ('[D logprobs original CUDA functions](validation.en.md#d-logprobs-original-cuda-20261209): native/Jittor originals and candidate returned fields pass in the recorded configuration; no independent probability-parity credit.' if english else '[D 组 logprobs CUDA 原函数](validation.md#d-logprobs-original-cuda-20261209)：双端原函数与候选返回字段在限定配置通过，不计独立概率数值对齐。')]
     lines += ['', ('[D Qwen1.5 GPTQ original two-prompt L2](validation.en.md#d-qwen15-original-l2-20261211): both complete original prompt arrays match Native bitwise in the recorded private CUDA configuration.' if english else '[D 组 Qwen1.5 GPTQ 原两提示完整 L2](validation.md#d-qwen15-original-l2-20261211)：限定私有 CUDA 配置下原两提示完整数组均与 Native 逐位一致。')]
@@ -518,8 +704,180 @@ def support(registry,titles,lock,english):
         'D组20/20适用GPU项均按各自记录配置验收。')]
     return '\n'.join(lines)+'\n'
 
+def repaired_templates(lock):
+    """Return distinct repaired-profile passes outside the pinned inventory."""
+    inventory = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    seen = {node for group in inventory['groups'].values() for nodes in group.values() for node in nodes}
+    rows = []
+    for model, stem in [
+            ('DeepSeek-R1-Distill', 'e-astra3-deepseek-r1-profile-20261217'),
+            ('DeepSeek-R1-Distill-Qwen-7B (test_tool.py)', 'a-r1-tool-profile-313336'),
+            ('GPT-OSS-20B MXFP4', 'a-gpt-oss-profile-313733'),
+            ('MiniCPM4', 'e-astra3-minicpm4-profile-20261217'),
+            ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
+            ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
+            ('CodeGeeX4', 'e-astra2-codegeex4-profile-20261218'),
+            ('MiMo-7B-RL-0530', 'e-astra2-mimo-profile-20261218'),
+            ('TeleChat2-7B-32K', 'e-astra2-telechat2-profile-20261219'),
+            ('ChatGLM4', 'e-astra2-chatglm4-profile-20261218'),
+            ('HunyuanOCR', 'f-astra3-hunyuanocr-profile-20261218'),
+            ('UI-TARS-2B-SFT', 'f-astra3-ui-tars-profile-20261218'),
+            ('dots.ocr', 'f-astra3-dots-ocr-profile-20261218'),
+            ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
+            ('Qwen3-VL-4B-Instruct', 'f-astra3-qwen3-vl-profile-20261218'),
+            ('gemma-3-4b-it', 'f-astra3-gemma3-vision-profile-20261218'),
+            ('paligemma-3b-mix-224', 'f-astra3-paligemma-profile-20261218'),
+            ('Intern-S1-mini', 'f-astra3-intern-s1-mini-profile-20261218'),
+            ('DeepSeek-OCR-2', 'f-astra3-deepseek-ocr-2-profile-20261218'),
+            ('MiniCPM-V-4', 'f-astra3-minicpm-v-4-profile-20261218'),
+            ('LLaVA-OneVision-1.5-4B-Instruct', 'f-astra3-llava-onevision-15-profile-20261218'),
+            ('Phi-3.5-vision-instruct', 'f-astra3-phi35-vision-profile-20261218'),
+            ('InternVL3-8B', 'b-astra2-internvl3-8b-profile-20261218'),
+            ('Megrez-3B-Omni', 'f-astra3-megrez-omni-profile-20261218'),
+            ('llava-v1.6-mistral-7b-hf', 'f-astra3-llava-hf-profile-20261218'),
+            ('SenseNova-SI-1.1-InternVL3-8B', 'f-astra3-sensenova-si-profile-20261218'),
+            ('llava-v1.6-mistral-7b', 'f-astra3-llava-next-profile-20261218'),
+            ('gemma-4-E2B-it', 'f-astra3-gemma4-vision-profile-20261218'),
+            ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
+            ('mPLUG-Owl3-7B-241101', 'f-astra3-mplug-owl3-profile-20261219'),
+            ('medgemma-4b-it', 'f-astra3-medgemma3-vision-profile-20261219'),
+            ('Valley-Eagle-7B', 'f-astra3-valley-image-profile-20261219'),
+            ('Glyph', 'f-astra3-glyph-profile-20261219'),
+            ('Keye-VL-8B-Preview', 'f-astra3-keye-vl-profile-20261219'),
+            ('Qwen2.5-VL-7B-Instruct', 'f-astra3-qwen25-vl-batch-profile-20261219'),
+            ('DeepSeek-OCR', 'f-astra3-deepseek-ocr-profile-20261219'),
+            ('Unlimited-OCR', 'f-astra3-unlimited-ocr-profile-20261219'),
+            ('Phi-4-multimodal-instruct', 'f-astra3-phi4-vision-profile-20261219'),
+            ('gemma-3-1b-it', 'f-astra3-gemma3-llm-profile-20261219'),
+            ('Keye-VL-1_5-8B', 'f-astra3-keye-vl-15-image-profile-20261219'),
+            ('Janus-Pro-7B', 'f-astra3-janus-pro-cu13-profile-20261219'),
+            ('SAIL-VL2-2B', 'f-astra3-sailvl2-cudnn19-profile-20261219'),
+            ('DocOwl2', 'f-astra3-docowl2-attention-profile-20261219'),
+            ('Ovis2-2B', 'f-astra3-ovis2-ordered-rms-profile-20261219'),
+            ('Ovis1.6-Llama3.2-3B', 'f-astra3-ovis16-siglip-profile-20261219'),
+            ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
+            ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
+            ('Mini-InternVL-Chat-4B-V1-5', 'f-astra3-mini-internvl4b-phi3-profile-20261220'),
+            ('GOT-OCR HF', 'f-astra3-got-ocr-l2-profile-20261220'),
+            ('OvisOCR2', 'f-astra3-ovisocr2-l2-profile-20261220'),
+            ('paligemma2-3b-ft-docci-448', 'f-astra3-paligemma2-profile-20261220'),
+            ('PaddleOCR-VL-1.5', 'f-astra3-paddleocr-vl15-profile-20261220'),
+            ('GLM-OCR', 'f-astra3-glm-ocr-profile-20261220'),
+            ('gemma-3n-E2B-it', 'f-astra3-gemma3n-profile-20261220'),
+    ]:
+        record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
+        run = record['jittor']
+        node = record['node_id']
+        step = run.get('step_id', run.get('step'))
+        fallback = record if 'fallback_after' in record else run
+        if (node in seen or record['baseline_accepted'] is not False
+                or record.get('upstream_commit', record.get('upstream_base')) != lock['commit']
+                or run.get('allocated_gpu_count', record.get('gpus_per_step')) != 1
+                or not re.fullmatch(r'\d+\.\d+', step or '')
+                or fallback['fallback_before'] != 0 or fallback['fallback_after'] != 0):
+            raise ValueError('Review repaired template evidence: ' + stem)
+        rows.append((model, node.split('::')[-1], step, stem))
+        seen.add(node)
+    return rows
+
+
+def repaired_l2_steps(lock):
+    """Keep numerical evidence within the exact repaired profile that produced it."""
+    steps = {}
+    for _, _, step, stem in repaired_templates(lock):
+        if stem == 'a-r1-tool-profile-313336':
+            evidence = ROOT / 'support/evidence'
+            old = json.loads((evidence / (stem + '.json')).read_text())
+            data = json.loads((evidence / 'r1-tool-l2-317722.json').read_text())
+            pin = json.loads((ROOT / 'compatibility.json').read_text())
+            native, jt, pair = data['native'], data['jittor'], data['comparison']
+            identity = ('node_id', 'upstream_commit', 'test_sha256', 'profile', 'model', 'revision', 'transformers')
+            ok = (all(data[k] == old[k] for k in identity)
+                  and data['node_id'] == pair['node'] == 'tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill'
+                  and data['upstream_commit'] == lock['commit']
+                  and data['sha256']['adapter.py'] == old['sha256']['adapter.py']
+                  and data['framework_source_commit'] == pin['framework_source_commit']
+                  and data['baseline_accepted'] is False and data['full_model_L2_pass'] is True
+                  and native == old['native'] and native['step'] == pair['native'] == '313335.0'
+                  and step == old['jittor']['step'] == '313336.0'
+                  and jt['step'] == pair['candidate'] == '317722.0'
+                  and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+                  and native['exit'] == jt['exit'] == '0:0'
+                  and jt['flash']['hits'] == 1064 and jt['fallback'] == 0
+                  and data['finite'] is True and data['prompt_tokens'] == 105
+                  and all(pair[k] is True for k in ('complete', 'same_inputs', 'same_tokens', 'same_text'))
+                  and pair['state_entries'] == 340 and pair['state_diff'] == []
+                  and pair['matched_prefix'] == 38 and pair['compared'] == 5778432
+                  and pair['over'] == pair['max_abs'] == 0
+                  and pair['native_sha'] == pair['candidate_sha'] == native['score_sha256'])
+            if not ok:
+                raise ValueError('Review paired numerical evidence: ' + stem)
+            steps[stem] = (native['step'], jt['step'])
+            continue
+        if stem not in {
+            'f-astra3-internvl25-mpo-image-profile-20261219',
+            'f-astra3-mini-internvl4b-phi3-profile-20261220',
+            'f-astra3-got-ocr-l2-profile-20261220',
+            'f-astra3-ovisocr2-l2-profile-20261220',
+        }:
+            continue
+        data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
+        native, comparison = data['native'], data.get('comparison')
+        if stem.startswith('f-astra3-mini-internvl4b-'):
+            # Only the successful native phase of 269091.0 is reused.
+            ok = (native['native_pytest_exit'] == native['native_control_exit'] == 0
+                  and comparison['weight_digest_match'] is True
+                  and comparison['prefixes_and_generated_ids_exact'] is True
+                  and comparison['exact_fp32_score_arrays'] == 274
+                  and data['control']['fallback_before'] == data['control']['fallback_after'] == 0)
+        elif stem.startswith('f-astra3-internvl25-mpo-image-'):
+            audit = json.loads((ROOT / 'support/evidence/mpo-image-audit-279267.json').read_text())
+            ok = (audit['nodeid'] == data['node_id'] and audit['source_sha256'] == data['source_sha256']
+                  and audit['steps'] == [native['step'], data['jittor']['step']]
+                  and audit['baseline_accepted'] is False and audit['check'] == 'finite-and-hashed'
+                  and audit['arrays'] == {'buffer': [25, 800], 'input': [269, 4304021],
+                                          'logits': [67, 10162158], 'vision': [1, 5248000]}
+                  and all(side['parameters'] == audit['parameters'] == 637
+                          and side['model_fp32_sha256'] == audit['weights']
+                          and side['hashes']['trace.jsonl'] == audit['trace']
+                          and side['hashes']['loaded-checkpoint-value-verification.json'] == audit['inventory_sha256']
+                          for side in (native, data['jittor']))
+                  and comparison['pass'] is True and not comparison['missing']
+                  and not comparison['extra'] and not comparison['failures']
+                  and sum(comparison['counts'].values()) == 362)
+        else:
+            ok = (data['full_model_L2_pass'] is True and comparison['pass'] is True
+                  and not comparison['errors']
+                  and comparison.get('hashes_equal', comparison.get('exact')) == comparison['count'])
+        if not ok or native['allocated_gpu_count'] != 1 or not re.fullmatch(r'\d+\.\d+', native['step']):
+            raise ValueError('Review paired numerical evidence: ' + stem)
+        steps[stem] = (native['step'], step)
+    return steps
+
+
+def verify_qwen3_pinned(lock, inventory):
+    node = 'tests/test_align/test_template/test_llm.py::test_qwen3'
+    source = ROOT / 'upstream/snapshot' / node.partition('::')[0]
+    pin = json.loads((ROOT / 'compatibility.json').read_text())
+    record = json.loads((ROOT / 'support/evidence/cuda-unit-317143.json').read_text())
+    if not (node in inventory['groups']['A']['cuda'] and record['nodeid'] == node
+            and record['upstream_commit'] == lock['commit']
+            and record['test_sha256'] == hashlib.sha256(source.read_bytes()).hexdigest()
+            and record['framework_source_commit'] == pin['framework_source_commit']
+            and record['transformers'] == pin['recipe_versions']['transformers']
+            and record['native_step'] == '257281.0' and record['candidate_step'] == '317143.0'
+            and record['gpu_count_per_step'] == 1 and record['fallback'] == 0
+            and record['original_assertions_passed'] is True
+            and record['parameters_exact'] == 399 and record['buffer_count'] == 1
+            and record['buffer_max_abs'] <= 1e-5 and record['matching_steps'] == [10, 67, 10, 67]
+            and record['exact_finite_bf16_scores'] == 154 * 151936
+            and record['L1'] is True and record['L2'] is True):
+        raise ValueError('Review pinned Qwen3-4B evidence')
+
+
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    verify_qwen3_pinned(lock, data)
     if data['upstream_commit'] != lock['commit'] or set(data['collected']) != set(data['groups']):
         raise ValueError('Complete unit inventory differs from its upstream revision or groups')
     sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
@@ -615,6 +973,529 @@ def unit_lines(registry,lock,english):
     total['cpu_host']+=reviewed_c['selected_cpu_host_count']
     batches=load_records()['batches']
     lines=accepted_unit_lines(lock, total, english)
+    vl_suffix = '.en' if english else ''
+    lines += ['<a id="streaming-split-319156"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_sft.py::test_llm_streaming', '',
+              ('[Three CUDA steps and timing data](../support/evidence/streaming-split-319156.json) each used one RTX 4090 on qh04. Native 313664.0 passed. Candidate 319065.0 completed 16 updates across 64 microbatches using 128-row FP32 cross-entropy tiles and releasing saved tensors after a single backward pass. The pytest run then failed because oneDNN was missing during the CPU LoRA merge. '
+               'After merging the saved adapter offline with oneDNN 3.9.1, 319156.0 ran only the final inference call in 236 seconds, peaking at 15,150 MiB with zero fallbacks. Both replies to the greeting were nonempty and differed. No complete candidate pytest pass is counted.'
+               if english else '[三个 CUDA 步骤与时序](../support/evidence/streaming-split-319156.json)均在 qh04 各用一张 RTX 4090。原生 313664.0 通过。候选 319065.0 按 128 行分块计算 FP32 交叉熵，在单次反向后释放保存的张量，完成 64 个微批次和 16 次更新。随后在 CPU 合并 LoRA 时因缺少 oneDNN 导致 pytest 失败。'
+               '使用 oneDNN 3.9.1 离线合并保存的适配器后，319156.0 仅续跑最后的推理调用，用时 236 秒，峰值 15,150 MiB，回退计数为零。两端问候回复均非空，内容不同。候选未计整项通过。'), '',
+              ('Input IDs, labels and masks matched across all microbatches. Maximum absolute differences were 0.001795 for microbatch loss and 0.001263 for final adapter values. Gradient norms differed from the first logged update. Full gradients and optimizer states were not verified. '
+               'Loading four shards took about 88 seconds. Within the 134.06-second inference loop, 39 nonoverlapping cache file intervals totaled 131.54 seconds. These timestamps do not isolate compiler time or establish steady-state performance.'
+               if english else '所有微批次的输入编号、标签和掩码一致。微批次损失与最终适配器参数的最大绝对差分别约为 0.001795 和 0.001263。梯度范数从首次记录的更新起就有差异，未验证完整梯度及优化器状态。'
+               '四片权重加载约 88 秒。推理主循环用时 134.06 秒，其中 39 段互不重叠的缓存文件生成区间合计 131.54 秒。文件时间戳不能单独测定编译耗时或证明稳态性能。'), '']
+    lines += [('The first microbatch loss was 0.33050391 for native and 0.33013940 for the candidate, before any optimizer update. '
+               'Across 196 final LoRA pairs, the Frobenius norm of the update difference was 32.61% of the native LoRA update norm. '
+               'In a symmetric decomposition, the B-factor term accounted for 99.86% of the squared difference norm. '
+               'We report the cross term and checked each pair independently by QR decomposition. These measurements do not identify the first divergent layer.'
+               if english else '首次优化器更新前，第一个微批次的原生损失为 0.33050391，候选为 0.33013940。'
+               '汇总最终 196 组 LoRA 参数，两端增量之差的 Frobenius 范数为原生 LoRA 增量范数的 32.61%。'
+               '对称分解中，B 因子差异项的平方范数占总差异平方范数的 99.86%。'
+               '证据列出交叉项，并用 QR 分解逐组复核。现有记录无法确定最先出现差异的层。'), '']
+    lines += ['<a id="pt-split-303481"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm', '',
+              ('[Separate CUDA stages](../support/evidence/pt-split-303481.json) on one RTX 4090 per step. Step 303214.0 used an adapted allocator and chunked cross-entropy. It processed 99 training samples in 50 microbatches, made 13 AdamW updates and evaluated at steps 5, 10 and 13. The job failed while saving merged weights. Step 303481.0 resumed from checkpoint 13 and completed the LoRA merge and inference with one nonempty response. All ten checkpoint files matched the preflight hashes. The output manifest lists four merged shards. The two steps lack a single complete pytest run with JUnit, receipt and worker evidence. No acceptance credit.'
+               if english else '[分阶段 CUDA 记录](../support/evidence/pt-split-303481.json)。两个步骤各使用一张 RTX 4090。303214.0 调整了显存分配器并分块计算交叉熵，处理 99 条训练样本、50 个微批次，完成 13 次 AdamW 更新，在第 5、10、13 步评估。作业在保存合并权重时失败。303481.0 从第 13 步检查点续跑，完成 LoRA 合并及推理，生成一条非空回复。检查点的 10 个文件均与续跑前的哈希一致，输出清单列出 4 个合并分片。缺少同一次完整 pytest 的 JUnit、回执和工作进程证据，不计入通过数。'), '']
+    janus_link = f'../support/evidence/f-astra3-janus-profile-20261218{vl_suffix}.md'
+    gemma_turns = '../support/evidence/gemma3-turns-306559.json'
+    lines += ['<a id="gemma3-306559"></a>', '', '### Gemma 3 1B · test_llm.py::test_gemma3', '',
+              (f'[Step 306559.0]({gemma_turns}) failed on one RTX 4090. Swift and Jinja received identical tokens and produced matching replies within each backend. On native PyTorch, 1,832,069 of 4,194,304 first-turn scores exceeded tolerance across templates despite identical top tokens at all 16 steps. All 128 second-turn score arrays matched across templates.'
+               if english else f'[306559.0]({gemma_turns}) 使用一张 RTX 4090，执行失败。两端各自使用 Swift 和 Jinja 时，输入词元和回复均一致。原生 PyTorch 首轮 16 步的最高分词元一致，但两个模板的 4,194,304 个分数中有 1,832,069 个超差。第二轮 128 步的原生分数数组全部一致。'), '',
+              ('Across backends the second replies differed. The archived observer recorded 14,491,849 scores outside tolerance out of 28,311,552 over 108 steps with matching input prefixes. Candidate arrays were unavailable for a recount. The cause remains open. No acceptance credit.'
+               if english else '跨框架比较时，第二轮回复不同。历史记录中，输入前缀一致的 108 步共有 28,311,552 个分数，其中 14,491,849 个超差。候选数组未留存，无法独立重算超差数量。原因尚未确定，未计入验收。'), '']
+    lines += [('[CUDA 13 candidate 318867.0](../support/evidence/gemma3-cuda13-318867.json) matched all 343 native state entries after FP32 SLEEF initialization. The job timed out after recording two score arrays. Both were byte-identical to the previous candidate. L2 remains incomplete.'
+               if english else '[CUDA 13 候选 318867.0](../support/evidence/gemma3-cuda13-318867.json) 使用 FP32 SLEEF 初始化后，343 项状态均与原生一致。作业超时前只记录了两份分数数组，均与上次候选逐字节一致。L2 未完成。'), '']
+    lines += ['<a id="janus-316591"></a>', '', '### Janus-Pro-1B', '',
+              (f'[`test_deepseek_janus_pro_gene`]({janus_link}) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.'
+               if english else f'[`test_deepseek_janus_pro_gene`]({janus_link}) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。'), '']
+    lines += ['<a id="prefix-scores-312319"></a>', '',
+              '### ' + ('Scores at matching prefixes' if english else '同一输入前缀下的分数对照'), '',
+              ('[Eight archived requests](../support/evidence/prefix-scores-312319.json) cover 311 generation steps with matching inputs. '
+               'Each of the six jobs used one RTX 4090. All eight requests showed differences beyond the diagnostic threshold at the first token. '
+               'Only the eighth token of the second CodeGeeX4 request had a different top prediction. Comparison stopped there for that request. '
+               'These results do not establish L2 parity.'
+               if english else '[八轮归档请求](../support/evidence/prefix-scores-312319.json) 共覆盖 311 个输入前缀一致的生成步骤。每个作业使用一张 RTX 4090。'
+               '八轮在生成首个词元时均有分数超出诊断阈值。仅 CodeGeeX4 第二轮的第 8 个词元出现最高分预测分歧，该轮对照止于此处。三项均未通过 L2。'), '',
+              ('| Model | Native → candidate | Scores above threshold / compared |' if english else '| 模型 | 原生 → 候选 | 超出诊断阈值的分数 / 可比分数 |'),
+              '|---|---|---:|',
+              '| Yi-VL-6B | 312050.0 → 312319.0 | 1,434,798 / 8,896,000 |',
+              '| CodeGeeX4 | 312408.0 → 312409.0 | 5,317,579 / 23,793,664 |',
+              '| Valley-Eagle-7B | 312834.0 → 312909.0 | 986,395 / 2,275,185 |', '',
+              ('The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 × abs(native)`. The Valley row precedes the separate image check below.'
+               if english else 'FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` 的分数。表中的 Valley 结果来自下方图像补测之前的运行。'), '']
+    lines += [('[CodeGeeX4 on CUDA 13](../support/evidence/codegeex4-318809.json) · Step 318809.0 reused native step 312408.0. All 284 state entries and three of four responses matched. The second response first diverged at token 26 instead of token 8. On the same 157 steps, the count above the diagnostic threshold rose from 5,317,579 to 5,416,233 of 23,793,664. L2 remains open.'
+               if english else '[CodeGeeX4 的 CUDA 13 对照](../support/evidence/codegeex4-318809.json) · 318809.0 复用原生 312408.0。284 项模型状态和四次请求中的三次回复相同。第二次回复的首次分歧从第 8 个词元推迟到第 26 个。对照相同的 157 步，23,793,664 个分数中超出诊断阈值的数量从 5,317,579 增至 5,416,233。L2 仍未通过。'), '']
+    lines += ['<a id="gpt-oss-check-313733"></a>', '', '### GPT-OSS-20B · MXFP4', '',
+              ('[Native 313435.0 and candidate 313733.0](../support/evidence/a-gpt-oss-profile-313733.en.md) produced identical tokens across 128 steps. '
+               'The original FP32 comparison flagged 9,916,611 of 25,739,264 scores. The FP64 check above placed 2,978 of them exactly at the tolerance boundary, leaving 9,913,633 above it. '
+               'The largest difference was 4.859375 at step 80. L2 still failed.'
+               if english else '[原生 313435.0 与候选 313733.0](../support/evidence/a-gpt-oss-profile-313733.md) 的 128 个生成词元均相同。'
+               '原 FP32 比较在 25,739,264 个分数中标出 9,916,611 项超差。按上方 FP64 公式复核，其中 2,978 项恰好位于容差边界，仍有 9,913,633 项超差。'
+               '最大绝对差为 4.859375，出现在第 80 步。L2 仍未通过。'), '',
+              ('[Offline recompilation](../support/evidence/gpt-oss-check-313733.json) reproduced all eight archived SM89 binaries byte for byte. Each native matrix kernel had 72 asynchronous copy instructions in PTX. '
+               'The candidate kernels had none. Removing the divisibility information for the inner dimension K from a controlled set of eight native attributes also removed all 72 instructions. '
+               'These static counts do not establish runtime cost or explain the score differences.'
+               if english else '[离线重编](../support/evidence/gpt-oss-check-313733.json) 逐字节复现了归档的 8 个 SM89 二进制文件。原生的四种矩阵乘内核各有 72 条 PTX 异步拷贝指令，候选均为 0 条。'
+               '在保留 8 项原生参数属性的对照中，仅移除内积维度 K 的整除信息，72 条指令就全部消失。静态指令数无法证明实际耗时或解释分数差异。'), '']
+    lines += ['<a id="qvl-lmdeploy-311553"></a>', '', '### Qwen-VL-Chat · LMDeploy', '',
+              ('[Archived scores](../support/evidence/qvl-lmdeploy-311553.json) for `test_lmdeploy_vlm.py::test_qwen_vl` come from native 311553.0 and candidate 311520.0, each on one RTX 4090. '
+               'The configurations differed. Swift input IDs and image ranges matched. The first 12 generated tokens agreed. Token 13 differed, so the comparison stops at that step. '
+               'The FP64 check above flagged 1,210,165 / 1,975,168 scores, including 118,577 at step 1. The pipeline inputs had 285 and 280 tokens and were excluded. Cross-backend L2 remains open.'
+               if english else '[归档分数](../support/evidence/qvl-lmdeploy-311553.json) 来自 `test_lmdeploy_vlm.py::test_qwen_vl` 的原生 311553.0 和候选 311520.0，各使用一张 RTX 4090。'
+               '两端配置不同。Swift 路径的输入词元和图像区间一致，前 12 个生成词元相同，第 13 个不同，因此只比较到第 13 步。'
+               '按上方 FP64 公式，超差分数为 1,210,165 / 1,975,168，首步即有 118,577 项超差。管线路径两端输入分别为 285 和 280 个词元，未纳入比较。跨框架 L2 仍未通过。'), '']
+    lines += ['<a id="valley-image-318087"></a>', '', '### Valley-Eagle-7B', '',
+              ('[Image scoring records](../support/evidence/valley-image-318087.json) reuse native 312834.0. Step 317952.0 captured the first reply before the vision kernel failed. '
+               'Step 318087.0 reused that reply and ran only the image request with BF16 head templates 96 and 128. Each step used one RTX 4090. '
+               'All 1,187 state entries and both replies matched. The FP64 diagnostic guard flagged 313,284 of 1,213,432 scores and 522,078 of 1,061,753 scores. '
+               'The two steps do not constitute a full L2 pass.'
+               if english else '[图像评分记录](../support/evidence/valley-image-318087.json) 复用原生 312834.0。317952.0 采集首轮回复后因缺视觉内核失败。'
+               '318087.0 复用首轮回复，加载 96 和 128 维 BF16 模板，仅运行图像请求。每步各用一张 RTX 4090。'
+               '1,187 项状态和两轮回复均相同。按 FP64 诊断口径，两轮分别有 313,284 / 1,213,432 和 522,078 / 1,061,753 个分数超差。分步结果不计 L2 通过。'), '']
+    lines += ['<a id="telechat2-318125"></a>', '', '### TeleChat2-7B-32K', '',
+              ('[Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. '
+               'The FP16 loader adaptation disabled automatic graph replay during inference, without reading intermediate layers. '
+               'Swift and Jinja matched all 21 input and 9 generated tokens with zero backend fallbacks. '
+               'The replies matched observed run 279415.0. This does not establish that intermediate values are finite or that native scores match. '
+               'Fixed-build and performance totals are unchanged.'
+               if english else '[318125.0](../support/evidence/telechat2-318125.json) 在单张 RTX 4090 上通过原模板断言。'
+               '沿用加载器修复和 FP16，仅在推理时关闭自动图回放，无逐层观测。'
+               'Swift 与 Jinja 的 21 个输入词元、9 个生成词元逐项相同，后端回退为零。'
+               '回复与带观测的 279415.0 一致。本次功能测试未检查中间值或原生分数。固定版和性能统计不变。'), '']
+    lines += [('[FP16 score comparison](../support/evidence/telechat2-l2-318178.json) failed L2. Native 318177.0 used FlashAttention 2.8.3.post2 instead of the earlier 2.8.4. '
+               'Each step used one RTX 4090. All 303 parameters matched the converted checkpoint on both sides. '
+               'Candidate 318178.0 logged a cast overflow warning, but all collected logits were finite. '
+               'Both templates matched all nine generated tokens. In each template, 678,243 of 1,179,648 scores exceeded tolerance starting at the first token. The largest absolute difference was 0.03125.'
+               if english else '[FP16 分数对照](../support/evidence/telechat2-l2-318178.json) 未通过 L2。原生 318177.0 使用 FlashAttention 2.8.3.post2，历史功能测试使用 2.8.4。'
+               '两端各用一张 RTX 4090，303 个参数均与转换后的权重一致。候选 318178.0 记录了类型转换溢出警告，采集的分数全部有限。'
+               '两条模板各 9 个生成词元均相同。每条模板从首个词元开始出现超差，1,179,648 个分数中有 678,243 个超差，最大绝对差为 0.03125。'), '']
+    lines += [('[Ordered FP16 RMSNorm](../support/evidence/telechat2-ordered-318836.json) also failed L2. '
+               'Candidate 318836.0 reused native scores from 318177.0. Both templates produced the same tokens and replies as the reference. '
+               'Each had 688,025 of 1,179,648 scores outside tolerance, up 9,782 from 318178.0. The maximum absolute error was 0.0361328125. '
+               'All scores were finite despite a cast overflow warning.'
+               if english else '[FP16 有序 RMSNorm](../support/evidence/telechat2-ordered-318836.json) 仍未通过 L2。'
+               '候选 318836.0 复用原生 318177.0 的分数。两种模板的词元和回复均与原生一致。'
+               '每种模板的 1,179,648 个分数中有 688,025 个超差，比 318178.0 多 9,782 个，最大绝对误差为 0.0361328125。'
+               '日志有类型转换溢出警告，全部分数均为有限值。'), '']
+    lines += ['<a id="chatglm4-317620"></a>', '', '### ChatGLM4', '',
+              ('[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.'
+               if english else '[工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。'), '']
+    lines += [('The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the original assertion on one RTX 4090 in step 317820.0. '
+               'With CUDA threads set to 1024, shared reduction mode 2 and lazy execution disabled, Swift and Jinja matched all 56 score vectors. '
+               'The rotary cache and TorchScript adaptations remained in place. Against 317621.0, token 32 of turn two differed and 7,278,364 of 14,548,992 scores over shared prefixes exceeded the comparison limits. '
+               'This adds no unmodified baseline or L2 credit.'
+               if english else '[BF16 模板补测](../support/evidence/chatglm4-317820.json) 在单张 RTX 4090 上通过原断言。'
+               '317820.0 保留旋转缓存和 TorchScript 适配，使用 1024 线程、共享归约模式 2 并关闭延迟执行。Swift 与 Jinja 的 56 组分数逐值相同。'
+               '与原生 317621.0 比较，第二轮第 32 个词元不同，共同前缀下 14,548,992 个分数中有 7,278,364 个超差。固定版和 L2 通过数不变。'), '']
+    lines += [('[CUDA 13 template comparison](../support/evidence/chatglm4-318770.json) · Candidate step 318770.0 reused native step 317621.0 and ran on one RTX 4090 without fallback. With cuBLAS 13.1.0.3 and lossless BF16 rotary buffer conversion, Swift and Jinja matched all 110 generated tokens and both replies. Of 16,670,720 scores, 7,641,714 exceeded tolerance (maximum absolute difference 0.296875). L2 remains open. The original test was not repeated.'
+               if english else '[CUDA 13 模板数值对照](../support/evidence/chatglm4-318770.json) · 候选 318770.0 复用原生 317621.0，单张 RTX 4090，零回退。使用 cuBLAS 13.1.0.3 和无损 BF16 旋转位置缓冲区转换后，Swift 与 Jinja 共 110 个生成词元及两轮回复均一致。16,670,720 个分数中有 7,641,714 个超差，最大绝对差 0.296875。L2 仍未通过，未重跑原例。'), '']
+    lines += [('[Agent 318895.0](../support/evidence/chatglm4-agent-318895.json) used shared reduction on one RTX 4090. The first 18 generated tokens matched 317620.0. At token 19 the candidate chose realtime_aqi for Beijing instead of weather for both cities. Across 19 comparable steps, 1,579,578 of 2,879,488 scores exceeded tolerance. The second prompts differed. L2 failed.'
+               if english else '[工具调用 318895.0](../support/evidence/chatglm4-agent-318895.json) 使用单张 RTX 4090 和共享归约。前 18 个生成词元与原生 317620.0 一致。第 19 个词元起发生分歧，原生调用 weather 查询两座城市，候选调用 realtime_aqi 只查北京。19 个可比步骤中，2,879,488 个分数有 1,579,578 个超差。第二轮输入不同，L2 未通过。'), '']
+    lines += ['<a id="mimo-317410"></a>', '', '### MiMo-7B-RL-0530', '',
+              ('[Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.'
+               if english else '[候选 317410.0 和原生评分 317411.0](../support/evidence/mimo-scores-317410.json) 各用一张 RTX 4090。固定版 BF16 候选通过 Swift 与 Jinja 回答一致的原断言，零回退。复用原生 253602.0。451 个参数一致。两种模板的首轮 128 步分数均逐值相同。第二轮各有 12 步前缀相同，其中 1,820,160 个分数有 979,685 个超差，第 12 个生成词元分歧。L2 未通过。'), '']
+    lines += [('[Second-turn comparison](../support/evidence/mimo-split-318738.json) · Step 318738.0 used one RTX 4090, CUDA 13.0 and cuBLAS 13.1.0.3 with zero fallbacks. Both templates reused the verified conversation and all 168 input tokens. All 38,830,080 second-turn BF16 scores matched native step 317411.0 exactly. Including the first turn from 317410.0, all 77,660,160 scores matched across 512 steps. The turns used different candidate configurations, so the pinned L2 count is unchanged.'
+               if english else '[第二轮补测](../support/evidence/mimo-split-318738.json) · 318738.0 使用单张 RTX 4090、CUDA 13.0 和 cuBLAS 13.1.0.3，回退 0 次。两种模板均复用已核验的对话和全部 168 个输入词元。第二轮 38,830,080 个 BF16 分数与原生 317411.0 逐值相同。合计 317410.0 的首轮，两种模板共 512 步、77,660,160 个分数全部一致。两轮候选配置不同，固定版 L2 计数不变。'), '']
+    lines += [('[CUDA 13 comparison](../support/evidence/mimo-cu13-318948.json) · Steps 318948.0 and 318738.0 each used one RTX 4090. Both loaded the same four Jittor and FlashAttention libraries with zero fallbacks. The first reply matched the context used for the second turn. All 77,660,160 BF16 scores across both templates matched 317411.0 exactly. Native pytest 253602.0 moved two imports and logger initialization to module scope. The helper and test ASTs match the pinned source. These separate scoring runs do not change the earlier failure or the pinned count.'
+               if english else '[CUDA 13 同配置对照](../support/evidence/mimo-cu13-318948.json) · 首轮 318948.0 与第二轮 318738.0 各用一张 RTX 4090，实际加载的四个 Jittor 与 FlashAttention 动态库一致，均无回退。首轮回复与第二轮使用的历史消息一致。两种模板共 77,660,160 个 BF16 分数与 317411.0 逐值一致。历史原生 253602.0 将两条导入和日志初始化移至模块作用域，辅助函数与测试函数的语法树均与固定版一致。保留此前的数值失败，分轮补测未改变固定版计数。'), '']
+    offload_link_314602 = f'../support/evidence/cuda-unit-314602{vl_suffix}.md'
+    lines += ['<a id="offload-314602"></a>', '', '### MiniCPM-V 2.5', '',
+              (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. The two native runs differed beyond tolerance at 3,291 positions. Of 1,157,251 positions where they agreed exactly, the candidate exceeded tolerance at 7. L2 failed. No pinned credit.'
+               if english else f'[`test_minicpmv_2_5`]({offload_link_314602}) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，独立对照 316273.0 和 316274.0 的 64 个词元均一致，分数有差异。[原生 317251.0](../support/evidence/minicpmv25-scores-317251.json) 与 316274.0 统一使用 V1、Triton 注意力和同步调度后，64 个词元仍一致，8,208,384 个分数中的超差项从 6,919 降至 3,409。两次原生运行之间有 3,291 个分数超差。在两次原生分数完全相同的 1,157,251 个位置中，候选仍有 7 个超差。L2 未通过，未计固定版验收。'), '']
+    candidate_link_314744 = f'../support/evidence/cuda-unit-314744{vl_suffix}.md'
+    lines += ['<a id="candidate-314744"></a>', '', '### Keye-VL-8B-Preview', '',
+              (f'[`test_keye_vl`]({candidate_link_314744}) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The baseline remains unverified.'
+               if english else f'[`test_keye_vl`]({candidate_link_314744}) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败。[原生 316921.0](../support/evidence/cuda-unit-316921.json) 采用 V1、Triton 注意力和同步调度，在单张 RTX 4090 上通过原前 200 字符断言，显存峰值 14880 MiB。双端修复配置功能通过。[分数对照 317108.0 和 317109.0](../support/evidence/keye-scores-317108.json) 的 64 个生成词元均相同。从首步开始超差，9,723,904 个分数中有 4,002,253 个超出阈值，最大绝对差 0.75。L2 未通过，未计固定版验收。'), '']
+    lines += [('[Vision attention and position embeddings](../support/evidence/keye-vision-319017.json) · Each follow-up used one RTX 4090. In 318992.0 all 9,723,904 scores matched candidate 317109.0. Restoring BF16 position embeddings in 319017.0 also changed FlashAttention dispatch. Across the first 30 steps, 686,838 scores returned within tolerance of native 317108.0 and 750,905 moved outside it. At step 30 token 279 overtook 803 without a tie. L2 failed.'
+               if english else '[视觉注意力与位置嵌入](../support/evidence/keye-vision-319017.json) · 两次补测各用一张 RTX 4090。318992.0 的 9,723,904 个分数与候选 317109.0 逐值一致。319017.0 恢复 BF16 位置嵌入后，FlashAttention 的实际调用也随之变化。以原生 317108.0 为准，前 30 步有 686,838 项恢复到阈值内，750,905 项新超差。第 30 步词元 279 超过 803，未出现并列。L2 未通过。'), '']
+    candidate_link_314748 = f'../support/evidence/cuda-unit-314748{vl_suffix}.md'
+    lines += ['<a id="reward-contract-305037"></a>', '',
+              '### Reward model assertions' if english else '### 奖励模型断言', '',
+              ('[Upstream fc10c3e](https://github.com/modelscope/ms-swift/commit/fc10c3e077f2619874f6788b7b09e141561fc09e) changed response content from `str(pred)` to `pred`. Four assertions in `test_llm.py` still expect strings at ff512877. '
+               '[Eight historical single-GPU steps](../support/evidence/reward-contract-305037.json) show that formatting alone cannot recover the expected scores. No new pass is counted.'
+               if english else '[上游 fc10c3e](https://github.com/modelscope/ms-swift/commit/fc10c3e077f2619874f6788b7b09e141561fc09e) 将响应内容从 `str(pred)` 改为 `pred`。固定版 ff512877 的 `test_llm.py` 中四个用例仍要求字符串。'
+               '[八个历史单卡步骤](../support/evidence/reward-contract-305037.json)表明，仅转换格式无法恢复实测目标分数。通过计数不变。'), '',
+              ('- `test_internlm2_reward` returned 0.489501953125 on native 247787.0. After conversion to strings, native 304488.0 and candidate 305037.0 both missed 0.48681640625 despite identical inputs and masks. With the vectors saved in 248399.0, changing only the order of FP32 additions cannot bridge the 11 FP16 intervals.'
+               if english else '- `test_internlm2_reward` 原生 247787.0 得到 0.489501953125。转换为字符串后，原生 304488.0 与候选 305037.0 的输入和掩码一致，仍均未命中 0.48681640625。对 248399.0 保存的向量，仅改变 FP32 加法次序无法弥合 11 个 FP16 表示间隔。'),
+              ('- `test_qwen2_5_prm` returned identical lists for both native templates in 278942.0. The last three values differed from the assertion by −0.00390625, +0.00390625 and +0.00390625.'
+               if english else '- `test_qwen2_5_prm` 原生 278942.0 的两个模板返回相同列表，后三项与断言的差值为 −0.00390625、+0.00390625、+0.00390625。'),
+              ('- `test_skywork_reward` used a historical file with relocated imports in 253652.0. Both values were 0.125 low. Diagnostics 253664.0 and 253805.0 also missed the targets. Neither Skywork nor PRM has a candidate verdict here.'
+               if english else '- `test_skywork_reward` 的 253652.0 使用移动了导入位置的历史文件，两项均低 0.125。诊断 253664.0 和 253805.0 也未命中。这里未对 Skywork 或 PRM 的候选端作判定。'),
+              ('- `test_qwen2_reward` was inspected statically. No 72B execution is claimed.'
+               if english else '- `test_qwen2_reward` 仅核对源码，未实跑 72B 模型。'), '']
+    lines += ['<a id="minicpmo-video-314742"></a>', '', '### MiniCPM-o 2.6 · test_minicpmo_2_6_video', '',
+              ('[Native 314741.0 and candidate 314742.0](../support/evidence/minicpmo-video-314742.json) each used one RTX 4090 and a 9 GiB weight offload budget. Both failed the original exact-text assertion. '
+               'Offline preprocessing matched across 83 prompt tokens, 10 frames and 30 image tiles. The expected text and both replies each re-encoded to 64 tokens. '
+               'The native reply first differed at re-encoded token 12 and the candidate at token 21. Both diverged before the length limit. The language attention backends differed, so the cause remains unresolved.'
+               if english else '[原生 314741.0 与候选 314742.0](../support/evidence/minicpmo-video-314742.json) 各使用一张 RTX 4090，权重暂存预算为 9 GiB。两端均未通过原文精确匹配断言。'
+               '离线预处理的 83 个提示词元、10 帧视频和 30 个图像切片全部一致。期望文本和两份回复重编码后均为 64 个词元。'
+               '原生从第 12 个重编码词元、候选从第 21 个开始偏离，均早于长度上限。两端语言注意力后端不同，差异原因仍待定位。'), '']
+    lines += ['<a id="candidate-314748"></a>', '', '### MiniCPM-V 2.6', '',
+              (f'[`test_minicpmv_2_6`]({candidate_link_314748}) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Paired and L2 acceptance remain open.'
+               if english else f'[`test_minicpmv_2_6`]({candidate_link_314748}) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败，未计双端或 L2 验收。'), '']
+    offload_link_315396 = f'../support/evidence/cuda-unit-315396{vl_suffix}.md'
+    lines += ['<a id="offload-315396"></a>', '', '### GLM-4V-9B', '',
+              (f'[`test_glm4v`]({offload_link_315396}) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. L2 and pinned acceptance remain open.'
+               if english else f'[`test_glm4v`]({offload_link_315396}) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，独立对照 316066.0 / 315929.0 在第 51 个词元首次分歧，未计入 L2 或固定版验收。'), '']
+    offload_link_315450 = f'../support/evidence/cuda-unit-315450{vl_suffix}.md'
+    lines += ['<a id="offload-315450"></a>', '', '### Qwen2.5-Omni', '',
+              (f'[`test_qwen2_5_omni`]({offload_link_315450}) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. The first token mismatch in 316067.0 / 316017.0 was at position 13. L2 and pinned acceptance remain open.'
+               if english else f'[`test_qwen2_5_omni`]({offload_link_315450}) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，独立对照 316067.0 / 316017.0 在第 13 个词元首次分歧，未计入 L2 或固定版验收。'), '']
+    lines += [('[Vision SDPA check](../support/evidence/omni-sdpa-319002.json) · Candidate 319002.0 ran on one RTX 4090 with no backend fallback. Both candidates picked token 323 at position 13 where native picked 11. Against 316067.0, scores outside tolerance rose from 1,124,801 to 1,338,765 of 1,976,832. Offline, both processors produced identical BF16 video patches and rotary tables. The projection differed at 6,689 of 13,777,920 values, all within tolerance. This does not explain the CUDA mismatch. L2 remains open.'
+               if english else '[视觉 SDPA 对照](../support/evidence/omni-sdpa-319002.json) · 候选 319002.0 使用单张 RTX 4090，零回退。两版候选在第 13 步均选中词元 323，原生选中 11。与 316067.0 比较，1,976,832 个分数中超差数从 1,124,801 增至 1,338,765。离线回放的 BF16 视频图块与旋转编码逐值一致。投影的 13,777,920 项中有 6,689 项不同，均在阈值内，尚无法解释 CUDA 分歧。L2 未通过。'), '']
+    lines += [('[Synchronous V1](../support/evidence/omni-v1-319431.json) · Native 319431.0 and candidate 316017.0 first differed at token 27, where two candidate scores tied. L2 remains open.'
+               if english else '[同步 V1 对照](../support/evidence/omni-v1-319431.json) · 原生 319431.0 与候选 316017.0 在第 27 个词元首次分歧，候选两项最高分并列。L2 未通过。'), '']
+    offload_link_315681 = f'../support/evidence/cuda-unit-315681{vl_suffix}.md'
+    lines += ['<a id="offload-315681"></a>', '', '### Qwen2-Audio', '',
+              (f'[`test_qwen2_audio`]({offload_link_315681}) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. L2 and pinned acceptance remain open.'
+               if english else f'[`test_qwen2_audio`]({offload_link_315681}) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，独立对照 316111.0 和 316112.0 的 17 个词元一致，分数有差异，未计入 L2 或固定版验收。'), '']
+    lines += [('[Matched V1 comparison](../support/evidence/audio-v1-319426.json) · Native 319426.0 matched all 17 candidate tokens. Of 2,652,544 scores, 1,283,823 exceeded tolerance.'
+               if english else '[统一 V1 配置的对照](../support/evidence/audio-v1-319426.json) · 原生 319426.0 与候选的 17 个词元一致，2,652,544 个分数中有 1,283,823 个超差。'), '']
+    offload_link_319377 = f'../support/evidence/cuda-unit-319377{vl_suffix}.md'
+    lines += ['<a id="offload-319377"></a>', '', '### Kimi-VL-A3B-Instruct', '',
+              (f'[`test_kimi_vl`]({offload_link_319377}) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. Pinned acceptance remains open.'
+               if english else f'[`test_kimi_vl`]({offload_link_319377}) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，未计入固定版验收。'), '']
+    vl_link = f'../support/evidence/cuda-unit-314030{vl_suffix}.md'
+    lines += ['<a id="vl-deploy-314030"></a>', '',
+              '### ' + ('Qwen2-VL deployment with fixes' if english else 'Qwen2-VL 部署修复配置'), '',
+              (f'[`test_vllm_vlm`]({vl_link}) passed on one RTX 4090 per step (313761.0 and 314030.0). '
+               'Streaming diverged at token 7. This functional result is excluded from L2 and pinned totals.'
+               if english else f'[`test_vllm_vlm`]({vl_link}) 在 313761.0 和 314030.0 各使用一张 RTX 4090，功能通过。'
+               '流式回复从第 7 个词元开始不同。未计入 L2 或固定版通过数。'), '']
+    vl_scores = '../support/evidence/qwen2-vl-v2-318315.json'
+    lines += [(f'[V2 score comparison]({vl_scores}) reused the native output. Candidate step 318315.0 used one RTX 4090. '
+               'All 26 non-streaming tokens matched. Streaming diverged at token 7. Under the same reconstructed noise, '
+               'the two leading tokens switched order after sampling because the score gaps (1.125 and 1.250) fell on '
+               'opposite sides of 1.146924. Runtime draws were not recorded. Engine initialization took 301.66 s '
+               'and the two requests took 5.82 s. L2 remains open.'
+               if english else f'[V2 分数复核]({vl_scores}) 复用原生输出。候选 318315.0 使用一张 RTX 4090。'
+               '非流式 26 个词元一致，流式第 7 步分歧。离线回放使用相同噪声时，前两名分差 1.125 与 1.250 '
+               '分处采样分界 1.146924 两侧，选词随之改变。运行时随机数未采集。引擎初始化耗时 301.66 秒，'
+               '两次请求合计 5.82 秒。L2 仍未通过。'), '']
+    lines += ['<a id="astra3-repaired-templates"></a>', '',
+              '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
+              ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'
+               if english else '下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。'), '']
+    lines += [('[Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.'
+               if english else '[视觉模板词元对照](../support/evidence/vision-template-ids-20261229.md) · 34 个用例的已记录输入 ID 均一致，64 组生成序列有 46 组一致。未增加 L2 通过数。'), '']
+    lines += [('[Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. '
+               'Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. '
+               'Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. '
+               'These warnings do not establish the loaded values. Both DotsOCR logs warned about sliding window support in SDPA.'
+               if english else '[设备和加载记录复核](../support/evidence/vision-template-devices-20261230.json) · 68 个 Step 各用一张 RTX 4090。'
+               '65 个 Step 的 11,552 条显存采样与分配设备及记录峰值一致，另 3 个 Step 仅核对运行时峰值。'
+               '两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。'
+               'DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。'), '']
+    lines += [('[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · '
+               'Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. Token scores remain unverified.'
+               if english else '[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.md) · '
+               '原生 318896.0 与 Jittor 304709.0 各用一张 RTX 4090 通过原全文断言，逐词元分数仍待验证。'), '']
+    lines += [('[DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · '
+               'Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. '
+               'The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.'
+               if english else '[DeepSeek-OCR 对照](../support/evidence/cuda-unit-300951.md) · '
+               '原生 318831.0 与 Jittor 300951.0 各在单张 RTX 4090 上通过。原例只打印回复。'
+               '原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，保留 L1。'), '']
+    lines += [('[dots.ocr and Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · Both offline loads matched all 643 and 713 parameter tensors in the respective archives. Each model had a one-ULP difference in one rotary frequency. Historical CUDA outputs first differed at tokens 1 and 4, respectively. The cause remains open.'
+               if english else '[dots.ocr 与 Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · 离线加载后，两端分别与归档中的 643 和 713 个参数张量全部一致。每个模型各有一项旋转频率相差 1 ULP。历史 CUDA 输出分别从第 1 和第 4 个词元开始分叉，原因尚未确定。'), '']
+    lines += [('[Ovis2 visual head](../support/evidence/ovis2-head-319031.json) · In 319031.0, a separate normalization kernel on one RTX 4090 matched all 2,621,240 values in 40 saved rows using device rsqrtf. The FP64 inverse square root variant differed at 11 values. The full softmax remains open.'
+               if english else '[Ovis2 视觉头](../support/evidence/ovis2-head-319031.json) · 319031.0 在一张 RTX 4090 上验证独立归一化算子。使用设备 rsqrtf 时，保存的 40 行共 2,621,240 个值全等，改用 FP64 倒根时有 11 项不同。全量 softmax 尚未对齐。'), '']
+    lines += [('[MiniCPM-o video template](../support/evidence/minicpmo-template-prefix-314041.json) · Both native templates agreed in 313971.0 but failed the exact-text assertion. At token 65, probe 314041.0 scored the observed token 89 and the expected token 88.5. SDPA and eager attention differed on 67,034 of 100,352 values with identical Q/K/V inputs. The cause of the text mismatch remains open.'
+               if english else '[MiniCPM-o 视频模板](../support/evidence/minicpmo-template-prefix-314041.json) · 313971.0 的两套原生模板回复相同，未通过原文精确匹配断言。314041.0 在第 65 个词元测得实际词元得分 89，预期词元得分 88.5。相同 Q/K/V 下，SDPA 和 eager 注意力的 100,352 个值中有 67,034 个不同，尚不能据此判定文本分叉原因。'), '']
+    lines += [('[GLM-4.1V template inputs](../support/evidence/glm41v-template-inputs-20261230.json) · The original resize differed on 2,013,898 of 8,128,512 values. With isolated uint8 antialiasing and per-axis rounding, both Swift and Jinja matched the native pixel values, 1,747 IDs, masks, positions and grids offline. CUDA remains unverified.'
+               if english else '[GLM-4.1V 模板输入](../support/evidence/glm41v-template-inputs-20261230.json) · 原始缩放结果有 2,013,898 / 8,128,512 个值不同。隔离配置采用 uint8 抗锯齿缩放并逐轴取整后，Swift 和 Jinja 两套模板的全部像素、1,747 个 ID、掩码、位置和网格均与原生离线结果一致。尚未验证 CUDA 对齐。'), '']
+    lines += [('[Offline position checks](../support/evidence/vision-position-controls-20261230.json) · '
+               'For each of DeepSeek-OCR and Unlimited-OCR, both loaders agreed on 2,710 parameters, 13 buffers and all 257 position IDs. '
+               'Local position interpolation still differed at 385 and 346 values respectively. An independent calculation reproduced the native tables. '
+               'In the isolated DocOwl2 rotary module, 10 of 511,744 FP16 prompt values differed on pages 1 and 3. '
+               'All 44 rows added beyond position 2,047 matched. These checks establish no CUDA score parity.'
+               if english else '[离线位置对照](../support/evidence/vision-position-controls-20261230.json) · '
+               'DeepSeek-OCR 和 Unlimited-OCR 各自的 2,710 个参数、13 个缓冲区及 257 个位置 ID 在两端加载后均一致。'
+               '局部位置插值仍分别有 385 和 346 个值不同，独立计算复现了原生位置表。'
+               '单独运行 DocOwl2 旋转模块时，第二轮提示的 511,744 个 FP16 值中有 10 个不同，涉及第 1、3 页。'
+               '下标 2,047 之后新增的 44 行全部一致。CUDA 分数仍待核对。'), '']
+    lines += [('[Embedding checks](../support/evidence/vision-template-lookups-20261230.json) · For GLM-OCR, PaddleOCR-VL-1.5 and PaliGemma2, '
+               'checkpoint rows selected by the recorded tokens reproduced all 30 sampled native CUDA embedding hashes. '
+               'PaddleOCR-VL-1.5 processed the full prefix at each sample. The other two models used a single token after prefill. '
+               'All 1,845 named parameter tensors matched across offline loads. PaliGemma2 rotary frequencies differed, '
+               'but BF16 sine and cosine values matched at all 1,028 prompt positions. Jittor CUDA logits remain unverified.'
+               if english else '[词嵌入核对](../support/evidence/vision-template-lookups-20261230.json) · GLM-OCR、PaddleOCR-VL-1.5 和 PaliGemma2 '
+               '按记录的词元读取原权重，复现了原生 CUDA 的全部 30 个采样点的词嵌入摘要。'
+               'PaddleOCR-VL-1.5 每次处理完整前缀，另两项在预填充后的采样点只处理一个词元。'
+               '双端离线加载的 1,845 个具名参数张量一致。PaliGemma2 旋转频率存在差异，'
+               '但 1,028 个提示位置的 BF16 正余弦值均一致。仍需核对 Jittor CUDA 的 logits。'), '']
+    lines += [('| Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |' if english else
+               '| 模型与证据 | 官方用例 | CUDA Step | 功能验收 | 数值对照 L2（原生 → Jittor） |'), '|---|---|---|---|---|']
+    suffix = '.en' if english else ''
+    passed = 'Passed' if english else '通过'
+    paired_steps = repaired_l2_steps(lock)
+    for model, test, step, stem in repaired_templates(lock):
+        result = '—'
+        if stem in paired_steps:
+            native, candidate = paired_steps[stem]
+            result = f'{passed} · `{native}` → `{candidate}`'
+
+        if stem == 'a-gpt-oss-profile-313733':
+            result = 'Failed · 313435.0 → 313733.0' if english else '未通过 · 313435.0 → 313733.0'
+        if stem == 'a-r1-tool-profile-313336':
+            result += f' · [FlashAttention](../support/evidence/r1-tool-l2-317722{suffix}.md)'
+        functional = passed
+        if stem == 'e-astra3-minicpm4-profile-20261217':
+            data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
+            control = data['paired_native_functional']
+            if (control['template_sha256'] != data['template_sha256']
+                    or control['original_assertions'] != 'passed' or control['allocated_gpu_count'] != 1):
+                raise ValueError('Review MiniCPM4 native control')
+            functional += f" · PyTorch `{control['step']}`"
+        lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {functional} | {result} |')
+    lines += ['', ('A dash means no L2 pass is recorded for this profile. Only the successful native phase of 269091.0 is reused. Its job failed on an earlier candidate.'
+                   if english else '破折号表示此配置未登记 L2 通过。269091.0 仅复用成功的原生阶段，旧候选失败导致该作业整体失败。')]
+    lines += ['', ('Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.'
+                  if english else '每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。')]
+    lines += ['', ('[Video and audio diagnostics](../support/evidence/a-video-audio-boundaries-20261222.md) matched all 27 Keye-VL 1.5 encoder layers. The first generated token mismatch was at position 60. After the frame 0 pre_norm mismatch on 287350.0, step 290185.0 matched all 19 frame normalizations. The first projection differed there. A [cuBLASLt 13.1.0 replay](../support/evidence/a-keye-projection-20261223.md) matched all 78 video observations on 290390.0. Step 292315.0 matched all 106 observations from pixels through projection on one GPU. The two-GPU model still diverged. Gemma3n step 287341.0 matched all 28 first-block observations with explicit transposed input storage for the projection. Step 291324.0 reproduced 109,359 projection differences by changing only the convolution output layout. Step 291820.0 matched all 28 observations using the original Gemma3n block and its unmodified projection. Step 292623.0 matched all 28 observations in the second audio block. Both L2 checks remain open.'
+                  if english else '[视频与音频分段验证](../support/evidence/a-video-audio-boundaries-20261222.md) 中，Keye-VL 1.5 编码器 27 层均一致，生成的第 60 个词元首次不同。287350.0 在第 0 帧 pre_norm 首次出现差异。290185.0 的 19 帧归一化均已一致，首差移至第一个线性投影。290390.0 使用 [cuBLASLt 13.1.0 回放](../support/evidence/a-keye-projection-20261223.md)，视频投影全程 78 处观测均一致。292315.0 单卡从像素到投影的 106 处观测均匹配分段归档，双卡整模型仍有差异。Gemma3n 的 287341.0 在投影时显式使用转置存储的输入，首块 28 处观测均一致。291324.0 只改变卷积输出布局就复现了 109359 个投影差值。291820.0 保留 Gemma3n 原始音频块和投影调用，28 处观测均与原生一致。292623.0 第二个音频块的 28 处观测也全部一致。两项 L2 仍待验证。')]
+    lines += ['', ('Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.'
+                  if english else 'Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运行未通过前缀断言。')]
+    lines += ['', ('[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-l2-20261223.en.md) passed configured CUDA L2 in 281061.0 and 291034.0. After adjusting single-row RMSNorm, both templates matched all 128 generated IDs and all 63,512,064 scores combined. Same-GPU latency ratios of 3.590 / 3.941 for Swift and Jinja in 291215 exceeded the 3× L4 limit. With a persistent resize worker, [same-GPU L4](../support/evidence/f-astra2-minicpmv46-l4-20261223.en.md) passed in 291439.0 and 291439.1.'
+                   if english else '[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-l2-20261223.md) 在 281061.0 和 291034.0 通过限定配置 CUDA L2。调整单行 RMSNorm 后，两个模板各 128 个生成词元和合计 63,512,064 个分数全部一致。291215 同卡测量中 Swift 和 Jinja 的耗时比分别为 3.590 / 3.941，超过 L4 的 3 倍上限。复用缩放进程后，291439.0 和 291439.1 通过[同卡 L4](../support/evidence/f-astra2-minicpmv46-l4-20261223.md)。')]
+    lines += ['', ('[InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) passed CUDA L2 for one Swift image request each. With isolated FP16 LayerNorm at width 4096, all 6,015,945 and 9,555,462 generation scores matched in 287339.0 and 287340.0 respectively.'
+                   if english else '[InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 分别通过 Swift 单图请求的 CUDA L2。隔离配置对宽度 4096 的 FP16 输入使用 Welford LayerNorm 后，287339.0 和 287340.0 的 6,015,945 和 9,555,462 个生成分数分别逐值一致。')]
+    lines += ['', ('[XComposer2.5 vision loading](../support/evidence/xcomposer-vision-loading-311375.json) · Both one-GPU runs failed before generation. Native 311375.0 failed the state finiteness check and Jittor 311376.0 lacked meta loading for the CLIP checkpoint. '
+                   'The main weights cover 389 of 391 CLIP entries. The two remaining layer norm tensors contain 1,269 infinities in the original file. A separate offline Transformers 4.56.2 reproducer left both tensors uninitialized. The native CUDA log did not identify the failing tensor. No pass credit.'
+                   if english else '[XComposer2.5 视觉模型加载](../support/evidence/xcomposer-vision-loading-311375.json) · 两次单卡作业均在生成前失败。原生 311375.0 未通过状态有限性检查，候选 311376.0 缺少 CLIP 权重的 meta 加载支持。'
+                   '主权重覆盖 CLIP 的 391 项中的 389 项。余下两个归一化张量在原文件中含 1,269 个无穷值。另用 Transformers 4.56.2 离线缩小复现时，这两个张量未完成初始化。原生 CUDA 日志未指明失败张量，不计通过。')]
+    lines += ['', ('[UI-TARS inputs and rotary embeddings](../support/evidence/ui-tars-input-rotary-20261230.json) · Swift and Jinja reproduced the 1,513 prompt IDs from 275432.0 and 275619.0. Both backends matched on six input fields. For the prompt and 74 projected decode positions, all 406,272 selected BF16 sine and cosine values matched offline. In FP32, 19,848 differed. All four archived replies decoded to the logged text. Each ended with EOS at token 75 and requested a click at (246, 113). No GUI action was executed. CUDA score parity remains unverified.'
+                   if english else '[UI-TARS 输入和旋转位置编码](../support/evidence/ui-tars-input-rotary-20261230.json) · Swift 和 Jinja 均复现了 275432.0 和 275619.0 的 1,513 个提示词元，双端六项输入一致。对提示及推算的后续 74 个解码位置，按模型分段选取的 406,272 个 BF16 正余弦值离线比对全部一致，FP32 有 19,848 项不同。四份归档回复解码后均与原日志全文相同，第 75 个词元为结束符，动作均为点击 (246, 113)。未执行界面操作，CUDA 分数仍待核对。')]
+    lines += ['', ('[Llama 3.2 prompt comparison](../support/evidence/cuda-unit-311527.en.md) · The first prompt changed by one date token between 311348.0 and 311527.0. Within 311348.0, repeating position 38 changed 48 of 49 tensor digests with identical token and KV slots. Native prompt IDs remain unavailable.'
+                   if english else '[Llama 3.2 提示对照](../support/evidence/cuda-unit-311527.md) · 311348.0 与 311527.0 的首轮输入相差一个日期词元。在 311348.0 内，相同词元和 KV 槽重复计算位置 38 时，49 处张量摘要中有 48 处改变。原生提示 ID 未留存。')]
+    lines += ['', ('[PaliGemma and Keye-VL-1.5 offline checks](../support/evidence/vision-offline-checks-276321.json) · Both PaliGemma processors matched on 260 input IDs, token types, masks and 150,528 FP32 image values. The six archived tokens from 276173.0 and 276321.0 decoded to the expected cat box. All 854 Keye-VL-1.5 checkpoint tensors were finite. Neither check measured CUDA model state.'
+                   if english else '[PaliGemma 和 Keye-VL-1.5 离线核验](../support/evidence/vision-offline-checks-276321.json) · PaliGemma 双端的 260 个输入词元、词元类型、掩码和 150,528 个 FP32 图像值一致。276173.0 和 276321.0 归档的 6 个生成词元均解码为预期的猫检测框。Keye-VL-1.5 的 854 个权重张量均为有限值。两项核验均未测量 CUDA 实载状态。')]
+    lines += ['', ('[Keye-VL-1.5 inputs](../support/evidence/keye15-template-inputs-20261230.json) · Both backends reproduced the 754 prompt IDs from 276045.0 and 278096.0 with the original loader. The mask, grid and 1,714,608 FP32 image values matched offline. This check stops before the archived attention change takes effect.'
+                   if english else '[Keye-VL-1.5 输入](../support/evidence/keye15-template-inputs-20261230.json) · 双端使用原加载器复现了 276045.0 和 278096.0 的 754 个提示词元。掩码、图像网格和 1,714,608 个 FP32 图像值离线比对一致。核验止于历史配置修改视觉注意力之前。')]
+    lines += ['', ('[InternVL2.5 MPO inputs](../support/evidence/mpo1b-template-inputs-20261230.json) · Mapping the old model name to `internvl_chat` for the 1B image model reproduced both prompts from 274612.0 and 279267.0 offline. Both masks and all 3,010,560 image values matched after conversion to FP32. Neither input check changes CUDA counts.'
+                   if english else '[InternVL2.5 MPO 输入](../support/evidence/mpo1b-template-inputs-20261230.json) · 仅在 1B 图片模型上将旧类型名映射到 `internvl_chat`，双端离线复现了 274612.0 和 279267.0 的两组提示。两个掩码一致，3,010,560 个图像值转为 FP32 后逐项一致。两项输入核验均不改变 CUDA 计数。')]
+    lines += ['', '<a id="mpo-image-audit-279267"></a>', '',
+              ('[InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) '
+               'passed for the repaired image configuration. The [archive review](../support/evidence/mpo-image-audit-279267.json) '
+               'verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays '
+               'were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Training and '
+               'performance do not apply to this inference check. No speed claim or change to pinned totals.'
+               if english else '[InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。'
+               '[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。'
+               '两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。'
+               '本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。')]
+    lines += ['', ('[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly. [Load checks](../support/evidence/phi3-buffers-315743.json) 315743.0 and 315743.1 ran on the same RTX 4090. Neither process exposed named buffers at construction. All 32 rotary frequency tensors were still uninitialized. This check covers only the eager configuration before its first forward pass.'
+                   if english else '[Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。[加载对照](../support/evidence/phi3-buffers-315743.json) 315743.0 和 315743.1 在同一张 RTX 4090 上完成。两端构造时均无具名缓冲区，32 层旋转频率均尚未初始化。此项检查仅覆盖 eager 配置首次前向前的状态。')]
+    lines += ['', '<a id="ocr-aligner-review"></a>', '',
+              ('[Archived OCR arrays](../support/evidence/ocr-archive.json) contain 74,150,400 GOT-OCR and '
+               '79,049,728 OvisOCR2 values per backend. All were finite and byte-identical. '
+               '[Model state checks](../support/evidence/ocr-load-315536.json) matched all 471 parameters and 2 buffers '
+               'for GOT-OCR (315536.0 / 315536.1) and 473 parameters and 3 buffers for OvisOCR2 (315538.0 / 315538.1). '
+               'Each pair used one RTX 4090 on cscg-qh04 with Transformers 5.13.0. Names, types, shapes and SHA-256 '
+               'digests of finite FP32 values matched. Jittor reported zero fallbacks. These load-only checks supplement '
+               'the repaired profiles. The pinned configuration totals are unchanged.'
+               if english else '[原始 OCR 数组复核](../support/evidence/ocr-archive.json)覆盖每端 GOT-OCR 的 74,150,400 个值和 '
+               'OvisOCR2 的 79,049,728 个值，全部有限且逐字节相同。'
+               '[模型加载对照](../support/evidence/ocr-load-315536.json)核对了 GOT-OCR 的 471 个参数和 2 个缓冲区'
+               '（315536.0 / 315536.1），以及 OvisOCR2 的 473 个参数和 3 个缓冲区（315538.0 / 315538.1）。'
+               '每对步骤在 cscg-qh04 的同一张 RTX 4090 上使用 Transformers 5.13.0。'
+               '名称、类型、形状和转为 FP32 后的 SHA-256 摘要全部一致，数值均有限，Jittor 零回退。'
+               '本次仅补修复配置的加载证据，固定配置验收数不变。'), '',
+              ('[Streaming SFT probe 316524.0](../support/evidence/stream-prefix-316524.json) reused the step-16 Jittor adapter on one RTX 4090. '
+               'The first 32 generated tokens contained no stop. The probe failed its all-BF16 storage check. '
+               'All 21,504 sampled Q/V values matched an independent FP32 merge and matched the loaded weights after BF16 rounding. '
+               'The full generation remains unverified.'
+               if english else '[流式 SFT 短前缀对照 316524.0](../support/evidence/stream-prefix-316524.json)在单张 RTX 4090 上复用 Jittor 第 16 步适配器。'
+               '前 32 个词元均未触发停止条件，探针要求全部抽样权重以 BF16 存储的检查失败。'
+               '独立复算 FP32 合并结果，Q/V 抽样 21,504 项均与文件一致，按 BF16 取整后也均与加载值一致。完整生成尚未通过。'), '',
+              ('[Streaming training inputs](../support/evidence/stream-training-inputs-314485.json) were reconstructed offline with native Transformers 4.56.2 and 5.13.0 and Jittor with 5.13.0. '
+               'All three runs encoded the same first 128 examples, all from Alpaca. The loader opened 1,000 COCO images during preprocessing. None appeared in these examples. '
+               'The first row matched both training logs. With 989 supervised tokens in the reconstructed first step, the logged accuracies correspond to 674 correct tokens on native and 40 on Jittor. '
+               'The gap predates adapter merging. Historical logs do not establish the identity of every row. Both original Slurm failures remain recorded.'
+               if english else '[流式训练输入复核](../support/evidence/stream-training-inputs-314485.json)使用原生 Transformers 4.56.2、5.13.0 及 Jittor 配合 5.13.0 离线重建。'
+               '三路前 128 条输入和标签均相同，全部来自 Alpaca。加载器预处理时读取了 1,000 张 COCO 图片，这 128 条样本中没有图片。'
+               '首行与两份训练日志匹配。按重建首步的 989 个有效标签折算，原生日志对应 674 个预测正确，Jittor 对应 40 个。'
+               '准确率在适配器合并前已出现差距。历史日志不足以逐条核实实际训练顺序，两次 Slurm 失败状态均保留。'), '',
+              ('[Steps 316775.0 and 316780.0](../support/evidence/stream-first-316780.json) reused the respective step-16 checkpoints. '
+               'All five input fields matched. Token embeddings matched after FP32 conversion. The first recorded output to differ in value was the visual patch projection. '
+               'All three Jittor rotary frequency buffers were zero. Native IDs 32 and 785 tied at 20.25. Jittor ranked ID 151644 first. '
+               'This comparison stopped before sampling and does not establish the cause of the divergence.'
+               if english else '[316775.0 与 316780.0](../support/evidence/stream-first-316780.json)分别复用两端第 16 步检查点。'
+               '五项输入一致，词嵌入转 FP32 后相同。首个已记录的数值差异出现在视觉图块投影。'
+               'Jittor 的三个旋转频率缓冲区均为零。原生词元 32 和 785 同为 20.25 分，Jittor 首位为 151644。'
+               '本次只读对照在采样前结束，尚未确定分叉原因。'), '',
+              ('[Offline patch projection](../support/evidence/stream-patch-order-316780.json) reproduced the Jittor digest for all 1,766,400 outputs '
+               'using the original weights and FP32 fused multiply-add in channel, depth, height and width order. '
+               'Neither accumulation order tested with BF16 inputs reproduced the native digest. Generation remains unresolved.'
+               if english else '[离线图块投影复算](../support/evidence/stream-patch-order-316780.json)使用原权重，按通道、深度、高度、宽度顺序执行 FP32 融合乘加，'
+               '全部 1,766,400 个输出的摘要与 Jittor 一致。换用 BF16 输入后，两种累加顺序都未复现原生摘要。生成差异仍待解决。'), '',
+              ('[Qwen2-VL checkpoint checks](../support/evidence/qwen2-vl-base-checks-20261230.json) · '
+               'All 730 initial Full Aligner parameter hashes matched the five source shards after FP32 conversion. '
+               'Before image insertion, both streaming runs reproduced all 1,336,832 embedding values selected by the 373 prompt IDs. '
+               'The six saved embedding and output-head rows from failed step 316524.0 also matched the source. '
+               'These samples do not verify the full merged model.'
+               if english else '[Qwen2-VL 权重对照](../support/evidence/qwen2-vl-base-checks-20261230.json) · '
+               'Full Aligner 的 730 个初始参数转为 FP32 后，摘要均与五个原始分片匹配。'
+               '插入图像前，两端流式推理的 373 个提示 ID 对应的 1,336,832 个嵌入值均与原表一致。'
+               '失败步骤 316524.0 留下的词嵌入与输出头共 6 行样本也与原权重一致，尚未核对完整合并模型。'), '',
+              ('[Step-16 LoRA updates](../support/evidence/stream-adapter-comparison-20261230.json) differed in all 196 language projections. '
+               'The Frobenius norm of the difference divided by the native update norm was 1.490. This comparison covers only the adapter updates. '
+               'Neither adapter targeted the visual projection. In the merged Jittor checkpoint, 131 visual parameters stored in FP32 matched the '
+               'names of the Full Aligner precision differences. All three corrected frequency buffers from Full Aligner step 317239.0 matched '
+               'the native streaming hashes. The effect on streaming inference remains unverified.'
+               if english else '[第 16 步的 LoRA 更新](../support/evidence/stream-adapter-comparison-20261230.json)在 196 个语言投影上均有差异。'
+               '差值的 Frobenius 范数与原生更新范数之比为 1.490，该比值仅衡量适配器更新。两端适配器均未修改视觉投影。'
+               'Jittor 合并文件中以 FP32 保存的 131 个视觉参数与 Full Aligner 精度差异涉及的参数逐项同名。'
+               'Full Aligner 317239.0 修复后的三个旋转频率缓冲区摘要均与流式原生侧一致，对流式推理的影响仍待验证。'), '',
+              ('[Streaming rotary initialization](../support/evidence/stream-rotary-lifecycle-20261230.json) · Both adapters targeted the same 196 projections. '
+               'In a two-module control, PyTorch created tensors on meta and initialized the rotary modules after replacing three buffers. '
+               'Jittor created tensors on CPU and initialized the modules before replacement only. All three historical Jittor buffer digests in step 316780.0 matched zeros. The effect on generation remains unverified.'
+               if english else '[流式推理旋转频率初始化](../support/evidence/stream-rotary-lifecycle-20261230.json) · 两端适配器选中了相同的 196 个投影。'
+               '在两个旋转模块的独立对照中，PyTorch 在 meta 设备上创建张量，替换三个缓冲区后才初始化模块。'
+               'Jittor 在 CPU 上创建张量，只在替换前初始化了模块。历史步骤 316780.0 的三个缓冲区摘要均匹配全零值。对生成结果的影响尚待验证。'), '',
+              ('[Full and LoRA aligner logs](../support/evidence/align-first-sample.json) show first-step token accuracy '
+               'of 50.68% on PyTorch and 4.063% on Jittor for both runs. A [read-only Full Aligner probe](../support/evidence/align-first-batch.json) '
+               'recorded different first batches before the model ran. PyTorch received rows 34 and 26, Jittor rows 0 and 31. '
+               'Steps 315641.0 and 315713.0 each ran one forward pass on one RTX 4090 without updating parameters. '
+               'All 730 parameter digests matched after FP32 conversion. Storage types differed for 131 visual parameters '
+               'and three rotary frequency buffers differed in value. The losses cannot be compared across different inputs. '
+               'An [isolated Full Aligner sampler](../support/evidence/align-order-316395.json) reproduced all 19 batches '
+               'for seeds 42 and 43 offline. Step 316395.0 on one RTX 4090 matched all ten first-batch fields and the token '
+               'embedding output of 315641.0. The first observed difference was the visual patch input, BF16 on PyTorch '
+               'and FP32 on Jittor. The losses were 0.571305 and 1.794521. Neither run updated parameters. '
+               '[Step 316578.0](../support/evidence/align-cast-316578.json) found a BF16 patch weight on disk but FP32 '
+               'both before and after assignment in the loader. The BF16 projection matched. With 131 visual parameters '
+               'aligned in memory, the first visual block still differed at its output. Loss was 1.808219 with zero updates. '
+               '[Step 317239.0](../support/evidence/align-frequency-317239.json) restored the three zero rotary frequency buffers in memory for Full Aligner. All 148 FP32 values matched the native reference. With the same ten input fields and no updates, loss fell to 0.575342 versus 0.571305 on PyTorch. The first visual block still differed. Both controls remain at L1.'
+               if english else '[全量与 LoRA 对齐层训练日志](../support/evidence/align-first-sample.json)显示，两例首步词元准确率均为原生 '
+               '50.68%、Jittor 4.063%。[全量对齐层首批只读对照](../support/evidence/align-first-batch.json)发现，进入模型前，'
+               '原生首批索引为 34 和 26，Jittor 为 0 和 31。315641.0 和 315713.0 各在单张 RTX 4090 上执行一次前向，未更新参数。'
+               '730 个参数转为 FP32 后的摘要全部一致，其中 131 个视觉参数的存储类型不同，另有 3 个旋转频率缓冲区数值不同。'
+               '输入不同，两次损失不能直接比较。'
+               '[全量对齐层独立采样对照](../support/evidence/align-order-316395.json)在种子 42 和 43 下均离线复现全部 19 批。'
+               '316395.0 在单张 RTX 4090 上复现了 315641.0 的首批 10 个输入字段和词嵌入输出。首差在视觉投影输入，'
+               '原生为 BF16，Jittor 为 FP32。首批损失分别为 0.571305 和 1.794521。两端均未更新参数。'
+               '[316578.0](../support/evidence/align-cast-316578.json) 确认磁盘投影权重为 BF16，加载器赋值前后均为 FP32。'
+               'BF16 投影已逐位一致。在内存中对齐 131 个视觉参数的精度后，首个视觉块的输出仍有差异，'
+               '损失为 1.808219，未更新参数。[317239.0](../support/evidence/align-frequency-317239.json) 在全量对齐层首批前向前重新初始化三个全零旋转频率缓冲区，148 个 FP32 值均与原生一致。10 个输入字段相同，未更新参数。损失降至 0.575342，原生为 0.571305，首个视觉块输出仍不同。两项单卡对照均保留在 L1。')]
+    lines += ['', ('[Full Aligner label counts](../support/evidence/align-label-counts-315641.json) were reconstructed offline with the training template for all 38 examples. '
+                   'The first four issued microbatches shared two of eight examples. They contained 146 supervised tokens on native (315641.0) and 1,280 on Jittor (315713.0). '
+                   'Only the first microbatch ran forward, with 30 and 449 supervised tokens respectively. Its label hashes matched the reconstruction on both sides. '
+                   'Steps 316395.0, 316578.0 and 317239.0 matched the native order for all four issued microbatches and the native labels for the first. These probes do not measure a full optimizer step.'
+                   if english else '[Full Aligner 标签计数](../support/evidence/align-label-counts-315641.json)使用训练模板离线重建了全部 38 条样本。'
+                   '两端最先发出的 4 个微批各含 8 条样本，仅 2 条重合。原生 315641.0 共 146 个有效标签，Jittor 315713.0 共 1,280 个。'
+                   '两端都只对首个微批执行前向，分别有 30 和 449 个有效标签，均与历史标签摘要一致。'
+                   '316395.0、316578.0 和 317239.0 已匹配原生的前 4 个微批顺序和首批标签。这些对照没有执行完整的参数更新步骤。')]
+    lines += ['', ('[Full Aligner loss reconstruction](../support/evidence/align-loss-grid-317239.json) used the first 30 labels and the 146-label accumulation group. '
+                   'With FP32 division and rescaling, only one FP32 sum reproduces the native loss in 315641.0 (83.410469 before scaling). '
+                   'Rounding that sum to BF16 gives 83.5 and a loss of 0.571918. The loss in 317239.0 (0.575342) requires 84 under the same BF16 sum hypothesis. '
+                   'Final rounding alone cannot explain the gap. This calculation does not identify the executed kernel or change acceptance.'
+                   if english else '[Full Aligner 损失复核](../support/evidence/align-loss-grid-317239.json)使用首个微批的 30 个标签和累积组的 146 个标签。'
+                   '按 FP32 先求均值再缩放，只有一个 FP32 总和能复现原生 315641.0 的损失，缩放前约为 83.410469。'
+                   '仅将总和舍入到 BF16 得到 83.5，对应损失 0.571918。同一假设下，317239.0 的损失 0.575342 对应总和 84。'
+                   '仅靠最后一次舍入无法解释差异。该计算未确定实际调用的内核，验收等级不变。')]
+    lines += ['', ('[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.'
+                   if english else '[GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。')]
+    lines += ['', ('[OvisOCR2 inputs](../support/evidence/ovisocr2-template-inputs-20261230.json) · With Swift `ff512877`, both processors reproduced the 933 prompt IDs recorded in 280243.0 and 280810.0. All 4,952,064 FP32 image values matched between the offline runs. Both decoders reproduced the 480-character assertion from the saved IDs and first matched the template stop condition at token 226. The archived CUDA results remain specific to the repaired configuration.')
+               if english else '[OvisOCR2 输入](../support/evidence/ovisocr2-template-inputs-20261230.json) · 在 Swift `ff512877` 下，两端均复现了 280243.0 和 280810.0 记录的 933 个提示词元。离线重建的 4,952,064 个 FP32 图像值全部一致。两端解码器从历史词元还原了断言中的 480 个字符，模板停止条件均在第 226 个词元首次命中。历史 CUDA 结果仍仅适用于修复配置。']
+    lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'
+                   if english else '[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 在 280810.0 通过，24 个语言层输出和 226 步 logits 全部逐位一致。')]
+    lines += ['', '<a id="qwen-vl-replay"></a>', '',
+              ('On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native block 1 outputs. All final vision features matched for [Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md) and [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.en.md). In continuous Qwen2-VL inference, 283400.0 also matched the answer and all 76 argmax IDs from 282514.0. Across the vocabulary, 3,077,918 scores exceeded tolerance. Qwen2.5-VL run 286090.0 matched the answer and all 65 argmax IDs from 282539.0, with 4,972,256 scores outside tolerance. In isolated first-layer replay 283551.0, passing verified alignment attributes to Triton eliminated one RMSNorm and eight QKV differences for Qwen2-VL. Continuous probes 286500.0 and 286501.0 matched native visual features and prefill scores. Both replies diverged during decoding. With four warps, checked alignment and specialized reduction strides, both models reached fixed-request L2. Swift and pipeline matched all 19,751,680 scores for Qwen2.5-VL and 23,094,272 for Qwen2-VL. Same-GPU steps 286997.0 and 286945.0 reproduced all replies but exceeded the 3× latency limit for L4.'
+               if english else '283298.0 在单张 RTX 4090 上从原生首块输出重放第 2 至 32 块和合并层。[Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.md) 和 [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.md) 的最终视觉特征均逐位一致。Qwen2-VL 连续推理 283400.0 的回答和 76 步最高分 ID 与 282514.0 一致，全词表分数中 3,077,918 个超差。Qwen2.5-VL 连续推理 286090.0 的回答和 65 步最高分 ID 与 282539.0 一致，4,972,256 个分数超差。首层独立回放 283551.0 向 Triton 传入已核实的对齐属性后，Qwen2-VL 的 1 个 RMSNorm 差异和 8 个 QKV 差异均消失。连续推理探针 286500.0 和 286501.0 的视觉特征与预填充分数均匹配原生，解码时两项回复均分叉。固定 4 个 warp、检查对齐并特化归约步长后，两项通过固定请求 L2。Swift 和 pipeline 两路的 Qwen2.5-VL 共 19,751,680 个分数、Qwen2-VL 共 23,094,272 个分数均一致。同卡对照 286997.0 和 286945.0 的回复均一致，延迟比均高于 L4 的 3 倍上限。')]
+    lines += ['', '<a id="deepseek-vl-response"></a>', '',
+              ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed in that run. With fixes, isolated replay 283191.0 matched the encoder and projector outputs from 278161.0 byte for byte. Native 283262.0 and candidate 283669.0 matched all 171 TurboMind imports and 6,656,000 scores. L2 covers one image request. With corrected FP16 LayerNorm and automatic replay disabled, 286315.0 matched all 14 replies. [L4 review](../support/evidence/g-astra2-deepseek-vl-l4-20261221.en.md) verified latency and sampled memory ratios of 1.035 and 1.027 after correcting a CSV header parsing error.'
+               if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。当时视觉特征有差异。修复后单独重放视觉分支，283191.0 的编码和投影与 278161.0 逐字节一致。原生 283262.0 与候选 283669.0 的 171 项 TurboMind 导入和 6,656,000 个分数全部一致。L2 仅覆盖单次图像请求。修复 FP16 LayerNorm 并关闭自动图重放后，286315.0 的 14 条回复均一致。纠正 CSV 表头解析错误后，[L4 复核](../support/evidence/g-astra2-deepseek-vl-l4-20261221.md)确认延迟与采样峰值显存比分别为 1.035 和 1.027。')]
+    lines += ['', '<a id="gsm8k-paired"></a>', '',
+              ('[GSM8K evaluations](../support/evidence/a-operator-localization-20261212.en.md#gsm8k-paired) at updates 5, 10, 15 and 20 of 260806.0 and 260840.0 matched on 13 of 40 extracted answers and two full responses. Training L2 remains open.'
+               if english else '[GSM8K 逐题核验](../support/evidence/a-operator-localization-20261212.md#gsm8k-paired) 对照 260806.0 和 260840.0 第 5、10、15、20 步的 40 对记录，抽取答案相同 13 对，全文相同 2 对。训练 L2 仍待核验。')]
+    lines += ['', '<a id="gptq-attention-replay"></a>', '',
+              ('[GPTQ block 1](../support/evidence/a-gptq-block1-270496-20261216.en.md) replay 270629.0 matched on Q, K and V. Reconstructing the mask in 278994.0 and 279110.0 reproduced both archived outputs, including the single difference in 61,440 FP16 values. All three equivalent masks in 280476.0 retained that difference, as did cuDNN 9.19 in 280658.0. Native cuDNN in 281277.0 matched all candidate attention values. Ordered FP16 RMSNorm in 281331.0 matched block 1, but 3,891 last-position scores exceeded tolerance. After the SiLU repair, 281380.0 matched all 36 decoder outputs and 151,936 last-position scores for configured CUDA L2.'
+               if english else '[GPTQ 第 1 层](../support/evidence/a-gptq-block1-270496-20261216.md) 回放 270629.0 的 Q、K、V 相同，278994.0 与 279110.0 重建掩码后均复现各自归档，61,440 个 FP16 值中仍有一处差异。280476.0 的三种等价掩码及 280658.0 的 cuDNN 9.19 均保留该差异。281277.0 原生指定 cuDNN 后注意力输出与候选全部一致。281331.0 使用有序 FP16 RMSNorm 后第 1 号块对齐，末位仍有 3891 个分数超差。修复 SiLU 后，281380.0 的 36 个解码块输出及 151936 个末位分数全部一致，限定配置 CUDA L2 通过。')]
+    lines += ['', '<a id="dpo-frozen"></a>', '',
+              ('[DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. With matching inputs and initial trainable values, steps 278559.0 and 278562.0 differed on all 168 first-step LoRA B gradient tensors. Step 278682.0 matched all 1,966,080 zero-gradient LoRA A decay values after repair. With reduced-precision BF16 reduction disabled on both sides, 278738.0 matched all first-layer Q, K and V projection values with bias. In the two-step replay 278832.0, relative gradient errors were 4.69% and 6.40%. 281017.0 and 281031.0 isolated attention backend differences. Native cuDNN replay 281034.0 still had gradient errors of 4.58% and 6.24%. Explicit cuBLAS replay 281202.0 reduced the first error to 1.41%, with 6.23% on the second step. Native bias reduction control 281290.0 yielded 1.44% and 6.06%. Math SDPA replay 281571.0 / 281575.0 reduced these to 1.35% and 5.10%, with 687 and 22,680 gradient values outside tolerance. In 284336.0 the first-batch log probabilities matched exactly. The two gradient counts changed to 255 and 52,674. The last-block replay reduced mismatches across seven LoRA B weight gradients from 98 to zero (284801.0 to 285058.0). Step 286486.0 matched all 16 last-block observations and all 12 attention tensors after changing the repeated-head gradient reduction. Steps 281571.0 and 286553.0 matched all 8,798,208 gradient values across two controlled steps with math attention. Step 287260.0 matched all 180 fixed-prefix score vectors with separate K/V bias and expanded grouped heads. Step 287294.0 retained that match with grouped heads handled by the framework. [Step 290651.0](../support/evidence/a-dpo-full-bias-20261223.md) also matched all 180 score vectors with the original K/V linear calls. Step 291440.0 reproduced both parameter updates and all 672 final moment tensors exactly from archived candidate gradients. With the verified second update, 291509.0 matched all 180 native fixed-prefix score vectors. Official training L2 remains open.'
+               if english else '[DPO 适配器对照](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) 复用 278360.0 超时前保存的原生数组，候选由 278390.0 补齐。分别固定两份适配器后，两个后端共 303,872 个末位值相同。278559.0 和 278562.0 对齐输入及可训练初值后，首步 168 个 LoRA B 梯度张量均有差异。278682.0 修复后，LoRA A 零梯度衰减的 1,966,080 个值全部匹配。278738.0 在两端关闭 BF16 低精度归约后，首层带偏置 Q、K、V 投影逐值相同。278832.0 两步回放的梯度相对误差为 4.69% 和 6.40%。281017.0 和 281031.0 复核注意力后端差异。原生 cuDNN 回放 281034.0 仍有 4.58% 和 6.24% 的梯度相对误差。显式 cuBLAS 回放 281202.0 把首步降至 1.41%，第二步仍为 6.23%。281290.0 调整原生带偏置投影的归约后，两步分别为 1.44% 和 6.06%。数学注意力回放 281571.0 / 281575.0 降至 1.35% 和 5.10%，仍有 687 和 22680 个梯度值超差。284336.0 首批对数概率完全一致，两步梯度超差数变为 255 和 52674。末层回放 284801.0 至 285058.0 将七组 LoRA B 权重梯度差异从 98 个降至零，286486.0 调整重复头梯度的归约顺序后，末层 16 处观测和注意力 12 份张量均与原生逐位一致。281571.0 与 286553.0 在数学注意力受控回放中的两步共 8,798,208 个梯度值全部一致。287260.0 分开计算 K/V 偏置并展开分组头后，固定前缀的 180 个位置分数全部一致。287294.0 改由框架处理分组头后仍逐值一致。[290651.0](../support/evidence/a-dpo-full-bias-20261223.md) 保留 K/V 线性层原调用后，180 个位置的分数仍全部相同。291440.0 复用候选梯度，两步参数更新和末步 672 份动量张量均与原生逐值一致。291509.0 载入与第二步更新一致的参数后，固定前缀的 180 个位置分数均与原生逐值一致。官方训练 L2 仍待验证。')]
+    lines += ['', ('[Llama 3.1](../support/evidence/a-llama3-20261218.en.md) matched all 40,015,872 scores in 280643.0. 280869.0 matched all 312 sampled IDs given fixed probabilities. 280892.0 independently matched all sampled IDs and active scores. Full acceptance covers the two dated prompts.'
+                   if english else '[Llama 3.1](../support/evidence/a-llama3-20261218.md) 在 280643.0 的 40015872 个分数完全一致。280869.0 在固定概率下复现 312 个有效词元。280892.0 独立生成的采样词元与有效分数全部一致。完整验收限于两条固定日期提示。')]
+    lines += ['', '<a id="qwen2-prefix-scores"></a>', '',
+              ('[Qwen2-7B](../support/evidence/g-dataset-stream-20261217.en.md) matched all 1,520,640 scores at ten reconstructed divergence points in 280540.0. 280596.0 and 280619.0 matched all 430,189,056 scores on ten frozen cached trajectories with a shared RoPE buffer. 280874.0 and 280890.0 independently generated all 2,999 matching IDs on these ten prompts with a shared RoPE buffer. Full acceptance covers this configuration. Historical sampling remains unverified.'
+               if english else '[Qwen2-7B](../support/evidence/g-dataset-stream-20261217.md) 在 280540.0 重建十个分歧点，1520640 个分数全部一致。280596.0 和 280619.0 共用 RoPE 缓冲区，十条冻结缓存轨迹的 430189056 个分数均一致。280874.0 和 280890.0 共享旋转频率，十条提示独立生成的 2999 个词元全部一致。完整验收限于该配置，历史采样仍未核验。')]
+    lines += ['', '<a id="gemma3n-audio-scores"></a>', '',
+              ('[Gemma 3n E4B audio](../support/evidence/a-gemma3n-20261218.en.md) steps 283176.0 and 284036.0 matched all 1,676 parameters and 186 buffers. Each backend passed the template equality assertion. Both templates diverged across backends at token 8. Step 294471.0 matched all four inputs to layer 0 in an isolated AltUp replay. CUDA L2 remains open.'
+               if english else '[Gemma 3n E4B 音频](../support/evidence/a-gemma3n-20261218.md) 283176.0 与 284036.0 的 1,676 个参数和 186 个缓冲区全部一致。两端均通过模板一致性断言。跨框架比较时，两路均在第 8 个词元出现分歧。294471.0 独立回放 AltUp，第 0 层四支输入均与原生一致。CUDA L2 仍待验收。')]
+    lines += ['', '<a id="keye-video-scores"></a>', '',
+              ('[Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) passed the prefix assertion in 280731.0 and 280791.0. All 854 parameters and 39 buffers matched, but 2,469,520 scores exceeded tolerance. The first token difference was at step 60.'
+               if english else '[Keye 视频](../support/evidence/a-keye-vl-1-5-20261219.md) 在 280731.0 和 280791.0 通过前缀断言。854 个参数和 39 个缓冲区一致，2469520 个分数超差，第 60 步首次生成不同词元。')]
+    lines += ['', '<a id="merge-training"></a>', '',
+              ('[LoRA merge training](../support/evidence/b-lora-merge-unobserved-state-20261211.en.md) compared 280799.0 and 280803.0. After matching initial weights and both batches, relative gradient errors were 2.46% and 5.15%. Zero masks differed at four and six entries. A later controlled replay (285026.0) matched the first loss and all 336 gradient tensors exactly. [Step 290211.0](../support/evidence/a-merge-optimizer-20261222.md) matched both updates and all 672 moment tensors with archived gradients. Step 290243.0 matched both losses during consecutive training and all gradient, parameter and moment comparisons met tolerance with matching zero positions. Step 291267.0 matched all 290 merged tensors within tolerance and reproduced the saved response. Step 291451.0 matched all 23,550,080 scores across 155 generated tokens. Step 291729.0 restored all 672 AdamW moments on CUDA from a reconstructed checkpoint. Recovery from the original candidate checkpoint remains unverified.'
+               if english else '[LoRA 合并前训练](../support/evidence/b-lora-merge-unobserved-state-20261211.md) 对照 280799.0 与 280803.0。统一初值及两批输入后，梯度相对误差为 2.46% 和 5.15%，零值位置分别差 4 处和 6 处。 后续受控回放 285026.0 的首批损失与 336 份梯度逐位一致，[290211.0](../support/evidence/a-merge-optimizer-20261222.md) 使用归档梯度，两次参数更新和 672 份动量均一致。290243.0 连续两批训练的损失均相同，梯度、参数与动量均无超差，零值位置一致。291267.0 的 290 份合并权重均在容差内，生成回复与存档一致，291451.0 的 155 个生成词元及 23,550,080 个分数逐值一致。291729.0 从重建检查点恢复全部 672 份 AdamW 动量至 CUDA，尚未验证原候选检查点的恢复。')]
+    lines += ['', '<a id="classification-adapters"></a>', '',
+              ('All adapter tensors differed at four shared saved steps for [Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.en.md) and two for [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.en.md). With shared initial values, 280332.0 and 280428.0 measured 5.67% and 2.28% relative gradient error on the first InternVL2 microbatch. Step 283872.0 matched the native loss and score-head gradients, with 1,182 LoRA B values still outside tolerance. Step 284394.0 matched the native frozen QKV outputs and input gradients in an isolated recomputation probe. Step 284802.0 failed the pre-fix replay assertion. Against native gradients, all 4,400,896 values met tolerance and zero positions matched. [InternVL2 replay](../support/evidence/a-classification-replay-20261221.md) 286942.0 matched the loss, 70 intermediate tensors and all 4,400,896 gradient values exactly before the first update. Step 287166.0 matched all four accumulated gradients exactly. Parameters and both moments met tolerance after one update. Step 287245.0 replayed the clipped gradients from 287221.0 and matched all parameters and moments exactly. Steps 283806.0 and 283870.0 matched the first Qwen2.5 classification loss and all gradient zero positions. All 9,235,456 gradient values met tolerance. In a controlled Qwen2.5 replay, 291711.0 matched all four accumulated gradients, the first parameter update and both AdamW moments exactly. Step 294459.0 matched all 67 accumulated LoRA B gradients in isolated layer replays of microbatches 18 and 19. After restoring microbatch 18, step 294597.0 matched both losses and all 393 accumulated gradients per microbatch at 19 and 20. Step 292531.0 matched all 23 observations in the isolated InternVL2 attention replay for microbatch 30. Step 292553.0 matched the losses and accumulated gradients on microbatches 30–32. Step 292668.0 also matched microbatches 33–40 in two segments initialized from native parameters. Step 292726.0 separately matched parameters and both moments after updates 9 and 10 using archived native gradients. Training L2 remains open.'
+               if english else '[Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.md) 的四对同步数检查点与 [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.md) 的两对检查点中，每个适配器张量都有差异。共享初值后，280332.0 和 280428.0 的 InternVL2 首批梯度相对误差为 5.67% 和 2.28%。283872.0 的损失和评分头梯度与原生一致，LoRA B 梯度仍有 1,182 个值超差。284394.0 的冻结 QKV 局部重计算输出和输入梯度与原生逐位一致。284802.0 未复现修复前候选的梯度，相关断言失败。与原生对照时，4,400,896 个梯度值均满足容差，零值位置一致。[InternVL2 首批回放](../support/evidence/a-classification-replay-20261221.md) 286942.0 的损失、70 个中间张量及全部 4,400,896 个梯度值与原生一致，尚未更新参数。287166.0 四次累积梯度均逐值一致，首次更新后参数和两组矩估计均在容差内。287245.0 复用 287221.0 裁剪后的梯度，首次更新的参数及两组矩估计均逐值一致。283806.0 与 283870.0 的 Qwen2.5 分类首微批损失和梯度零值位置一致，9,235,456 个梯度值均满足容差。 291711.0 的 Qwen2.5 受控回放中，四次累积梯度、首次更新后的参数及两组 AdamW 矩估计均与原生逐值一致。294459.0 分层回放第 18、19 微批，67 组 LoRA B 累积梯度逐值一致。294597.0 恢复第 18 微批状态后，第 19、20 微批损失和每批 393 组累积梯度均逐值一致。292531.0 的 InternVL2 第 30 微批注意力独立回放中，23 处观测与原生一致。292553.0 第 30 至 32 微批的损失和累积梯度逐值一致。292668.0 从两组原生参数分段回放，第 33 至 40 微批也逐值一致。292726.0 另用原生归档梯度连续更新，第 9、10 步参数和两组动量均逐值一致。训练 L2 仍待验收。')]
+    lines += ['', '<a id="embedding-inputs"></a>', '',
+              ('[Embedding input check](../support/evidence/a-embedding-candidate-original-269015-20261216.en.md) 279388.0 matched all 392 initial LoRA tensors and all 437 ordered microbatches. Steps 279431.0 and 279577.0 found a 3.11% gradient difference after four microbatches. Step 284337.0 first diverged at block 0. Step 286320.0 matched all 28 block outputs on the first microbatch. The subsequent isolated replay 286555.0 matched 16,384 normalized values and their input gradients. [Step 287213.0](../support/evidence/a-embedding-attention-replay-20261221.md) matched InfoNCE loss and all 8,192 input gradients. Step 287234.0 matched all four losses and 392 accumulated gradients per microbatch before the first update. Step 292388.0 matched eight arrays in the isolated normalization replay on microbatch 38. Step 292488.0 matched losses and accumulated gradients on microbatches 38–40. Training L2 remains open. [ModernBERT](../support/evidence/a-modernbert-original-269473-20261216.en.md) 279426.0 matched the five archived input hashes and 137 of 138 initial parameters. Step 279641.0 verified corrected truncation bounds, while the classifier hash still differed. Even with shared initial values, all 138 gradients differed at 279905.0. After the LayerNorm fix, classifier output error dropped from 86.45% to 0.24% at 280024.0. Step 280053.0 reduced the gradient error to 0.56% with six zero mismatches. Step 280164.0 verified FP32 residual arithmetic but classifier error rose to 0.35%. Step 280253.0 measured 0.52% gradient error and nine zero mismatches. Step 284347.0 matched all 11 classifier replay checks exactly. Step 292430.0 matched all 82,944 values in the isolated layer 0 MLP LayerNorm replay with gradients disabled. Step 292504.0 matched 224 encoder observations against controlled cuDNN, with six head differences. Step 292590.0 matched all 1,536 head inputs in an isolated pooling replay. In step 292802.0 all six head observations matched for each of two saved inputs. Step 294303.0 replayed the head with the native output gradient and matched the input gradient and four parameter gradients exactly. [Step 286948.0](../support/evidence/a-classification-replay-20261221.md) matched embedding normalization and the first QKV projection. The first difference was at the attention output projection input. [Step 287192.0](../support/evidence/a-embedding-attention-replay-20261221.md) isolated five differences in 82,944 attention outputs. Training L2 remains open.'
+               if english else '[向量模型输入检查](../support/evidence/a-embedding-candidate-original-269015-20261216.md) 279388.0 的 392 个 LoRA 初值与 437 个微批逐批一致。279431.0 与 279577.0 在四次累积后梯度相对误差为 3.11%。284337.0 在第 0 层首次出现偏差。286320.0 的首微批 28 层输出均与原生一致。随后 286555.0 的独立归一化回放中，16,384 个输出和对应输入梯度均逐位一致。[287213.0](../support/evidence/a-embedding-attention-replay-20261221.md) 的 InfoNCE 损失与全部 8,192 个输入梯度值完全一致。287234.0 首次更新前的四次损失及每个微批累积的 392 份梯度均逐值一致。292388.0 在第 38 微批的归一化独立回放中匹配全部八个数组。292488.0 第 38 至 40 微批损失和累积梯度逐值一致。训练 L2 仍待验证。[ModernBERT](../support/evidence/a-modernbert-original-269473-20261216.md) 279426.0 匹配全部五处归档输入哈希和 138 个初值中的 137 个。279641.0 验证了截断边界修复，分类头哈希仍不同。279905.0 共享初值后 138 个梯度仍有差异。280024.0 验证 LayerNorm 修复后分类头输出相对误差从 86.45% 降至 0.24%。280053.0 的梯度相对误差降至 0.56%，零值位置仍差 6 处。280164.0 验证了 FP32 残差加法，分类头相对误差升至 0.35%。280253.0 的梯度相对误差为 0.52%，零值位置差 9 处。284347.0 分类头回放的 11 处结果逐位一致。292430.0 关闭梯度跟踪后，首层 MLP 前的 LayerNorm 独立回放中 82944 个值逐值一致。292504.0 与指定 cuDNN 的原生记录相比，编码器 224 处一致，分类头 6 处不同。292590.0 独立回放池化后，分类头输入的 1536 个值逐值一致。292802.0 用两份已保存的输入独立回放分类头，两路各六处观测均逐值一致。294303.0 使用原生输出梯度回放分类头，输入梯度和四组参数梯度均逐值一致。[286948.0](../support/evidence/a-classification-replay-20261221.md) 的嵌入归一化和首层 QKV 投影均与原生一致，首差位于注意力输出投影的输入。[287192.0](../support/evidence/a-embedding-attention-replay-20261221.md) 定位到 82,944 个注意力输出中的 5 个差异。训练 L2 仍待验收。')]
+    lines += ['', ('[ZeRO-3 step 294286.0](../support/evidence/a-resume-only-model-20261218.en.md) matched all 168 dropout RNG ranges between forward and recomputation. The first loss still differed from native.'
+                  if english else '[ZeRO-3 验证 294286.0](../support/evidence/a-resume-only-model-20261218.md) 的首轮与重算在 168 处 dropout 的随机数区间一致，首批损失仍与原生不同。')]
+    lines += ['', '<a id="regression-checkpoints"></a>', '',
+              ('Steps 279294.0 and 279296.0 matched the 25-step schedules for [text](../support/evidence/e-reg-llm-20261217.en.md) and [multimodal regression](../support/evidence/e-reg-mllm-20261217.en.md). All 392 LoRA tensors differed in each comparison. Steps 279320.0 and 279380.0 matched both first batches and found initial differences in LoRA A and the score heads. With shared initial values, 279435.0 measured relative gradient errors of 2.74% and 1.29%. Against 283776.0, steps 283821.0 and 283823.0 matched both first-batch losses and all gradient zero positions. Text regression had no out-of-tolerance gradients and multimodal regression had 238 out-of-tolerance values. After the RMSNorm change, 285391.0 matched the final two layers of multimodal regression but had 283 out-of-tolerance values overall. [Controlled checks](../support/evidence/a-regression-update-adjoint-20261222.md) matched the text optimizer update on archived gradients (290234.0) and seven multimodal backward observations (290224.0). Step 290348.0 reduced the first multimodal batch to nine differing gradient values, all within tolerance, with matching zero positions. Step 291264.0 matched the isolated K projection gradient with saved inputs. With ordered head reduction, 291482.0 matched both the K projection gradient and the LoRA B gradient on saved inputs. Step 292492.0 matched the fourth AdamW update in both isolated regression replays after restoring moment dtypes. Step 290749.0 still had 56 gradient zero mismatches at microbatch eight. Text regression replay 291300.0 matched all 14 observations across two microbatches with fixed native gradients at the QKV outputs. In 291481.0, three K projection gradient values differed across the two microbatches. Training L2 remains open.'
+               if english else '279294.0 和 279296.0 分别对齐[文本回归](../support/evidence/e-reg-llm-20261217.md)和[多模态回归](../support/evidence/e-reg-mllm-20261217.md)的 25 步训练。两项的 392 个 LoRA 张量均有差异。279320.0 和 279380.0 核对首批输入一致，LoRA A 与评分头的初值不同。279435.0 共享初值后两项梯度相对误差为 2.74% 和 1.29%。283821.0 和 283823.0 与 283776.0 的首批损失和梯度零值位置均一致。文本回归梯度无超差，多模态回归有 238 个值超差。调整 RMSNorm 后，285391.0 的多模态回归末两层梯度全部一致，全模型超差值增至 283 个。[受控验证](../support/evidence/a-regression-update-adjoint-20261222.md)中，290234.0 的文本回归归档梯度更新和 290224.0 的多模态反向七处观测均逐值一致。290348.0 的多模态首批梯度仅剩 9 个值不同，均在容差内，零值位置一致。291264.0 固定输入后，单独回放的 K 投影梯度完全一致。291482.0 使用有序归约后，归档输入下的 K 投影梯度和 LoRA B 梯度均与原生一致。292492.0 按参数类型恢复双矩后，两组回归的第 4 步 AdamW 独立更新均逐值一致。290749.0 连续训练至第 8 个微批时，梯度仍有 56 处零值位置不同。文本回归 291300.0 固定原生 QKV 输出梯度后，两个微批的 14 处观测均一致。291481.0 回放注意力反向传播时，两批 K 投影梯度合计有 3 个值不同。训练 L2 仍待验收。')]
+    lines += ['', '<a id="reward-gkd-checkpoints"></a>', '',
+              ('The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [multi-turn GKD](../support/evidence/a-gkd-multi-turn-20261219.en.md) adapters had relative errors of 2.31% at step 13 and 7.11% at step 99 respectively. With the same native step-13 adapter merged, both runtimes scored one 253-token reward input at 3.65625. In a controlled overflow test, the repaired AdamW skip signals matched across 13 attempts in both modes. Step 292436.0 matched the reward model scheduler at three checkpoints, with 56,619 adapter values still outside tolerance at step 13. Step 294453.0 matched the layer 0 RMSNorm output and input gradient under a fixed upstream gradient. Training L2 remains open.'
+               if english else '[奖励模型](../support/evidence/a-ppo-rm-20261218.md) 第 13 步和[多轮 GKD](../support/evidence/a-gkd-multi-turn-20261219.md) 第 99 步的归档适配器相对误差分别为 2.31% 和 7.11%。 两端合并同一份原生第 13 步适配器后，对同一条 253 词元输入的奖励分数均为 3.65625。受控溢出测试中，修复后的 AdamW 在两种模式下各 13 次跳步信号均与原生一致。292436.0 的奖励模型调度器在三个检查点均与原生一致，第 13 步仍有 56619 个适配器值超差。294453.0 回放奖励模型第 0 层 RMSNorm，输出及固定上游梯度下的输入梯度均逐值一致。训练 L2 仍待验收。')]
+    lines += ['', ('[Six SFT training comparisons](../support/evidence/sft-training-metrics-20261230.json) cover AWQ, BNB, HQQ, GPTQ, `test_llm_transformers_4_33` and prediction with generation. Each pair used the same model revision and training length. All 34 logged learning rates matched. Loss and gradient norm differed at every recorded point, starting at step 1. Each run used one RTX 4090. Only the GPTQ pair used the same physical card. Four native runs were checkpoint controls and two ran pytest. Candidate 275414.0 passed pytest but the wrapper exited with code 124. Matching printed examples do not establish batch order or initialization. These comparisons use the precision of the logs and leave acceptance levels unchanged.' if english else '[六项 SFT 训练记录](../support/evidence/sft-training-metrics-20261230.json)覆盖 AWQ、BNB、HQQ、GPTQ、`test_llm_transformers_4_33` 和生成评估。每对使用相同模型版本和训练步数。34 对日志中的学习率全部一致，损失和梯度范数从首步起每次均有差异。每次各用一张 RTX 4090，仅 GPTQ 的两次记录来自同一张卡。原生侧四项使用检查点对照，另两项使用 pytest。生成评估候选 275414.0 的 pytest 通过，外层退出码为 124。打印样例相同不能证明批次顺序或初值相同。此处仅比较日志精度下的数值，验收等级不变。'), '']
+    lines += ['', ('[AWQ LoRA updates](../support/evidence/awq-adapter-deltas-20261230.json) · At step 25, the relative error was 2.80% for the concatenated A and B factors and 31.46% for the weight update `4 × BA`. Across five checkpoint pairs, `gate_proj` and `up_proj` accounted for about 78% of the squared update error. The first saved pair was at step 5, so the comparison cannot identify where training first diverged.')
+               if english else '[AWQ LoRA 权重增量](../support/evidence/awq-adapter-deltas-20261230.json) · 第 25 步，拼接 A、B 参数的相对误差为 2.80%，权重增量 `4 × BA` 的相对误差为 31.46%。五对检查点中，`gate_proj` 和 `up_proj` 合计占增量误差平方和约 78%。最早保存的检查点在第 5 步，无法据此定位训练首次分叉。']
+    lines += ['', ('[BNB batch shapes](../support/evidence/bnb-padded-rows-20261230.json) · At all 11 training and evaluation log entries in Jittor step 275501.0, the first appearances of padded row counts matched the offline replay for both projection widths. Each width had 88 training shapes and one evaluation shape. Repeated shapes, sample identity and gradients remain unverified.'
+                   if english else '[BNB 批次形状](../support/evidence/bnb-padded-rows-20261230.json) · Jittor 步骤 275501.0 的 11 个训练与验证记录点中，两个投影宽度的填充行数首次出现顺序均与离线重建一致。每个宽度包含 88 种训练形状和 1 种验证形状。重复形状的顺序、样本身份及梯度仍待核实。')]
+    lines += ['', ('[Qwen-7B-Chat input replay](../support/evidence/qwen7-tokenizer-replay-20261230.json) · The original QWenTokenizer and Qwen2 produced identical input ID and label digests for 198 training and two validation examples. All 89 distinct padded row counts first appeared in the same order as in Jittor step 276986.0. Both historical runs used Transformers 4.56.2. The logs cannot confirm the identity of every batch, and first-step losses differed.'
+                   if english else '[Qwen-7B-Chat 输入复核](../support/evidence/qwen7-tokenizer-replay-20261230.json) · 使用原版 QWenTokenizer 和 Qwen2 分词器处理 198 条训练样本与 2 条验证样本，输入 ID 和标签摘要均一致。89 种填充行数首次出现的顺序与 Jittor 步骤 276986.0 相同。两端历史运行均使用 Transformers 4.56.2。日志无法确认每批样本的身份，两端首步损失仍有差异。')]
+    lines += ['', ('[SFT token counts](../support/evidence/sft-label-windows-20261230.json) from an offline Qwen2 replay are consistent with 88 printed training accuracies across seven tests. For five tests with 25 training steps each, 12 of 25 paired evaluations imply equal numbers of correct tokens out of 205. All 25 validation losses differ. The replay cannot establish historical batch order or prediction equality. Acceptance levels are unchanged.'
+                   if english else '[SFT 监督词元复核](../support/evidence/sft-label-windows-20261230.json)使用 Qwen2 分词器离线重建分母，七项测试的 88 条训练准确率均与重建结果相容。五项带验证的 25 步对照每次验证有 205 个监督词元，25 对记录中有 12 对推算的命中数相同，验证损失则逐次不同。无法由此证明历史批次顺序或预测内容相同，验收等级不变。'), '']
+    lines += ['', ('[Generation evaluation during SFT](../support/evidence/sft-prediction-evaluation-20261230.json) '
+                   'compares native control 279225.0 with candidate 275414.0. Both selected step 5 by ROUGE-L and '
+                   'neither reloaded the best checkpoint at the end. At steps 5, 10 and 15, respectively 2, 3 and 4 '
+                   'of four replies matched. All four reported scores matched at step 15 despite differences in 392 '
+                   'adapter tensors. At step 17 all four scores differed again (ROUGE-L 50.716973 vs 51.608008). '
+                   'Only aggregate scores were compared at step 17. Candidate replies and final weights remain '
+                   'unverified. The outer exit code remains 124.' if english else
+                   '[SFT 生成评估](../support/evidence/sft-prediction-evaluation-20261230.json)中，原生对照 279225.0 '
+                   '和候选 275414.0 均按 ROUGE-L 选中第 5 步，结束时均未重新加载最佳检查点。第 5、10、15 步的四条回复中，'
+                   '分别有 2、3、4 条相同。第 15 步四项评分一致，但适配器仍有 392 个张量不同。第 17 步四项评分再次出现差异，'
+                   'ROUGE-L 分别为 50.716973 和 51.608008。末步仅比对汇总分数，候选逐条回复和末步权重尚未核实。外层退出码仍为 124。'), '']
+    lines += ['', '<a id="quantized-adapter-logits"></a>', '',
+              ('[AWQ](../support/evidence/a-awq-20261218.en.md) and [GPTQ](../support/evidence/a-gptq-20261218.en.md) checks in 278691.0 and 278692.0 reused step-25 adapters. Both matched the native top token. Maximum absolute logit differences were 0.06934 and 0.02734 respectively. Both remain at L1. With FlashAttention 2, AWQ 283047.0 (split_k_iters=1) and GPTQ 283045.0 each matched all 152,064 native final-position logits for one fixed prompt. Training parity remains open. Step 279236.0 matched the AWQ 25-step schedule with 2.80% final adapter relative error. Steps 279227.0 and 279229.0 matched the 25-step schedules for [BNB](../support/evidence/a-bnb-20261218.en.md) and [HQQ](../support/evidence/a-hqq-20261218.en.md). Final adapter relative errors were 2.80% and 3.27%.'
+               if english else '[AWQ](../support/evidence/a-awq-20261218.md) 和 [GPTQ](../support/evidence/a-gptq-20261218.md) 在 278691.0 和 278692.0 复用第 25 步适配器，首选词元均与原生一致。末位输出最大绝对差分别为 0.06934 和 0.02734，均维持 L1。启用 FlashAttention 2 后，AWQ 283047.0（split_k_iters=1）与 GPTQ 283045.0 在固定提示下各有 152,064 个末位分数与原生逐位相同，训练仍待对齐。279236.0 对齐 AWQ 的 25 步训练，末步适配器相对误差为 2.80%。279227.0 和 279229.0 分别对齐 [BNB](../support/evidence/a-bnb-20261218.md) 与 [HQQ](../support/evidence/a-hqq-20261218.md) 的 25 步训练，末步适配器相对误差为 2.80% 和 3.27%。')]
+    lines += ['', '<a id="arc-predictions"></a>', '',
+              ('[ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Full acceptance includes fixed-order CUDA L2 in 280968.0 and 280971.0 with identical scores and predictions, 6/10 Easy and 5/10 Challenge.'
+               if english else '[ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。完整验收包含 280968.0 和 280971.0 的固定顺序 CUDA L2，分数与预测全部一致，Easy 为 6/10，Challenge 为 5/10。')]
+    lines += [('[RealWorldQA inputs](../support/evidence/realworldqa-inputs-20261230.json) · Offline checks reproduced the same grids and all 82,536,384 FP32 pixel values across ten images in both environments. Omitting the second JPEG encoding changed nine images. The archived service counted 84 generated tokens per side. Retokenizing the replies yields 74 and cannot recover the original token IDs.'
+               if english else '[RealWorldQA 输入](../support/evidence/realworldqa-inputs-20261230.json) · 两端离线重建的十张图网格一致，82,536,384 个 FP32 像素值全部相同。省略第二次 JPEG 编码会改变九张图。两端服务各记录 84 个生成词元，回复重新分词后各有 74 个词元，无法还原原始生成 ID。'), '']
+    lines += ['', '<a id="realworldqa-ten"></a>', '',
+              ('[RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Native step 284026.0 matched all ten predictions and scores from 280202.0. Numerical CUDA L2 remains open.'
+               if english else '[RealWorldQA 质量复测](../support/evidence/g-astra2-realworldqa-20261220.md) 在 280202.0 单张 RTX 4090 上完成。候选端在评分前收到 10 份响应，答对 7 题，与原生总分一致。旧作业 254758.0 的 0 分记录保留，原生 284026.0 与候选 280202.0 的十题预测和判分逐项相同，数值 CUDA L2 仍待验证。')]
+    lines += ['', ('[ChatGLM4 layer 0](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · Ordered reduction in 293074.0 and CUDA rsqrtf in 293095.0 matched all 741,888 first-layer QKV values with fused bias. Segmented attention and layer output matched bit for bit in 293453.0 and 293490.0. Full L2 remains open.'
+                   if english else '[ChatGLM4 首层](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · 293074.0 调整归约顺序，293095.0 使用 CUDA rsqrtf，配合融合偏置后首层 741,888 个 QKV 值逐位一致。293453.0 与 293490.0 分段回放的注意力和首层输出逐位一致。完整 L2 仍未通过。')]
+    lines += ['', '<a id="omni-text-component"></a>', '',
+              ('[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. Standalone CUDA kernels matched all 12 filter coefficients, 64 inverse frequencies and 12 diagnostic sums under default initialization. In 292863.0, Jittor CUDA tensors with external initialization matched the native filter, inverse frequencies, mixed sums and full FP32 and BF16 position tables. In 292886.0, blockwise reads matched both archived weight digests for the output head and token embeddings. [Official L2](../support/evidence/b-omni-vision-313090.en.md) passed in 313090.0 with all 68 prediction vectors identical.'
+               if english else '[分段复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 分段复现的 9 个文本预测和 25 个图文预测均与原生逐值相同。独立 CUDA 核函数已复现默认初始化的 12 个滤波系数、64 个逆频率值和 12 个组合求和结果。292863.0 使用外部初始化函数写入 Jittor CUDA 张量，滤波器、逆频率、混合和与 FP32 和 BF16 全表均逐位一致。292886.0 分块读取输出层与词嵌入权重，两份摘要均与存档一致。[官方 L2](../support/evidence/b-omni-vision-313090.md) 已在 313090.0 通过，68 个预测向量全部相同。')]
+    lines += ['', '<a id="sft-paired-logits"></a>', '',
+              ('[SFT resume and template](../support/evidence/a-sft-originals-20261208.md) passed both shared-weight inference comparisons in 278277.0 on one RTX 4090. Each comparison matched all 151,936 last-position logits. With the native CUDA offset restored, 292458.0 matched all 144 forward observations on the first resumed microbatch. Step 279026.0 matched the native CUDA RNG offsets across four template microbatches. Relative gradient error fell from 24.06% to 2.95%, with 980 zero-mask mismatches. Steps 281320.0 and 281322.0 reduced these to 1.18% and 905 positions. Step 283220.0 matched the native output and input gradient exactly when replaying the frozen output layer on a sliced sequence. On the first microbatch, 283316.0 matched all six LoRA B tensors for layer 23 up_proj and q_proj. Training L2 remains open.'
+               if english else '[SFT 恢复和模板](../support/evidence/a-sft-originals-20261208.md) 在 278277.0 的同一张 RTX 4090 上通过两项共享权重推理对照，每项 151,936 个末位值全部相同。292458.0 恢复原生 CUDA 随机偏移后，续训首个微批的 144 处前向结果全部一致。279026.0 的模板前四个微批次 CUDA 随机计数均与原生一致，梯度相对误差从 24.06% 降至 2.95%，零值位置仍有 980 处差异。281320.0 与 281322.0 的归约对照中，误差降至 1.18%，零值位置相差 905 处。283220.0 回放冻结输出层的序列切片，前向结果与输入梯度均和原生逐位一致。283316.0 首个微批次的第 23 层 up_proj 与 q_proj 共六份 LoRA B 张量均逐位一致。训练 L2 仍待核验。')]
+    lines += ['', '<a id="sft-state-readback"></a>', '',
+              ('Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [eval_strategy](../support/evidence/a-eval-strategy-20261218.en.md) adapters in separate processes. Generated length or wording changed. With Transformers 4.56.2, steps 279186.0 and 279188.0 matched the candidate step counts of 39 and 25, with final adapter relative errors of 3.56% and 2.98%. '
+               'Steps 278353.0 and 278355.0 restored AdamW states from three [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.en.md) checkpoints and one [Liger](../support/evidence/a-liger-sft-20261218.en.md) checkpoint, respectively. Each check used one RTX 4090. Full training resume remains untested. Liger replay 291564.0 matched all 39 native score vectors using the same adapter and fixed prefix. In step 292841.0 all 39 draws and 40 RNG states matched on a shared probability matrix. Free generation remains unverified. Step 279225.0 matched 9 of 12 generated responses across steps 5, 10 and 15, including all four at step 15.'
+               if english else '278321.0 在独立进程重载 [epoch](../support/evidence/a-epoch-20261218.md) 和 [eval_strategy](../support/evidence/a-eval-strategy-20261218.md) 适配器，生成长度或措辞有变化。279186.0 和 279188.0 采用 Transformers 4.56.2 后分别与候选同为 39 和 25 步，末步适配器相对误差为 3.56% 和 2.98%。'
+               '278353.0 和 278355.0 分别读回 [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.md) 的三份和 [Liger](../support/evidence/a-liger-sft-20261218.md) 的一份 AdamW 状态。各用单张 RTX 4090，未验证完整续训。Liger 回放 291564.0 共享适配器并固定前缀后，39 个位置的分数均与原生一致。292841.0 共享固定概率矩阵，39 次抽样及 40 个随机数状态均一致，自由生成仍待核验。279225.0 对照第 5、10、15 步，12 条生成回复有 9 条完全一致，其中第 15 步全部一致。')]
+    lines += ['', '<a id="guard-logits"></a>', '', ('[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.en.md) passed L2 in 278107.0 on one RTX 4090 with the repaired configuration. All 151,936 last-token logits matched 241899.0 bit for bit. Earlier L1 and limited L4 records stand separately. Pinned counts are unchanged.'
+                  if english else '[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.md) 的单卡修复配置在 278107.0 通过 L2。原提示末位的 151,936 个值与 241899.0 逐位一致。沿用既有 L1 和限定 L4，固定版计数不变。')]
+    lines += ['', ('[YuFeng-XGuard](../support/evidence/a-yufeng-same-card-20261220.en.md) passed the original same-card L2 comparison in 280946.0. All 151,936 last-token logits matched 241928.0 exactly. The repaired profile leaves the pinned counts unchanged.'
+                  if english else '[YuFeng-XGuard](../support/evidence/a-yufeng-same-card-20261220.md) 在 280946.0 通过原同卡 L2 比较。末位 151,936 个值与 241928.0 逐位一致。修复配置单列，固定版计数不变。')]
+    lines += ['', '<a id="ovisocr2-vision"></a>', '',
+              ('[OvisOCR2](../support/evidence/f-astra3-ovisocr2-profile-20261220.en.md) passed the full-text assertion in 280211.0. All 29 visual checkpoints matched. First-step logits exceeded tolerance. L1 counts once.'
+               if english else '[OvisOCR2](../support/evidence/f-astra3-ovisocr2-profile-20261220.md) 在 280211.0 通过全文断言，29 个视觉检查点全等，首步 logits 仍超差。沿用已有 L1 计数。')]
+    lines += ['', '<a id="got-ocr-supplement"></a>', '',
+              ('[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0 and 275834.0. 279410.0 and 279411.0 passed the same check. All 128 top tokens matched. Layer 2 exceeded tolerance in 279411.0. In 279738.0 all 12 vision layers matched exactly, while 126 steps exceeded logits tolerance. L1 counts once.'
+               if english else '[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.md) 在 275774.0 和 275834.0 通过原始前 200 字符断言。279410.0 与 279411.0 也通过该断言。128 步最高分词元均相同，279411.0 的视觉第 2 层超差。279738.0 的 12 个视觉层均逐值一致，仍有 126 步 logits 超差。沿用已有 L1 计数。')]
+    lines += ['', '### ' + ('Pinned test records' if english else '固定版本测试记录'), '']
     lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
            '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',
            '| NVIDIA / CUDA | '+str(total['L1'])+(' selected L1 nodes' if english else ' 个选定 L1 节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes and current default pins' if english else '其他官方节点及当前默认固定版本')+' |',
@@ -632,8 +1513,88 @@ def unit_lines(registry,lock,english):
     review = 'unit-review-20261206.en.md' if english else 'unit-review-20261206.md'
     lines += ['', '[' + ('December 6 review and additional CUDA nodes' if english else '12 月 6 日复核与新增 CUDA 节点')
               + '](../support/evidence/' + review + ')', '']
+    for row in unit['additional_host_l1']:
+        name = row['nodeid'].split('::')[-1]
+        evidence = row['evidence'].removesuffix('.md') + ('.en.md' if english else '.md')
+        label = ('Host L1 passed. Native comparison pending.' if english
+                 else '主机 L1 通过，独立原生对照待补。')
+        if 'native_junit_sha256' in row:
+            label = ('Host L1 passed on both backends. Output comparison pending.' if english
+                     else '主机 L1 两端均通过，尚未逐条比对输出。')
+        lines += [f'<a id="host-{name}"></a>', '',
+                  f"[`{row['nodeid']}`](../{evidence}) · {row.get('step', row.get('run'))} · {label}", '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence.startswith('support/evidence/cuda-unit-'):
+            evidence = evidence.removesuffix('.md') + '.en.md'
+        if english and evidence in {
+            'support/evidence/a-lmdeploy-20261218.md',
+            'support/evidence/g-astra2-qwen2-5-vl-20261218.md',
+            'support/evidence/g-astra2-internvl2-20261218.md',
+            'support/evidence/g-astra2-internvl25-4b-20261219.md',
+            'support/evidence/b-astra2-ministral-reasoning-20261220.md',
+            'support/evidence/b-astra2-ministral-instruct-20261220.md',
+            'support/evidence/a-astra2-qwen25-7b-1m-20261219.md',
+            'support/evidence/a-astra2-skywork-o1-20261221.md',
+            'support/evidence/b-astra2-internvl3-9b-20261219.md',
+            'support/evidence/g-astra2-qwen2-vl-20261218.md',
+            'support/evidence/g-astra2-deepseek-vl-20261218.md',
+            'support/evidence/a-hqq-20261218.md',
+            'support/evidence/a-predict-with-generate-20261218.md',
+            'support/evidence/a-bnb-20261218.md',
+            'support/evidence/a-awq-20261218.md',
+            'support/evidence/a-eval-strategy-20261218.md',
+            'support/evidence/a-sampling-20261218.md',
+            'support/evidence/a-epoch-20261218.md',
+            'support/evidence/a-gptq-20261218.md',
+            'support/evidence/a-gemma3n-20261218.md',
+            'support/evidence/a-minicpmv-20261218.md',
+            'support/evidence/a-mplug3-20261218.md',
+            'support/evidence/a-valley-20261218.md',
+            'support/evidence/a-qwen2-5-omni-20261219.md',
+            'support/evidence/a-qwen2-audio-20261219.md',
+            'support/evidence/a-midashenglm-20261219.md',
+            'support/evidence/a-resume-only-model-20261218.md',
+            'support/evidence/a-liger-sft-20261218.md',
+            'support/evidence/a-llama3-20261218.md',
+            'support/evidence/a-ppo-rm-20261218.md',
+            'support/evidence/a-llm-transformers-4-33-20261218.md',
+            'support/evidence/a-gkd-multi-turn-20261219.md',
+            'support/evidence/a-keye-vl-1-5-20261219.md',
+            'support/evidence/a-reranker-20261219.md',
+            'support/evidence/a-qwen2-5-vl-20261219.md',
+            'support/evidence/f-astra2-minicpmo-image-20261219.md',
+            'support/evidence/f-astra2-minicpmv46-image-20261219.md',
+            'support/evidence/f-astra2-minicpmv45-image-20261219.md',
+            'support/evidence/a-minicpmv4-5-20261219.md',
+            'support/evidence/a-keye-vl-20261219.md',
+            'support/evidence/a-reranker2-20261219.md',
+            'support/evidence/a-interns1-20261219.md',
+            'support/evidence/b-internvl25-mpo-original-l1-20261210.md',
+            'support/evidence/g-app-llm-20261217.md', 'support/evidence/g-dataset-stream-20261217.md',
+            'support/evidence/e-reg-llm-20261217.md', 'support/evidence/e-reg-mllm-20261217.md',
+        }:
+            evidence = evidence.removesuffix('.md') + '.en.md'
+        if english and evidence.startswith('support/evidence/e-astra2-'):
+            evidence = evidence.removesuffix('.md') + '.en.md'
+        if english and evidence.startswith('support/evidence/e-astra3-'):
+            evidence = evidence.removesuffix('.md') + '.en.md'
+        if english and evidence == 'support/evidence/e-megrez-l1-20261217.md':
+            evidence = 'support/evidence/e-megrez-l1-20261217.en.md'
+        if english and evidence == 'support/evidence/e-prover-v2-l1-20261217.md':
+            evidence = 'support/evidence/e-prover-v2-l1-20261217.en.md'
+        if english and evidence == 'support/evidence/g-youtu-20261217.md':
+            evidence = 'support/evidence/g-youtu-20261217.en.md'
+        if english and evidence == 'support/evidence/g-app-mllm-20261217.md':
+            evidence = 'support/evidence/g-app-mllm-20261217.en.md'
+        if english and evidence == 'support/evidence/g-app-audio-20261217.md':
+            evidence = 'support/evidence/g-app-audio-20261217.en.md'
+        if english and evidence == 'support/evidence/e-hunyuan4b-20261217.md':
+            evidence = 'support/evidence/e-hunyuan4b-20261217.en.md'
+        if english and evidence == 'support/evidence/a-guard-reviewed-20261217.md':
+            evidence = 'support/evidence/a-guard-reviewed-20261217.en.md'
+        if english and evidence == 'support/evidence/g-agent-l1-20261217.md':
+            evidence = 'support/evidence/g-agent-l1-20261217.en.md'
         if english and evidence == 'support/evidence/d-reward-original32768-frozen500-20261212.md':
             evidence = 'support/evidence/d-reward-original32768-frozen500-20261212.en.md'
         if english and evidence == 'support/evidence/d-vlm-awq-original-cuda-20261210.md':
@@ -690,12 +1651,63 @@ def unit_lines(registry,lock,english):
             evidence = 'support/evidence/unit-review-20261206.en.md#nemotron'
         lines.append('- `' + record['nodeid'] + '` · ['
                      + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
+        if record['evidence'] == 'support/evidence/cuda-unit-313798.md':
+            lines[-1] += (' · 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.'
+                          if english else ' · 316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。独立配置 317529.0 的第 0 层 15 个测点一致。')
+        if record['evidence'] == 'support/evidence/cuda-unit-301155.md':
+            control = json.loads((ROOT / 'support/evidence/cuda-unit-301155-native.json').read_text())
+            if (control['nodeid'] != record['nodeid'] or control['exit_code'] != '0:0'
+                    or control['allocated_gpu_count'] != 1 or control['numerical_credit']):
+                raise ValueError('Review PaddleOCR-VL native control')
+            label = 'Native control only, text differs' if english else '原生功能对照，文本有差异'
+            lines[-1] += f" · {label} `{control['step']}`"
+            pair = json.loads((ROOT / 'support/evidence/paddle-prefix-316020.json').read_text())
+            if (pair['nodeid'] != record['nodeid'] or pair['numerical_credit'] or pair['official_rerun']
+                    or pair['comparison']['matching_prefix'] != 17
+                    or [r['exit_code'] for r in pair['steps']] != ['0:0', '1:0']):
+                raise ValueError('Review PaddleOCR-VL prefix diagnostics')
+            vision = json.loads((ROOT / 'support/evidence/paddle-vision-316278.json').read_text())
+            if (vision['nodeid'] != record['nodeid'] or vision['numerical_credit'] or vision['official_rerun']
+                    or vision['text_generation'] or vision['comparison']['reproduced'] != [True, True]
+                    or vision['comparison']['activations']['values'][0] != 'position'):
+                raise ValueError('Review PaddleOCR-VL visual diagnostics')
+            lines[-1] = '<a id="paddle-316020"></a>\n\n' + lines[-1]
+            lines[-1] += (' · Probe 316013.0 / 316020.0 diverged at token 18. The candidate prefix check failed. In 316285.0 / 316278.0 the first visual difference was position interpolation. In 316452.0 embeddings matched and the first LayerNorm differed. In 317167.0 normalization and QKV matched. The first mismatch was the attention output.'
+                          if english else ' · 对照 316013.0 / 316020.0 在第 18 个词元分歧，候选前缀检查失败。316285.0 / 316278.0 的视觉首差在位置插值。316452.0 嵌入已对齐，首个 LayerNorm 仍有差异。317167.0 归一化和 QKV 已对齐，首差移至注意力输出。')
     for record in unit['additional_cuda_l2']:
         evidence = record['evidence']
         if english and evidence.endswith('.md'):
             evidence = evidence[:-3] + '.en.md'
         lines.append('- `' + record['nodeid'] + '` · CUDA L2 · ['
                      + ('Reviewed paired evidence' if english else '双侧复核证据') + '](../' + evidence + ')')
+        if record['nodeid'] == 'tests/test_align/test_template/test_llm.py::test_qwen3':
+            suffix = '.en' if english else ''
+            lines[-1] += (' · `257281.0` → `317143.0`'
+                          + (' · Previous profile' if english else ' · 历史修复配置')
+                          + f' [`257281.0` → `278082.0`](../support/evidence/a-astra2-qwen3-4b-profile-20261219{suffix}.md)'
+                          + f' · [RoPE 313154.0](../support/evidence/cuda-unit-313154{suffix}.md)')
+    for record in unit['additional_cuda_l3']:
+        evidence = record['evidence']
+        if english:
+            evidence = evidence[:-3] + '.en.md'
+        lines.append('- `' + record['nodeid'] + '` · CUDA L3 · ['
+                     + ('Training and optimizer states' if english else '训练与优化器状态') + '](../' + evidence + ')')
+    for record in unit['additional_cuda_l4']:
+        evidence = record['evidence']
+        if english:
+            evidence = evidence[:-3] + '.en.md'
+        lines.append('- `' + record['nodeid'] + '` · CUDA L4 · ['
+                     + ('Paired inference measurements' if english else '同卡推理测量') + '](../' + evidence + ')')
+    merge_file = 'b-merge-training-logits-20261223.en.md' if english else 'b-merge-training-logits-20261223.md'
+    lines.append('- `tests/export/test_quant.py::test_lora_merge_export_minimal` · CUDA L3 · ['
+                 + ('Two training updates and optimizer states' if english else '两步训练及优化器状态')
+                 + '](../support/evidence/' + merge_file + ')')
+    full_sft = 'a-full-sft-state-20261217.en.md' if english else 'a-full-sft-state-20261217.md'
+    lines.append('- `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · ['
+                 + ('One update and checkpoint readback' if english else '单步更新与检查点读回')
+                 + '](../support/evidence/' + full_sft + ')')
+    lines.append('  ' + ('Steps 281215.0 and 281219.0 matched initial state and inputs, with token accuracy 70/93 and 69/93. Step 281282.0 matched all 24 layer outputs with split-K disabled for biased linear forwards. The initial 6,501 out-of-tolerance gradients fell to 101 in controlled steps 281284.0 and 281288.0, with 53 zero-mask differences. The math SDPA replay 285189.0 matched all 494,032,768 gradients from 281883.0 before the optimizer step. Step 285915.0 reused those archived gradients. All 14,281,984 logits matched and all updated parameters met tolerance with matching zero positions. Step 291629.0 passed one-step training L2 with its own gradients, checkpoint save and evaluation under math SDPA.'
+                          if english else '281215.0 和 281219.0 的初值和输入匹配，词元准确率为 70/93 和 69/93。281282.0 在带偏置线性层前向禁用 split-K 后对齐全部 24 层输出。281284.0 和 281288.0 的受控对照中，超差梯度值由 6501 个降至 101 个，零值位置仍相差 53 处。数学 SDPA 回放 285189.0 在更新前与 281883.0 的 494,032,768 个梯度值逐值一致。285915.0 使用归档梯度，14,281,984 个 logits 完全一致，更新参数均在容差内且零值位置一致。291629.0 在数学 SDPA 下使用自身反向梯度，完成更新、保存和评估，通过单步训练 L2。'))
     topk_file = 'c-topk4-cuda-20261208.en.md' if english else 'c-topk4-cuda-20261208.md'
     lines += ['<a id="c-topk4-cuda-20261208"></a>', '', '### ' + ('Group C: four top-k CUDA output-device cases' if english else 'C 组：4 项 top-k CUDA 输出设备配置'), '', ('Four original assertions pass under the CUDA device fixture on independent PyTorch and Jittor, with matching outputs and zero Jittor fallback. Assembly remains on CPU before the output transfer to CUDA. No GPU-only assembly or L4 claim. The other C GPU candidates remain open. ' if english else '独立 PyTorch 与 Jittor 在 CUDA 设备夹具下均通过四项原断言，输出对照一致且 Jittor fallback 为零。组装仍在 CPU 完成后输出到 CUDA，不宣称内部全 GPU 或 L4 通过。其余 C 组 GPU 候选继续开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + topk_file + ')', '']
     merged_file = 'c-merged-linear-cuda-20261208.en.md' if english else 'c-merged-linear-cuda-20261208.md'
@@ -743,6 +1755,29 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="d-sglang-stream-original-cuda-20261209"></a>', '', '### ' + ('Group D: original SGLang streaming CUDA function' if english else 'D 组：SGLang原流式CUDA函数'), '', ('Native original reused; candidate original passes at251750.0 with170BF16 CUDA parameters, actual CUDA logits and worker fallback0. No nonempty-content, independent numerical-parity or default-pin credit. ' if english else '复用原生原例；候选251750.0原函数通过，170个BF16参数和实际logits在CUDA、worker fallback0。不计非空内容、独立数值对齐或默认依赖通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_sglang_file + ')', '']
     d_full_file = 'd-plain-full100-original-cuda-20261209.en.md' if english else 'd-plain-full100-original-cuda-20261209.md'
     lines += ['<a id="d-plain-full100-original-cuda-20261209"></a>', '', '### ' + ('Group D: original full100-request CUDA inference' if english else 'D 组：完整100请求原官方CUDA推理'), '', ('The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. ' if english else '原函数在251668.3通过：100条有效物化回复，339个BF16参数/logits在CUDA，fallback0。新增一项L1，独立数值对齐未测。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_full_file + ')', '']
+    lines += [('[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. '
+               'The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). An offline CPU control found that nested indexing left the Jittor parent tensor unchanged. The CUDA write remains unverified.'
+               if english else '[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.md) 首轮回复和第二轮 303 个输入 ID 均一致。'
+               '图片回复首个词元即分叉，原生 295410.0 为 43288，Jittor 299802.0 为 3838。离线 CPU 对照中，嵌套索引赋值未改变 Jittor 原张量。CUDA 写入仍待验证。'), '']
+    lines += [('[Qwen2-VL pretraining](../support/evidence/pt-vision-pair-318038.json) · Step 318038.0 on one RTX 4090 compared the first vision block with and without input gradients at the frozen projection. The first difference was in LayerNorm, with 527,756 of 1,884,160 values differing by at most 1.431 × 10⁻⁶. The cached kernels use different reduction orders. Runtime dispatch remains unverified. No training update or acceptance credit.'
+               if english else '[Qwen2-VL 预训练](../support/evidence/pt-vision-pair-318038.json) · 318038.0 在单张 RTX 4090 上对比冻结投影开启和关闭输入梯度时的首个视觉块。首差出现在 LayerNorm，1,884,160 个值中有 527,756 个不同，最大绝对差约 1.431 × 10⁻⁶。两份缓存内核的归约次序不同，实际调用路径待核。未更新参数，不计入通过数。'), '']
+    lines += [('[Transformers deployment](../support/evidence/transformers-dataset-318977.json) · The native backend returned choices for all 1,000 requests in 318977.0. The original test prints the response count. This check does not measure answer quality.'
+               if english else '[Transformers 部署](../support/evidence/transformers-dataset-318977.json) · 318977.0 原生端的 1,000 条响应均包含候选项。原例打印响应数量，未评估答案质量。'), '']
+    lines += [('[LMDeploy dataset inputs](../support/evidence/lmdeploy-dataset-inputs-311470.json) · Native step 311470.0 served 1,000 requests with a KV cache fraction of 0.5. Both offline reconstructions matched on the full requests and all 154,531 prompt IDs. Only the token total can be checked against the server log. [Jittor step 318900.0](../support/evidence/cuda-unit-318900.en.md) returned 1,000 responses with choices. In 558 cases the first choice had empty or missing text. Per-token score parity remains unverified.'
+               if english else '[LMDeploy 数据集输入](../support/evidence/lmdeploy-dataset-inputs-311470.json) · 原生 311470.0 在 KV 缓存比例 0.5 下完成 1,000 条请求。两端离线重建的完整请求与 154,531 个提示 ID 均一致。原服务日志仅能核对词元总数。[Jittor 318900.0](../support/evidence/cuda-unit-318900.md) 返回 1,000 条带候选的响应，其中 558 条首个候选文本为空或缺失。逐词元分数尚未核对。'), '']
+    lines += [('[Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. '
+               'Both reported 154,531 prompt tokens. Native 306505.0 reported 29,937 generated tokens and Jittor 306982.0 reported 29,098. '
+               'The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.'
+               if english else '[Qwen2 数据集部署](../support/evidence/dataset-usage-306982.json)两端各完成 1,000 个请求，提示词元总数均为 154,531。'
+               '原生 306505.0 生成 29,937 个词元，Jittor 306982.0 生成 29,098 个。日志缺逐条回复，注意力和采样后端也不同。仅计功能证据。'), '']
+    lines += [('[Qwen2 deployment scores](../support/evidence/deploy-logprobs-274132.json) compare native 274132.0 with Jittor eager 306867.0 using retained logs. All 21 tokens including the end token matched in each mode. Selected log probabilities matched exactly at 6 positions without streaming and 2 with streaming. Maximum absolute differences were 0.031574 and 0.057778 respectively. The ordered top five matched at 19 positions in each mode. Both backends returned 28622 for 123 × 234. The correct result is 28782. The test did not assert arithmetic correctness. Direct server runs 274249.0 and 306856.0 did not print probabilities. Only functional results are credited.' if english else '[Qwen2 部署概率对照](../support/evidence/deploy-logprobs-274132.json)复用原生 274132.0 与 Jittor eager 306867.0 的日志。普通和流式各 21 个词元（含结束符）均相同。所选词元的 logprob 分别有 6 个和 2 个完全一致，最大绝对差分别为 0.031574 和 0.057778。两种请求各有 19 个位置的前五候选顺序一致。两端都将 123 × 234 答成 28622，正确值为 28782。原例未断言算术结果。直接启动服务的 274249.0 和 306856.0 未打印概率。仅登记功能结果。'), '']
+    lines += [('[Relative log probabilities](../support/evidence/deploy-logprob-gaps-306867.json) differed from the first token. '
+               'In each mode, 19 of 21 positions ruled out a common additive shift followed by FP32 rounding. '
+               'At position 17 both backends ranked the incorrect digit 6 first and the correct digit 7 third. '
+               'The logs show different attention and sampling backends, but do not isolate the cause.'
+               if english else '[候选词元间的对数概率差](../support/evidence/deploy-logprob-gaps-306867.json)从首个词元起就不同。'
+               '普通和流式请求各有 19/21 个位置无法用统一偏移和最终 FP32 舍入解释。'
+               '第 17 个位置两端均把错误数字 6 排在第一，正确数字 7 排在第三。两端注意力与采样后端不同，现有日志不足以确定原因。'), '']
     d_probability_file = 'd-logprobs-original-cuda-20261209.en.md' if english else 'd-logprobs-original-cuda-20261209.md'
     lines += ['<a id="d-logprobs-original-cuda-20261209"></a>', '', '### ' + ('Group D: two original logprobs CUDA functions' if english else 'D 组：两条 logprobs CUDA 原函数'), '', ('Both originals pass with native references reused;339BF16 candidate parameters/logits are CUDA, fallback0. All2067 returned probability scalars are finite with two top candidates per token. This adds two L1 nodes, without independent probability-parity or performance credit. ' if english else '复用原生参考，两条候选原函数通过；339个BF16参数/logits在CUDA，fallback0。返回2067个概率标量均有限，每token两个top候选。本批新增两项L1，不计独立概率数值对齐或性能通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_probability_file + ')', '']
     d_native_file = 'd-logprobs-native-cuda-20261208.en.md' if english else 'd-logprobs-native-cuda-20261208.md'
@@ -828,6 +1863,7 @@ def unit_lines(registry,lock,english):
     return lines
 
 def validation(registry,titles,lock,english):
+    history = load_history(registry, titles, lock)
     suffix='.en' if english else ''
     lines=['# '+('Validation records' if english else '验证记录'),'','[中文](validation.md) · [English](validation.en.md)','',
            ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
@@ -835,6 +1871,7 @@ def validation(registry,titles,lock,english):
            '['+('Support matrix' if english else '支持范围')+'](support'+suffix+'.md) · ['+('Testing' if english else '测试说明')+'](testing'+suffix+'.md)','',
            '<a id="unit-tests"></a>','', '## '+('Unit tests' if english else '单测'),'']
     lines+=unit_lines(registry,lock,english)
+    lines += history_overview(registry, english)
     details=load_details(set(titles))
     limits = cuda_4090_limits(titles)
     for key,title in titles.items():
@@ -842,6 +1879,9 @@ def validation(registry,titles,lock,english):
         lines+=['<a id="'+anchor(key)+'"></a>','','## '+title['en' if english else 'zh'],'',
                 '['+('Official example' if english else '官方示例')+']('+task_url(key,lock)+')','',
                 ]
+        if key in history:
+            lines += workflow_lines(history[key], lock, english, anchor(key))
+            lines += ['### ' + ('Device validation' if english else '设备验证记录'), '']
         if key in limits:
             lines += cuda_4090_lines(key, limits[key], lock, english)
         lines += [
@@ -879,7 +1919,7 @@ def validation(registry,titles,lock,english):
                     lines.append('| CPU | '+selected+' | '+('Selected original CPU case passed' if english else '原例 CPU 限定通过')+' | '+evidence+' | '+boundary+' |')
                     continue
                 if key=='examples/export/ollama.sh' and dev=='cpu':
-                    selected=('Local Qwen2.5-1.5B-Instruct; Modelfile-only export with explicit qwen2 model type and qwen2_5 template' if english else '本地 Qwen2.5-1.5B-Instruct；显式指定 qwen2 模型类型和 qwen2_5 模板，仅导出 Modelfile')
+                    selected=('Original ollama.sh with Qwen/Qwen2.5-1.5B-Instruct, automatic model and template selection' if english else '原始 ollama.sh 使用 Qwen/Qwen2.5-1.5B-Instruct，自动识别模型类型和模板')
                     evidence='['+('Original CPU export evidence' if english else 'CPU 原始导出证据')+'](cuda-evidence/ollama-cpu-modelfile-local.md)'
                     boundary=('The sole linked export entrypoint produced a byte-identical Modelfile against independent native Torch; program GPUs: 0. CUDA is unverified; Ollama create/run and GGUF conversion are separate workflows.' if english else '链接内唯一导出入口与独立原生 Torch 生成逐字节一致的 Modelfile；程序实际用卡 0。CUDA 未验证；Ollama create/run 与 GGUF 转换属于独立流程。')
                     lines.append('| CPU | '+selected+' | '+('Linked export case passed on CPU' if english else '链接内导出 case 在 CPU 通过')+' | '+evidence+' | '+boundary+' |')
@@ -1282,13 +2322,29 @@ def validation(registry,titles,lock,english):
                 evidence_link = evidence_page if evidence_page.startswith('../') else 'cuda-evidence/'+evidence_page
                 label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK, OCR_NOTEBOOK_TASK) else (
                     'Bounded result' if english else '限定结果')
-                lines.append('| [`'+script+'`]('+source_url+') | ['+label+']('+evidence_link+fragment+') |')
+                extra = ''
+                if script == QUANTIZE_TASK + '/bert/gptq.sh':
+                    label = ('Merge, 4-bit export and reload passed with cuDNN SDPA' if english
+                             else 'cuDNN SDPA 下合并、4-bit 导出和重载通过')
+                    quality = 'Separate unit test · 500 held-out samples' if english else '独立单测 · 500 条留出集'
+                    extra = f' · [{quality}](validation-d-export-bert-gptq-original-20261205.md)'
+                elif script == QUANTIZE_TASK + '/fp8.sh':
+                    label = ('Qwen2.5-3B-Instruct FP8 export passed' if english
+                             else 'Qwen2.5-3B-Instruct FP8 导出通过')
+                    quality = 'Separate unit test · perplexity on 512 samples' if english else '独立单测 · 512 条困惑度对照'
+                    extra = f' · [{quality}](validation-d-export-fp8-native-20261205.md)'
+                lines.append(f'| [`{script}`]({source_url}) | [{label}]({evidence_link}{fragment}){extra} |')
             if key == AGENT_INFER_TASK:
                 label = 'Verified' if english else '已验证'
                 page = AGENT_INFER_EVIDENCE + ('.en.md' if english else '.md')
                 lines.append(f'| `infer_stream` (`demo_agent.py`) | [{label}](cuda-evidence/{page}#infer-stream) |')
             if key == 'examples/export/quantize':
-                lines += ['', ('See each evidence page for the commands, runtime configuration and scope of its result.' if english else '各脚本的运行命令、配置和验收范围见对应证据页。'), '']
+                lines += ['', ('BERT GPTQ still shows numerical differences with default FlashAttention. '
+                               'The additional broad regression after FP8 export failed. The 12 focused checks passed. '
+                               'Independent unit tests add quality evidence without increasing script coverage.'
+                               if english else 'BERT GPTQ 默认 FlashAttention 路径仍有数值差异。'
+                               'FP8 导出后追加的广泛回归失败，后续 12 项定向回归通过。'
+                               '独立单测补充质量证据，不重复计入脚本覆盖数。'), '']
             elif key in (AGENT_DEPLOY_TASK, 'examples/deploy/bert', 'examples/deploy/lora', 'examples/deploy/seq_cls'):
                 lines += ['', ('The server and client entrypoints share one tested service configuration; they do not add two configuration passes.' if english else 'server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
@@ -1296,7 +2352,7 @@ def validation(registry,titles,lock,english):
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
                    (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
-            lines += ['', ('The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.' if english else '固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。'), '']
+            lines += ['', ('The unchanged script produced identical 489-byte Modelfiles with native PyTorch and the patched Jittor runtime. The older 516-byte comparison used a different local path and explicit model and template flags. Both runs cover CPU/meta export only. See the evidence for the exact runtime and file hashes.' if english else '原脚本在原生 PyTorch 与应用修复的 Jittor 环境中生成了逐字节一致的 489 字节 Modelfile。早期 516 字节记录使用不同的本地路径，并显式指定模型类型和模板。两次仅验证 CPU/meta 导出，具体运行环境与文件哈希见证据。'), '']
         if recorded and key not in (REFT_TASK, SELF_COGNITION_TASK, OCR_NOTEBOOK_TASK, GROUNDING_NOTEBOOK_TASK, 'examples/models/internvl3'):
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',

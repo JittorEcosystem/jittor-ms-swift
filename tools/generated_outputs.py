@@ -4,7 +4,11 @@ import os
 from pathlib import Path
 import stat
 
+from evidence_io import file_sha256 as _digest
 
+
+_LEGACY_OBSERVER = '347cc8e933258e4264d7fb08d539cd4f3fa928e8f38f1ee8a242a7b06bcd60cc'
+_HASH_SOURCE = Path(__file__).with_name('evidence_io.py')
 OUTPUTS = {'tests/general/test_arch.py': ('model_arch.jsonl',)}
 SCOPE = ('Original generated diagnostics only. A successful call does not establish '
          'successful configuration downloads, architecture correctness or device support.')
@@ -18,14 +22,6 @@ def _identity(info):
     return (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
 
-def _digest(path):
-    digest = hashlib.sha256()
-    with Path(path).open('rb') as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def capture(work, directory, nodes):
     names = expected_outputs(nodes)
     if not names:
@@ -34,6 +30,7 @@ def capture(work, directory, nodes):
     directory.parent.mkdir(parents=True, exist_ok=True)
     directory.mkdir(exist_ok=False)
     receipt = {'schema_version': 1, 'observer_sha256': _digest(__file__),
+               'hash_source_sha256': _digest(_HASH_SOURCE),
                'directory': str(directory.resolve()), 'files': {}, 'scope': SCOPE}
     for name in names:
         source, target = Path(work) / name, directory / name
@@ -61,6 +58,13 @@ def capture(work, directory, nodes):
     return receipt
 
 
+def _observer_matches(value):
+    digest = value.get('observer_sha256')
+    if digest == _LEGACY_OBSERVER:
+        return 'hash_source_sha256' not in value
+    return digest == _digest(__file__) and value.get('hash_source_sha256') == _digest(_HASH_SOURCE)
+
+
 def verify_record(record):
     names = expected_outputs(record.get('selected_nodes', []))
     value = record.get('generated_outputs')
@@ -70,7 +74,7 @@ def verify_record(record):
         return None
     if (not isinstance(value, dict) or value.get('schema_version') != 1
             or value.get('verified') is not True or value.get('scope') != SCOPE
-            or value.get('observer_sha256') != _digest(__file__)
+            or not _observer_matches(value)
             or not isinstance(value.get('files'), dict) or sorted(value['files']) != names):
         raise ValueError('Missing or invalid generated diagnostic retention receipt')
     directory = Path(value.get('directory', ''))

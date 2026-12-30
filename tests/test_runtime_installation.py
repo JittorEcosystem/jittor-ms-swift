@@ -11,21 +11,11 @@ import pytest
 import run_upstream_tests as runner
 import runtime_context as runtime
 import unit_evidence
+from _framework_receipts import distribution
 
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = 'tests/utils/test_teacher_advantage.py::test_local_fixture'
-
-
-def distribution(root, name, version):
-    directory = root / (name.replace('-', '_') + '-' + version + '.dist-info')
-    directory.mkdir(parents=True)
-    (directory/'METADATA').write_bytes(f'Name: {name}\nVersion: {version}\n'.encode())
-    (directory/'RECORD').write_bytes(b'package.py,sha256=fixture,7\n')
-    (directory/'INSTALLER').write_bytes(b'pip\n')
-    (directory/'WHEEL').write_bytes(b'Wheel-Version: 1.0\n')
-    (directory/'REQUESTED').write_bytes(b'')
-    return directory
 
 
 @pytest.fixture

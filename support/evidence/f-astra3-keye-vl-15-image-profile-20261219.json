@@ -1,0 +1,86 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_keye_vl_1_5",
+  "model": "Kwai-Keye/Keye-VL-1_5-8B",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276045.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-3250e799-714f-2b11-3dab-5200f92d28f9",
+    "elapsed": "00:04:10",
+    "sampled_peak_mib": 18736,
+    "transformers": "4.52.4",
+    "torch": "2.11.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "47b889902ae777d2b968f97eae845880a8fc4428",
+    "manifest_sha256": "0fe2d46bccd3998743b54104864059020771420a44556bc0a4fbfd084458ae69",
+    "files_verified": 36,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "cb2c9bb00b5e139530c46fcc30c2ad775e47598e84877c4067e24ac950d29922",
+      "junit.xml": "6a1cb039d6147af33086b3a52c35d311e504238605fe24a19e6aab4b8b6ae77a",
+      "receipt.json": "c4a374761b99c4887778c2998685f443667a46d43f7fc7fcdd76ee2d3b040490",
+      "received.json": "8c0549b50c1e183024cd62126d12ed414d5c22156e62b414716e785346bca1de",
+      "step": "3f9d557f9a585885c8b7009ee14e93374912013ed0dc0d46bcd18de2961f43d8",
+      "acct": "b4e45d611ad6a58d59a4d99eef8ee5511de444947c63ddeb479efc7de7a4b95c"
+    },
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "reply_sha256": "f9f1d156733e9b1a588c03793aee9957939c80d9bc91b63b3214f72c8d161a6e"
+  },
+  "jittor": {
+    "swift_commit": "3453a0de4f97dc034dafd99cdd2b47f2ad6cf21d",
+    "step": "278096.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+    "elapsed": "00:03:33",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 17668,
+    "transformers": "4.52.4",
+    "official_json_sha256": "08bc6177c96e4b759a71f431f001e67aeab6721bedcaab3ad880a7aac29f1bb2",
+    "raw_log_sha256": "cab79a71d5b0977189c504ced5be34e4173996306e2007c8e1fd306062d2ce62",
+    "junit_xml_sha256": "c0a8738557f6c0b39373e5f01d45716e248fdf21d82b5df78ffe21c66b698b95",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.52.4",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "d4e37439c383c42aa25ce241eb411d9bb89cdb99",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "718fc17cf55254c0887be011e9bcf391b3bf14f4dd181c9f06e4185e81b03305",
+    "received_sha256": "f870670a8d849d24af07057d53c05af1d16f30fa1b81a54db9e4500488cd744e",
+    "reply_sha256": "f9f1d156733e9b1a588c03793aee9957939c80d9bc91b63b3214f72c8d161a6e",
+    "lazy_execution": 0,
+    "KEYE_VISION_SDPA": 1,
+    "JITTOR_FLASH_ATTN_JITTOR": 0
+  },
+  "prior_raw_log_sha256": {
+    "276744.0": "5d6f1595090d6aad1cbb7ccf27af7e69ae047380cae24ca46d3a026a736751c3",
+    "277829.0": "29e97f1c8284bafda030f91563d2ab9623550d390c1cac519679f5756ae684b8",
+    "277868.0": "fe52ce0eaf4961199544b1d968cf105fd27e13182e1a211e62dcb67c769ae8e2"
+  },
+  "scope": "Native used ff512877. The Jittor profile reused the Keye loader fix with `KEYE_VISION_SDPA=1` to select vision SDPA after loading. It used immediate execution with optional FlashAttention disabled. Both runs passed the original 200-character check for the single-image Swift template. The complete 636-character replies matched exactly and their SHA-256 digests are recorded.",
+  "loader_commit": "3453a0de4f97dc034dafd99cdd2b47f2ad6cf21d"
+}

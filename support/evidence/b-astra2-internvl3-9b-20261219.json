@@ -1,0 +1,119 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_9b",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "47ed94595d607460bf0f3c5d0ec88ea5dec080a6",
+  "baseline_accepted": false,
+  "level": "configured CUDA L1",
+  "native": {
+    "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_9b",
+    "source_sha": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "media_sha": {
+      "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+    },
+    "hits": 2,
+    "urls": [
+      "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+      "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png"
+    ],
+    "step": "278883.0",
+    "torch": "2.13.0+cu130",
+    "transformers": "4.51.3",
+    "device": "NVIDIA GeForce RTX 4090",
+    "n": 1,
+    "exit": 0,
+    "source_after": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "peak": 20017793024,
+    "reserved": 21214789632,
+    "jittor_loaded": false,
+    "host": "cscg-qh06",
+    "allocated_gpu_count": 1,
+    "model": "OpenGVLab/InternVL3-9B",
+    "revision": "68add6218116b39337aeb33c303b964e44faf7f2",
+    "files": 25,
+    "manifest_sha": "ca24d07098c52ff4061b36d78a0ef4e06d73c5ea9047acd94215a59def1ed132",
+    "bytes_verified": 18282474800,
+    "junit_seconds": "17.808",
+    "sha256": {
+      "ready.json": "b89e507ae790d81bf51855a8e3bd0deddf3c90080a374b1b99daca28fb6f6989",
+      "sent.json": "b89e507ae790d81bf51855a8e3bd0deddf3c90080a374b1b99daca28fb6f6989",
+      "received.json": "4606b1369be9c062c3b5fac372d49eda22820dc5b7c122751a68b47508a2abdd",
+      "receipt.json": "90f873da7785974e2291660c08c1277c4f826ae5e93ea2fff8c4fe2eaf7178d0",
+      "junit.xml": "9d46afe4e3b46bef44e653e6b914705219ad545f1273512404b285994fd1092e",
+      "raw.log": "1b95334efdeac677801f715b92cd181241886a38564f4d9daae6dc658438ff73",
+      "step-full.txt": "bab12ec298b69005111720fbffd2b3a8f4c82793d00f7130e4dc08b29de6cd51",
+      "cgroup.txt": "fb82681683c268724eeadf05810e50651136945eb01f8f33a065c53671767f01",
+      "gpu.csv": "98a22724739b1e0adc477af6f4a9e4fdc92d1363357da655c12fc3c4ba089736",
+      "script-visibility.txt": "1bfa576fb688440f3df7e770e6785f45f1095d7cf456e816162ab4ea93e99c22"
+    },
+    "accounting_sha256": "e74d8c51df8402ee0d88ae1a4b299ebd6dc8d83d7b66e72ff764985e300a9fda",
+    "reply_sha256": [
+      "074ffe608c30c461022d2b037dd46ee159a76fa923a7036fe4073d20953557dc",
+      "074ffe608c30c461022d2b037dd46ee159a76fa923a7036fe4073d20953557dc"
+    ],
+    "runner_sha256": {
+      "vision3.py": "346b87c42da8bcb2b8658a039eea89cc08b49fa1cd6670815b8e92b66601ca0d",
+      "vision3.sbatch": "0ea7f1341a67574e9aca36c9ba0db5ee5d514a4ce0588d8a5ab75ecd2a77f96b",
+      "transfer.py": "f38b5ba5f517561daeeca20aea64896590f391c658a181af69ff2ad501f720a7"
+    }
+  },
+  "candidate": {
+    "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_9b",
+    "source_sha": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "media_sha": {
+      "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+    },
+    "hits": 2,
+    "urls": [
+      "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+      "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png"
+    ],
+    "step": "278956.0",
+    "torch": "2.0.2",
+    "transformers": "4.51.3",
+    "device": "NVIDIA GeForce RTX 4090",
+    "n": 1,
+    "exit": 0,
+    "source_after": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "peak": 20003236864,
+    "reserved": 20800602112,
+    "jittor_loaded": true,
+    "fallback": 0,
+    "stats": {
+      "hits": 0,
+      "misses": {
+        "no_backend": 3696
+      },
+      "casts": {},
+      "backend": null
+    },
+    "host": "cscg-qh06",
+    "allocated_gpu_count": 1,
+    "model": "OpenGVLab/InternVL3-9B",
+    "revision": "68add6218116b39337aeb33c303b964e44faf7f2",
+    "files": 25,
+    "manifest_sha": "ca24d07098c52ff4061b36d78a0ef4e06d73c5ea9047acd94215a59def1ed132",
+    "bytes_verified": 18282474800,
+    "junit_seconds": "349.358",
+    "sha256": {
+      "ready.json": "1d8d512bd8956f99dff2ad18a209a5f5f0f25bc684071a0290c85b540dd113c9",
+      "sent.json": "1d8d512bd8956f99dff2ad18a209a5f5f0f25bc684071a0290c85b540dd113c9",
+      "received.json": "f901780e42d7ddbbdcea549ebbc8390fcaf8e2599fb07176e770b43d577c5840",
+      "receipt.json": "7f1d317884c33ad635d164e74aa273f1f23cab6ab8caf78a6884a7374e266a8c",
+      "junit.xml": "f9acbf20e0662900be27de88df0332cadd6bf97d0f7f228d0e02c32c0bd70b74",
+      "candidate-yufeng.log": "2acb28c0f790f646cc9e2e8d0b16dc6f4616782bb9393af1c0e515346a6f2a0c",
+      "candidate-yufeng-placement": "da878779d71019c2cce52e2530f92cdd7f0946e283aa62a6b223fe8d13202497",
+      "candidate-yufeng-isolation": "30ec0a87ce5d016c52ece30d4b785298cc01ea96add3ca28bd6ab9985083e4bc"
+    },
+    "accounting_sha256": "2e10ad6407c62da9739bd673a81f909f97b293feb41e88e47bac0e4a7ae7c1d0",
+    "reply_sha256": [
+      "074ffe608c30c461022d2b037dd46ee159a76fa923a7036fe4073d20953557dc",
+      "074ffe608c30c461022d2b037dd46ee159a76fa923a7036fe4073d20953557dc"
+    ],
+    "runner_sha256": {
+      "vcan3.py": "5543db24197e9967ab7da3931b170c300274e6d1fec58115af5f2639338f459d",
+      "vcan3.sbatch": "9af3e3bdfdc95df36591843df3bd3ce5174bb8d904da5c9d371380af726327d5",
+      "transfer.py": "f38b5ba5f517561daeeca20aea64896590f391c658a181af69ff2ad501f720a7"
+    }
+  },
+  "equal_final_reply_hashes": true
+}

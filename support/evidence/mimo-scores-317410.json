@@ -1,0 +1,149 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_mimo",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "transformers": "4.56.2",
+  "model": "XiaomiMiMo/MiMo-7B-RL-0530",
+  "verified_files": 18,
+  "parameters_equal": 451,
+  "steps": {
+    "native": {
+      "step": "317411.0",
+      "peak_mib": 15516,
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "result": "COMPLETED 0:0",
+      "evidence_sha256": {
+        "cgroup.txt": "d7198eab2ff11711b8407f5705b7f4d84d21a1401d3b5d3e0553f29a9085c14d",
+        "step-full.txt": "1132df08d240085e69f386f1c1d78b6ab836209c1ca7679b96ca7207e223c784",
+        "gpu-monitor.csv": "7fca1d27e678f5fe160ddb8e87cae15492de9fdfc49feefeaf831fe2b3a5919d",
+        "raw.log": "4cc6b7b1afd1c8dc33fbe5d947db8db5d1787a612079dfbd2f4235c4fa3be87f",
+        "full-trajectory-result.json": "0ab0a3e989beaf0ada5fbc43c0207711b3daa0f785ffab8a4d0c7e2de283666d"
+      }
+    },
+    "candidate": {
+      "step": "317410.0",
+      "peak_mib": 15644,
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "result": "COMPLETED 0:0",
+      "evidence_sha256": {
+        "cgroup.txt": "db05c8a4d99429521562435e7c8d45bba0ed0b677a86cf392410d71e78b1e75b",
+        "step-full.txt": "90b897eb79be0e7dae2ede8687d0b83ca5b9a8790715ddeceaa102a65395a444",
+        "gpu-monitor.csv": "325d1f8b8f9ebbd8f67a0ff6ad6997c5ade96c0b20cd917b4b6b312a1665b9bd",
+        "raw.log": "b8ba5e2087063b3f1a9a545c2b9b26c98dc740fce0c211dc57e2efead6e9b373",
+        "full-trajectory-result.json": "c0e3232380932350a57d226d50f058bd90b38c7569c3671a2a23e3ad4736082f"
+      }
+    }
+  },
+  "native_pytest_reused": "253602.0",
+  "native_score_only": true,
+  "candidate_junit_sha256": "d81985e5fad3f81b6a19d0e1a67aa019beda0b584cd88a0945435eebd5bc2b55",
+  "original_assertions_passed": true,
+  "fallback": 0,
+  "candidate_library_sha256": {
+    "jittor_core.": "53a4f03108de04baa003aea7d5f4a7f1c0c8ca9a84d089ddacb834b06f597b48",
+    "jit_utils_core.": "749fc22b23b8be50ce8fa4ac9b16fbf87b499de3e5cb3fdd16e783aa33f12713",
+    "flash_attn_2_cuda_jittor.": "9df0014ac34cfdac9fdb74cd9fd703b7c4761f53ffdbf2dd72f96f44886788a2",
+    "flash_attn_2_cuda_jittor_packed.": "082657b2ff4f30cdff3c4bb1cb56206d365d540e71f2f944df80f637bc4a84aa"
+  },
+  "dtype": "bfloat16",
+  "prompt_lengths": [
+    26,
+    168,
+    26,
+    168
+  ],
+  "first_divergent_generated_token_one_based": [
+    null,
+    12,
+    null,
+    12
+  ],
+  "comparison_scope": "Only equal prefixes. Swift and Jinja each ran two requests. Each score must satisfy both bounds.",
+  "bounds": [
+    {
+      "rtol": 0.016,
+      "atol": 1e-05
+    },
+    {
+      "atol": 0.01,
+      "rtol": 0.01,
+      "scope": "Additional diagnostic nonrelaxation guard only; previous0.01was a descriptive statistic,not a formal full-model budget."
+    }
+  ],
+  "pair": {
+    "steps": [
+      "317411.0",
+      "317410.0"
+    ],
+    "issues": [
+      [
+        1,
+        "generated_sequence"
+      ],
+      [
+        1,
+        12,
+        "input"
+      ],
+      [
+        1,
+        "scores"
+      ],
+      [
+        3,
+        "generated_sequence"
+      ],
+      [
+        3,
+        12,
+        "input"
+      ],
+      [
+        3,
+        "scores"
+      ]
+    ],
+    "scores": [
+      {
+        "request": 0,
+        "total": 19415040,
+        "bad": 0,
+        "max_abs": 0,
+        "first": null
+      },
+      {
+        "request": 1,
+        "total": 1820160,
+        "bad": 979685,
+        "max_abs": 0.75,
+        "first": [
+          0,
+          0
+        ]
+      },
+      {
+        "request": 2,
+        "total": 19415040,
+        "bad": 0,
+        "max_abs": 0,
+        "first": null
+      },
+      {
+        "request": 3,
+        "total": 1820160,
+        "bad": 979685,
+        "max_abs": 0.75,
+        "first": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "comparator_sha256": "59e15e9a39026985f969588a0fb7f5084734d20597ec34069b2f4ce36ba0f84a",
+  "l2_passed": false,
+  "baseline_accepted": false
+}

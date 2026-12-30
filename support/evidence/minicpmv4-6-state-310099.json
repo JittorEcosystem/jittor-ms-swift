@@ -1,0 +1,27 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_minicpmv4_6",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "runs": [
+    {
+      "step": "310099.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:00:36",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "3c09e35851668f0a7ff807b80aaa6368146ffad28d2ff24579924f13ec07a5ad"
+    },
+    {
+      "step": "310099.1",
+      "host": "cscg-qh04",
+      "elapsed": "00:08:14",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "993c059ee038a9c58a389565b5712b55be5544c3acb9d5357de5aeeb245dc5d8"
+    }
+  ],
+  "state_manifest_sha256": "a33ab1144b64f8d66ed83727948c402dd364ff823a462710002bc672dde8af5f",
+  "entries": 781,
+  "model_revision": "9e1c1e66fc335c6d2f475ca178bae2328112bd9a",
+  "transformers": "5.7.0 / 5.7.0",
+  "prior_steps": "281061.0 / 291034.0"
+}

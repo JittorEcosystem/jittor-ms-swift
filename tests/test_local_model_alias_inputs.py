@@ -113,6 +113,40 @@ class LocalAliasReceiptTests(unittest.TestCase):
         self.assertEqual(audit['models'], [MODEL])
         self.assertEqual(audit['file_count'], len(FILES))
 
+    def test_local_alias_can_be_bound_with_an_independent_dataset(self):
+        manifest, _, _, _, _, _ = make_case(self.tmp_path)
+        data = json.loads(manifest.read_bytes())
+        dataset = self.tmp_path/'dataset'
+        dataset.mkdir()
+        arrow = dataset/'original.arrow'
+        arrow.write_bytes(b'original dataset payload')
+        receipt = self.tmp_path/'dataset-receipt.json'
+        identifiers = dict(dataset='example/rows', rows=3, content_sha256=facts(arrow)['sha256'])
+        json_new(receipt, dict(**identifiers, status='asset_load_completed',
+                               installation_identity_verified=True))
+        data['cache_roots'].append(str(dataset))
+        data['immutable_files'].append(dict(root=1, path=arrow.name, **facts(arrow)))
+        data['input_receipts'].append(dict(**identifiers, kind='dataset', path=str(receipt),
+                                           sha256=facts(receipt)['sha256']))
+        mixed = self.tmp_path/'mixed-inputs.json'
+        json_new(mixed, data)
+        result = access.snapshot(mixed)
+        self.assertIs(result['verified'], True, result['errors'])
+        self.assertEqual([r['model'] for r in result['model_snapshots']], [MODEL])
+        self.assertEqual(result['input_receipts'][1]['dataset'], identifiers['dataset'])
+
+        data['input_receipts'].append(data['input_receipts'][0])
+        duplicate = self.tmp_path/'duplicate-model.json'
+        json_new(duplicate, data)
+        rejected = access.snapshot(duplicate)
+        self.assertIs(rejected['verified'], False)
+        self.assertIn('one model', rejected['errors'][0]['error'])
+
+        receipt.write_bytes(b'{}')
+        changed = access.snapshot(mixed, expected=result)
+        self.assertIs(changed['verified'], False)
+        self.assertIn('preparation receipt changed', changed['errors'][0]['error'])
+
     def test_local_alias_rejects_download_claim_and_wrong_literal_alias(self):
         manifest, _, _, _, _, _ = make_case(self.tmp_path)
         data = json.loads(manifest.read_text(encoding='utf-8'))

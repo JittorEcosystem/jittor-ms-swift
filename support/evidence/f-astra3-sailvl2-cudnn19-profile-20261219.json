@@ -1,0 +1,86 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_sailvl2",
+  "model": "BytedanceDouyinContent/SAIL-VL2-2B",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "278138.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-d813000b-1bfa-885e-cd61-0de97b365732",
+    "elapsed": "00:00:26",
+    "sampled_peak_mib": 6588,
+    "transformers": "4.53.3",
+    "torch": "2.11.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "3c8b3be75dd51ef77b55e5149e7dbdebd2bbe4c5",
+    "manifest_sha256": "bb8f41d146c7f093496750319b7cbe30dd9684ce059246f95e620db64afb3230",
+    "files_verified": 23,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "0cc46b0c45971a12fda727e9efe4cebd23477bb4ed18b38e0ed70e0382b5d7c1",
+      "junit.xml": "faab9e56d2c90c74d1ad5ac6aa62f1e6da4ddafd8e4b75f9b4b359531fd419d8",
+      "receipt.json": "8f6769ebfbc9b3b1a6f9955ff5008573819def32756111735bcad876578a355a",
+      "received.json": "dfe1bf88da92e0476aa820f0055595d06fdc4878f88326e902c03ee1cd8fd6a7",
+      "step": "1ba72fc0d5a97181e3bf65970cdfb552eafb38ad790dd4c047e8af24dfe2a032",
+      "acct": "f19e4b05ef5ec2ed61abd6e78ab9d14eb0fcf94c7733de84fe18629de4f30b6a"
+    },
+    "cuda_sdpa": "math",
+    "config_overlay": "b9cb222833e7fec82be83b0b8812d91e3d61ecfdd244783b57bf9e9ac5a4a654"
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "278472.0",
+    "host": "cscg-qh09",
+    "uuid": "GPU-9bd8132a-6548-f4e0-545a-9b93a323f3e0",
+    "elapsed": "00:03:04",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 6660,
+    "transformers": "4.53.3",
+    "official_json_sha256": "ce41b090ad3533c14f4501f70a24c445c6d5be3c9ead27b2f47b7ca5ef53f72e",
+    "raw_log_sha256": "30d4afc7c7ffeb249c820afd44724bbe10d31805a4a5387c0e43e3c3f52cc18c",
+    "junit_xml_sha256": "24d45f32758d50e8f184bd94bbc7caf110ce140775c06b7fc304590c6a474cf9",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.53.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "3a033d006705f1bfb5c86ee92ca2910a63591057",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "452ec93e2616de689af27c63719947c6936f0535e489e5f77c79cbb956184efb",
+    "received_sha256": "089925c8ad4ab5431d6bbe6340388e25314e8ac8bed69f4a279544d67a151edf",
+    "cuda_sdpa": "math",
+    "config_overlay": "b9cb222833e7fec82be83b0b8812d91e3d61ecfdd244783b57bf9e9ac5a4a654"
+  },
+  "prior_raw_log_sha256": {
+    "278210.0": "6f70fc1c37b33532dca550512c4079e31fe6d9cfafccce153ad04a0c79ce70aa",
+    "278221.0": "d06da95ef5d666324afcfc7e7c9c01437a2396e22361fc1b0e4916e445c06f69",
+    "278278.0": "95146ebc4d87aae2970a6a5f3fc8256fb54f8a6d41ff131284bc433f3cfc5635",
+    "278426.0": "7df424e03e262cd2cf37fffb75bf5490156defd0b7a1f85724ceb8f219f3ee73",
+    "278435.0": "ae35b12be70db76b9aeca31fb2b2645ff41e7d520d5f7c99566f067088e6f5c1",
+    "278452.0": "471dc69a3c5787d3004afcc716328b05c86e788c25a14a711175094934e09837"
+  },
+  "scope": "The official SAIL-VL2-2B image, prompt and text assertion are unchanged. Both runs use BF16 and math SDPA. Jittor scales both query and key, uses FP32 reduction for matrix multiplication and loads an isolated cuDNN 9.19.0.56. Runtime mappings confirm all eight cuDNN libraries. Earlier traces retain the first mismatches at generated tokens 47 or 60."
+}

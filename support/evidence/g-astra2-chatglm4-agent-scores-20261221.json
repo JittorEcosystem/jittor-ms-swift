@@ -1,0 +1,104 @@
+{
+  "nodeid": "tests/test_align/test_template/test_agent.py::test_chatglm4",
+  "source_sha": "897804002c967799c185b2e73e636900c0fbeb0fabec2d21179d52291aa15909",
+  "model": "ZhipuAI/glm-4-9b-chat",
+  "revision": "2ae054fa9ef8c2ca335ee9ac3cf108ce86d823a8",
+  "transformers": "4.48.3",
+  "dynamic_sha": "cb7b04f1ba3026677a714807da539a0abe6437203eb95e1ebd3aeda0ec634a36",
+  "device": "NVIDIA GeForce RTX 4090",
+  "official": "ff512877",
+  "status": "L2 failed",
+  "fallback": 0,
+  "runs": [
+    {
+      "step": "284311.0",
+      "gpus": 1,
+      "junit_passed": 1,
+      "files": 24,
+      "bytes": 18802687417,
+      "receipt_sha256": "940a4b5d06c7eb29b4fc79e08989fbd5423e08d60862c2d1598219719e2953ec",
+      "turns": [
+        {
+          "initial": 161,
+          "shape": [
+            35,
+            151552
+          ],
+          "reply": "ebdf898409d1bdd410cef10dbf5c506e2e86dc62e812102f311e609daff5179f",
+          "ids": "40903e174da30e64c0ef4d8c4bcecd8978c9903e937fc879a2f6d8f53396ae1f",
+          "logits": "bbc6f65a16cb170a6c572515d1b087ecb7d19b06d357b942d48f980f6ede6007"
+        },
+        {
+          "initial": 239,
+          "shape": [
+            35,
+            151552
+          ],
+          "reply": "04b8bc79fbc70f907941af266aed0bdb519fb7e02b2f2a34ec4fbcc65f6e24df",
+          "ids": "3bf53f297610c4ed1297fb2040d41276b2e92cacb43f38068e1929bcb7c3f023",
+          "logits": "7c8e9a0d4a338f4e08d95197ccc308ea6b474d632a0f9ceae04a9e7d2db5941f"
+        }
+      ]
+    },
+    {
+      "step": "284517.0",
+      "gpus": 1,
+      "junit_passed": 1,
+      "files": 24,
+      "bytes": 18802687417,
+      "receipt_sha256": "6d69bcf66684166b30119d4af2b0baf3859839f5ea2c44189f1572db3459d9c5",
+      "turns": [
+        {
+          "initial": 161,
+          "shape": [
+            37,
+            151552
+          ],
+          "reply": "f651af0315928b1e122f13733c5e769ab8901408710da9c559135a0ff6157f6e",
+          "ids": "1da1e5322ba108bd36cf6f70c6af23b508f05d2b3cfdf8be77157438521f801b",
+          "logits": "fd37f79090cfec5b446138f1f1f9004793346bc13c6c8495a6e11ade1da389e9"
+        },
+        {
+          "initial": 241,
+          "shape": [
+            35,
+            151552
+          ],
+          "reply": "04b8bc79fbc70f907941af266aed0bdb519fb7e02b2f2a34ec4fbcc65f6e24df",
+          "ids": "e34d79eb4d4e26a99297227927d947c67f15bc970d2673ba13efbeaf47f65bc2",
+          "logits": "57d7df53e2c006b3df9332639e713d584cac04dea12717d168c0e4beca5b5aad"
+        }
+      ]
+    }
+  ],
+  "first_turn": {
+    "first_different_token_one_based": 13,
+    "native_then_candidate_ids": [
+      98862,
+      98326
+    ],
+    "native_scores": [
+      19.375,
+      19.25
+    ],
+    "candidate_scores": [
+      19.25,
+      19.25
+    ],
+    "atol": 0.01,
+    "rtol": 0.01,
+    "same_context_scores": 1970176,
+    "outside": 1093214,
+    "first_outside_zero_based": [
+      0,
+      0
+    ],
+    "max_abs": 0.375
+  },
+  "second_turn": {
+    "same_prompt": false,
+    "same_tokens": true,
+    "same_reply": true,
+    "compared_scores": 0
+  }
+}

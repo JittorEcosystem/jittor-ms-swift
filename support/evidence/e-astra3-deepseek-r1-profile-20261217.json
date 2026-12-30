@@ -1,0 +1,51 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_deepseek_r1_distill",
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "verified_files": 10,
+  "upstream_base": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "baseline_accepted": false,
+  "original_log_sha256": {
+    "273882.1": "1b14d0d1a730fb3ebfa74bb81385b50a69cf2127fee1afeb79d67dcfa364149c",
+    "273956.0": "e90f6c48a395341eb85da054ed04ef64e2413763b5d1671441e8ff663b8fbc59"
+  },
+  "historical_native_only": {
+    "step": "249432.0",
+    "host": "cscg-qh04",
+    "commit_prefix": "7f13a9d9",
+    "uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "junit_sha256": "a9fb7cab7feaffe0b68e7894a25606238a45e7cc5cde26475a7e532d37c53fec"
+  },
+  "template_commit": "94d6e214780fc87483203d66a5541e1ce52aabaf",
+  "template_sha256": "010504fb20ed9f67a266b2411293e39536d0e954b5b8b5565acb10bc65e86007",
+  "device": "NVIDIA GeForce RTX 4090",
+  "gpus_per_step": 1,
+  "jittor": {
+    "step": "274291.0",
+    "host": "cscg-qh09",
+    "uuid": "GPU-edf9a9ba-1a40-cda7-b857-2cfe9f1dc126",
+    "sampled_peak_mib": 4056,
+    "elapsed": "00:13:37",
+    "framework_and_compat": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+    "versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.56.2",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "sha256": {
+      "junit.xml": "b8e4eead84acda76eb4d95f9961a71ab1f4aeb1f548ba03fa0f43c7f7d3d50fe",
+      "raw.log": "1fc42eda53a958a79d9d18d3d998b079e40832052dc74ebd9daaf9ceec75f611",
+      "repaired.json": "30d9f3a1ae86164f2f682812963f0091a9a417b3b617d0283d7a035664527d08",
+      "memory.csv": "7d4dc22095e503ea914f7afb41f39ed1be8f904b4af2ac4e77eeeaee26a5d791",
+      "step": "2371700a1d181bca74b0b79a94e373aac25b95801c4794d0b92d83e863cba58b"
+    }
+  }
+}

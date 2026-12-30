@@ -5,9 +5,33 @@ Intel Extension for PyTorch and never changes package/version metadata.
 """
 from __future__ import annotations
 
-_INSTALLED = False
-_ORIGINAL_VALIDATE = None
-_ORIGINAL_GEMM = None
+from functools import wraps
+from threading import RLock
+
+_LOCK = RLock()
+_BINDINGS = ()
+
+
+def _restore(bindings):
+    conflicts = []
+    for owner, name, previous, installed in reversed(bindings):
+        if getattr(owner, name, None) is installed:
+            setattr(owner, name, previous)
+        else:
+            conflicts.append(name)
+    if conflicts:
+        raise RuntimeError("AWQ CPU binding ownership changed: " + ", ".join(conflicts))
+
+
+def uninstall_awq_jittor_cpu():
+    """Restore symbols still owned by this installation, leaving other patches alone."""
+    global _BINDINGS
+    with _LOCK:
+        if not _BINDINGS:
+            return False
+        bindings, _BINDINGS = _BINDINGS, ()
+        _restore(bindings)
+        return True
 
 
 def _candidate_cpu_namespace():
@@ -27,11 +51,14 @@ def _candidate_cpu_namespace():
 
 def install_awq_jittor_cpu():
     """Install the explicit AWQ GEMM route in a real Jittor CPU runtime."""
-    global _INSTALLED, _ORIGINAL_VALIDATE, _ORIGINAL_GEMM
-    if _INSTALLED:
-        return {"backend": "autoawq-gemm-jittor-cpu", "installed": True}
     if not _candidate_cpu_namespace():
         return {"backend": None, "installed": False}
+    with _LOCK:
+        return _install_cpu_bindings()
+
+
+def _install_cpu_bindings():
+    global _BINDINGS
 
     import jittor as jt
     import torch
@@ -54,12 +81,22 @@ def install_awq_jittor_cpu():
         "PEFT AWQ dispatch": peft_awq.__dict__.get("torch"),
     }
     for label, namespace in participants.items():
-        if namespace is None or not issubclass(namespace.Tensor, jt.Var):
+        if namespace is not torch or not issubclass(namespace.Tensor, jt.Var):
             raise RuntimeError(f"{label} did not capture the Candidate Jittor torch namespace")
 
-    _ORIGINAL_GEMM = awq_gemm.WQLinear_GEMM
-    _ORIGINAL_VALIDATE = quantizer_awq.AwqQuantizer.validate_environment
-    base_cls = _ORIGINAL_GEMM
+    quantizer = quantizer_awq.AwqQuantizer
+    if _BINDINGS:
+        owners = (quantizer, awq_gemm)
+        for current, (owner, name, _, installed) in zip(owners, _BINDINGS):
+            if current is not owner or getattr(owner, name, None) is not installed:
+                raise RuntimeError(f"AWQ CPU binding ownership changed: {name}")
+        return {"backend": "autoawq-gemm-jittor-cpu", "installed": True}
+
+    base_cls = awq_gemm.WQLinear_GEMM
+    original_validate = quantizer.validate_environment
+    if (getattr(original_validate, "_jittor_awq_cpu_patch", False)
+            or hasattr(base_cls, "_jittor_awq_backend")):
+        raise RuntimeError("AWQ CPU binding ownership is unknown")
 
     def _require_cpu_device_map(device_map):
         if device_map is None:
@@ -67,8 +104,6 @@ def install_awq_jittor_cpu():
         if isinstance(device_map, dict) and not device_map:
             raise RuntimeError("AWQ Jittor CPU backend rejects an empty device_map")
         values = device_map.values() if isinstance(device_map, dict) else (device_map,)
-        if not values:
-            raise RuntimeError("AWQ Jittor CPU backend rejects an empty device_map")
         for value in values:
             is_cpu = value == "cpu" or (isinstance(value, torch.device) and value.type == "cpu")
             if not is_cpu:
@@ -95,7 +130,7 @@ def install_awq_jittor_cpu():
             if self.w_bit != 4 or self.group_size != 128:
                 raise RuntimeError(
                     f"unsupported AWQ shape: bits={self.w_bit}, group={self.group_size}; "
-                    "this draft is scoped to the original 4-bit/group-128 checkpoint"
+                    "expected the original 4-bit/group-128 checkpoint"
                 )
             input_dtype = x.dtype
             # Preserve observed CPU IPEX lifecycle behavior without creating or
@@ -127,25 +162,41 @@ def install_awq_jittor_cpu():
     WQLinear_Jittor_CPU.__qualname__ = "WQLinear_Jittor_CPU"
     WQLinear_Jittor_CPU.__module__ = __name__
 
+    @wraps(original_validate)
     def validate_environment(self, device_map, **kwargs):
-        # Transformers 4.57.6 rewrites GEMM -> IPEX on a CPU-only host.
-        # Let the stock validator perform its availability/device-map checks,
-        # then restore the public checkpoint's GEMM format for our route.
         _require_cpu_device_map(device_map)
-        version_before = self.quantization_config.version
-        # Stock CPU validation mutates GEMM to IPEX but does not check that an
-        # IPEX kernel can actually be imported. We use this only for stock
-        # availability bookkeeping, then restore GEMM for our explicit route.
-        result = _ORIGINAL_VALIDATE(self, device_map, **kwargs)
-        if version_before == AWQLinearVersion.GEMM:
-            self.quantization_config.version = AWQLinearVersion.GEMM
-        return result
+        config = self.quantization_config
+        before = config.version
+        try:
+            return original_validate(self, device_map, **kwargs)
+        finally:
+            # Transformers may switch GEMM to IPEX before raising.
+            if before == AWQLinearVersion.GEMM:
+                config.version = before
 
     validate_environment._jittor_awq_cpu_patch = True
-    quantizer_awq.AwqQuantizer.validate_environment = validate_environment
-    # Transformers imports this symbol during AWQ module conversion.
-    awq_gemm.WQLinear_GEMM = WQLinear_Jittor_CPU
-    _INSTALLED = True
+    bindings = (
+        (quantizer, "validate_environment", original_validate, validate_environment),
+        (awq_gemm, "WQLinear_GEMM", base_cls, WQLinear_Jittor_CPU),
+    )
+    applied = []
+    try:
+        for binding in bindings:
+            owner, name, previous, replacement = binding
+            if getattr(owner, name) is not previous:
+                raise RuntimeError(f"AWQ CPU binding ownership changed: {name}")
+            try:
+                setattr(owner, name, replacement)
+            finally:
+                # A descriptor may update a binding and then raise.
+                if getattr(owner, name, None) is replacement:
+                    applied.append(binding)
+            if getattr(owner, name, None) is not replacement:
+                raise RuntimeError(f"AWQ CPU binding was not installed: {name}")
+        _BINDINGS = bindings
+    finally:
+        if not _BINDINGS:
+            _restore(applied)
     return {
         "backend": "autoawq-gemm-jittor-cpu",
         "installed": True,

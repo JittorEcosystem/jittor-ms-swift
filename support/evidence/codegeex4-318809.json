@@ -1,0 +1,144 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_codegeex4",
+  "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "scope": "Adapted score capture only. CUDA 13.0, cuBLAS 13.1.0.3, BF16 rotary buffer, lazy execution off, 1024 threads and shared reduction mode 2.",
+  "native_step": "312408.0",
+  "previous_step": "312409.0",
+  "candidate_step": "318809.0",
+  "gpu_count": 1,
+  "device": "RTX 4090",
+  "exit_code": 0,
+  "elapsed_seconds": 158,
+  "observed_peak_MiB": 18538,
+  "fallback_count": 0,
+  "new_official_acceptance": false,
+  "pytest_rerun": false,
+  "l2_passed": false,
+  "state_entries_matched": 284,
+  "matching_outputs": [
+    0,
+    2,
+    3
+  ],
+  "first_difference": {
+    "request": 1,
+    "token_position_1based": 26,
+    "native": 117356,
+    "candidate": 102090
+  },
+  "thresholds": {
+    "diagnostic": "abs(diff) > 0.01 + 0.01 * abs(native)",
+    "dtype": "abs(diff) > 0.00001 + 0.016 * abs(native)",
+    "union": "Either threshold exceeded"
+  },
+  "comparisons": [
+    {
+      "request": 0,
+      "previous": {
+        "total": 1818624,
+        "diagnostic": 428528,
+        "dtype": 354876,
+        "union": 460540
+      },
+      "current_same_prefix": {
+        "total": 1818624,
+        "diagnostic": 451128,
+        "dtype": 368332,
+        "union": 482204
+      },
+      "current": {
+        "total": 1818624,
+        "diagnostic": 451128,
+        "dtype": 368332,
+        "union": 482204
+      }
+    },
+    {
+      "request": 1,
+      "previous": {
+        "total": 1212416,
+        "diagnostic": 196607,
+        "dtype": 159192,
+        "union": 214439
+      },
+      "current_same_prefix": {
+        "total": 1212416,
+        "diagnostic": 216690,
+        "dtype": 171357,
+        "union": 233237
+      },
+      "current": {
+        "total": 3940352,
+        "diagnostic": 656328,
+        "dtype": 540025,
+        "union": 720009
+      }
+    },
+    {
+      "request": 2,
+      "previous": {
+        "total": 1363968,
+        "diagnostic": 447412,
+        "dtype": 389884,
+        "union": 478117
+      },
+      "current_same_prefix": {
+        "total": 1363968,
+        "diagnostic": 405305,
+        "dtype": 359972,
+        "union": 437563
+      },
+      "current": {
+        "total": 1363968,
+        "diagnostic": 405305,
+        "dtype": 359972,
+        "union": 437563
+      }
+    },
+    {
+      "request": 3,
+      "previous": {
+        "total": 19398656,
+        "diagnostic": 4245032,
+        "dtype": 3767774,
+        "union": 4686972
+      },
+      "current_same_prefix": {
+        "total": 19398656,
+        "diagnostic": 4343110,
+        "dtype": 3867815,
+        "union": 4776590
+      },
+      "current": {
+        "total": 19398656,
+        "diagnostic": 4343110,
+        "dtype": 3867815,
+        "union": 4776590
+      }
+    }
+  ],
+  "receipts_sha256": [
+    "592cff6a9e1db44453a4dc50db1f4bddc877513e59c9274c79bd380d9766ce8e",
+    "27e83579830f6faec31a3d7f7282aec4e71b2b00134cecd83e782682fd07631f"
+  ],
+  "array_sha256": [
+    [
+      "a7393e8fed06cbb6989aa9078ef0f070fb6e52d1263201e6fba1c1de3542463f",
+      "11b5d98424ee8e6b60d37d6ffd236ab68382b0fa8d404bfb983b3e3653c5ca9b",
+      "4e3e9abd0ed9b1f13f0a5432a47cfc4a8e6e63344d84da5b2ae98d9db170ec4e",
+      "81f7850dd4bff193cd5430150ae5015078866dfd366f3d8b5e50ea471857d7f2"
+    ],
+    [
+      "aa6ee8171c8748354fff525a66836df516f0d2b9839427091daab17767ca9ba0",
+      "689f748753e18f07b0632ec9431618dc5ab1c7273b00c8da903a362374ad1fcc",
+      "42787ac8f0f3a0f032ce941b1dc2f9feebc55658443fc8f49faedbfdd424b43e",
+      "cff4f6ba5f3d11304935ff526beae3c6d4cf0c236178268660786b5762a14dba"
+    ]
+  ],
+  "loaded_elf_sha256": {
+    "jittor_core.": "d796421cb1686e0bae713f0ed4b1ae42cfdcb2fc54de6d32eecb1a0d71e56557",
+    "jit_utils_core.": "32d92ac87465177ddfd43fd6bca8ea3b81d8a897456f671606aea161b8a699fe",
+    "flash_attn_2_cuda_jittor.": "4cab4e78b71d96e645a3b1c180eca5195703181556835e16d0987eb5afb7463a",
+    "flash_attn_2_cuda_jittor_packed.": "714831ca5b02bde911ed6690812c96603c2e127abcba8d65a75e9374a7a8d2c4"
+  }
+}

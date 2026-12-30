@@ -1,0 +1,113 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_qwen2_5_vl_batch_infer",
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "277556.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-d813000b-1bfa-885e-cd61-0de97b365732",
+    "elapsed": "00:04:51",
+    "sampled_peak_mib": 19318,
+    "transformers": "4.51.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "643fa78f70fc5f7c445f6deedf27338629e464ea",
+    "manifest_sha256": "67338f85577d809400453628bcf422ab956798355bd9ee91bc77a681b4d7f8d0",
+    "files_verified": 17,
+    "media": [
+      [
+        "https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen2-VL/demo_small.jpg",
+        "4311da242412eecb09bc9965c7f60c2e6d68f6eb91af7acdbfc39e3b039bdc2d"
+      ],
+      [
+        "https://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/baby.mp4",
+        "fc6562a172eb9cb3c760a3c9992349c1faa2c793c112b7b9e50bd5cb17c2164d"
+      ],
+      [
+        "https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen2-VL/demo_small.jpg",
+        "4311da242412eecb09bc9965c7f60c2e6d68f6eb91af7acdbfc39e3b039bdc2d"
+      ],
+      [
+        "https://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/baby.mp4",
+        "fc6562a172eb9cb3c760a3c9992349c1faa2c793c112b7b9e50bd5cb17c2164d"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "df8a1fa47eb99410f119e31a8c8ac4abf69dccead872fa404059d394293acf03",
+      "junit.xml": "d6dc9db19ff3c5e2e0028c0360e1bf54f3f6fb17c373abae35e43bc2a8da7b2e",
+      "receipt.json": "2d3cbeda57ba65fb343cfb4e90a0f39d4ec1ea773d5d995a44ecbdc7476d36d4",
+      "received.json": "7a14539a138325ab02ae82153b6eb3c2d1701ca6d886c798a97c491907eca475",
+      "step": "e3ae26a746e8a33c491170c1d25299c829cd53086cf23c74a7018a1991b6c3d1",
+      "acct": "8233c7eafac282d98a9814dbaa964984c0ffbddc06c381893f84223da4d6b683"
+    },
+    "swift_commit": "2b5f5377583d48cd8580440977b1e872b612654d"
+  },
+  "jittor": {
+    "swift_commit": "2b5f5377583d48cd8580440977b1e872b612654d",
+    "step": "277951.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-e0c8764d-4b51-62e5-f0d3-4aa27a8ddb68",
+    "elapsed": "00:11:13",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 22578,
+    "transformers": "4.51.3",
+    "official_json_sha256": "302923405180aab9c260e529a995d0ba59350c407e758980e2895d7fff00662c",
+    "raw_log_sha256": "04874dfbec0df3a08a2bf8fbb9537030d6d7660ab278a86757b717e9f8a9509b",
+    "junit_xml_sha256": "b26ef58d2cbd2c7024726790d047468aaedb7d7dc63f8f12dc563e4b2794f7bc",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.51.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "ca001c0aef5e4bf7e020fa98b12df49688cc23ab",
+    "media": [
+      [
+        "https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen2-VL/demo_small.jpg",
+        "4311da242412eecb09bc9965c7f60c2e6d68f6eb91af7acdbfc39e3b039bdc2d"
+      ],
+      [
+        "https://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/baby.mp4",
+        "fc6562a172eb9cb3c760a3c9992349c1faa2c793c112b7b9e50bd5cb17c2164d"
+      ],
+      [
+        "https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen2-VL/demo_small.jpg",
+        "4311da242412eecb09bc9965c7f60c2e6d68f6eb91af7acdbfc39e3b039bdc2d"
+      ],
+      [
+        "https://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/baby.mp4",
+        "fc6562a172eb9cb3c760a3c9992349c1faa2c793c112b7b9e50bd5cb17c2164d"
+      ]
+    ],
+    "receipt_sha256": "8095518bc255d196d880356b837377ce6c8717670c2337a9c87634e7c0771379",
+    "received_sha256": "9760a84580f8c755157ccc8c75294dec6b2e09a16095e8a2928996413ea853a5"
+  },
+  "prior_raw_log_sha256": {
+    "276059.0": "77c96bf3106dcfe66720e3ce442423fb563fe49250e6c4c06387656173645548",
+    "277437.0": "85600ecad56f99f8a18f1889d243b2921e5879cfd7bcbb411e1ee561077703ff",
+    "277661.0": "a1250c36980e41e2ea0f6bb20e29924fcb00605b96547bab7fbcaa7e18cb7011",
+    "277704.0": "09d454bacd6858313fe85dc9d087a32a0d4d409d5c3602c23fbe7d9b2fb5b206",
+    "277779.0": "2d538154d5e8bc51928acae034c2e0575b68c452462b678cd637c160ad56506a",
+    "277810.0": "66964baeca378215d9e22a98b77452e738a8d6a34e7c21dee2db4f0b71e17f77",
+    "277866.0": "32a64349684957bc56e77d2006be03d415b72a2b8447c0dcf821993c92855d15",
+    "277875.0": "de23fbc49268b4f811fa31cd9010dade5c0dd2fd4bc1c3e95df232476d849a3e",
+    "277892.0": "d2249f0778a31efad1f7e1ed76c791e9da900d6ac53c31603f46b16f69ee3e2e",
+    "277915.0": "bc2e3a0ba2a72401219413f26aa2f7f78f9ff612c7bbd18bcf665e01853c4c21",
+    "277925.0": "85fd04598b973bc429b02b147f3e38d245fbf8726ca7115e5cc352cdf3bc9563"
+  },
+  "scope": "Video responses disagreed on the original source in 276059.0. Diagnostic run 277437.0 found grid intervals of 1.08 and 1 seconds. Both backends enabled QWEN25_VL_PROCESSOR_FPS=true with 2b5f53775 to use the processor frame rate when sampling options are absent. Native execution retained read-only position tracing. Jittor ca001c0ae fixes placement for concatenation and unique_consecutive, tensor repeat counts and in-place bitwise OR. Optional FlashAttention was disabled. On each backend the two Swift batch replies matched direct model generation for the image and video as asserted. Across backends the 90 generated video tokens matched, while image generation diverged at token 59.",
+  "loader_commit": "2b5f5377583d48cd8580440977b1e872b612654d"
+}

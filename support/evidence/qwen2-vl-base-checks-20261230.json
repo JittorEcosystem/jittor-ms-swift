@@ -1,0 +1,60 @@
+{
+  "nodes": [
+    "tests/train/test_freeze.py::test_full_aligner",
+    "tests/train/test_sft.py::test_mllm_streaming"
+  ],
+  "method": "Verify five BF16 shards and hash each contiguous tensor after exact expansion to FP32. Match Full Aligner snapshots before any probe casts or frequency corrections. The three rotary buffers are separate from the 730 parameters.",
+  "checks": {
+    "digest": "3ab5f212235cdf9fd94de916ce5977987346edb79aafd087f5f2d8cf14417869",
+    "align_steps": [
+      "315641.0",
+      "315713.0",
+      "316395.0",
+      "316578.0",
+      "317239.0"
+    ],
+    "cancelled_initial_only": "315641.1",
+    "before_interventions": true,
+    "align_params": 730,
+    "values": 8291375616,
+    "promoted": 131,
+    "extra_bytes": 3343360,
+    "stream_steps": [
+      "316524.0",
+      "316775.0",
+      "316780.0"
+    ],
+    "embedding_count": 1336832,
+    "unique_ids": 21,
+    "sampled_count": 21504,
+    "stream_full_load_verified": false,
+    "credit": false
+  },
+  "source_manifest": "26ac3beae0de0e71ec13ea8b19743fdea357148851b9210b2514bcb8e73a52e8",
+  "shards": {
+    "model-00001-of-00005.safetensors": "eab4f4dc1abf860794c98ce3759b4ace1059fc0fc041ede76b88988b3557c132",
+    "model-00002-of-00005.safetensors": "0546b7cd070ff239de0f61a28770de6a0ac517ad313071e151653e38911ffb25",
+    "model-00003-of-00005.safetensors": "11368ea1e9c0039ca54012a74ac32d543a9e9d980b2d0ad7e93af0341ace1fe6",
+    "model-00004-of-00005.safetensors": "381e110d74db594cc24956af0e74a01ae02104497113a78926990c5bd1f395f6",
+    "model-00005-of-00005.safetensors": "e76ec4dc2e7c0dcbe3432e58fae08e62204a2ef2323069d85c8fa0affb87332a"
+  },
+  "state_sha256": {
+    "native": "1fed2c2a5f7a7eef781608dc5a1deac60de8fa59ef7fed66db9d9d5419c2b437",
+    "candidate": "b5a18210337268461344f8c29b91e0f2e56ef38a86fcbc6b9a4b547178207136"
+  },
+  "stream_scope": "Steps 316775.0 and 316780.0 supplied the embedding outputs before image insertion. Step 316524.0 failed. Its six sampled rows match both the merged file and loaded values. Step 315641.1 was cancelled and supplies initial state only.",
+  "prompt_ids": 373,
+  "input_sha256": "923a9d379d344e47c5ea36271257c54d5db09556f527e10bff391ab510465953",
+  "lookup_sha256": "bddc9704fb43cf5c4d3af4af2eba2671a1019b82d842dda9cc3559ddfb04986f",
+  "sample_sha256": {
+    "lm_head.weight#0": "5e035d3796a3406f4f1d7dd3571041be4c79992ebce06543c79b05af551299ef",
+    "lm_head.weight#152063": "59a2a8de8a04a175be8f5a87fdd29af9146f37ee4457e31ba76c56900f3b7853",
+    "lm_head.weight#76032": "8fd2cde74f77bc78550e38489560a5308926822a730aec1137d70c9fa258a537",
+    "model.language_model.embed_tokens.weight#0": "6f8b822c245223923c168398ab2fe4d4ea363c954134011f2d36c557dc27a801",
+    "model.language_model.embed_tokens.weight#152063": "eabb8343d6524db4baf1056dff2f86afdee1667701c1cd29428efea216ba4578",
+    "model.language_model.embed_tokens.weight#76032": "e7426719182ed446afc48ddb8862f3ad76e8ced9a92154c25b7629cac11ebb04"
+  },
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "new_cuda_runs": 0,
+  "acceptance_changed": false
+}

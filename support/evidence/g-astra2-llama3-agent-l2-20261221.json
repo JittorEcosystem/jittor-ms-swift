@@ -1,0 +1,78 @@
+{
+  "nodeid": "tests/test_align/test_template/test_agent.py::test_llama3",
+  "native": "284173.0",
+  "candidate": "286139.0",
+  "gpus_per_step": 1,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "turns": [
+    {
+      "turn": 0,
+      "same_ids": true,
+      "differences": [],
+      "matched_context_steps": 26,
+      "scores": 3334656,
+      "different": 0,
+      "max_abs": 0.0,
+      "outside": 0
+    },
+    {
+      "turn": 1,
+      "same_ids": true,
+      "differences": [],
+      "matched_context_steps": 78,
+      "scores": 10003968,
+      "different": 0,
+      "max_abs": 0.0,
+      "outside": 0
+    }
+  ],
+  "receipts": [
+    "42a124ca42fa1fc5a8eb5b79f0bfb2ae13ef66d52ae4cf30a5339efbce68e77a",
+    "3f8970106f4540d18124eaca9920b17b703dbb94adb64ff3edfda3a388b0e8b8"
+  ],
+  "flash_hits": 2912,
+  "fallback": 0,
+  "passed": true,
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": "CUDA L2",
+  "device": "RTX 4090",
+  "asset_files": 9,
+  "asset_bytes": 6434691517,
+  "rebuild": "286099.0",
+  "extension_manifest_sha256": "16c2e2ec1ad5331344b549ae42e2afed6b6fd9dfc34a7aeac9849ac0321c4e4c",
+  "runs": [
+    {
+      "step": "284173.0",
+      "model": "LLM-Research/Llama-3.2-3B-Instruct",
+      "revision": "4e7231b81c151c73632184994ac9a0149fcb22fd",
+      "source_sha": "897804002c967799c185b2e73e636900c0fbeb0fabec2d21179d52291aa15909",
+      "torch": "2.11.0+cu130",
+      "transformers": "4.48.3",
+      "exit": 0,
+      "digests": {
+        "junit.xml": "479fdd45c4821db364488c736c6d6583b4feea499ae73919f226558fb4ec96d5",
+        "received.json": "6dac28162cd515a76fb909af846e608c924db621519d79a7611a5458ef3d9c05",
+        "step.txt": "6b49b7f6d0e8d75832b4238d4d828a229ee21eeca308ea24636a0b4fde8d0380",
+        "isolation.txt": "915c42aad4ac5cf595b637f167da4d6b9429821f918f04596894336ce13f67c4",
+        "receipt.json": "42a124ca42fa1fc5a8eb5b79f0bfb2ae13ef66d52ae4cf30a5339efbce68e77a"
+      }
+    },
+    {
+      "step": "286139.0",
+      "model": "LLM-Research/Llama-3.2-3B-Instruct",
+      "revision": "4e7231b81c151c73632184994ac9a0149fcb22fd",
+      "source_sha": "897804002c967799c185b2e73e636900c0fbeb0fabec2d21179d52291aa15909",
+      "torch": "2.0.2",
+      "transformers": "4.48.3",
+      "exit": 0,
+      "digests": {
+        "junit.xml": "a1bc8af25538362ba10e72165d459e20ed7359f06c3ab6733f273db1aee661bd",
+        "received.json": "148dfbf616784a1fd7e02f2738094079cdf0ba752e3244bacfd7c3485c78c975",
+        "step.txt": "89222c5d8b3d3f520bcf8dda15823861bb8c457e264545f5af4d86abbbbc4fb2",
+        "isolation.txt": "1d8c5daaf6312f6c12c2d20cf60b36a497b391462660a42e26a3f91a22b3f564",
+        "receipt.json": "3f8970106f4540d18124eaca9920b17b703dbb94adb64ff3edfda3a388b0e8b8"
+      }
+    }
+  ]
+}

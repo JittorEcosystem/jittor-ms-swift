@@ -15,7 +15,7 @@ import pytest
 import runtime_context as runtime
 import unit_integration as integration
 import unit_profiles as profiles
-from test_runtime_installation import distribution
+from _framework_receipts import distribution
 from test_unit_profiles import CONFIG, FILES, NAME, measurements
 
 
@@ -125,7 +125,8 @@ def test_wrong_distribution_payload_or_owner_cannot_reach_framework_body(install
     elif fault == 'legacy-inherited':
         distribution(item.site, CONFIG['package'], CONFIG['version'])
     else:
-        shadow = tmp_path/'shadow'/item.config['module'];shadow.mkdir(parents=True)
+        shadow = tmp_path / 'shadow' / item.config['module']
+        shadow.mkdir(parents=True)
         (shadow/'__init__.py').write_text('__version__ = "0.1.0"\n')
         monkeypatch.syspath_prepend(str(shadow.parent))
     with pytest.raises(ValueError, match='Unit integration'):
@@ -141,7 +142,8 @@ def test_modern_integration_reopens_after_body_and_preserves_failure(installed_r
     with pytest.raises(LookupError) as captured:
         with runtime.runtime('jittor','cpu','ms-swift','4.5.2',record,profile=NAME,selected_nodes=[FILES[0]]):
             if fault == 'payload':
-                with (item.site/item.config['module']/'__init__.py').open('a') as stream:stream.write('\nchanged=True\n')
+                with (item.site/item.config['module']/'__init__.py').open('a') as stream:
+                    stream.write('\nchanged=True\n')
             elif fault == 'module-version':
                 sys.modules[item.config['module']].__version__ = 'wrong'
             else:
@@ -155,7 +157,8 @@ def test_modern_integration_reopens_after_body_and_preserves_failure(installed_r
 def test_record_cannot_resign_changed_actual_module_bytes(installed_recipe):
     item = installed_recipe
     record = run_candidate(item)
-    with (item.site/item.config['module']/'__init__.py').open('a') as stream:stream.write('\nchanged=True\n')
+    with (item.site/item.config['module']/'__init__.py').open('a') as stream:
+        stream.write('\nchanged=True\n')
     write_record(item.site, item.owner, item.config['module'])
     with pytest.raises(ValueError, match='metadata changed|payload differs'):
         profiles.verify_record(record)

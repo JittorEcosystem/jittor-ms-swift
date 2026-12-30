@@ -1,0 +1,411 @@
+{
+  "scope": "InternVL2_5-1B-MPO vision numerical comparison",
+  "node": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+  "source_tree": "3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa",
+  "patch_sha256": "0d614579e2095800e305345f7a323757354db0cb418ffe816fafecaaeed0e4f4",
+  "core_sha256": "2535eca5fb184b4a0d70e2b9b28287963a58f50c7353d76d7699eff1257851e5",
+  "comparison": {
+    "missing": [
+      "vision.000.input.pixel_values"
+    ],
+    "extra": [],
+    "failures": [
+      [
+        "language.000.logits",
+        104338,
+        151674
+      ],
+      [
+        "language.001.logits",
+        109597,
+        151674
+      ],
+      [
+        "language.002.logits",
+        99955,
+        151674
+      ],
+      [
+        "language.003.logits",
+        104498,
+        151674
+      ],
+      [
+        "language.004.logits",
+        88217,
+        151674
+      ],
+      [
+        "language.005.logits",
+        79888,
+        151674
+      ],
+      [
+        "language.006.logits",
+        92233,
+        151674
+      ],
+      [
+        "language.007.logits",
+        100738,
+        151674
+      ],
+      [
+        "language.008.logits",
+        110793,
+        151674
+      ],
+      [
+        "language.009.logits",
+        110078,
+        151674
+      ],
+      [
+        "language.010.logits",
+        125517,
+        151674
+      ],
+      [
+        "language.011.logits",
+        108893,
+        151674
+      ],
+      [
+        "language.012.logits",
+        127677,
+        151674
+      ],
+      [
+        "language.013.logits",
+        120805,
+        151674
+      ],
+      [
+        "language.014.logits",
+        109452,
+        151674
+      ],
+      [
+        "language.015.logits",
+        108429,
+        151674
+      ],
+      [
+        "language.016.logits",
+        123434,
+        151674
+      ],
+      [
+        "language.017.logits",
+        102945,
+        151674
+      ],
+      [
+        "language.018.logits",
+        117944,
+        151674
+      ],
+      [
+        "language.019.logits",
+        122088,
+        151674
+      ],
+      [
+        "language.020.logits",
+        123083,
+        151674
+      ],
+      [
+        "language.021.logits",
+        104721,
+        151674
+      ],
+      [
+        "language.022.logits",
+        116201,
+        151674
+      ],
+      [
+        "language.023.logits",
+        111781,
+        151674
+      ],
+      [
+        "language.024.logits",
+        117660,
+        151674
+      ],
+      [
+        "language.025.logits",
+        122027,
+        151674
+      ],
+      [
+        "language.026.logits",
+        117681,
+        151674
+      ],
+      [
+        "language.027.logits",
+        126616,
+        151674
+      ],
+      [
+        "language.028.logits",
+        133597,
+        151674
+      ],
+      [
+        "vision.000.vision",
+        1603473,
+        5248000
+      ],
+      [
+        "language.029.input.inputs_embeds",
+        308608,
+        1191680
+      ],
+      [
+        "language.029.logits",
+        85460,
+        151674
+      ],
+      [
+        "language.030.logits",
+        66537,
+        151674
+      ],
+      [
+        "language.031.logits",
+        72869,
+        151674
+      ],
+      [
+        "language.032.logits",
+        55285,
+        151674
+      ],
+      [
+        "language.033.logits",
+        69253,
+        151674
+      ],
+      [
+        "language.034.logits",
+        75781,
+        151674
+      ],
+      [
+        "language.035.logits",
+        64171,
+        151674
+      ],
+      [
+        "language.036.logits",
+        86088,
+        151674
+      ],
+      [
+        "language.037.logits",
+        63126,
+        151674
+      ],
+      [
+        "language.038.logits",
+        66973,
+        151674
+      ],
+      [
+        "language.039.logits",
+        83034,
+        151674
+      ],
+      [
+        "language.040.logits",
+        57219,
+        151674
+      ],
+      [
+        "language.041.logits",
+        53334,
+        151674
+      ],
+      [
+        "language.042.logits",
+        71907,
+        151674
+      ],
+      [
+        "language.043.logits",
+        57605,
+        151674
+      ],
+      [
+        "language.044.logits",
+        65095,
+        151674
+      ],
+      [
+        "language.045.logits",
+        80923,
+        151674
+      ],
+      [
+        "language.046.logits",
+        63247,
+        151674
+      ],
+      [
+        "language.047.logits",
+        60202,
+        151674
+      ],
+      [
+        "language.048.logits",
+        89410,
+        151674
+      ],
+      [
+        "language.049.logits",
+        61641,
+        151674
+      ],
+      [
+        "language.050.logits",
+        82101,
+        151674
+      ],
+      [
+        "language.051.logits",
+        68793,
+        151674
+      ],
+      [
+        "language.052.logits",
+        63840,
+        151674
+      ],
+      [
+        "language.053.logits",
+        60132,
+        151674
+      ],
+      [
+        "language.054.logits",
+        65732,
+        151674
+      ],
+      [
+        "language.055.logits",
+        77292,
+        151674
+      ],
+      [
+        "language.056.logits",
+        86812,
+        151674
+      ],
+      [
+        "language.057.logits",
+        56062,
+        151674
+      ],
+      [
+        "language.058.logits",
+        92289,
+        151674
+      ],
+      [
+        "language.059.logits",
+        62821,
+        151674
+      ],
+      [
+        "language.060.logits",
+        59332,
+        151674
+      ],
+      [
+        "language.061.logits",
+        57142,
+        151674
+      ],
+      [
+        "language.062.logits",
+        75023,
+        151674
+      ],
+      [
+        "language.063.logits",
+        60972,
+        151674
+      ],
+      [
+        "language.064.logits",
+        71398,
+        151674
+      ],
+      [
+        "language.065.logits",
+        68898,
+        151674
+      ],
+      [
+        "language.066.logits",
+        80378,
+        151674
+      ]
+    ],
+    "counts": {
+      "buffer": 25,
+      "inputs": 268,
+      "logits": 67,
+      "vision": 1
+    },
+    "max_abs": {
+      "buffer": 0.0,
+      "inputs": 5.4189453125,
+      "logits": 1.296875,
+      "vision": 22.875
+    },
+    "atol": 0.01,
+    "rtol": 0.01,
+    "274612.0": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+    "274618.0": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+    "pass": false
+  },
+  "steps": {
+    "274612.0": {
+      "host": "cscg-qh06",
+      "gpus": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "uuid": "GPU-deaf0c66-ef84-f611-00d3-dd81224c380d",
+      "arrays": 362,
+      "parameter_sha256": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488",
+      "sha256": {
+        "numeric.xml": "2df52e8d7ffe2d82d9cabda1d5c40b2232e66450a3bb978c3880e1e9fbc057c8",
+        "trace.jsonl": "9989207ce5d8da1a73ea7ea0bd7e4298c424ec5e731bc788dcb051aaa33c1e30",
+        "loaded-checkpoint-value-verification.json": "1c312ac146f67ce51a0115d2dec41d479ad0629e3fae6d3c2e677c794c7846bf",
+        "raw.log": "8c03dfa4f717f85b37c0550fc3de14733ee6b0fc42d7731e0210ccc6e6ed7874",
+        "step": "7c5111fdb4bd9917cf31aeb3a680a53a9703fe29a32b932debd59fe1d983feb6"
+      }
+    },
+    "274618.0": {
+      "host": "cscg-qh06",
+      "gpus": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "uuid": "GPU-deaf0c66-ef84-f611-00d3-dd81224c380d",
+      "arrays": 361,
+      "parameter_sha256": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488",
+      "sha256": {
+        "numeric.xml": "2bdf28a34e410a926ccf426d0476451de461b397c0f9c790410fc8237847a254",
+        "trace.jsonl": "50d92f57b8ea2e6b11dfb7c34c25618f3e545983a3ed465caf0f01afdfac5f72",
+        "loaded-checkpoint-value-verification.json": "1c312ac146f67ce51a0115d2dec41d479ad0629e3fae6d3c2e677c794c7846bf",
+        "raw.log": "f9302c0bfcebb8e550d422185cd66e3aa99377061dbda3ffa252a6160be2a4e5",
+        "step": "2dc954561bd318fbe03be3eecc7c3dfa8b41558b438f068f20ae02367237bd1a"
+      }
+    }
+  },
+  "comparator_sha256": "3451ca14ee66fbee5224c919e800296b8af181deaaf7a756741fdfd809ef0556",
+  "fallback_after": 0
+}

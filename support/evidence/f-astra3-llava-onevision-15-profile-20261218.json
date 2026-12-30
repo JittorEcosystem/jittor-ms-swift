@@ -1,0 +1,88 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_llava_onevision1_5",
+  "model": "lmms-lab/LLaVA-OneVision-1.5-4B-Instruct",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276302.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+    "elapsed": "00:01:45",
+    "sampled_peak_mib": 12190,
+    "transformers": "4.56.2",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "2092112ac28d5e449caa80f31b59658146d1d18c",
+    "manifest_sha256": "c25c15b7bcfa3bf082a158341fe8f431fa1d8c0a6c1a20f167da62df39e11213",
+    "files_verified": 20,
+    "media": [
+      [
+        "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-VL/assets/demo.jpeg",
+        "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+      ],
+      [
+        "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-VL/assets/demo.jpeg",
+        "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "0a43c5730ce1c96b54cd12e91522e1eace62d527beb0678db967049325e34c06",
+      "junit.xml": "52fcedc610d84ae71f58d92e814576bee56c3d59d7ff06d7bbff89adff3d2e2b",
+      "receipt.json": "2f2e0bc1d72e531314183e659d921a7044c4fc0e8cfa3b755aacb7b396af0274",
+      "received.json": "8afa45cb5263fa9d61973d82ece6349c945ac85269f7c6093c2822f688a48337",
+      "step": "173b8b618be96262ac963f5e3f53227c7a00bd904191fe00766ed04611c72dd6",
+      "acct": "9454abf3c700a72c1ca90b82eccb6b36190e91ad8f2fb63801173bb2a38ea0e1"
+    }
+  },
+  "jittor": {
+    "step": "276722.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-deaf0c66-ef84-f611-00d3-dd81224c380d",
+    "elapsed": "00:02:16",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 15540,
+    "transformers": "4.56.2",
+    "official_json_sha256": "993e28514670feb91bbd93e937c64fe442dcbf409cebbca5a07241d1d15d7197",
+    "raw_log_sha256": "61ed4966fb63db22cc0f52c85b28f8aa4c3a64ecfbeb414a996ad966002cf8ae",
+    "junit_xml_sha256": "5bdea62b88ac854da5e4eff0dee759eb861504468c4301ea8d61a304953b844c",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.56.2",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "d389a4cef7573c123f54c3fed094b8c79652ab9c",
+    "media": [
+      [
+        "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-VL/assets/demo.jpeg",
+        "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+      ],
+      [
+        "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-VL/assets/demo.jpeg",
+        "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+      ]
+    ],
+    "receipt_sha256": "0030a28b8905489dce446e780f77e75fb8dc77569321916bcc224fe387bafbc5",
+    "received_sha256": "25f9695d3dae2d5124c02e30822f8e099af7f0b574e1aee130f910b3bc492848"
+  },
+  "prior_raw_log_sha256": {
+    "276337.0": "313b5cb4f54db7f15d6956726c3832efb189533d159e7da813e63d036d40bd63",
+    "276375.0": "26c9e1ad53751669ed283511d516a9e8988506680c0abdf2bf8b5ead5fca6ae8",
+    "276436.0": "7f20772f9b5c440d39636be13dc8d0280b81e187eac75111959e51c8c3c21d33",
+    "276446.0": "e3f53b775d49d6d05ba7572e5363f6b4a895d87b0e508cf1282ae5d319908522",
+    "276573.0": "bb76827181b29e8daa490a828254a7afe552f38850c8357372ba6353bf1cb316"
+  },
+  "scope": "The official test uses demo.jpeg and requires identical full responses from the default and Jinja templates. Assigning a [1, D] class token to a [D] row in the vision encoder failed in isolation on 276436.0. Handling the leading singleton dimension during assignment passed the CUDA regression on 276446.0. Earlier failures and compilation timeouts are recorded. Step 276722.0 reused the extension cache, completed both generations and passed the original assertion."
+}

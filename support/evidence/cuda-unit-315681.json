@@ -1,0 +1,99 @@
+{
+  "audio_preflight": {
+    "source_sr": 16000,
+    "samples": 32800,
+    "wave": "64602e3b76d2d8ddcb9860887e054a14c13527d456928cb292363d7899e6c3b4",
+    "mask": "a7a5af7c8ae9e5dbc50f44f70b09555bae635e0fbb89f2a8d23b0be9e505a7b1",
+    "frames": 205,
+    "audio_tokens": 51,
+    "expanded": 82,
+    "expanded_sha": "7ca758bb0205c615812bdc48da7b674ea8c8036413cf49026bd3676712ee030f"
+  },
+  "node_id": "tests/test_align/test_vllm_vlm.py::test_qwen2_audio",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "profile": "8f3a06f108d8a385b4e4e76397a5a9da1dbc55f7",
+  "baseline_accepted": false,
+  "l2_passed": false,
+  "native": {
+    "node": "tests/test_align/test_vllm_vlm.py::test_qwen2_audio",
+    "side": "native",
+    "step": "315541.0",
+    "host": "cscg-qh04",
+    "gpu_count": 1,
+    "peak_mib": 14730,
+    "engine": {
+      "dtype": "bfloat16",
+      "model": "Qwen/Qwen2-Audio-7B-Instruct",
+      "offload": 9.0,
+      "params": [
+        "mlp.down_proj",
+        "mlp.gate_up_proj"
+      ],
+      "max_model_len": 8192,
+      "gpu_memory_utilization": 0.6,
+      "limit_mm_per_prompt": {
+        "audio": 2
+      },
+      "enforce_eager": true
+    },
+    "hashes": {
+      "raw.log": "7776cf2bb4bafafb87b6b286dcba6784623c745fe51727dc66de60634eb6c9ee",
+      "official-original.xml": "60b46cf0fdc8a67ddaac908dfce68b4b29c972d040a8b933d2893bbda0d7f849",
+      "step-full.txt": "f743febaca668db8773f678d2516ee0c597891669aff9ce5fcc6b6ce051a9c08",
+      "gpu-monitor.csv": "fb000f29108795184928f9c816bb51b27b144929a5e57c8141ffdc02df4f3c21",
+      "pytest-end.json": "479d89ba0a65847af675d5594cf2293b6e4615e8c0090c1dd07b3b4642f73c2a",
+      "source-check": "3ec82315b07dae7abac30b97730feea7af4ee17fde87d1eaad356cd69d3391a3",
+      "request.py": "db2b889970e1dc06fd135aa4037fb86981c9d41ca746aba671b4a15267e3d9e2",
+      "worker.py": "6b43e260a827c4bb84e6cd1cc069109ef390fbc5dafd3cfacb2983e1fd7466e4"
+    },
+    "pytest_exit": 0,
+    "device": "RTX 4090",
+    "step_id": "315541.0",
+    "allocated_gpu_count": 1
+  },
+  "candidate": {
+    "node": "tests/test_align/test_vllm_vlm.py::test_qwen2_audio",
+    "side": "candidate",
+    "step": "315681.0",
+    "host": "cscg-qh04",
+    "gpu_count": 1,
+    "peak_mib": 15580,
+    "engine": {
+      "dtype": "bfloat16",
+      "model": "Qwen/Qwen2-Audio-7B-Instruct",
+      "offload": 13.0,
+      "params": [
+        "mlp.down_proj",
+        "mlp.gate_up_proj",
+        "self_attn.o_proj",
+        "self_attn.qkv_proj"
+      ],
+      "max_model_len": 8192,
+      "gpu_memory_utilization": 0.6,
+      "limit_mm_per_prompt": {
+        "audio": 2
+      },
+      "enforce_eager": true
+    },
+    "hashes": {
+      "raw.log": "19a9ac8ac991dde47568f1b49262f7ff4b84aac5b0b8b79d3be9a7dba9d26276",
+      "official-original.xml": "b975e614d40c0c282413d3f10f8d5e36687f36a5a635f2853987d27a8c56ac00",
+      "step-full.txt": "2836dac42fb0de40bfb57ecf68a0364381f8ea29d21e403a4a3218851c56a7f6",
+      "gpu-monitor.csv": "ea15cd2064b833aa2d85b10491643e4e57ad5e99dead97466e09347ef187ff65",
+      "pytest-end.json": "201d813786fdb5a51852d6b5ddf98c5a12b61b139e514910d2c5d18a4e56c8ad",
+      "source-check": "3ec82315b07dae7abac30b97730feea7af4ee17fde87d1eaad356cd69d3391a3",
+      "worker-3915421.json": "fc3f5f136036938c56c751839f7ce10dbc5897968da2f9028a0eb6c551c0ffe4",
+      "worker-3914637.json": "c885eaf26f696a2521c32eae5ff08192a2917e5b6f90c574ab2b21b7908805b6",
+      "request.py": "db2b889970e1dc06fd135aa4037fb86981c9d41ca746aba671b4a15267e3d9e2",
+      "worker.py": "9b57e18d4a32d9834e9f261bb88e7f4b3ad3696d9ccee5257880d1e2a0aa6cd8"
+    },
+    "pytest_exit": 0,
+    "device": "RTX 4090",
+    "step_id": "315681.0",
+    "allocated_gpu_count": 1,
+    "parent_exit_fallback_count": 0,
+    "worker_exit_fallback_count": null
+  },
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "model_manifest_sha256": "96a447e8845809d54e4cb910ddab435ed2667989b2b390fbd42f1a0808443d0c"
+}

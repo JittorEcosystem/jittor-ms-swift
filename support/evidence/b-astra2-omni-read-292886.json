@@ -1,0 +1,46 @@
+{
+  "step": "292886.0",
+  "node": "cscg-qh04",
+  "gpu_count": 1,
+  "fallback": 0,
+  "block_rows": 2048,
+  "blocks_per_tensor": 75,
+  "measures": {
+    "thinker.lm_head.weight": {
+      "value_SHA256": "e5588214cd0165da4cb10111c3b49906b6fc70345626385f6348c1a33c1d258d",
+      "read_seconds": 2.7200902570039034,
+      "free_before": 23731109888,
+      "max_sampled_drop": 0,
+      "free_after": 23731109888
+    },
+    "thinker.model.embed_tokens.weight": {
+      "value_SHA256": "7a7cfaaa0a114e1447119f4ba9b9b544d5700bd328f7fc97bd046ee3131d646f",
+      "read_seconds": 2.706662722863257,
+      "free_before": 23731109888,
+      "max_sampled_drop": 0,
+      "free_after": 23731109888
+    }
+  },
+  "scope": "D2H parameter observation only. Block-boundary sampling cannot establish an instantaneous peak or full-model safety.",
+  "elapsed_seconds": 17,
+  "exit_code": "0:0",
+  "device": "RTX 4090",
+  "reference_steps": [
+    "258540.1",
+    "258540.3"
+  ],
+  "shape": [
+    152064,
+    3584
+  ],
+  "device_dtype": "BF16",
+  "digest_dtype": "FP32",
+  "source_bytes_per_tensor": 1089994752,
+  "sha256": {
+    "292886.transfer.sha256": "d9efb236e9e7af2229e0cc4f732b7102e8e2491120afbd976f7887691d6997c2",
+    "292886.psv": "389fc9dd041298f633e9f04cc67044ad9bb33d101654798936d0a80f3f729dee",
+    "probe.py": "b483cfcbf9456cb89ed039a8579e983109661f1b929c1cd2fa66f216763608c0",
+    "run.sha256": "5a76d8afa1f4affe51d435ddb35e3ac48cecedfa6a8b57545e7ede9dbc265286",
+    "measures.json": "f5afb1638a593a23f8d4103da390762106aa90cab59e43ecbd460d8cd70b3c8d"
+  }
+}

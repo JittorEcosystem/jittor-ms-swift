@@ -1,0 +1,237 @@
+{
+  "node": "tests/train/test_sft.py::test_llm_transformers_4_33",
+  "step": "276986.0",
+  "host": "cscg-qh06",
+  "gpus": 1,
+  "source_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+  "raw_log_sha256": "6a07dcd202426cceedab79e1a0a339c715c0690c2f1a1fcad9a284b5da37e8ff",
+  "datasets": {
+    "zh": "8383d6dacfd4f03a99b29ecf0e18a21b13fc46e46acf57a7436d1562fb144a0d",
+    "en": "14190524a8ecc896321f944d61b1be7dccbe91b2963e1d625e037ae01b597a34"
+  },
+  "tokenizer": "b2b1b8dfb5cc5f024bafc373121c6aba3f66f9a5a0269e243470a1de16a33186",
+  "train_sha": "7daa32b56c6288949a40ed05247ddd3820de4aacb0b4b9bb12ce34cf4d5a6eec",
+  "order_sha": "750d14b9b3bcf78cc042de0d145ff46b39adb79a041b3f0fed658ebc005f590e",
+  "validation_sha": "86e6817d881ff81209fe1a65456da7338eac497bd96d56d659a82ba47bb9259e",
+  "scope": "QWenTokenizer with Swift ff512877 and Transformers 4.56.2. Compared against the independent Qwen2 tokenizer replay on these 198 training and two validation examples only. No model weights loaded or new GPU runs.",
+  "method": "For each pair of sequences take twice the larger token count. Insert the evaluation shape after each fifth optimizer step. Compare ordered first occurrences with each logged JT_LT_CHOICE sequence up to the corresponding training or evaluation metric.",
+  "input_width": 4096,
+  "output_widths": [
+    12288
+  ],
+  "train_padded_rows": [
+    516,
+    204,
+    524,
+    408,
+    154,
+    608,
+    568,
+    898,
+    428,
+    548,
+    574,
+    314,
+    520,
+    166,
+    452,
+    552,
+    684,
+    544,
+    468,
+    184,
+    284,
+    628,
+    430,
+    520,
+    306,
+    550,
+    786,
+    256,
+    556,
+    276,
+    258,
+    546,
+    918,
+    434,
+    256,
+    682,
+    516,
+    194,
+    948,
+    372,
+    542,
+    596,
+    400,
+    388,
+    288,
+    554,
+    498,
+    710,
+    702,
+    524,
+    218,
+    250,
+    586,
+    442,
+    502,
+    362,
+    422,
+    180,
+    454,
+    272,
+    146,
+    658,
+    484,
+    234,
+    556,
+    426,
+    724,
+    170,
+    94,
+    310,
+    550,
+    186,
+    594,
+    274,
+    344,
+    466,
+    590,
+    112,
+    164,
+    158,
+    492,
+    236,
+    546,
+    348,
+    168,
+    442,
+    424,
+    854,
+    544,
+    530,
+    326,
+    162,
+    630,
+    544,
+    558,
+    696,
+    738,
+    330,
+    154
+  ],
+  "eval_padded_rows": 440,
+  "window_fields": [
+    "optimizer_step",
+    "metric",
+    "distinct_shapes_per_width"
+  ],
+  "windows": [
+    [
+      1,
+      "train",
+      4
+    ],
+    [
+      5,
+      "train",
+      20
+    ],
+    [
+      5,
+      "eval",
+      21
+    ],
+    [
+      10,
+      "train",
+      38
+    ],
+    [
+      10,
+      "eval",
+      38
+    ],
+    [
+      15,
+      "train",
+      57
+    ],
+    [
+      15,
+      "eval",
+      57
+    ],
+    [
+      20,
+      "train",
+      75
+    ],
+    [
+      20,
+      "eval",
+      75
+    ],
+    [
+      25,
+      "train",
+      89
+    ],
+    [
+      25,
+      "eval",
+      89
+    ]
+  ],
+  "matched_per_width": 89,
+  "limits": "Shape order cannot establish sample identity, within-batch order, repeated shapes, native execution order or numerical equivalence.",
+  "acceptance_changed": false,
+  "revision": "963988d198f3c3fb622a0a0119056873b8ded3bb",
+  "model": "Qwen/Qwen-7B-Chat",
+  "native_step": "276880.0",
+  "processor": "QWenTokenizer",
+  "transformers": "4.56.2",
+  "manifest_sha256": "1b2f3908b759d8fd6893ca26db9495b7f8abc57c14047258199f29954712554d",
+  "verified_files": {
+    "config.json": [
+      911,
+      "69dc0b62b70422fcb2c14df80852bae544ff8087a390817108753d2fc194f27c"
+    ],
+    "configuration_qwen.py": [
+      2345,
+      "74626181ddd5c9c40accdbb93fc45007cb2278179a32504f32bd82ffb4336e2c"
+    ],
+    "generation_config.json": [
+      273,
+      "1aa763f20d4c71f5140891453a5ae41ad6f6ec82bbf038dff46364165926fe9f"
+    ],
+    "qwen.tiktoken": [
+      2561218,
+      "b2b1b8dfb5cc5f024bafc373121c6aba3f66f9a5a0269e243470a1de16a33186"
+    ],
+    "tokenization_qwen.py": [
+      9618,
+      "c9bbb7710bacfaa323d48b8414643d8d7893d174f85f65e83fbc363de271b69a"
+    ],
+    "tokenizer_config.json": [
+      174,
+      "9d4a57f708b43924364068ff3ae5e4c0aa9cf5bdab23d971a0c8f83137b81f52"
+    ]
+  },
+  "windows_supervised": [
+    1078,
+    4623,
+    5755,
+    5465,
+    3913,
+    5257
+  ],
+  "validation_supervised": 205,
+  "first": [
+    64,
+    29,
+    "5c933677fea3b6fbaa668d62cd871239b4f3340be51d132e300068f871711215",
+    "92d1722f2c2b3309474e3c27444d23bf806f53a0a7877b544f6ffe1b7a83fd40"
+  ],
+  "comparison": "train_sha and validation_sha cover ordered lists of [token count, supervised label count after shift, SHA256(input IDs), SHA256(labels)] serialized as compact JSON. The order digest covers the separate sampler permutation."
+}

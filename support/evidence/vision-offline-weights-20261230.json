@@ -1,0 +1,203 @@
+{
+  "offline_only": true,
+  "cuda_credit": false,
+  "scope": "The parameter checks are offline reconstructions against archived BF16 shards. They do not establish the state loaded in a historical CUDA job. Both original template cases compare responses within one backend. Cross-backend decoding diverged in both cases.",
+  "method": "The two offline loads have identical parameter manifests. For each parameter, expand the original BF16 payload to float32 by shifting each 16-bit word left by 16, then compare the SHA-256 of the resulting bytes with the loaded values. Check buffers separately. Frequency sweeps isolate a one-ULP change with the same host trigonometric functions on both sides.",
+  "pairs": [
+    {
+      "node": "tests/test_align/test_template/test_vision.py::test_dots_ocr",
+      "model": "rednote-hilab/dots.ocr",
+      "steps_native_jittor": [
+        "275359.0",
+        "275802.0"
+      ],
+      "first_different_token_1based": 1,
+      "token_ids_native_jittor": [
+        16844,
+        2
+      ],
+      "offline_parameters": {
+        "keys": 643,
+        "elements": 3039179264,
+        "params": "f8093ef234735f01ae0dafc2e57bb017d5c9bd3171fc59efcb95893fd36bfbf3",
+        "different_buffers": [
+          "model.rotary_emb.inv_freq"
+        ],
+        "language_frequency": {
+          "index_1based": 38,
+          "ulp": 1
+        }
+      },
+      "shard_bytes_and_sha256": {
+        "model-00001-of-00002.safetensors": [
+          4292758192,
+          "ea1d532184f3adf5cbcfcc00b2cf5b2abfa6fe182768a3ae63d441a9b5fc99ac"
+        ],
+        "model-00002-of-00002.safetensors": [
+          1785673544,
+          "26ab1ec6c8b4e4116befbd59af42159f1dbcb0ad0c045a15e890bb2f6e8b0dae"
+        ]
+      },
+      "sensitivity": {
+        "offline": true,
+        "positions": [
+          0,
+          1092
+        ],
+        "node": "tests/test_align/test_template/test_vision.py::test_dots_ocr",
+        "frequency_sha": [
+          "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+          "237f29de846b16695ef069c176083c78546463c52700a6b1f24102ccc2ff93b2"
+        ],
+        "component_1based": 38,
+        "methods": "Host trigonometric functions shared by both sides. FP32 phases and outputs. BF16 nearest-even. No claim on CUDA position values.",
+        "phase": {
+          "fp32": 993,
+          "bf16_positions": [],
+          "max_abs": 2.9802322387695312e-08
+        },
+        "cos": {
+          "fp32": 63,
+          "bf16_positions": [],
+          "max_abs": 5.960464477539063e-08
+        },
+        "sin": {
+          "fp32": 975,
+          "bf16_positions": [],
+          "max_abs": 2.9802322387695312e-08
+        }
+      }
+    },
+    {
+      "node": "tests/test_align/test_template/test_vision.py::test_qwen3_vl",
+      "model": "Qwen/Qwen3-VL-4B-Instruct",
+      "steps_native_jittor": [
+        "271505.0",
+        "276128.0"
+      ],
+      "first_different_token_1based": 4,
+      "token_ids_native_jittor": [
+        31619,
+        3265
+      ],
+      "offline_parameters": {
+        "keys": 713,
+        "elements": 4437815808,
+        "params": "f4a59008d472a334437ac7c49d785aba1340d05ed94c96f565e87d784a9db9e5",
+        "different_buffers": [
+          "model.language_model.rotary_emb.inv_freq"
+        ],
+        "language_frequency": [
+          {
+            "index_1based": 20,
+            "ulp": 1
+          }
+        ]
+      },
+      "shard_bytes_and_sha256": {
+        "model-00001-of-00002.safetensors": [
+          4967229296,
+          "30a01a0556622645a3cce87b655bbbbbc1f170c196099f1b666c93202c3339a9"
+        ],
+        "model-00002-of-00002.safetensors": [
+          3908490048,
+          "046296a2a387efb43b0c997d5833c789604d168834f6e0d3064bf7bb13d002a6"
+        ]
+      },
+      "sensitivity": {
+        "offline": true,
+        "node": "tests/test_align/test_template/test_vision.py::test_qwen3_vl",
+        "positions": [
+          0,
+          592
+        ],
+        "frequency_sha": [
+          "29fc897bbb1fda6b314c1bcffa10e39b067913f538e4f07ed7cbd223b84c4cbf",
+          "8802bc7b5e271dca44e651bbf77aaf4ecbd93d6569eceac15c72bae09d664be5"
+        ],
+        "component_1based": 20,
+        "methods": "One shared host sin/cos, FP32 phase and output, BF16 nearest-even. Index sweep only. No CUDA or historical position claim.",
+        "phase": {
+          "min_fp32_steps_to_bf16_midpoint": 124,
+          "fp32": 561,
+          "bf16_positions": [],
+          "max_abs": 9.5367431640625e-07
+        },
+        "cos": {
+          "min_fp32_steps_to_bf16_midpoint": 35,
+          "fp32": 490,
+          "bf16_positions": [],
+          "max_abs": 7.152557373046875e-07
+        },
+        "sin": {
+          "min_fp32_steps_to_bf16_midpoint": 28,
+          "fp32": 496,
+          "bf16_positions": [],
+          "max_abs": 9.238719940185547e-07
+        }
+      },
+      "offline_inputs": {
+        "fields": {
+          "input_ids": [
+            "int64",
+            [
+              1,
+              590
+            ],
+            "415c49e67a592b40668e3fa703d1e7112b7d7c1c9c592df944685934bbe4d989"
+          ],
+          "attention_mask": [
+            "int64",
+            [
+              1,
+              590
+            ],
+            "19bde84deaf6fca6783dc6fab8a1fddb6cded3ec3a52c6065c9d64b6f920ce13"
+          ],
+          "pixel_values": [
+            "float32",
+            [
+              2304,
+              1536
+            ],
+            "548c86ffcc7baf24b9b92e829e6fd2b6415a6e604a126add025538c66401367a"
+          ],
+          "image_grid_thw": [
+            "int64",
+            [
+              1,
+              3
+            ],
+            "857f298c441723f013e71376d0b57457fb204cd4b7f045e7a3c937cab54b29ed"
+          ]
+        },
+        "template_sources": {
+          "templates-native": {
+            "template/templates/qwen.py": "5d739777aa58b5b7d3f2e0b373f753fa69024f7ea677aa4a05950d54718bcc80",
+            "utils/hub_utils.py": "b4a213d2a5b5beb6a7998cc46c6fc80abd60d099e6c64dedfed6dc2581daa5fe"
+          },
+          "templates-candidate": {
+            "template/templates/qwen.py": "091e6d37aec6499a8c3e4d19fe3ef22f9d31d774d71d4c590dcbe1f0f32ca3d4",
+            "utils/hub_utils.py": "7d3d283435175bfa58ce090553610af5cb347c48a4d3e6fc8c0235850ebf5a13"
+          },
+          "pinned-native": {
+            "template/templates/qwen.py": "091e6d37aec6499a8c3e4d19fe3ef22f9d31d774d71d4c590dcbe1f0f32ca3d4",
+            "utils/hub_utils.py": "7d3d283435175bfa58ce090553610af5cb347c48a4d3e6fc8c0235850ebf5a13"
+          }
+        },
+        "scope": "Input IDs match the four archived Swift and Jinja traces. The pixel comparison covers offline reconstruction only. The native working tree differed from the pinned source."
+      }
+    }
+  ],
+  "script_sha256": {
+    "archive_dots_q3.py": "8b87cebf5ca2b0e446de01e0323104683570ccdc85d4de3603a89662a314219f",
+    "archive_dq_cast.py": "339c04c4c9beb7eb043fb989b293c60f63dd61602f3e2d5ce344e725f43529e4",
+    "dots_load.py": "640c746630166d888be53fb627f3f7486ac8b9640794fe2ae72a2e419c68d330",
+    "q3_load.py": "3dece14dd5ea73e8a81f5c2f90a86e738c4bd95beb56aae64926fd2f4d7cf820",
+    "q3_freq.py": "83ccc962b288c9a91666f58356daf5c793bc2b46071f182929f1c3cd22d2de69",
+    "review_dq.py": "30ae40b3c8f18003750a188a2aaacaf678997d0f460db399555cdf932503ca91",
+    "q3_frequency_bound.py": "1967cf5a79e449c7224e09d02efdeeec882f4bdfa5d7a65e328324e4de62727c",
+    "dots_frequency_bound.py": "653f330b153e4cf0c678426ebf47e9956fe85005d2adf6a82d25a0c5a2e47b05",
+    "review_q3_inputs.py": "91a11590e95fcd4f670ffa44a417217f72a0e8d24fb5308ef73463c2bd36a0f8"
+  }
+}

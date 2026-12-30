@@ -75,3 +75,21 @@ G 组两项的证据限定于上述引擎执行范围，未增加 Jittor CUDA �
 | F | `tests/test_align/test_template/test_video.py::test_ovis2_5` | 原生 `254041.0`、Jittor `254419.0` 各用一张 RTX 4090，原例均通过。按已验证配置登记完整验收。 |
 | F | `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` | 原生 `254376.0`、Jittor `254381.0` 各用一张 RTX 4090，原例均通过。按已验证配置登记完整验收。 |
 | G | `tests/eval/test_eval.py::test_eval_mllm` | Jittor `254758.0` 使用一张 RTX 4090，原定 RealWorldQA 10/10 样本实际运行，共生成 85 个 token，无 worker 异常，JUnit 1 项通过。复用原生 `250619.0`。本轮登记原例功能 CUDA L1。 |
+
+上表五个 Agent 节点已纳入[原例范围复核](g-agent-l1-20261217.md)。
+
+E 组新增 [Hunyuan-4B 双模板验收](e-hunyuan4b-20261217.md)。
+
+G 组新增 [Youtu 原例工具调用验收](g-youtu-20261217.md)。
+
+G 组新增 [Qwen/Qwen2-VL-7B-Instruct 启动验收](g-app-mllm-20261217.md)。
+
+G 组新增 [Qwen/Qwen2-Audio-7B-Instruct 启动验收](g-app-audio-20261217.md)。
+
+E 组新增 [01ai/Yi-6B-Chat 模板验收](e-astra2-yi6b-20261217.md)。
+
+E 组新增 [allenai/OLMoE-1B-7B-0924-Instruct 模板验收](e-astra2-olmoe-20261217.md)。
+
+E 组完成双模板原断言验收 [test_megrez](e-megrez-l1-20261217.md)（步骤 275355.0）。
+
+E 组完成双模板原断言验收 [test_deepseek_prover_v2](e-prover-v2-l1-20261217.md)（步骤 275356.0）。

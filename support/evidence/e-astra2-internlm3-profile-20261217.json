@@ -1,0 +1,47 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_internlm3",
+  "model": "Shanghai_AI_Laboratory/internlm3-8b-instruct",
+  "files_verified": 15,
+  "native": {
+    "step_id": "253709.0",
+    "physical_gpu_uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "sampled_peak_mib": 17310,
+    "source_sha256": "52c73abdcb5ee44ea8146114b2fd2d6bc2767033cb09e8b2dd677797797b50b8",
+    "junit_sha256": "6dcbc6e88cb0ee8b9d6ef4187f17ffadd832178cc5bb046b0ee40ec19f14630c",
+    "placement_sha256": "bc52eabbefdbba8dd18adb6b3bdecff7054d1b30e6b1df7f2262d936389785f8",
+    "target_and_helper_ast_equal": true,
+    "node": "cscg-qh04"
+  },
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "jittor": {
+    "allocated_gpu_count": 1,
+    "cgroup_sha256": "2ad28667b341979839a42fb85501c350b70cf5746c2dbdd3de32fec20c3b61b7",
+    "cgroup_visible_index": 0,
+    "framework_source_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+    "job_id": 274404,
+    "junit_sha256": "e2dc9a2cba21242034e4243d6912608fe815e890be08ab4cc83faf901a6b3ac4",
+    "native_l1_reused_step": "253709.0",
+    "node_id": "tests/test_align/test_template/test_llm.py::test_internlm3",
+    "official_json_sha256": "0a2c7214aa141311b8f7940d9bd4b2339a0c1bd76d7ec797174a8701000250e7",
+    "physical_gpu_uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "sacct_job_and_step": "COMPLETED 0:0",
+    "sampled_peak_mib": 19568,
+    "scope": "adapted original assertion; full applicable-stage scope must be adjudicated separately",
+    "slurm_node": "cscg-qh04",
+    "slurm_physical_gpu_index": 1,
+    "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "stage": "adapted_original_Jittor_CUDA",
+    "step_id": "274404.0"
+  },
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "sender_receipt_sha256": "a6abaaf88d12372f012a36a65110313b7d75131c461bb0f62de0d63cb9b26b51",
+  "isolation_sha256": "ead4598787807809d98dda6804834d029402a5dc3be8a040880e8114def07bc6",
+  "profile_commit": "283092559239e053398d51c3ed0dc051b541c102",
+  "baseline_accepted": false,
+  "upstream_file_count": 532,
+  "prior_failures": {
+    "274109.0": "0f600b11e4a87818129c0c94a4768bbc8ec7b64ef02736ea343f938e791b9807",
+    "274295.0": "1d1f7a7092b56e90b01a2cf7bbe838bdb224e2c582dc6c07d31ba2c0c8461149"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_mistral_2512",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "runs": [
+    {
+      "step": "310452.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:01:01",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "c2100f1d24bef012cd88afeaa63f1155151ebdd66c1d7541aa577fe11b50a2d9"
+    },
+    {
+      "step": "310537.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:02:41",
+      "gpu": "1 × RTX 4090",
+      "exit": "0:0",
+      "raw_sha256": "df2426c58c1b12987c087972bd163daa76f20c0a080e6ae1ee9c5090f0812b03"
+    }
+  ],
+  "state_manifest_sha256": "0f95575501f877dc9830c2245892023ac6d039d1ec42f83dbff8f3c33ec511d3",
+  "entries": 535,
+  "model_revision": "0dbf3b5c2779c80c50eea4d76fe65d805ab0021e",
+  "transformers": "5.7.0 / 5.7.0",
+  "prior_steps": "280659.0 / 292558.0",
+  "rotary": {
+    "positions": 1487,
+    "values": 380672,
+    "different": 0,
+    "fallback": 0,
+    "hashes": [
+      "226a0a547911c6193c3f2ea321fb7f42a18668152e19930565e3794a3238f480",
+      "a736a0fd458aada260a1106b3d23f9e7593f258b09ab54ece95eda02b8f455d2"
+    ]
+  }
+}

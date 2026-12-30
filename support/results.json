@@ -3821,12 +3821,12 @@
         "jittor_ms_swift/audio_inputs.py": "fddac72432fa66e936efd1c913ab0370e11ad873e666db314c511adb03253567"
       },
       "prior_results_original": {
-        "path": "/beegfs/home/cgq/workspaces/jittor-ms-swift-npu/state/unit-run-20261109/official-cpu-npu-coverage-v1/sdk-audio-input-api-Root-host-checks-20261129-v1/historical-support-results-before-additive-input-inventory.json",
+        "path_sha256": "c2a4c9de53d0ea96c99c78beb5b46e1ecc1efe945fb4bb71bbb27bd61deffe9b",
         "bytes": 317533,
         "sha256": "225e7af269212d8b55b02fc52b0322ed5b73bd5a72d5a386a09f89c578a0ace7"
       },
       "host_contract_first_actual_result": {
-        "path": "/beegfs/home/cgq/workspaces/jittor-ms-swift-npu/state/unit-run-20261109/official-cpu-npu-coverage-v1/sdk-audio-input-api-Root-host-checks-20261129-v1/SDK-host-suite.json",
+        "path_sha256": "759d0c0253c4678dd04baac78dcef4df3fb35e96ebded02b22e57a4d4ad43350",
         "bytes": 3302,
         "sha256": "03587f146b153db6d04de9699e4c925c4f6adfb66a5a99f54c204c7253db5b23"
       },
@@ -3847,7 +3847,7 @@
         "jittor_ms_swift/janus_inputs.py": "1c1a4dc99ed93ddd99b0079cb70d8cef8bdffd296f721c182ac459e373a70f9f"
       },
       "prior_results_original": {
-        "path": "/home/cgq/.cache/codex-ms-swift-cpu-resume-20261123-evening-v1/jittor-lab/_state/Janus-additive-current-source-inventory-20261130-v1/historical-support-results-before-Janus-source-listing.json",
+        "path_sha256": "a1bf1a44837d197094e989e37f22faa64e5b1bbc59861ef827c25385e5ec6411",
         "sha256": "2051f700bb62b0c3c37b7880881eb762ee4655c90c39e1669584c5555557fe0d",
         "bytes": 319292
       },

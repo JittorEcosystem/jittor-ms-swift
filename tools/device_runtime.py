@@ -5,7 +5,6 @@ Jittor build/dispatch backend. These are checked independently.
 """
 import hashlib
 import importlib.machinery
-import json
 import os
 from pathlib import Path
 import platform

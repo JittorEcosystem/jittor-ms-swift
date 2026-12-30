@@ -1,0 +1,155 @@
+{
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
+  "jittor_commit": "873ab3b9233c7f7f5d8477455c156e916116dd43",
+  "flash_attention": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+  "transformers": "4.56.2",
+  "scope": "Cross-card last-token numerical review only. Same-card comparison failed. No new L1, L4 or whole-node credit.",
+  "native_step": "241928.0",
+  "candidate_step": "278131.0",
+  "host": "cscg-qh04",
+  "gpu": "RTX 4090",
+  "gpus_per_step": 1,
+  "step_state": "COMPLETED 0:0",
+  "parent_state": "FAILED 1:0",
+  "same_card_assertion": "AssertionError: physical_gpu",
+  "native": {
+    "attention_mask_sha256": "5decc314ad2255c4aee3c947b688edb29815bdbb87cec7d40d3682cd1d74cbb7",
+    "backend": "native_torch",
+    "input_ids_sha256": "ccfc359cb173108cfac94c51384b0932a93cb29148197f23c6ff769aa91408e2",
+    "input_ids_shape": [
+      1,
+      315
+    ],
+    "input_tensors": {
+      "attention_mask": {
+        "device": "cuda:0",
+        "dtype": "int64",
+        "sha256": "5decc314ad2255c4aee3c947b688edb29815bdbb87cec7d40d3682cd1d74cbb7",
+        "shape": [
+          1,
+          315
+        ]
+      },
+      "input_ids": {
+        "device": "cuda:0",
+        "dtype": "int64",
+        "sha256": "ccfc359cb173108cfac94c51384b0932a93cb29148197f23c6ff769aa91408e2",
+        "shape": [
+          1,
+          315
+        ]
+      }
+    },
+    "kind": "exact_original_prompt_last_token_raw_logits",
+    "logits_dtype": "float32",
+    "logits_sha256": "14bddf814c80f117cdbf07e4044fbf6b467ea8be5e671925572b79c86b40af0a",
+    "logits_shape": [
+      1,
+      151936
+    ],
+    "model_id": "Alibaba-AAIG/YuFeng-XGuard-Reason-0.6B",
+    "parameter_devices": {
+      "cuda:0": 310
+    },
+    "parameter_dtypes": {
+      "torch.bfloat16": 310
+    },
+    "physical_gpu": "0",
+    "revision": "4ada15b0040e07eb63424b714690e210f6c2ece6",
+    "source": "ff512877",
+    "weight_sha256": "957afd92a5896c43bba39a98a7111a7215d4702ec693a574268c8a1b517a6a27"
+  },
+  "candidate": {
+    "attention_mask_sha256": "5decc314ad2255c4aee3c947b688edb29815bdbb87cec7d40d3682cd1d74cbb7",
+    "backend": "jittor",
+    "input_ids_sha256": "ccfc359cb173108cfac94c51384b0932a93cb29148197f23c6ff769aa91408e2",
+    "input_ids_shape": [
+      1,
+      315
+    ],
+    "input_tensors": {
+      "attention_mask": {
+        "device": "cuda:0",
+        "dtype": "int64",
+        "sha256": "5decc314ad2255c4aee3c947b688edb29815bdbb87cec7d40d3682cd1d74cbb7",
+        "shape": [
+          1,
+          315
+        ]
+      },
+      "input_ids": {
+        "device": "cuda:0",
+        "dtype": "int64",
+        "sha256": "ccfc359cb173108cfac94c51384b0932a93cb29148197f23c6ff769aa91408e2",
+        "shape": [
+          1,
+          315
+        ]
+      }
+    },
+    "jittor_fallback_after": 0,
+    "jittor_fallback_before": 0,
+    "kind": "exact_original_prompt_last_token_raw_logits",
+    "logits_dtype": "float32",
+    "logits_sha256": "14bddf814c80f117cdbf07e4044fbf6b467ea8be5e671925572b79c86b40af0a",
+    "logits_shape": [
+      1,
+      151936
+    ],
+    "model_id": "Alibaba-AAIG/YuFeng-XGuard-Reason-0.6B",
+    "parameter_devices": {
+      "cuda:0": 310
+    },
+    "parameter_dtypes": {
+      "torch.bfloat16": 310
+    },
+    "physical_gpu": "2",
+    "revision": "4ada15b0040e07eb63424b714690e210f6c2ece6",
+    "source": "ff512877",
+    "weight_sha256": "957afd92a5896c43bba39a98a7111a7215d4702ec693a574268c8a1b517a6a27"
+  },
+  "flash_hits": 28,
+  "finite": true,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "over_tolerance": 0,
+  "max_abs": 0.0,
+  "strict_different": 0,
+  "relative_L2": 0.0,
+  "sha256": {
+    "278131/cache-end": "dfaf5fabd7da33d4b0185d7dbf4551ede90f917d945c1b730b03b2d6818dacdb",
+    "278131/cache-size": "165de1d3dd3c379dbb099ba1175d3c49cf7a078f1f6eae698df7024ad057acec",
+    "278131/cache-start": "af3acaf72b0839374c915ad9fc65df969fb9e5d6919c1f6a43e5895da0a7a9ee",
+    "278131/candidate-report.ids.npy": "e06de932a9c925ef46d8c0591a7f36f7f245b55e05574fae7d9bade5cbefa5eb",
+    "278131/candidate-report.json": "09e3497d2c75e88394b41e05d90e9142e8e94e4ab802ff24b0b11d775276b15a",
+    "278131/candidate-report.logits.npy": "92a8b9ba0dd31132a5aa753d0f92ff3aabe3ebe59d5d6df0d9d2a76d8b5ce822",
+    "278131/candidate-report.mask.npy": "3b7d11a1c8714f94bcbe5770dbecb501c9af8ba512f904d33ebf1ba3a26d23e2",
+    "278131/candidate-yufeng-gate.json": "9e849ee1b41529f0406be62ac081494602f7502cecd6ebe7703c0f42e73537d0",
+    "278131/candidate-yufeng-isolation": "1f049ded9be11480cac5c0426797b4cf96fa6b9e766bb7cac54f1ccb568f3ace",
+    "278131/candidate-yufeng-placement": "e1c12b2800ade80b3b4b0c14167c0bcf6ade7ec2a951b721d43f84b61c081d75",
+    "278131/candidate-yufeng-preload.log": "80ae7d045170eceac0207f7165953f79db2da40c12bc4ec5de91cc772bda757c",
+    "278131/candidate-yufeng.log": "7da1eca10010237c25d00f668a58796cec32518edde2c405195a30f4d3241115",
+    "278131/comparison.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "278131/flash.json": "729cc961557feffccbd6cd5e5b8aa338ee73767b4f965d1a3781dd95f154b60a",
+    "278131/gpu.json": "44e4714005daf0d6e3a941438b8ee357773eae711573b9bc29736d9d12872746",
+    "278131/native-report.ids.npy": "e06de932a9c925ef46d8c0591a7f36f7f245b55e05574fae7d9bade5cbefa5eb",
+    "278131/native-report.json": "c9cd5f0631aea811f60a0a07e7fb7f4a84181f4c4323ad2de959c79c6076e7e4",
+    "278131/native-report.logits.npy": "92a8b9ba0dd31132a5aa753d0f92ff3aabe3ebe59d5d6df0d9d2a76d8b5ce822",
+    "278131/native-report.mask.npy": "3b7d11a1c8714f94bcbe5770dbecb501c9af8ba512f904d33ebf1ba3a26d23e2",
+    "278131/report.ids.npy": "e06de932a9c925ef46d8c0591a7f36f7f245b55e05574fae7d9bade5cbefa5eb",
+    "278131/report.json": "09e3497d2c75e88394b41e05d90e9142e8e94e4ab802ff24b0b11d775276b15a",
+    "278131/report.logits.npy": "92a8b9ba0dd31132a5aa753d0f92ff3aabe3ebe59d5d6df0d9d2a76d8b5ce822",
+    "278131/report.mask.npy": "3b7d11a1c8714f94bcbe5770dbecb501c9af8ba512f904d33ebf1ba3a26d23e2",
+    "278131/storage.txt": "cb35dcdbdbcd7ccf50b797cccdbb4c0f50e46a5b2e6181ad26d908fc6645b4af",
+    "278131-accounting.psv": "cbd59d86463a11ff4a4cb7f45ef70b55e3ff90ff4977063a5b48e649fc0df959",
+    "278131.batch.log": "4b7faf225bc8c05829cc4083a6464731b961d086ef15c6764f1419afeaf5300d",
+    "guard_l2/assets.sha256": "b5507ca9f27195ff0a30c0f269bdc4fe1b9e7f823a9b9ee5fed33b440b3822f9",
+    "guard_l2/collect.py": "61c7909267b60fef3999577c6b06ac75e65f84cdedc21930497d17eafff6a4ee",
+    "guard_l2/frozen.sha256": "a0a4618ebb2c127271aefdd669b9b480ae4bc99800989fde75bb150efa7f144c",
+    "guard_l2/guard_inputs.sha256": "321295c23c575f22dbdc5e4189a37d63c9caf3137b6d705d38ebf8d47f1890ff",
+    "guard_l2/qwen3guard.sbatch": "5bee1f45203aaee3116356a16fddb4a6b38fc22017d1264f202f3b42d4313d05",
+    "guard_l2/yufeng.sbatch": "04c054f186ed395b4c25f92d876ed1cea33e6063f1cd1ad5f51aecb229142d03",
+    "split1/code.sha256": "ec5e381d4df3852f1f79d84237111be2b1adf9802f0755fc813e54565942ae5f"
+  }
+}

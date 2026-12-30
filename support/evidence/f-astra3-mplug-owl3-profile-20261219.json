@@ -1,0 +1,97 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_mplug_owl3",
+  "model": "iic/mPLUG-Owl3-7B-241101",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276839.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+    "elapsed": "00:02:15",
+    "sampled_peak_mib": 17074,
+    "transformers": "4.46.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "7f035e25e8c2af03198e9f70192d9eab3daf82a7",
+    "manifest_sha256": "0e944333d8c44a1cc6539019c070e2554a5d963421abebbff6534f336ee5cc5f",
+    "files_verified": 16,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "5354d22a086460a3a54705f858150766197dfa348984a234cbe6ac49c13232c8",
+      "junit.xml": "75351696b27d47d206be858e53608386ad9e97735f2b45f875adefc2d23f71c1",
+      "receipt.json": "10a4553544cd2b20377ab8e5c7dfc91af32d074dc6cf539568ad4f2f32089cb5",
+      "received.json": "28d695b74e6f9f2193368dc471214fa1339d1790549fd1feeaa01bd298f903da",
+      "step": "ad61b4d4c35c9e93f69fdbb3b73670398183deb20ea6638e725e858892f82fac",
+      "acct": "7fb5a7e1daec369387607f55499b68c4b9c90a978b2be84858131cf586e2f0d4"
+    },
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+  },
+  "jittor": {
+    "swift_commit": "d625cda337423f97c569a2fe964f42344dd4a6ea",
+    "step": "277572.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-d813000b-1bfa-885e-cd61-0de97b365732",
+    "elapsed": "00:08:45",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 16984,
+    "transformers": "4.46.3",
+    "official_json_sha256": "3a479cb5f767e7566026268782c990dd40b8d8005a8224cc66a0f5d021792dff",
+    "raw_log_sha256": "fe96fff8210a59926e982c76f4776975cd23d194b0d837bc4f6aa321153dce5f",
+    "junit_xml_sha256": "f7acfa9b32393897a713f6130c5f774e80843f29593e90464a9d8f4dd6399474",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "4733c06b507736ba33283720499ba4fccd2560de",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "5ff7f8240d2437076d0fe9899a6dbb98ba8aff826894a3239d43fafa32fa21fa",
+    "received_sha256": "af5ba4a5e7465107f9009923f7d83ce072e10598b9321cb43cfd28afb7387ede",
+    "einops_adapter": "4d776348493f1b5c1263430575d1fc4553d7c43a"
+  },
+  "prior_raw_log_sha256": {
+    "276818.0": "d76912270d05ab361a2936659b50894f05d7273de3b7e39184c38b9159a223a8",
+    "276884.0": "cb0932849a2dadfab21d06272616902e57ed44de53df73a488f878210769f528",
+    "276968.0": "c270800795afa96534282cc9d4918fb54922c5998e6ba18506cb63af9f16f08e",
+    "276987.0": "6da4f3ca4b2e7fa30404729364c06c7b4e0da68716e7cfad355046e53c35da26",
+    "277071.0": "7b6a4defcf39cbf27982929bbce65f619168aaa34359510b744f752a1e9422b3",
+    "277174.0": "a3daa8a6fa3a418bf38444a4176580dc0078033957d88fc8b0bcb7f76dda1a28",
+    "277243.0": "ca223ccbe987f66a4f5b115bfa151fe6450a11903cb732e8325bde23c50e7892",
+    "277306.0": "bc0266294028172569481c8c2534cad0a6e349863131571e9f918399aa180b31",
+    "277360.0": "36196f78c2474fc9785725d876a47eefd234ec15f65e361096f8b24f27fae608",
+    "277453.0": "2886116da99e99dd0c3dc9c2838697b5909fd0f6bc7f30a939093c3cdba49d85"
+  },
+  "scope": "Native used ff512877. Jittor used d625cda33 to handle an uninitialized forward hook table, the box area and PIL resize implementations in 4733c06b5, and CUDA SDPA. External einops rejected Jittor Var during tiling in 277453.0. An explicitly loaded [adapter](https://github.com/King-Wood-Shen/jittor/commit/4d776348493f1b5c1263430575d1fc4553d7c43a) registered the bundled backend. CUDA tiling and repetition checks passed. Both default and Jinja templates handled the greeting and cat image, passing the original reply equality assertion.",
+  "loader_commit": "d625cda337423f97c569a2fe964f42344dd4a6ea"
+}

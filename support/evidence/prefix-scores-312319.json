@@ -1,0 +1,198 @@
+{
+  "scope": "Archived paired scores only. Original per-run configurations. No new acceptance or timing comparison.",
+  "formula": "100 * abs(candidate - native) > 1 + abs(native), evaluated in float64 as a diagnostic only.",
+  "pairs": [
+    {
+      "model": "Yi-VL-6B",
+      "node": "tests/test_align/test_template/test_vision.py::test_yi_vl",
+      "native": {
+        "step": "312050.0",
+        "host": "cscg-qh04",
+        "gpus": 1,
+        "junit_sha256": "342d47b4b164e7576e836b25ef3c492b23d0a9f7cb190ccf6557589be27328e1"
+      },
+      "candidate": {
+        "step": "312319.0",
+        "host": "cscg-qh15",
+        "gpus": 1,
+        "junit_sha256": "59cb9407144afabd0ea8146a34f47740e5c6cb49242813490ed2c4e79583d4d4"
+      },
+      "requests": [
+        {
+          "request": 1,
+          "generated_lengths": [
+            11,
+            11
+          ],
+          "matched_prefix_steps": 11,
+          "total": 704000,
+          "unequal": 538544,
+          "over": 157600,
+          "first_step_over": 12412,
+          "peak_absolute_difference": 0.21875,
+          "different_top1_steps": [],
+          "same_generated_tokens": true,
+          "native_sha256": "87840dc7ac9beea999a4ec07ee81d782255df20c869f050758c9e66ad2f4a105",
+          "candidate_sha256": "2bc9488e15fa3b92de5ec1e4cf845abe8bb78c36affe2a3c467c4a103c53e8cf"
+        },
+        {
+          "request": 2,
+          "generated_lengths": [
+            128,
+            128
+          ],
+          "matched_prefix_steps": 128,
+          "total": 8192000,
+          "unequal": 5837118,
+          "over": 1277198,
+          "first_step_over": 18271,
+          "peak_absolute_difference": 0.25,
+          "different_top1_steps": [],
+          "same_generated_tokens": true,
+          "native_sha256": "871efc983c98462a28df051946d0990511b52a07f06a08351714adb8c46acdc4",
+          "candidate_sha256": "085a45fb06c1f58082c3783043a1be6f89eca868fc7c0881bc369326a5aa0bc8"
+        }
+      ]
+    },
+    {
+      "model": "CodeGeeX4",
+      "node": "tests/test_align/test_template/test_llm.py::test_codegeex4",
+      "native": {
+        "step": "312408.0",
+        "host": "cscg-qh04",
+        "gpus": 1,
+        "junit_sha256": "121fda4668e8dcf65471fcfc1e9d4bf46587a093d089ef6d9cc0f5755d257858"
+      },
+      "candidate": {
+        "step": "312409.0",
+        "host": "cscg-qh04",
+        "gpus": 1,
+        "junit_sha256": "1b51c7da07093641781a958a80cb1af9595a022638dd87dc8fcd8926bee37316"
+      },
+      "requests": [
+        {
+          "request": 1,
+          "generated_lengths": [
+            12,
+            12
+          ],
+          "matched_prefix_steps": 12,
+          "total": 1818624,
+          "unequal": 1387582,
+          "over": 428528,
+          "first_step_over": 30335,
+          "peak_absolute_difference": 0.25,
+          "different_top1_steps": [],
+          "same_generated_tokens": true,
+          "native_sha256": "a7393e8fed06cbb6989aa9078ef0f070fb6e52d1263201e6fba1c1de3542463f",
+          "candidate_sha256": "dcf3faf24a4d11237242ea1807209f8bf60eac30252d6c5f98df12cd028ca528"
+        },
+        {
+          "request": 2,
+          "generated_lengths": [
+            32,
+            26
+          ],
+          "matched_prefix_steps": 8,
+          "total": 1212416,
+          "unequal": 853940,
+          "over": 196607,
+          "first_step_over": 33294,
+          "peak_absolute_difference": 0.1875,
+          "different_top1_steps": [
+            8
+          ],
+          "same_generated_tokens": false,
+          "native_sha256": "11b5d98424ee8e6b60d37d6ffd236ab68382b0fa8d404bfb983b3e3653c5ca9b",
+          "candidate_sha256": "00a918c03aca07aa3d1d5070485fb839e50494358673f0b367f3b70af47e4672"
+        },
+        {
+          "request": 3,
+          "generated_lengths": [
+            9,
+            9
+          ],
+          "matched_prefix_steps": 9,
+          "total": 1363968,
+          "unequal": 1117603,
+          "over": 447412,
+          "first_step_over": 48032,
+          "peak_absolute_difference": 0.27734375,
+          "different_top1_steps": [],
+          "same_generated_tokens": true,
+          "native_sha256": "4e3e9abd0ed9b1f13f0a5432a47cfc4a8e6e63344d84da5b2ae98d9db170ec4e",
+          "candidate_sha256": "28cc4a9a841294ee245f4535bde19d9206769859ce4d7de8044dc444642be4f3"
+        },
+        {
+          "request": 4,
+          "generated_lengths": [
+            128,
+            128
+          ],
+          "matched_prefix_steps": 128,
+          "total": 19398656,
+          "unequal": 14688583,
+          "over": 4245032,
+          "first_step_over": 34419,
+          "peak_absolute_difference": 0.5,
+          "different_top1_steps": [],
+          "same_generated_tokens": true,
+          "native_sha256": "81f7850dd4bff193cd5430150ae5015078866dfd366f3d8b5e50ea471857d7f2",
+          "candidate_sha256": "13013710d90f60c80fc26ccea779373cf1689b723b82b68dc226f34694aa0e43"
+        }
+      ]
+    },
+    {
+      "model": "Valley-Eagle-7B",
+      "node": "tests/test_align/test_template/test_vision.py::test_valley",
+      "native": {
+        "step": "312834.0",
+        "host": "cscg-qh08",
+        "gpus": 1,
+        "junit_sha256": "6c25ca5fb78a647de04ced44050c68c6a08028e1776fde9f5325d75b2d90dea3"
+      },
+      "candidate": {
+        "step": "312909.0",
+        "host": "cscg-qh15",
+        "gpus": 1,
+        "junit_sha256": "0376930cb3206a4565a952baae2a629bbda13ae95963e799b622eb474a13e8ee"
+      },
+      "requests": [
+        {
+          "request": 1,
+          "generated_lengths": [
+            8,
+            8
+          ],
+          "matched_prefix_steps": 8,
+          "total": 1213432,
+          "unequal": 1040978,
+          "over": 450582,
+          "first_step_over": 52325,
+          "peak_absolute_difference": 0.1875,
+          "different_top1_steps": [],
+          "same_generated_tokens": true,
+          "native_sha256": "2b250700d97587bf054456d035fa2b84bd2d34aae16cfa0284d8ba4ef142bbd3",
+          "candidate_sha256": "82d6bd7029a566eda2d1d3679fd6db713b23cded53b052a303201d50b30a28c6"
+        },
+        {
+          "request": 2,
+          "generated_lengths": [
+            7,
+            7
+          ],
+          "matched_prefix_steps": 7,
+          "total": 1061753,
+          "unequal": 957279,
+          "over": 535813,
+          "first_step_over": 102329,
+          "peak_absolute_difference": 0.25,
+          "different_top1_steps": [],
+          "same_generated_tokens": true,
+          "native_sha256": "d662bc922b7afda41022e4f17d8c55157a36e1e5c360dc04751e6e5207127872",
+          "candidate_sha256": "1728f20aa5a8ddf96a9bf2e170c9b37c3c8574de3cbe818959e0b2006cc7fea8"
+        }
+      ]
+    }
+  ]
+}

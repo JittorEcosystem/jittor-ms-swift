@@ -1,0 +1,122 @@
+{
+  "node": "tests/train/test_sft.py::test_mllm_streaming",
+  "source_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+  "scope": "Offline two-module control, no model forward, hardware allocation, training or changes to either checkpoint. Historical CUDA buffer fingerprints were recorded before generation with the merged models.",
+  "target_selection": {
+    "regex_order_only": true,
+    "patterns": [
+      "8f50b0b48c9008eb4df03085b9c8a5b61db29e235e3e052c569ab0da9f93c9b0",
+      "dcdc6fea897e48321141d1429f985b2a3d2c2cd1b1b9623adac3a1ea19b64c4c"
+    ],
+    "normalized": "363562a00ca8e8f72a7eb729ef03b9c70c8b14d77dc54b185abf3154c4699277",
+    "selected": 196,
+    "modules_checked": 451,
+    "keys": "7c476e34636ae5f510dd68fe28a7dc90e0cae0cbda47ed2cc250e9f947edb60d",
+    "adapter_tensors_per_side": 392
+  },
+  "adapter_sha256": [
+    "25ff10f36a957d4aa4331c4025f1c80e1e0f08fcdd241dec50144bd37e49f34e",
+    "b01c89908ecfa7d42e83e3b7f6e06f9eb359d797b6888e2077f7c4e37f57ac9d"
+  ],
+  "acceptance_changed": false,
+  "native": {
+    "historical_step": "316775.0",
+    "historical_buffers": {
+      "rotary_pos_emb.inv_freq": {
+        "dtype": "torch.float32",
+        "shape": [
+          20
+        ],
+        "sha": "194399b5cacf219f84b836cc00101e45bdb5d6ee9da6ab5b1bc77c26a39d5b89"
+      },
+      "rotary_emb.inv_freq": {
+        "dtype": "torch.float32",
+        "shape": [
+          64
+        ],
+        "sha": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e"
+      },
+      "rotary_emb.original_inv_freq": {
+        "dtype": "torch.float32",
+        "shape": [
+          64
+        ],
+        "sha": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e"
+      }
+    },
+    "config_sha256": "4745aaba24756172765cb804b86512792202df6c65ac28989355971bbb27649c",
+    "helper_sha256": "83aaf139601ac4af6c4fd9a657055d09c6f98b155e9971bcfa7eb5af2f5ce541",
+    "context": "meta",
+    "default_device": "meta",
+    "tensor_device": "meta",
+    "zeros_device": "meta",
+    "explicit_cpu": "cpu",
+    "calls": [
+      [
+        "load",
+        "VisionRotaryEmbedding"
+      ],
+      [
+        "load",
+        "Qwen2VLRotaryEmbedding"
+      ]
+    ],
+    "replaced": {
+      "rotary_pos_emb.inv_freq": true,
+      "rotary_emb.inv_freq": true,
+      "rotary_emb.original_inv_freq": true
+    },
+    "module_initialized_before_replacement": false
+  },
+  "candidate": {
+    "historical_step": "316780.0",
+    "historical_buffers": {
+      "rotary_pos_emb.inv_freq": {
+        "dtype": "torch.float32",
+        "shape": [
+          20
+        ],
+        "sha": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8"
+      },
+      "rotary_emb.inv_freq": {
+        "dtype": "torch.float32",
+        "shape": [
+          64
+        ],
+        "sha": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+      },
+      "rotary_emb.original_inv_freq": {
+        "dtype": "torch.float32",
+        "shape": [
+          64
+        ],
+        "sha": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+      }
+    },
+    "config_sha256": "4745aaba24756172765cb804b86512792202df6c65ac28989355971bbb27649c",
+    "helper_sha256": "83aaf139601ac4af6c4fd9a657055d09c6f98b155e9971bcfa7eb5af2f5ce541",
+    "context": "None",
+    "default_device": "cpu",
+    "tensor_device": "cpu",
+    "zeros_device": "cpu",
+    "explicit_cpu": "cpu",
+    "calls": [
+      [
+        "construction",
+        "VisionRotaryEmbedding"
+      ],
+      [
+        "construction",
+        "Qwen2VLRotaryEmbedding"
+      ]
+    ],
+    "replaced": {
+      "rotary_pos_emb.inv_freq": true,
+      "rotary_emb.inv_freq": true,
+      "rotary_emb.original_inv_freq": true
+    },
+    "module_initialized_before_replacement": true
+  },
+  "method": "Transformers 5.13.0, Qwen2-VL config, vision rotary dimension 40 and original text config. Compare bare torch.device(meta) and the same scope with meta_device_safe_creation_ops. Observe post_init, _move_missing_keys_from_meta_to_device and _initialize_missing_keys. No values read from uninitialized replacement storage.",
+  "limits": "The native control reproduced all three historical buffer digests. The Jittor control showed no model initializer call after replacement. The zero digests are from the historical candidate, not from uninitialized control storage. The control does not establish training-time state or the effect on generation."
+}

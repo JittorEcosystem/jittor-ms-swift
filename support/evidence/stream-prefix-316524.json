@@ -1,0 +1,261 @@
+{
+  "nodeid": "tests/train/test_sft.py::test_mllm_streaming",
+  "source_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+  "official_rerun": false,
+  "numerical_credit": false,
+  "prior_checkpoint": "314485.0",
+  "step": "316524.0",
+  "host": "cscg-qh11",
+  "gpu": "RTX 4090",
+  "allocated_gpu_count": 1,
+  "exit": "1:0",
+  "state": "FAILED",
+  "failure": "The diagnostic expected BF16 storage for every sampled tensor. Both sampled projections were stored in FP32.",
+  "observation_limit": 32,
+  "training_steps_reused": 16,
+  "inputs": {
+    "input_ids": {
+      "shape": [
+        1,
+        373
+      ],
+      "dtype": "torch.int64",
+      "sha": "923a9d379d344e47c5ea36271257c54d5db09556f527e10bff391ab510465953"
+    },
+    "attention_mask": {
+      "shape": [
+        1,
+        373
+      ],
+      "dtype": "torch.int64",
+      "sha": "3eb83a6c6aee7178806659053dfeebd546536eb5d50c33837c709ab2fd8500bc"
+    },
+    "pixel_values": {
+      "shape": [
+        1380,
+        1176
+      ],
+      "dtype": "torch.float32",
+      "sha": "9ce677557b010c6f84d687ca3e993ceb3ba33f3d012871dde63937f22856c54f"
+    },
+    "image_grid_thw": {
+      "shape": [
+        1,
+        3
+      ],
+      "dtype": "torch.int64",
+      "sha": "61103e5e5470a4da743959d06f03863b984b74200804853c57cadbd08f9ec330"
+    },
+    "position_ids": {
+      "shape": [
+        4,
+        1,
+        373
+      ],
+      "dtype": "torch.int64",
+      "sha": "6223ff3e1ffee6f585314d6aa2c4a20a93595467e1413cf6660be7813fbf3bf6"
+    }
+  },
+  "eos": [
+    151645,
+    151643
+  ],
+  "temperature": 0.01,
+  "top_p": 0.001,
+  "all_steps_eos_filtered": true,
+  "first": {
+    "step": 1,
+    "token": 151644,
+    "raw": {
+      "argmax": 151644,
+      "selected": 12.623700141906738,
+      "eos": [
+        10.535531044006348,
+        2.419811725616455
+      ],
+      "sha": "9dcf231e2cb0026d541c710cc82fa329a9103ce4a99d1f11882eaeb0480f04a5"
+    },
+    "processed": {
+      "argmax": 151644,
+      "selected": 1262.3699951171875,
+      "eos": [
+        "-inf",
+        "-inf"
+      ],
+      "sha": "de3b42d3eda2258276f2de466ab229661ca07c2d5ac30329ec32629064a64605"
+    },
+    "stop": false,
+    "criteria": [
+      "MaxLengthCriteria",
+      "EosTokenCriteria",
+      "StopWordsCriteria"
+    ]
+  },
+  "last": {
+    "step": 32,
+    "token": 15,
+    "raw": {
+      "argmax": 15,
+      "selected": 16.878314971923828,
+      "eos": [
+        13.553845405578613,
+        2.1509182453155518
+      ],
+      "sha": "a265ec5b2f7fb0f9a5569f0f9ed73ebd00efbdde5ef1597dab0aff2c34717216"
+    },
+    "processed": {
+      "argmax": 15,
+      "selected": 1687.83154296875,
+      "eos": [
+        "-inf",
+        "-inf"
+      ],
+      "sha": "c96ec1db42c8a4a4ea73e86e30eafebead807f072bb9d6161ebd75a6a0bdc64c"
+    },
+    "stop": false,
+    "criteria": [
+      "MaxLengthCriteria",
+      "EosTokenCriteria",
+      "StopWordsCriteria"
+    ]
+  },
+  "prefix": {
+    "accepted": false,
+    "step": "infer-316524.0",
+    "matching_reencoded_prefix": 0,
+    "ids": [
+      151644,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "natural_stop": false,
+    "first_eos_ranks": [
+      7,
+      6164
+    ],
+    "reference_first_rank": 3,
+    "criteria": [
+      "MaxLengthCriteria",
+      "EosTokenCriteria",
+      "StopWordsCriteria"
+    ],
+    "sampled_rows": 12
+  },
+  "saved_tensor_counts": {
+    "BF16": 403,
+    "F32": 327
+  },
+  "checked_layout": {
+    "model.language_model.embed_tokens.weight": {
+      "disk_shape": [
+        152064,
+        3584
+      ],
+      "disk_dtype": "BF16",
+      "live_shape": [
+        152064,
+        3584
+      ],
+      "live_dtype": "torch.bfloat16"
+    },
+    "model.language_model.layers.0.self_attn.q_proj.weight": {
+      "disk_shape": [
+        3584,
+        3584
+      ],
+      "disk_dtype": "F32",
+      "live_shape": [
+        3584,
+        3584
+      ],
+      "live_dtype": "torch.bfloat16"
+    },
+    "model.language_model.layers.0.self_attn.v_proj.weight": {
+      "disk_shape": [
+        512,
+        3584
+      ],
+      "disk_dtype": "F32",
+      "live_shape": [
+        512,
+        3584
+      ],
+      "live_dtype": "torch.bfloat16"
+    },
+    "lm_head.weight": {
+      "disk_shape": [
+        152064,
+        3584
+      ],
+      "disk_dtype": "BF16",
+      "live_shape": [
+        152064,
+        3584
+      ],
+      "live_dtype": "torch.bfloat16"
+    }
+  },
+  "merge_control": "FP32 base + 4 * (B @ A), rows 0, midpoint and last of layer 0 Q and V, followed by nearest-even BF16 conversion",
+  "sampled_projection_rows": [
+    {
+      "name": "q",
+      "total": 10752,
+      "base_diff": 10752,
+      "saved_diff": 0,
+      "max_error": 0.0,
+      "rounded_diff": 0,
+      "load_diff": 0
+    },
+    {
+      "name": "v",
+      "total": 10752,
+      "base_diff": 10752,
+      "saved_diff": 0,
+      "max_error": 0.0,
+      "rounded_diff": 0,
+      "load_diff": 0
+    }
+  ],
+  "sha256": {
+    "device": "7e6dde2f0ebf0f1d6869198bc3c830ed67908a406a1f09ea23dd3e8ccd1550e7",
+    "step": "5c31ff1a96f53bd5f4c264f2b0e5665466f1a569e253f8b7c15d98e8c7c76c80",
+    "cgroup": "263d8bedb8dc2f9172988afccaa091a274b644d96b013b0a79c2fdcea3c02d66",
+    "raw.log": "a82552c6d13cc3dcf30d0c71251bc39f3d8856326794db3da150fc9873dc0ada",
+    "receipt.json": "734b442447b5e039c72a04999ce1b3a56b4073d0d9e7650fa40fe0e306a7e22e",
+    "merged-check.json": "2935deaf0765b30aa768fee95f2abd5048b8856273f84eb54506e83157dee6ea",
+    "prefix.jsonl": "ecb6936f5c29cd42c41b080b0c4ae7c013e49e391e1e47fc9884ddb775c023ce",
+    "first-logits.npy": "d8d64ea244612b73a4e1cb250e23bfed7516d79a7801af73bca0858d67bf6115",
+    "parameter-metadata.json": "1183bc6ff17965073c9ed876079ab23eb925b9b4f97add7c4d302ca240d50aa9",
+    "row-proof.jsonl": "517f9bfa6da90801741004f00b3f2a71c6a9428e612a3dd45585469e6d5a9089",
+    "check_stream_merge.py": "5e353fbb1629000732a05b210db5c450c634f38d492413cf8712407cbfd06bd9"
+  }
+}

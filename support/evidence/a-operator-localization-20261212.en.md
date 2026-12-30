@@ -182,3 +182,45 @@ Independently verified264143.0(qh04,oneRTX4090,COMPLETED0:0,44secondStep):121fil
 ModernBERT264126.0(qh04,oneRTX4090)FAILED1:0 because an observer called unexposed torch.cuda.init; original official test did not start. V5 uses existing public set_device0 plus actual CUDA residency/UUID probes, privately copying only the stopped owned264126 matching cfg after verification. The qh04 constraint is solely for this node-local cache. Slurm rejected v4 multi-managed-partition submission with noJob/Step; preserve the receipt and use individual partitions rather than multi-partition updates around that submission rule. Normal singles1 Job264166 requestedoneGPU and is PENDING/Priority. Original training/save/inference and accepted Native263929 evidence stay unchanged.
 
 Public torch.arange default dtype is separately localized to the compatibility factory. Independent Native24CPU contract preparation and extracted metadata-only inference checks passed, neither being Candidate execution nor official acceptance. A local patch,32new regressions, KI-COMPAT-027 and bilingual report are prepared; actual CPU/CUDA runtime regressions have not run, and the source patch is not published. A43complete/65remaining; diagnostics/preflights/queued jobs/unexecuted fixes add no passes.
+
+<a id="gsm8k-paired"></a>
+
+## Per-question comparison across four GSM8K evaluations
+
+`tests/train/test_train_eval.py::test_train_eval_loop` reused native step 260806.0 and candidate step 260840.0, each on one RTX 4090. All 16 prediction and review files matched their archived hashes. Each evaluation used the same ten questions, paired by input and target. Counts of matching extracted answers and full responses require exact equality of nonempty strings.
+
+| Update | Native correct | Candidate correct | Both correct | Matching answers | Matching responses |
+|---|---|---|---|---|---|
+| 5 | 1 | 3 | 1 | 4 | 0 |
+| 10 | 2 | 3 | 1 | 4 | 0 |
+| 15 | 3 | 4 | 2 | 2 | 1 |
+| 20 | 4 | 3 | 2 | 3 | 1 |
+
+Of 40 pairs, 13 matched on extracted answers and two on full responses. The independent training runs did not share controlled initialization and updates, so these counts cannot rank backend accuracy. L1/L3 remain unchanged. L2/L4 remain open.
+
+Native and candidate manifest SHA-256 hashes, respectively
+
+- `f8f7c0cfd8df0a748e87fd139f98a3f9c1942c7a495ac6a299eeaa03b715c42b`
+- `f84d75772d68bf3839b74e3645fe6c8e6e4c0ba4104e179546f5c2a662eb93b5`
+
+## Controlled first forward pass for train and evaluation · 2026-12-23
+
+`tests/train/test_train_eval.py::test_train_eval_loop` · ff512877 · Transformers 4.56.2
+
+Both runs used the first batch of five examples and checked 676 parameter tensors against 285820.0. Step 291745.0 used cuBLASLt 13.1 for the candidate's 24 query projections with bias. Step 292150.0 selected cuDNN attention for all 24 native attention calls. Across 24 layers, all 216 recorded tensor shapes, dtypes and content hashes matched. The candidate reported zero backend fallbacks.
+
+Each step used one RTX 4090. Both probes stopped before backward and the first optimizer update. This comparison isolates the effect of backend selection. The default training path and evaluation outputs still need numerical verification. Acceptance counts are unchanged.
+
+| Step | Host · GPU | Elapsed | Report SHA-256 |
+|---|---|---|---|
+| 291745.0 | cscg-qh04 · 3 | 00:12:42 | `b6347b2bde8bb69d86eb5f018132420f2d72643fc90416f25d36fbab53ac7ebf` |
+| 292150.0 | cscg-qh04 · 0 | 00:00:25 | `39817a7974c61cffceeb70b63c1cd5b4bd17467c0565e49c9c31e72e3cff77cb` |
+
+## First-layer attention backward replay for the train and evaluation loop
+
+Native step 292409.0 used cuDNN for the first microbatch and recorded the first attention layer’s inputs, output and incoming gradient. Candidate step 292448.0 reused those inputs and the verified mask. All four BF16 arrays of shape 5 × 14 × 280 × 64 matched exactly, covering the output and the gradients of Q, K and V. The candidate recorded zero backend fallbacks. Each step used one RTX 4090. This result covers one layer under a controlled backend. The controlled and default native paths still differ on 218 of 386 parameter gradients. Full training and evaluation L2 remains open.
+
+| Step | Host · GPU | Time | Report SHA-256 |
+|---|---|---|---|
+| 292409.0 | cscg-qh04 · 7 | 00:00:17 | `5cd4d6d96eec9b0dfea423cc3c1ced01941e4ce44cf236906140a56bb70bcb89` |
+| 292448.0 | cscg-qh06 · 0 | 00:09:38 | `3fa96daf70792cfb9786b5489af7b27b62c05de04b8f4fe2c169fb4d27133ece` |

@@ -1,0 +1,82 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_minicpmv",
+  "model": "OpenBMB/MiniCPM-V-4",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276115.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "elapsed": "00:11:54",
+    "sampled_peak_mib": 9348,
+    "transformers": "4.55.4",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "a444514d3e2a092aebf4dd448b9c6a708669a252",
+    "manifest_sha256": "b3c630edb5225fc5a0c9010d802796ae3cc19262a1a25eda13b3e5cc29fda5dd",
+    "files_verified": 19,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "47f507e7e025c23ce46fb0b709dcb7e7edb81afd6a18b9a740dbb2bd8aa7f21a",
+      "junit.xml": "c0aa4d98f27ddaa4f92a724a63d8722042a74209cbe81f6306a122a2155f847d",
+      "receipt.json": "239308830ae31c8a00978ea8d421d91a0213981c90c8499b90a1772fe6486674",
+      "received.json": "6ef7488cdb10fc44109f7a34b2f92be0248bc83b41a49ee668f8e5e58519e5c5",
+      "step": "35a58058559bd5285f6ca54f6ac6170720f1c640da8f361134415b4fe8702782",
+      "acct": "fc030bce6c52eed873afcdaea36c429464670db81101cb99bf6c6221c4b883c7"
+    }
+  },
+  "jittor": {
+    "step": "276631.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-deaf0c66-ef84-f611-00d3-dd81224c380d",
+    "elapsed": "00:07:06",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 9496,
+    "transformers": "4.55.4",
+    "official_json_sha256": "b00a74d39d21cfa54295550541e949ec6af2a6f9e6d07ccd1eb1b68ab96f3380",
+    "raw_log_sha256": "e3275c9f7dd01940e1e7b8bd110f0983a6357c6b6126d96a103bf16d5efd60ce",
+    "junit_xml_sha256": "36425a6a0bf4942701c2aea48952f728576d8297cd640a2fa4960815d7dba947",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.55.4",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "1a4528f8c861879cacf85d27005316df5f27727c",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "1095625e458797a424b3847acf8ca8f30b3bc87ab8d25a4f023f41df8d7fe8c6",
+    "received_sha256": "b24342cafc7a15c43fc3c66d4a2ce1d93b9f531c8a794fff75c3aa0356e07c4a"
+  },
+  "prior_raw_log_sha256": {
+    "276151.0": "55d4e0a648c8a17fe91c31732269590f605a0990f3123969795841403a9e5adf",
+    "276191.0": "f666ee7d2eb2f0e50abb553c20bf29784a43c06bb81aabc516d5c7ed8b2b7630",
+    "276270.0": "879d6635298cfba3d914443336517eb6a75859661d17c375895db4d381acc6a5",
+    "276303.0": "ae879ba2865353acb5db96d4ef912641a75252cdc5904da4d0f6b6a56ccf9002",
+    "276355.0": "b5c0b98e6b75caac7cdca841b1fa46d7908adfc9d330f8796e13e70341e50f90",
+    "276435.0": "ed22f2f11090f99125420bd4d628d414c0801cb64bc4a6e29e94c340c035f8f6",
+    "276528.0": "d0d076f7da8554256996fe5732f6891f6df037eb810a24f83877a26e63ff876e"
+  },
+  "scope": "The original single-image test checks exact equality of the first 100 response characters. The resampler needed DType and math exports from torch.nn.functional. After restoring those exports, preprocessing exposed missing CHW support in unfold. The fix adds a temporary batch dimension and removes it after unfolding. Step 276355.0 verified imports and 276435.0 checked all unfolded elements. The evidence records hashes of earlier failures and compilation timeouts. The final run reused compiled FlashAttention extensions and passed the unchanged assertion."
+}

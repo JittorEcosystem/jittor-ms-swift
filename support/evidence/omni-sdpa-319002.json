@@ -1,0 +1,199 @@
+{
+  "node": "tests/test_align/test_vllm_vlm.py::test_qwen2_5_omni",
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "step": "319002.0",
+  "native_step": "316067.0",
+  "previous_candidate_step": "316017.0",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "gpu_count": 1,
+  "peak_sampled_mib": 15545,
+  "elapsed": "00:02:27",
+  "exit_code": "0:0",
+  "engine": {
+    "vision": "TORCH_SDPA",
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen2.5-Omni-7B",
+    "offload": 9.0,
+    "max_model_len": 8192,
+    "limit_mm_per_prompt": {
+      "image": 1,
+      "video": 1,
+      "audio": 1
+    },
+    "gpu_memory_utilization": 0.6,
+    "enforce_eager": true
+  },
+  "flash_stats_at_first_token": {
+    "hits": 7460,
+    "misses": {},
+    "casts": {},
+    "backend": "flashattn_jittor_official"
+  },
+  "backend_fallback_count": 0,
+  "captured_tokens": 64,
+  "comparison": {
+    "steps": 13,
+    "elements": 1976832,
+    "bad": 1338765,
+    "changed": 1816384,
+    "peak": 0.75,
+    "same_text": false,
+    "matching_prefix_tokens": 12,
+    "first": {
+      "index": 0,
+      "tokens": [
+        641,
+        641
+      ],
+      "max_abs": 0.328125,
+      "bad": 117637,
+      "changed": 146141
+    },
+    "first_token_mismatch": {
+      "index": 12,
+      "tokens": [
+        11,
+        323
+      ],
+      "max_abs": 0.328125,
+      "bad": 136036,
+      "changed": 150426
+    },
+    "report_sha256": "e644907c8f16379ace04b13d446ae02996ce521bcf316b40df686cadab37c327"
+  },
+  "threshold": "abs(candidate - native) <= 0.01 + 0.01 * abs(native)",
+  "status": "L2 failed",
+  "pytest_rerun": false,
+  "accepted": false,
+  "sha256": {
+    "raw.log": "390492eff2105e3930350a8e1d2f6b0c84b9af61d89415c0bc47a3c484fca8c1",
+    "tokens.jsonl": "61e08f5647ace5f60d46f61c28445c9b9cbbd41b640db0475add993d14be005a",
+    "gpu-monitor.csv": "f7c14b8aa9eae901c75f835e02408caee69ee8cfcb7d720cb22105533ebb99cb",
+    "l2-end.json": "e274d817b3df34bf22ef2e25af088b8aef531cd65d1d6d971dbf8f43ac4aca27"
+  },
+  "previous_candidate_comparison": {
+    "steps": 34,
+    "elements": 5170176,
+    "bad": 2791899,
+    "changed": 4555382,
+    "peak": 0.5771484375,
+    "same_text": false,
+    "first": {
+      "index": 0,
+      "tokens": [
+        641,
+        641
+      ],
+      "max_abs": 0.25,
+      "bad": 70788,
+      "changed": 133698
+    },
+    "first_token_mismatch": {
+      "index": 33,
+      "tokens": [
+        4845,
+        1682
+      ],
+      "max_abs": 0.25,
+      "bad": 105291,
+      "changed": 144358
+    },
+    "report_sha256": "83ff70162a3409f5e95bb068a00ebc181c89d9d1281d1e0a73d672a3bb5d8d70"
+  },
+  "previous_vs_native": {
+    "steps": 13,
+    "elements": 1976832,
+    "bad": 1124801,
+    "peak": 0.5,
+    "first_mismatch_tokens": [
+      11,
+      323
+    ]
+  },
+  "offline_control": {
+    "cuda": false,
+    "grid": [
+      9,
+      26,
+      46
+    ],
+    "video_frames": 18,
+    "video_sha256": "4a1270d1f2e82792aba5798b24803605d61fa1690496d3f767b90352de02223b",
+    "comparisons": {
+      "idx": {
+        "elements": 2691,
+        "changed": 0,
+        "max_abs": 0.0
+      },
+      "ends": {
+        "elements": 216,
+        "changed": 0,
+        "max_abs": 0.0
+      },
+      "f32": {
+        "elements": 12658464,
+        "changed": 0,
+        "max_abs": 0.0
+      },
+      "bf16": {
+        "elements": 12658464,
+        "changed": 0,
+        "max_abs": 0.0
+      },
+      "bfcos": {
+        "elements": 430560,
+        "changed": 0,
+        "max_abs": 0.0
+      },
+      "bfsin": {
+        "elements": 430560,
+        "changed": 0,
+        "max_abs": 0.0
+      },
+      "fpcos": {
+        "elements": 430560,
+        "changed": 25650,
+        "max_abs": 5.960464477539063e-08
+      },
+      "fpsin": {
+        "elements": 430560,
+        "changed": 10476,
+        "max_abs": 5.960464477539063e-08
+      },
+      "patch": {
+        "elements": 13777920,
+        "changed": 6689,
+        "rows_changed": 4978,
+        "max_abs": 0.015625,
+        "bad": 0
+      },
+      "ordered": {
+        "elements": 13777920,
+        "changed": 6689,
+        "rows_changed": 4978,
+        "max_abs": 0.015625,
+        "bad": 0
+      },
+      "norm1": {
+        "elements": 13777920,
+        "changed": 5947,
+        "rows_changed": 4295,
+        "max_abs": 0.015625,
+        "bad": 0
+      },
+      "norm_fixed": {
+        "elements": 13777920,
+        "changed": 62,
+        "rows_changed": 7,
+        "max_abs": 0.00390625,
+        "bad": 0
+      }
+    },
+    "weight_sha256": {
+      "patch_embed.proj": "9f7262cec3da0d848d33758502cbd01f2fd59594020eaa3f404a1d09d466a300",
+      "blocks.0.norm1": "18f681a680d530f5b1a38ea886d11caeb67241e391d0ceab24689ab2b9e3b17e"
+    },
+    "norm_fixed_input": "native ordered projection",
+    "scope": "Offline component checks only. They do not identify the cause of the CUDA score mismatch."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_ovis2",
+  "model": "AIDC-AI/Ovis2-2B",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "278141.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-d813000b-1bfa-885e-cd61-0de97b365732",
+    "elapsed": "00:00:22",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 5944,
+    "transformers": "4.46.2",
+    "official_json_sha256": "9ffb8f1a2ef73604a9a0eb5fb75142285ec943906ae5e941c119f09b5f1496bb",
+    "raw_log_sha256": "60817d055dbf3b3cc32787072c041f198974342a0d356e25fb57676fe55444b7",
+    "junit_xml_sha256": "2fdbc77a5192045c5c247c67f8ee921b959ea8b457c8f726f2c9fcf2a924ad86",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.2",
+      "peft": "0.15.2",
+      "accelerate": "1.16.0",
+      "trl": "0.26.2",
+      "msgspec": "0.22.0",
+      "numpy": "2.3.5",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "63d303670a24612b2d0dd368490fcd7f75989d73",
+    "manifest_sha256": "af0bb29ce38699076af5c263052540ae7c1aa706474d747dc7a25ce7e246a14c",
+    "files_verified": 14,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "cuda_sdpa": "math"
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "278701.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-c7472e09-955b-7640-6cfd-b308890d9721",
+    "elapsed": "00:06:43",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 5806,
+    "transformers": "4.46.2",
+    "official_json_sha256": "8bcdd703a360eef87d70ce33011106d905be1f4f3b7bfa119d9cb2e1f7329e16",
+    "raw_log_sha256": "e73b5f4dd6aedf8cbd5091113aeba8a91af4ce5f82e653ecad8c4f04ce67b1fa",
+    "junit_xml_sha256": "40e273550e27ad39145e31b23ac938e9eb78f8d7fa4075174638c73afb715c2a",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.2",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "181850d81026c7dce3f2293cce24573d875deded",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "0cd522d4555d86278c3fb2ecad653bac32293a75a0a0a11339a891ceaf5581e9",
+    "received_sha256": "266418b78821b37071a7e080d06a5163f91c58854409060341f67fd075e5e197",
+    "ordered_rms": true,
+    "token_head_step": "278604.0",
+    "token_head_log_sha256": "e6df6876333c7c50467c5cfc025e84a4d5f89aa3a43af24a307b6f8672c27917",
+    "token_head_differences": {
+      "projection": 0,
+      "normalization": 2259,
+      "tokens": 2099,
+      "tokens_from_native_logits": 930
+    },
+    "vision_step": "278590.0",
+    "vision_sha256": "380572cddb9349d00a0c6c5e6d6d5856eec96d4b8a771543afdca666580601b9",
+    "vision_match": 33,
+    "vision_total": 34,
+    "cuda_sdpa": "math"
+  },
+  "prior_raw_log_sha256": {
+    "278240.0": "12ec423cdb40c3d59ffd88b3c405955f590e716cecc1d7c885357a52695dc5e1",
+    "278241.0": "7fc911db0f187e4dd3a8d7a4b4908a1c8c2c24833fd83d98f26d0bf09bf109c8",
+    "278273.0": "8b0fb5f588beace0a08fabd2160dc378482a9941c88da1f7803c54d656414048",
+    "278428.0": "9e32ca84440076d0b05220ea29aef2d3c3df3dd17f94332a23d6e300a3248944"
+  },
+  "scope": "The profile uses CUDA 13 and math SDPA for vision. Only `JITTOR_OVIS2_ORDERED_RMS=1` enables the ordered reduction for 1024-channel AIMv2 BF16 CUDA inference. Model files, weights and assertions are unchanged. Step 278503.0 verified 5,120 means. In 278590.0, 33 of 34 checkpoints matched exactly, including all 24 vision blocks. In 278604.0, the token head projection matched exactly. Normalization differed in 2,259 entries and final tokens in 2,099 entries with a maximum absolute difference of about 1.91 \u00d7 10\u207b\u2075."
+}
