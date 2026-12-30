@@ -1040,6 +1040,8 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="janus-316591"></a>', '', '### Janus-Pro-1B', '',
               (f'[`test_deepseek_janus_pro_gene`]({janus_link}) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.'
                if english else f'[`test_deepseek_janus_pro_gene`]({janus_link}) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。'), '']
+    lines += [('[Three additional candidate runs](../support/evidence/janus-variants-322076.json) matched both native tokens. CUDA 13 (318715.0), full BF16 reduction (320939.0) and the standard FlashAttention entry (322076.0) had 2,592, 2,641 and 780 scores outside tolerance, respectively. The original candidate still had the fewest errors (41). None passed L2.'
+               if english else '[三次候选补测](../support/evidence/janus-variants-322076.json) 的两个词元均与原生一致。CUDA 13（318715.0）、关闭 BF16 低精度归约（320939.0）和标准 FlashAttention 入口（322076.0）分别有 2,592、2,641、780 项分数超差。原候选的超差数量仍最少（41 项），均未通过 L2。'), '']
     lines += ['<a id="prefix-scores-312319"></a>', '',
               '### ' + ('Scores at matching prefixes' if english else '同一输入前缀下的分数对照'), '',
               ('[Eight archived requests](../support/evidence/prefix-scores-312319.json) cover 311 generation steps with matching inputs. '
