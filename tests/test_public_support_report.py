@@ -977,3 +977,23 @@ def test_audio_v1_reference_change():
     assert t['stable_native_outside'] == 227050
     for suffix in ('', '.en'):
         assert 'audio-v1-319426.json' in (evidence / f'cuda-unit-315681{suffix}.md').read_text()
+
+
+def test_llama32_dated_prompt_scope():
+    import json
+
+    base = ROOT / 'support/evidence'
+    check = json.loads((base / 'llama32-prompt-311527.json').read_text())
+    assert check['node'] == 'tests/test_align/test_template/test_llm.py::test_llama'
+    assert check['native_step'] == '253777.0' and not check['independent_native_trace']
+    assert not check['credit_added'] and not check['elapsed_date_controlled']
+    runs = {r['step']: r for r in check['steps']}
+    assert len(runs) == 7 and all(r['first_ids_equal'] for r in runs.values())
+    assert [runs[s]['day_id'] for s in ('311348.0', '311527.0')] == [1544, 1591]
+    assert [s for s in runs if runs[s]['first_reply_equal']] == ['311527.0']
+    assert check['matching_unscored_and_jinja'] == 49 and check['changed_on_repeat'] == 48
+    assert check['first_changed'] == ['layer00.0', 'layer00.1']
+    for suffix in ('', '.en'):
+        receipt = (base / f'cuda-unit-311527{suffix}.md').read_text()
+        assert 'llama32-prompt-311527.json' in receipt and '1544' in receipt and '1591' in receipt
+        assert f'cuda-unit-311527{suffix}.md' in (ROOT / f'docs/validation{suffix}.md').read_text()

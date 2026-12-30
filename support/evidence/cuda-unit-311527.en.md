@@ -6,6 +6,8 @@ On 2026-12-28, Slurm reported exit 0:0 on cscg-qh10 with one RTX 4090. JUnit rep
 
 The [isolated profile](https://github.com/JittorEcosystem/jittor-ms-swift/commit/193c434987f986e73cbefa978a36d2a4e488f2d7) used Jittor 2.0.2 and vLLM 0.29.0 with eager single-sequence execution. Asynchronous scheduling, prefix caching, fused block metadata and idle gather optimizations were disabled. Compared with failed Step 311348.0, this run disabled Jittor automatic graph replay. The worker confirmed a zero flag. Layer output and logit digests agreed for the first eight positions of the first turn. vLLM reported an unexpected engine exit during shutdown and completed cleanup.
 
+[Prompt and layer checks](llama32-prompt-311527.json) covered seven Jittor attempts. Within each attempt both templates used identical first-turn IDs and sampling settings. Between 311348.0 and 311527.0 only the 20th prompt ID changed, from 1544 to 1591, matching December 27 and 28. The two jobs alone cannot isolate the replay setting. In 311348.0 the first, unscored forward at position 38 matched all 49 corresponding Jinja tensor digests. Repeating that position with the same token and KV slots changed 48 digests, starting with the two outputs of block 0. The first attention digest still matched. The native job preserved no prompt trace.
+
 This functional result covers the specified configuration only. The independent native record is 253777.0. Cross-engine numerical and performance checks remain open.
 
 LLM-Research/Llama-3.2-1B-Instruct

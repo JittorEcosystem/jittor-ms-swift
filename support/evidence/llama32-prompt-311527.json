@@ -1,0 +1,123 @@
+{
+  "steps": [
+    {
+      "step": "303521.0",
+      "day": 25,
+      "state": "FAILED",
+      "host": "cscg-qh17",
+      "day_id": 914,
+      "first_ids_equal": true,
+      "first_reply_equal": false,
+      "jinja_second_turn_reconstructed": true,
+      "sha256": {
+        "input-trace.jsonl": "5daf981fcac25ff067ded3e67838eeb54556287c5bbe5d9658f153357458345a",
+        "response-trace.jsonl": "4c2cca96c7abd9cb331c938809a1e64fb0c48477c9824641c23f48d77226732a"
+      }
+    },
+    {
+      "step": "303644.0",
+      "day": 25,
+      "state": "FAILED",
+      "host": "cscg-qh04",
+      "day_id": 914,
+      "first_ids_equal": true,
+      "first_reply_equal": false,
+      "jinja_second_turn_reconstructed": true,
+      "sha256": {
+        "input-trace.jsonl": "5daf981fcac25ff067ded3e67838eeb54556287c5bbe5d9658f153357458345a",
+        "response-trace.jsonl": "f8fa10bc1b1f0be18ad67192f3c0b4fa8c868807b79560485fb9b8a23b2e5591"
+      }
+    },
+    {
+      "step": "303709.0",
+      "day": 25,
+      "state": "FAILED",
+      "host": "cscg-qh06",
+      "day_id": 914,
+      "first_ids_equal": true,
+      "first_reply_equal": false,
+      "jinja_second_turn_reconstructed": true,
+      "sha256": {
+        "input-trace.jsonl": "a863ef8468aed6b8a49a64d527ee0d72ebd23ae63832003c0727e683a1c1da44",
+        "response-trace.jsonl": "88fe1ad8e11ffb04a7da1b487040eae86890a5036ed46edffe6abd0d47218a27"
+      }
+    },
+    {
+      "step": "303778.0",
+      "day": 25,
+      "state": "FAILED",
+      "host": "cscg-qh04",
+      "day_id": 914,
+      "first_ids_equal": true,
+      "first_reply_equal": false,
+      "jinja_second_turn_reconstructed": true,
+      "sha256": {
+        "input-trace.jsonl": "a863ef8468aed6b8a49a64d527ee0d72ebd23ae63832003c0727e683a1c1da44",
+        "response-trace.jsonl": "c2aa5511725e5d15e7b81272ec6f55ca6015383e6d0fee1e52458b8523029024"
+      }
+    },
+    {
+      "step": "304752.0",
+      "day": 25,
+      "state": "FAILED",
+      "host": "cscg-qh04",
+      "day_id": 914,
+      "first_ids_equal": true,
+      "first_reply_equal": false,
+      "jinja_second_turn_reconstructed": true,
+      "sha256": {
+        "input-trace.jsonl": "a863ef8468aed6b8a49a64d527ee0d72ebd23ae63832003c0727e683a1c1da44",
+        "response-trace.jsonl": "34e7cf70ff0b6e5b806ba0ab563b48aa84b9ff7ad49fb10ec3b5592deb17a6a6"
+      }
+    },
+    {
+      "step": "311348.0",
+      "day": 27,
+      "state": "FAILED",
+      "host": "cscg-qh17",
+      "day_id": 1544,
+      "first_ids_equal": true,
+      "first_reply_equal": false,
+      "jinja_second_turn_reconstructed": true,
+      "sha256": {
+        "input-trace.jsonl": "076f4a19803100a7db53318bde632e02ab909d4f63953dadb73eee1274a6590f",
+        "response-trace.jsonl": "a95cadfdc91a69305574b5d073d0a55131cd1680b92e36046dbd53bfcd3ba545",
+        "prefix.jsonl": "a66d80e3acd4e14b72955457e67a5d0914357a1ae9152252704f7c014d733897"
+      }
+    },
+    {
+      "step": "311527.0",
+      "day": 28,
+      "state": "COMPLETED",
+      "host": "cscg-qh10",
+      "day_id": 1591,
+      "first_ids_equal": true,
+      "first_reply_equal": true,
+      "jinja_second_turn_reconstructed": true,
+      "sha256": {
+        "input-trace.jsonl": "c5160abc18d660bad21ba35e201349abf279c2834c596fe056b548bf33869843",
+        "response-trace.jsonl": "09c2a47e9c6d13724fd30ef2b116fe101f1a77b5cb238a3a69a15732a1481fdb",
+        "prefix.jsonl": "b5d4e8defcad018e8502807b07f1272206a12c63586174b225352a16294339ec"
+      }
+    }
+  ],
+  "failed_position": 38,
+  "matching_unscored_and_jinja": 49,
+  "changed_on_repeat": 48,
+  "first_changed": [
+    "layer00.0",
+    "layer00.1"
+  ],
+  "matched_first_turn_positions": 8,
+  "independent_native_trace": false,
+  "elapsed_date_controlled": false,
+  "credit_added": false,
+  "node": "tests/test_align/test_template/test_llm.py::test_llama",
+  "date_field_index_zero_based": 19,
+  "tokenizer_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+  "date_format": "%d %b %Y",
+  "month": "2026-12",
+  "scope": "Offline reconstruction of Jittor first prompts and Jinja continuations. The native run has no saved prompt IDs. No additional model execution.",
+  "native_step": "253777.0",
+  "model_files_matching_native_manifest": 6
+}
