@@ -184,6 +184,8 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 [Ovis2 视觉头](../support/evidence/ovis2-head-319031.json) · 319031.0 在一张 RTX 4090 上验证独立归一化算子。使用设备 rsqrtf 时，保存的 40 行共 2,621,240 个值全等，改用 FP64 倒根时有 11 项不同。全量 softmax 尚未对齐。
 
+[MiniCPM-o 视频模板](../support/evidence/minicpmo-template-prefix-314041.json) · 313971.0 的两套原生模板回复相同，未通过原文精确匹配断言。314041.0 在第 65 个词元测得实际词元得分 89，预期词元得分 88.5。相同 Q/K/V 下，SDPA 和 eager 注意力的 100,352 个值中有 67,034 个不同，尚不能据此判定文本分叉原因。
+
 [GLM-4.1V 模板输入](../support/evidence/glm41v-template-inputs-20261230.json) · 原始缩放结果有 2,013,898 / 8,128,512 个值不同。隔离配置采用 uint8 抗锯齿缩放并逐轴取整后，Swift 和 Jinja 两套模板的全部像素、1,747 个 ID、掩码、位置和网格均与原生离线结果一致。尚未验证 CUDA 对齐。
 
 [离线位置对照](../support/evidence/vision-position-controls-20261230.json) · DeepSeek-OCR 和 Unlimited-OCR 各自的 2,710 个参数、13 个缓冲区及 257 个位置 ID 在两端加载后均一致。局部位置插值仍分别有 385 和 346 个值不同，独立计算复现了原生位置表。单独运行 DocOwl2 旋转模块时，第二轮提示的 511,744 个 FP16 值中有 10 个不同，涉及第 1、3 页。下标 2,047 之后新增的 44 行全部一致。CUDA 分数仍待核对。
