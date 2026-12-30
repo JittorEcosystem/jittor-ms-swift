@@ -1023,3 +1023,20 @@ def test_omni_v1_tie_and_prefix_boundary():
     assert all(row['engine_core_forced_exit'] for row in audio['cleanup'].values())
     for suffix in ('', '.en'):
         assert 'omni-v1-319431.json' in (evidence / f'cuda-unit-315450{suffix}.md').read_text()
+
+
+def test_mpo_image_archive_distinguishes_test_file_from_full_tree():
+    import hashlib
+    import json
+
+    evidence = ROOT / 'support' / 'evidence'
+    audit = json.loads((evidence / 'mpo-image-audit-279267.json').read_text())
+    source = audit['source_review']
+    test = ROOT / 'upstream' / 'snapshot' / audit['nodeid'].split('::')[0]
+    assert hashlib.sha256(test.read_bytes()).hexdigest() == source['archived_test_sha256']
+    assert source['candidate_staged_diff_sha256'] == 'a274084df31727babfb8c7059eb88ac1129831f5953769ed56233a33d5fa1bb7'
+    assert source['model_meta_sha256'] == 'e391622fe7f782a14bd8d6764f20da65ecd6c2c3b8788b5f200b5b0a38ad3bc8'
+    assert source['native_step_script_archived_in_run'] is False
+    assert source['full_pinned_tree_verified'] is audit['baseline_accepted'] is False
+    for name, label in [('validation.en.md', 'passed 25 input checks'), ('validation.md', '25 项输入校验均通过')]:
+        assert label in (ROOT / 'docs' / name).read_text()

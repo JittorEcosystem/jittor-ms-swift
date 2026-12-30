@@ -832,8 +832,14 @@ def repaired_l2_steps(lock):
                   and data['control']['fallback_before'] == data['control']['fallback_after'] == 0)
         elif stem.startswith('f-astra3-internvl25-mpo-image-'):
             audit = json.loads((ROOT / 'support/evidence/mpo-image-audit-279267.json').read_text())
+            source = audit['source_review']
             ok = (audit['nodeid'] == data['node_id'] and audit['source_sha256'] == data['source_sha256']
                   and audit['steps'] == [native['step'], data['jittor']['step']]
+                  and source['archived_test_sha256'] == data['source_sha256']
+                  and source['upstream_commit'] == data['upstream_commit']
+                  and source['checked_inputs_per_run'] == 25
+                  and source['native_step_script_archived_in_run'] is False
+                  and source['full_pinned_tree_verified'] is False
                   and audit['baseline_accepted'] is False and audit['check'] == 'finite-and-hashed'
                   and audit['arrays'] == {'buffer': [25, 800], 'input': [269, 4304021],
                                           'logits': [67, 10162158], 'vision': [1, 5248000]}
@@ -1274,11 +1280,15 @@ def unit_lines(registry,lock,english):
                    if english else '[InternVL2.5 MPO 输入](../support/evidence/mpo1b-template-inputs-20261230.json) · 仅在 1B 图片模型上将旧类型名映射到 `internvl_chat`，双端离线复现了 274612.0 和 279267.0 的两组提示。两个掩码一致，3,010,560 个图像值转为 FP32 后逐项一致。两项输入核验均不改变 CUDA 计数。')]
     lines += ['', '<a id="mpo-image-audit-279267"></a>', '',
               ('[InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) '
-               'passed for the repaired image configuration. The [archive review](../support/evidence/mpo-image-audit-279267.json) '
+               'passed for the repaired image configuration. Both runs archived the exact upstream test file and '
+               'passed 25 input checks, including the model type alias fix. Only the Jittor run retained its step script. '
+               'The full Swift source tree remains unverified against the pinned version. The [archive review](../support/evidence/mpo-image-audit-279267.json) '
                'verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays '
                'were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Training and '
                'performance do not apply to this inference check. No speed claim or change to pinned totals.'
                if english else '[InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。'
+               '两端归档的测试文件均与上游原件一致，包含模型类型别名修复的 25 项输入校验均通过。'
+               '仅 Jittor 运行目录保留了步骤脚本，尚无法确认整个 Swift 源码目录与固定版一致。'
                '[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。'
                '两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。'
                '本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。')]
