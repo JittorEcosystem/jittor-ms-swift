@@ -1040,3 +1040,28 @@ def test_mpo_image_archive_distinguishes_test_file_from_full_tree():
     assert source['full_pinned_tree_verified'] is audit['baseline_accepted'] is False
     for name, label in [('validation.en.md', 'passed 25 input checks'), ('validation.md', '25 项输入校验均通过')]:
         assert label in (ROOT / 'docs' / name).read_text()
+
+
+def test_glm4v_v1_reference_with_fixed_blocks():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'glm4v-v1-319512.json').read_text())
+    old = json.loads((evidence / data['earlier_comparison']).read_text())
+    assert not any(data[k] for k in ('pinned_acceptance', 'l2_passed', 'pytest_rerun'))
+    assert data['native']['engine'] == old['candidate']['engine']
+    assert data['native']['engine']['num_gpu_blocks_override'] == 512
+    assert data['elapsed_seconds'] == 192 and data['native']['gpu_count'] == 1
+    assert data['candidate_step'] == '315929.0'
+    native, candidate = data['top_scores']
+    assert native['rows'][0]['tied'] == [24161]
+    assert candidate['rows'][0]['tied'] == [6414, 24161]
+    pair = data['comparison']
+    assert pair['first_token_difference'] == old['comparison']['first_token_difference'] == 50
+    assert len(pair['rows']) == 51 and not pair['text_equal']
+    totals = data['reference_change']['totals']
+    assert totals['persistent'] + totals['resolved'] == old['comparison']['outside_001']
+    assert totals['persistent'] + totals['introduced'] == pair['outside_001'] == 1613695
+    assert totals['stable_native_outside'] == 171595
+    for suffix in ('', '.en'):
+        assert 'glm4v-v1-319512.json' in (evidence / f'cuda-unit-315396{suffix}.md').read_text()

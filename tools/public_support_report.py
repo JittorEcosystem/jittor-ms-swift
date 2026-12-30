@@ -1141,6 +1141,8 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="offload-315396"></a>', '', '### GLM-4V-9B', '',
               (f'[`test_glm4v`]({offload_link_315396}) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. L2 and pinned acceptance remain open.'
                if english else f'[`test_glm4v`]({offload_link_315396}) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，独立对照 316066.0 / 315929.0 在第 51 个词元首次分歧，未计入 L2 或固定版验收。'), '']
+    lines += [('[Matched V1 reference](../support/evidence/glm4v-v1-319512.json) · Native 319512.0 confirmed the step 51 mismatch. Two candidate tokens tied for the highest score. L2 remains open.'
+               if english else '[同配置 V1 对照](../support/evidence/glm4v-v1-319512.json) · 原生 319512.0 与候选仍在第 51 步首次分歧，候选两项最高分并列。L2 未通过。'), '']
     offload_link_315450 = f'../support/evidence/cuda-unit-315450{vl_suffix}.md'
     lines += ['<a id="offload-315450"></a>', '', '### Qwen2.5-Omni', '',
               (f'[`test_qwen2_5_omni`]({offload_link_315450}) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. The first token mismatch in 316067.0 / 316017.0 was at position 13. L2 and pinned acceptance remain open.'
