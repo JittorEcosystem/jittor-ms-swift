@@ -827,6 +827,8 @@ Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整
 
 [Qwen2-VL 预训练](../support/evidence/pt-vision-pair-318038.json) · 318038.0 在单张 RTX 4090 上对比冻结投影开启和关闭输入梯度时的首个视觉块。首差出现在 LayerNorm，1,884,160 个值中有 527,756 个不同，最大绝对差约 1.431 × 10⁻⁶。两份缓存内核的归约次序不同，实际调用路径待核。未更新参数，不计入通过数。
 
+[Transformers 部署](../support/evidence/transformers-dataset-318977.json) · 318977.0 原生端的 1,000 条响应均包含候选项。原例打印响应数量，未评估答案质量。
+
 [LMDeploy 数据集输入](../support/evidence/lmdeploy-dataset-inputs-311470.json) · 原生 311470.0 在 KV 缓存比例 0.5 下完成 1,000 条请求。两端离线重建的完整请求与 154,531 个提示 ID 均一致。原服务日志仅能核对词元总数。[Jittor 318900.0](../support/evidence/cuda-unit-318900.md) 返回 1,000 条带候选的响应，其中 558 条首个候选文本为空或缺失。逐词元分数尚未核对。
 
 [Qwen2 数据集部署](../support/evidence/dataset-usage-306982.json)两端各完成 1,000 个请求，提示词元总数均为 154,531。原生 306505.0 生成 29,937 个词元，Jittor 306982.0 生成 29,098 个。日志缺逐条回复，注意力和采样后端也不同。仅计功能证据。
@@ -10019,6 +10021,34 @@ SAMPLING_RATE=16000 SWIFT_AUDIO_LOAD_BACKEND=librosa $P -BSu worker.py
 命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
 
 阶段边界：318896.0，qh04 单张 RTX 4090，DeepSeek-VL2 Tiny，vLLM 0.29.0，Transformers 5.13.0。318832.0 在预热时误用候选端插值入口。改用原生 timm 插值后，原全文断言通过，回复与 304709.0 相同。退出时有引擎清理警告。 只登记原生功能结果，数值与性能待验证。 JUnit SHA-256 963be3fcc230d066dcf062d3bc39dc4e1bd2e868095f0069c216349825c47cd1.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-astra3-dataset-pt-native-20261230"></a>
+
+### 独立 PyTorch · astra3-dataset-pt-native-20261230
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/deploy/test_dataset.py::test_pt`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/deploy/test_dataset.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -BuP "$root/native_run.py"
+```
+
+原任务启动脚本：`astra3 Transformers dataset native single-GPU wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：318977.0，qh04 单张 RTX 4090。Transformers 5.13.0 以 BF16 加载 Qwen2-7B-Instruct，1,000 条响应均含候选项，514 条文本为空。与此前数据集部署相同，私有协议副本接收 dataset 路由字段，发送时省略该字段。仅登记原生功能结果。JUnit SHA-256 8a2f036648906237585781969f48ad2e33a481c198a5725676b74381a586a143。
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 

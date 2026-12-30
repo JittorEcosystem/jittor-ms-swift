@@ -1,0 +1,57 @@
+{
+  "native_control": {
+    "step": "318977.0",
+    "state": "COMPLETED",
+    "elapsed_s": 672,
+    "host": "cscg-qh04",
+    "gpus": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "sampled_peak_mib": 15635,
+    "http200": 1000,
+    "posts": 1000,
+    "accepted": false,
+    "node": "tests/deploy/test_dataset.py::test_pt",
+    "source": "f163a546b336949f9147c82961a6289124ea1a8e357339eb9f3028ed9d2a82bc",
+    "native": "2.13.0+cu130",
+    "dtype": "bfloat16",
+    "pytest_passed": 1,
+    "valid": 1000,
+    "empty": 514,
+    "ordered_content_hash": "0f6fdac0bb9c0847672d71490267f0f7c92ed33202fe06afe790845be4e3ed24",
+    "evidence": {
+      "raw.log": "02ffeeb49e8a55f4db47106f4c17cc8da186c27f29201224d27386ee43347d64",
+      "receipt.json": "c89bae863c6b32dea95c8bd1411c160d3046bee4dcca6f3135af377944065176",
+      "server.json": "0c6b592ceb4ea581c1f21d86fa673ff7c00f4562644fe506b318e8fb3521d849",
+      "official.xml": "8a2f036648906237585781969f48ad2e33a481c198a5725676b74381a586a143",
+      "device": "39c2080b0624861886b6dff094f27ba693dc946f866907ed414ee595afbf14fb",
+      "samples.csv": "3bedfb3b6174fa62ea287ab321545c37dd1a8f6c51979f472812c55cdeb6117f",
+      "cgroup": "c1a22a52308d7a9caf08cdff3a14486254b36281c55b730218d5e9a5ba761e06",
+      "step": "f893f5b6509497c579042aec08845cf62fcd991927c4f519420e64a295326083",
+      "slurm-config": "e15c13d0189db89d3fe07e20d52644560d7101be7e2208eb42085da2f53a9243",
+      "exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "model": "Qwen/Qwen2-7B-Instruct",
+  "revision": "39693e977abe9d530648468641ad032a02ba93f7",
+  "shard_sha256": [
+    "26d9919262ccd063fcdfd926763fe9025ef1e3073767aaa8c83a375d7c5140c4",
+    "f5bb99fdadcac55c2c176497ec99f088a1764e78ed986fa4a0d45d12426ef0fa",
+    "0b749a4446d7cda007d5e7bd9f908849d08d89867192d4c039dc167e9ab5a02e",
+    "da724bb7d3c3512eb371aa6caa5bcc08d78bda84f94e00ae9a9b2124e3e9c62f"
+  ],
+  "original_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "protocol_sha256": "535912bd33437c9903ceddbc47a011236d208a60ded3185361f85edaaaf8b030",
+  "protocol_patch_commit": "46b08515cc88bb88739d73b986343dfaa8851c66",
+  "entry_sha256": "f9ea3aad0eff146b53189b4a2fa192a2935bbb3dcdb5a796df027b2941a6f028",
+  "script_sha256": "a64bdf49e94fdad2a0a82e0309ebc55733236034eb50e91683be72e912b9799e",
+  "offline_check": {
+    "requests": 1000,
+    "prompt_ids": 154531,
+    "matching_sha256": {
+      "requests": "4e5dc41d0dca77adacf3abdfc7a4711d7e2f4741513877127bf1272479d9e07e",
+      "messages": "18bb0909953569fef87ac2ea0c63305d391658e4f50c071868ae8e77287cdb24",
+      "prompt_ids": "020a9174e75f30f513c61f28b15d51279f38e602d963b7b714e440d69aa4cce1"
+    }
+  },
+  "scope": "The original test prints the response count. Choice checks supplement that output. Offline prompt counts do not measure runtime token usage. No text quality, Jittor execution or speed claim."
+}
