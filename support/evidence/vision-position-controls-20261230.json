@@ -1,0 +1,245 @@
+{
+  "docowl2": {
+    "image_positions": [
+      {
+        "function": "cos",
+        "position": 874,
+        "frequency": 47,
+        "page": 3,
+        "offset": 205
+      },
+      {
+        "function": "cos",
+        "position": 971,
+        "frequency": 22,
+        "page": 3,
+        "offset": 302
+      },
+      {
+        "function": "sin",
+        "position": 289,
+        "frequency": 30,
+        "page": 1,
+        "offset": 280
+      },
+      {
+        "function": "sin",
+        "position": 825,
+        "frequency": 4,
+        "page": 3,
+        "offset": 156
+      },
+      {
+        "function": "sin",
+        "position": 942,
+        "frequency": 4,
+        "page": 3,
+        "offset": 273
+      }
+    ],
+    "node": "tests/test_align/test_template/test_vision.py::test_doc_owl2",
+    "history": [
+      "278338.0",
+      "278567.0"
+    ],
+    "offline": true,
+    "cuda_credit": false,
+    "rotary_only": true,
+    "input_sha": "d855730c0c242a6aeb3df0a6ed0d277731be9ec62f147e421e56c3acb337c3e2",
+    "differences": {
+      "freq": 0,
+      "cos_init": 13610,
+      "sin_init": 12220,
+      "prefix72": 0,
+      "prefix1999": 10,
+      "prefix2048": 10,
+      "extended": 0
+    },
+    "expanded": 1999,
+    "extensions": 44,
+    "scope": "Isolated rotary class with FP32 initialization and FP16 queries. Position indices assume one cached token per decode step. No checkpoint load or CUDA replay.",
+    "module_sha256": "7fe309142a1bd90889cce58c7df06224c202baf3c84d1a131479c85f02172706",
+    "comparisons": {
+      "freq": {
+        "sha": "4b659c349432de9f79dd9cb4ee360c56e20be3809e01d4bbccbf2ebeae925c3d",
+        "size": 64,
+        "diff": 0,
+        "peak": 0.0
+      },
+      "cos_init": {
+        "sha": "534395aeb0e46391059bf8e4fe18c3bad76200ec6b8f910308a847d6267c8a0d",
+        "size": 262144,
+        "diff": 13610,
+        "peak": 5.960464477539063e-08
+      },
+      "sin_init": {
+        "sha": "1c9786a712978f9c407ffeddd46c2a391daa6dd055b3d38323395718f93a7730",
+        "size": 262144,
+        "diff": 12220,
+        "peak": 5.960464477539063e-08
+      },
+      "prefix72": {
+        "sha": "90e52369d7eca9a902a737b457225822edc2e7d1f899d7e55c556c718879c3f6",
+        "size": 18432,
+        "diff": 0,
+        "peak": 0.0
+      },
+      "prefix1999": {
+        "sha": "eb2ad0022d1711d68916e48aaa8822015f710b7f13100158394fdadd67e6ad0d",
+        "size": 511744,
+        "diff": 10,
+        "peak": 0.00048828125
+      },
+      "prefix2048": {
+        "sha": "0b064ed73764c7a808643652da0f072eea4b370a97f1777452fdd934ecf8dd69",
+        "size": 524288,
+        "diff": 10,
+        "peak": 0.00048828125
+      },
+      "extended": {
+        "sha": "f3d7075d23c66de800d67f23c50923e8d4c7fb0130886dfbfc9b863d6dba980c",
+        "size": 11264,
+        "diff": 0,
+        "peak": 0.0
+      }
+    },
+    "coordinate_convention": "Page numbers start at one. Position, offset and frequency indices start at zero. The two half-vectors repeat each entry."
+  },
+  "ocr": [
+    {
+      "node": "tests/test_align/test_template/test_vision.py::test_unlimited_ocr",
+      "historical_steps": [
+        "275395.0",
+        "278000.0"
+      ],
+      "transformers": "4.46.3",
+      "parameter_count": 2710,
+      "parameter_digest": "d1d108cbfe5e7e9fdccfe668599254088a0a3ec8ed3a14791f136032b2c3961c",
+      "buffer_count": 13,
+      "buffer_digest": "7e5424b68e497ee98f43930fd457edcc95048609af4b92e3e9037cb657d09287",
+      "position_id_count": 257,
+      "position_id_sha256": "e3e135cb9bc57b0f09973569096b37d4c8be392006570f8475279aad988ee393",
+      "lookup_sha256": "98415e6b2a136d12fb942a98855835b516d93a9cc073590dfb52aad5440fbc61",
+      "local_interpolation_differences": {
+        "sam": {
+          "n": 1228800,
+          "neq": 329,
+          "max_abs": 0.001953125,
+          "first": 8148
+        },
+        "clip": {
+          "n": 103424,
+          "neq": 17,
+          "max_abs": 6.103515625e-05,
+          "first": 7005
+        }
+      },
+      "native_reconstruction": {
+        "sam": {
+          "capture": 0,
+          "two_pass": 0,
+          "horizontal": {
+            "split": 78621,
+            "tail4": 0
+          },
+          "vertical": {
+            "split": 52312,
+            "tail4": 0
+          },
+          "sha": "9cb63345b042afc441a887eddcbd7624163670ff1baf734f75df2a29eb7c8e99",
+          "count": 1228800,
+          "original_coef_diff": 187,
+          "split_coef_diff": 183,
+          "independent_diff": 0
+        },
+        "clip": {
+          "capture": 0,
+          "two_pass": 0,
+          "horizontal": {
+            "split": 13236,
+            "tail4": 0
+          },
+          "vertical": {
+            "split": 8341,
+            "tail4": 0
+          },
+          "sha": "6229b70a8c0f4feb5ef8fde678aa58e45fbcb6dbb23ddfe6b8fb37ea6ab95a43",
+          "count": 102400,
+          "original_coef_diff": 34,
+          "split_coef_diff": 30,
+          "independent_diff": 0
+        }
+      }
+    },
+    {
+      "node": "tests/test_align/test_template/test_vision.py::test_deepseek_ocr",
+      "historical_steps": [
+        "274299.0",
+        "277991.0"
+      ],
+      "transformers": "4.46.3",
+      "parameter_count": 2710,
+      "parameter_digest": "6b83486008036a67f8a9382864424c8e2a877805bb45ee8651e28f8ea8662f68",
+      "buffer_count": 13,
+      "buffer_digest": "7e5424b68e497ee98f43930fd457edcc95048609af4b92e3e9037cb657d09287",
+      "position_id_count": 257,
+      "position_id_sha256": "e3e135cb9bc57b0f09973569096b37d4c8be392006570f8475279aad988ee393",
+      "lookup_sha256": "4c66d14d5d1c3f8fa411b1c32ec917f0c8e7fb1c97608ee266872e9651ac5d4a",
+      "local_interpolation_differences": {
+        "sam": {
+          "n": 1228800,
+          "neq": 359,
+          "max_abs": 0.001953125,
+          "first": 8210
+        },
+        "clip": {
+          "n": 103424,
+          "neq": 26,
+          "max_abs": 0.000244140625,
+          "first": 7634
+        }
+      },
+      "native_reconstruction": {
+        "sam": {
+          "capture": 0,
+          "two_pass": 0,
+          "horizontal": {
+            "split": 81715,
+            "tail4": 0
+          },
+          "vertical": {
+            "split": 52316,
+            "tail4": 0
+          },
+          "sha": "cd571228387415e027cf4bc32e2d7f28cbbde146c32dc4ff81536768508209b4",
+          "count": 1228800,
+          "original_coef_diff": 187,
+          "split_coef_diff": 183,
+          "independent_diff": 0
+        },
+        "clip": {
+          "capture": 0,
+          "two_pass": 0,
+          "horizontal": {
+            "split": 13259,
+            "tail4": 0
+          },
+          "vertical": {
+            "split": 8190,
+            "tail4": 0
+          },
+          "sha": "7b22579711e7c8e1516a600a3e951e57a1fef924d9f1b8de22d98b3f15f24929",
+          "count": 102400,
+          "original_coef_diff": 34,
+          "split_coef_diff": 30,
+          "independent_diff": 0
+        }
+      }
+    }
+  ],
+  "ocr_scope": "Offline parameter and buffer checks, local position interpolation only. No generated text or new device evidence.",
+  "method": "For each model, compare SAM 64 to 40 and CLIP 16 to 10 on each axis. For CLIP exclude the class row from the interpolation count and restore it before hashing. Reconstruct native coefficients with FP32 cubic polynomials and fused multiply-add. After the first product, use separate FP32 products and sums in groups of four and fuse the remaining terms. Compare intermediate FP32 arrays and final BF16 values expanded to FP32. This reproduces these inputs only.",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "new_cuda_runs": 0,
+  "acceptance_changed": false
+}

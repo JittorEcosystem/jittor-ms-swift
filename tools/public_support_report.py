@@ -1094,6 +1094,16 @@ def unit_lines(registry,lock,english):
                '65 个 Step 的 11,552 条显存采样与分配设备及记录峰值一致，另 3 个 Step 仅核对运行时峰值。'
                '两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。'
                'DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。'), '']
+    lines += [('[Offline position checks](../support/evidence/vision-position-controls-20261230.json) · '
+               'For each of DeepSeek-OCR and Unlimited-OCR, both loaders agreed on 2,710 parameters, 13 buffers and all 257 position IDs. '
+               'Local position interpolation still differed at 385 and 346 values respectively. An independent calculation reproduced the native tables. '
+               'In the isolated DocOwl2 rotary module, 10 of 511,744 FP16 prompt values differed on pages 1 and 3. '
+               'All 44 rows added beyond position 2,047 matched. These checks establish no CUDA score parity.'
+               if english else '[离线位置对照](../support/evidence/vision-position-controls-20261230.json) · '
+               'DeepSeek-OCR 和 Unlimited-OCR 各自的 2,710 个参数、13 个缓冲区及 257 个位置 ID 在两端加载后均一致。'
+               '局部位置插值仍分别有 385 和 346 个值不同，独立计算复现了原生位置表。'
+               '单独运行 DocOwl2 旋转模块时，第二轮提示的 511,744 个 FP16 值中有 10 个不同，涉及第 1、3 页。'
+               '下标 2,047 之后新增的 44 行全部一致。CUDA 分数仍待核对。'), '']
     lines += [('[Embedding checks](../support/evidence/vision-template-lookups-20261230.json) · For GLM-OCR, PaddleOCR-VL-1.5 and PaliGemma2, '
                'checkpoint rows selected by the recorded tokens reproduced all 30 sampled native CUDA embedding hashes. '
                'PaddleOCR-VL-1.5 processed the full prefix at each sample. The other two models used a single token after prefill. '
@@ -1195,6 +1205,15 @@ def unit_lines(registry,lock,english):
                'Neither accumulation order tested with BF16 inputs reproduced the native digest. Generation remains unresolved.'
                if english else '[离线图块投影复算](../support/evidence/stream-patch-order-316780.json)使用原权重，按通道、深度、高度、宽度顺序执行 FP32 融合乘加，'
                '全部 1,766,400 个输出的摘要与 Jittor 一致。换用 BF16 输入后，两种累加顺序都未复现原生摘要。生成差异仍待解决。'), '',
+              ('[Qwen2-VL checkpoint checks](../support/evidence/qwen2-vl-base-checks-20261230.json) · '
+               'All 730 initial Full Aligner parameter hashes matched the five source shards after FP32 conversion. '
+               'Before image insertion, both streaming runs reproduced all 1,336,832 embedding values selected by the 373 prompt IDs. '
+               'The six saved embedding and output-head rows from failed step 316524.0 also matched the source. '
+               'These samples do not verify the full merged model.'
+               if english else '[Qwen2-VL 权重对照](../support/evidence/qwen2-vl-base-checks-20261230.json) · '
+               'Full Aligner 的 730 个初始参数转为 FP32 后，摘要均与五个原始分片匹配。'
+               '插入图像前，两端流式推理的 373 个提示 ID 对应的 1,336,832 个嵌入值均与原表一致。'
+               '失败步骤 316524.0 留下的词嵌入与输出头共 6 行样本也与原权重一致，尚未核对完整合并模型。'), '',
               ('[Step-16 LoRA updates](../support/evidence/stream-adapter-comparison-20261230.json) differed in all 196 language projections. '
                'The Frobenius norm of the difference divided by the native update norm was 1.490. This comparison covers only the adapter updates. '
                'Neither adapter targeted the visual projection. In the merged Jittor checkpoint, 131 visual parameters stored in FP32 matched the '
