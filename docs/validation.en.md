@@ -207,6 +207,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [Matched V2 settings](../support/evidence/qwen2-vl-v2-319644.json) · Native step 319644.0 reused candidate scores from 318315.0. Each step used one RTX 4090 with eager execution, Triton text attention and synchronous scheduling. All 26 non-streaming and 24 streaming tokens matched. Both selected “图片” at streaming step 7. The top-five sets differed at five of 50 positions. The largest absolute log-probability difference among 245 shared entries was 0.331790. The original pytest runs were retained. L2 remains open.
 
+[QuickGELU precision check](../support/evidence/qwen2-vl-quickgelu-319688.json) · Candidate step 319688.0 used one RTX 4090 and rounded the vision activation to BF16 only at the output. All 50 generated tokens matched native step 319644.0. Across 241 top-five entries shared by the three runs, mean absolute log-probability error was 0.069482 for 318315.0 and 0.087791 for 319688.0. The earlier candidate remains the reference. L2 remains open.
+
 <a id="astra3-repaired-templates"></a>
 
 ### Repaired CUDA templates

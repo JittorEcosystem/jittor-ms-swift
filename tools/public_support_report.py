@@ -534,7 +534,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{review_label}]({validation}#ocr-aligner-review)'
     audit_label = 'InternVL2.5 MPO image · state and logits review' if english else 'InternVL2.5 MPO 图像配置 · 模型状态与分数复核'
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
-    vl_label = 'Qwen2-VL deployment with fixes · functional pass, matched V2 tokens agree but scores differ' if english else 'Qwen2-VL 部署修复配置 · 功能通过，V2 同配置词元一致，分数仍有差异'
+    vl_label = 'Qwen2-VL deployment with fixes · functional pass, matched V2 tokens agree, QuickGELU change did not improve scores' if english else 'Qwen2-VL 部署修复配置 · 功能通过，V2 同配置词元一致，QuickGELU 调整未改善分数'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     streaming_label = 'Qwen2 streaming SFT · separate stages, first loss differs' if english else 'Qwen2 流式训练 · 分阶段记录，首批损失有差异'
     cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
@@ -1191,6 +1191,16 @@ def unit_lines(registry,lock,english):
                '非流式 26 个词元和流式 24 个词元全部一致，流式第 7 步都选择“图片”。'
                '50 个位置中有 5 个位置的前五项集合不同，245 个共有项的对数概率最大绝对差为 0.331790。'
                '保留原始 pytest 结果，L2 仍未通过。'), '']
+    vl_activation = '../support/evidence/qwen2-vl-quickgelu-319688.json'
+    lines += [(f'[QuickGELU precision check]({vl_activation}) · Candidate step 319688.0 used one RTX 4090 '
+               'and rounded the vision activation to BF16 only at the output. All 50 generated tokens matched '
+               'native step 319644.0. Across 241 top-five entries shared by the three runs, mean absolute '
+               'log-probability error was 0.069482 for 318315.0 and 0.087791 for 319688.0. '
+               'The earlier candidate remains the reference. L2 remains open.'
+               if english else f'[QuickGELU 精度复核]({vl_activation}) · 候选 319688.0 使用一张 RTX 4090，'
+               '视觉激活函数仅在输出时舍入到 BF16，50 个生成词元仍与原生 319644.0 相同。'
+               '按三次运行前五项中共有的 241 个分数计算，对数概率平均绝对差从 318315.0 的 0.069482 '
+               '增至 319688.0 的 0.087791。保留原候选，L2 仍未通过。'), '']
     lines += ['<a id="astra3-repaired-templates"></a>', '',
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
               ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'
