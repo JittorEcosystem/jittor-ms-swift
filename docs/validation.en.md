@@ -219,6 +219,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.
 
+[Qwen3-VL-4B image decoding](../support/evidence/qwen3-vl-decode-20261230.json) · Offline reconstruction matched all 590 prompt IDs and 3,538,944 image values. Both configurations selected greedy decoding. The original Swift and Jinja traces diverged at token 4 across backends (31619 vs 3265). Numerical acceptance remains open.
+
 [Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. These warnings do not establish the loaded values. Both DotsOCR logs warned about sliding window support in SDPA.
 
 [DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. Token scores remain unverified.

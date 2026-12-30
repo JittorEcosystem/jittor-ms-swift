@@ -1235,3 +1235,35 @@ def test_gpt_oss_original_rms_forward_comparison():
     for suffix in ('', '.en'):
         page = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
         assert name in page and '9,268,067' in page and '9,265,725' in page
+
+
+def test_qwen3_vl_offline_decoding_matches_recorded_token_boundary():
+    import hashlib
+    import json
+
+    evidence = ROOT / 'support' / 'evidence'
+    name = 'qwen3-vl-decode-20261230.json'
+    data = json.loads((evidence / name).read_text())
+    records = json.loads((evidence / 'vision-template-ids-20261229.json').read_text())['records']
+    record, = [row for row in records if row['node'] == data['node']]
+    assert data['node'] == 'tests/test_align/test_template/test_vision.py::test_qwen3_vl'
+    assert data['steps'] == [record['native'], record['jittor']] == ['271505.0', '276128.0']
+    assert data['source_logs'] == record['source_logs']
+    h, offline = data['historical'], data['offline']
+    assert h['generation_sha'] == record['generation_sha']
+    assert record['first_difference_1based'] == [[4, *h['fourth_ids']]] * 2
+    assert h['fourth_ids'] == [31619, 3265] and len(h['common_ids']) == 3
+    assert not any(data[k] for k in ('official_rerun', 'numerical_credit', 'pinned_credit'))
+    assert not h['historical_logits']
+    assert offline['mode'] == 'greedy_search' and offline['settings']['do_sample'] is False
+    assert [row['size'] for row in offline['decoded']] == record['native_lengths'] == record['jittor_lengths']
+    assert all(row['roundtrip'] and not row['eos'] for row in offline['decoded'])
+    assert offline['fields']['input_ids'][1] == [1, 590]
+    assert offline['fields']['pixel_values'][1] == [2304, 1536]
+    pinned = ROOT / 'upstream' / 'snapshot'
+    assert hashlib.sha256((pinned / data['node'].split('::')[0]).read_bytes()).hexdigest() == data['source_sha256']
+    utils = pinned / 'source/swift/infer_engine/utils.py'
+    assert hashlib.sha256(utils.read_bytes()).hexdigest() == offline['swift_utils_sha256']
+    for suffix in ('.md', '.en.md'):
+        assert name in (ROOT / 'docs' / ('validation' + suffix)).read_text()
+        assert name in (evidence / ('f-astra3-qwen3-vl-profile-20261218' + suffix)).read_text()

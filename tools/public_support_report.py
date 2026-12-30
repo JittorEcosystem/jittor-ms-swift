@@ -1213,6 +1213,12 @@ def unit_lines(registry,lock,english):
                if english else '下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。'), '']
     lines += [('[Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.'
                if english else '[视觉模板词元对照](../support/evidence/vision-template-ids-20261229.md) · 34 个用例的已记录输入 ID 均一致，64 组生成序列有 46 组一致。未增加 L2 通过数。'), '']
+    lines += [('[Qwen3-VL-4B image decoding](../support/evidence/qwen3-vl-decode-20261230.json) · '
+               'Offline reconstruction matched all 590 prompt IDs and 3,538,944 image values. Both configurations selected greedy decoding. '
+               'The original Swift and Jinja traces diverged at token 4 across backends (31619 vs 3265). Numerical acceptance remains open.'
+               if english else '[Qwen3-VL-4B 图片解码](../support/evidence/qwen3-vl-decode-20261230.json) · '
+               '离线重建的 590 个提示 ID 和 3,538,944 个图像值均一致，两端均选择贪心解码。历史 Swift 和 Jinja 记录中，'
+               '原生与 Jittor 在第 4 个词元分叉（31619 与 3265）。数值验收仍待完成。'), '']
     lines += [('[Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. '
                'Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. '
                'Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. '

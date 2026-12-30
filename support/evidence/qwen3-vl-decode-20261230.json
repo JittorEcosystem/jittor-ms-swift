@@ -1,0 +1,127 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_qwen3_vl",
+  "steps": [
+    "271505.0",
+    "276128.0"
+  ],
+  "source_logs": [
+    "aa0ea243b685b55a746f290b910ba16806905fba7c3a9ac22a4859e49e0fde24",
+    "60889250cc13797f3a111a7a954717c0159a06cdfbc810d371890d55876e70e0"
+  ],
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "historical": {
+    "common_ids": [
+      1986,
+      374,
+      264
+    ],
+    "fourth_ids": [
+      31619,
+      3265
+    ],
+    "order": [
+      "native",
+      "jittor"
+    ],
+    "generation_sha": [
+      "541036def0f63817ef956aeb44bcdac66c31c79c16fe1001171898bad1103e8b",
+      "5feed0218f2567367b06305554c92bf39fce0c6f2dae491fd9585ff76af60ec0"
+    ],
+    "historical_logits": false,
+    "stack_samples": {
+      "vision_dispatch": 5,
+      "language_call": 2
+    },
+    "stack_scope": "Jittor thread samples only. No count of calls or identification of the native attention kernel."
+  },
+  "offline": {
+    "media_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+    "fields": {
+      "input_ids": [
+        "int64",
+        [
+          1,
+          590
+        ],
+        "415c49e67a592b40668e3fa703d1e7112b7d7c1c9c592df944685934bbe4d989"
+      ],
+      "attention_mask": [
+        "int64",
+        [
+          1,
+          590
+        ],
+        "19bde84deaf6fca6783dc6fab8a1fddb6cded3ec3a52c6065c9d64b6f920ce13"
+      ],
+      "pixel_values": [
+        "float32",
+        [
+          2304,
+          1536
+        ],
+        "548c86ffcc7baf24b9b92e829e6fd2b6415a6e604a126add025538c66401367a"
+      ],
+      "image_grid_thw": [
+        "int64",
+        [
+          1,
+          3
+        ],
+        "857f298c441723f013e71376d0b57457fb204cd4b7f045e7a3c937cab54b29ed"
+      ]
+    },
+    "fields_format": "dtype, shape, SHA-256 of contiguous little-endian bytes. HF includes the mask. Swift and Jinja compare the other three fields.",
+    "template_sources": {
+      "templates-native": {
+        "template/templates/qwen.py": "5d739777aa58b5b7d3f2e0b373f753fa69024f7ea677aa4a05950d54718bcc80",
+        "utils/hub_utils.py": "b4a213d2a5b5beb6a7998cc46c6fc80abd60d099e6c64dedfed6dc2581daa5fe"
+      },
+      "templates-candidate": {
+        "template/templates/qwen.py": "091e6d37aec6499a8c3e4d19fe3ef22f9d31d774d71d4c590dcbe1f0f32ca3d4",
+        "utils/hub_utils.py": "7d3d283435175bfa58ce090553610af5cb347c48a4d3e6fc8c0235850ebf5a13"
+      },
+      "pinned-native": {
+        "template/templates/qwen.py": "091e6d37aec6499a8c3e4d19fe3ef22f9d31d774d71d4c590dcbe1f0f32ca3d4",
+        "utils/hub_utils.py": "7d3d283435175bfa58ce090553610af5cb347c48a4d3e6fc8c0235850ebf5a13"
+      }
+    },
+    "swift_utils_sha256": "5aa9dc2376402d4d6a0167c5f1253a6cd085e10b157a0f3f5a7b72c0f8607644",
+    "mode": "greedy_search",
+    "settings": {
+      "do_sample": false,
+      "top_k": 50,
+      "top_p": 1.0,
+      "temperature": 1.0,
+      "max_new_tokens": 128,
+      "num_beams": 1,
+      "repetition_penalty": 1,
+      "eos_token_id": [
+        151645,
+        151643
+      ],
+      "pad_token_id": 151643
+    },
+    "decoded": [
+      {
+        "size": 128,
+        "fourth": " beautifully",
+        "common": "This is a",
+        "roundtrip": true,
+        "eos": [],
+        "digest": "fc605bad73681ff8040167af06c1352a12870da1c5da776427c7a49875b8c3e8"
+      },
+      {
+        "size": 128,
+        "fourth": " close",
+        "common": "This is a",
+        "roundtrip": true,
+        "eos": [],
+        "digest": "793bae32c0e48e2383c4019cc6d171b405ba68ea82a72742612bfcdbbef93862"
+      }
+    ],
+    "decode_scope": "Recorded token IDs decoded and re-encoded on both sides. UTF-8 text digests in native then Jittor order. No new generation."
+  },
+  "official_rerun": false,
+  "numerical_credit": false,
+  "pinned_credit": false
+}
