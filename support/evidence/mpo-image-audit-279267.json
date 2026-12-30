@@ -30,5 +30,22 @@
   "parameter_elements": 938193024,
   "inventory_sha256": "1c312ac146f67ce51a0115d2dec41d479ad0629e3fae6d3c2e677c794c7846bf",
   "scope": "image only, repaired configuration",
-  "baseline_accepted": false
+  "baseline_accepted": false,
+  "source_review": {
+    "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "archived_test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "input_manifest_sha256": "06757470177cf5458c4f38fcc5dc1fa4f684655ed10d35744123bf63833e57d1",
+    "model_meta_sha256": "e391622fe7f782a14bd8d6764f20da65ecd6c2c3b8788b5f200b5b0a38ad3bc8",
+    "checked_inputs_per_run": 25,
+    "verification_list_sha256": "5287eab246514a0cf1195e47fba83e969a546fd7cbe6b929f4104f948bf9e7ab",
+    "candidate_step_script_sha256": "bb4c5d0affe1b35ef06ed24867dd5a7055274963b453cfc251b61c72ec940a64",
+    "candidate_staged_diff_sha256": "a274084df31727babfb8c7059eb88ac1129831f5953769ed56233a33d5fa1bb7",
+    "native_step_script_archived_in_run": false,
+    "reflog_commit": "5562a754f173e8fcae62299413b9e8fa0e249517",
+    "other_tracked_differences_from_pin": [
+      "swift/template/templates/qwen.py",
+      "swift/utils/hub_utils.py"
+    ],
+    "full_pinned_tree_verified": false
+  }
 }

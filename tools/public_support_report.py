@@ -832,8 +832,14 @@ def repaired_l2_steps(lock):
                   and data['control']['fallback_before'] == data['control']['fallback_after'] == 0)
         elif stem.startswith('f-astra3-internvl25-mpo-image-'):
             audit = json.loads((ROOT / 'support/evidence/mpo-image-audit-279267.json').read_text())
+            source = audit['source_review']
             ok = (audit['nodeid'] == data['node_id'] and audit['source_sha256'] == data['source_sha256']
                   and audit['steps'] == [native['step'], data['jittor']['step']]
+                  and source['archived_test_sha256'] == data['source_sha256']
+                  and source['upstream_commit'] == data['upstream_commit']
+                  and source['checked_inputs_per_run'] == 25
+                  and source['native_step_script_archived_in_run'] is False
+                  and source['full_pinned_tree_verified'] is False
                   and audit['baseline_accepted'] is False and audit['check'] == 'finite-and-hashed'
                   and audit['arrays'] == {'buffer': [25, 800], 'input': [269, 4304021],
                                           'logits': [67, 10162158], 'vision': [1, 5248000]}
@@ -1003,6 +1009,8 @@ def unit_lines(registry,lock,english):
                if english else '跨框架比较时，第二轮回复不同。历史记录中，输入前缀一致的 108 步共有 28,311,552 个分数，其中 14,491,849 个超差。候选数组未留存，无法独立重算超差数量。原因尚未确定，未计入验收。'), '']
     lines += [('[CUDA 13 candidate 318867.0](../support/evidence/gemma3-cuda13-318867.json) matched all 343 native state entries after FP32 SLEEF initialization. The job timed out after recording two score arrays. Both were byte-identical to the previous candidate. L2 remains incomplete.'
                if english else '[CUDA 13 候选 318867.0](../support/evidence/gemma3-cuda13-318867.json) 使用 FP32 SLEEF 初始化后，343 项状态均与原生一致。作业超时前只记录了两份分数数组，均与上次候选逐字节一致。L2 未完成。'), '']
+    lines += [('The two archived Swift steps reproduced 173,279 and 177,709 scores outside tolerance, respectively, out of 262,144 per step. Where native Swift and Jinja scores were bitwise identical, 19,433 and 24,958 candidate scores still exceeded tolerance. Both top tokens matched. The second native template is a diagnostic comparison only.'
+               if english else '复核首轮 Swift 前两步，每步 262,144 项，分别有 173,279 和 177,709 项超差。仅看原生 Swift 与 Jinja 分数逐位相同的位置，候选仍有 19,433 和 24,958 项超差。两步最高分词元均一致。原生 Jinja 仅用于分析模板差异。'), '']
     lines += ['<a id="janus-316591"></a>', '', '### Janus-Pro-1B', '',
               (f'[`test_deepseek_janus_pro_gene`]({janus_link}) produced the same two tokens. In steps 316432.0, 316437.0 and 316591.0, 41 of 204,800 scores exceeded tolerance. No L2 credit.'
                if english else f'[`test_deepseek_janus_pro_gene`]({janus_link}) 两个词元均一致。316432.0、316437.0 和 316591.0 复核的 204,800 个分数中有 41 个超差，未计入 L2。'), '']
@@ -1135,6 +1143,8 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="offload-315396"></a>', '', '### GLM-4V-9B', '',
               (f'[`test_glm4v`]({offload_link_315396}) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. L2 and pinned acceptance remain open.'
                if english else f'[`test_glm4v`]({offload_link_315396}) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，独立对照 316066.0 / 315929.0 在第 51 个词元首次分歧，未计入 L2 或固定版验收。'), '']
+    lines += [('[Matched V1 reference](../support/evidence/glm4v-v1-319512.json) · Native 319512.0 confirmed the step 51 mismatch. Two candidate tokens tied for the highest score. L2 remains open.'
+               if english else '[同配置 V1 对照](../support/evidence/glm4v-v1-319512.json) · 原生 319512.0 与候选仍在第 51 步首次分歧，候选两项最高分并列。L2 未通过。'), '']
     offload_link_315450 = f'../support/evidence/cuda-unit-315450{vl_suffix}.md'
     lines += ['<a id="offload-315450"></a>', '', '### Qwen2.5-Omni', '',
               (f'[`test_qwen2_5_omni`]({offload_link_315450}) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. The first token mismatch in 316067.0 / 316017.0 was at position 13. L2 and pinned acceptance remain open.'
@@ -1274,11 +1284,15 @@ def unit_lines(registry,lock,english):
                    if english else '[InternVL2.5 MPO 输入](../support/evidence/mpo1b-template-inputs-20261230.json) · 仅在 1B 图片模型上将旧类型名映射到 `internvl_chat`，双端离线复现了 274612.0 和 279267.0 的两组提示。两个掩码一致，3,010,560 个图像值转为 FP32 后逐项一致。两项输入核验均不改变 CUDA 计数。')]
     lines += ['', '<a id="mpo-image-audit-279267"></a>', '',
               ('[InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) '
-               'passed for the repaired image configuration. The [archive review](../support/evidence/mpo-image-audit-279267.json) '
+               'passed for the repaired image configuration. Both runs archived the exact upstream test file and '
+               'passed 25 input checks, including the model type alias fix. Only the Jittor run retained its step script. '
+               'The full Swift source tree remains unverified against the pinned version. The [archive review](../support/evidence/mpo-image-audit-279267.json) '
                'verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays '
                'were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Training and '
                'performance do not apply to this inference check. No speed claim or change to pinned totals.'
                if english else '[InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。'
+               '两端归档的测试文件均与上游原件一致，包含模型类型别名修复的 25 项输入校验均通过。'
+               '仅 Jittor 运行目录保留了步骤脚本，尚无法确认整个 Swift 源码目录与固定版一致。'
                '[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。'
                '两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。'
                '本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。')]

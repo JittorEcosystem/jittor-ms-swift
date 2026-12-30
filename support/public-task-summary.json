@@ -971,6 +971,10 @@
       {
         "nodeid": "tests/train/test_ppo.py::test_rm",
         "evidence": "support/evidence/cuda-unit-319199.md"
+      },
+      {
+        "nodeid": "tests/train/test_cls.py::test_llm",
+        "evidence": "support/evidence/cuda-unit-319537.md"
       }
     ],
     "additional_cuda_l4": [

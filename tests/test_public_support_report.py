@@ -53,7 +53,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
     assert sum(r['nodeid'] == qwen2 for r in registry['unit_tests']['additional_cuda_l2']) == 1
     l1 = 219 + len(new_nodes)
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': l1, 'L2': 137, 'L3': 10, 'L4': 33}
+        'cpu_host': 32, 'L1': l1, 'L2': 138, 'L3': 10, 'L4': 33}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -67,11 +67,11 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
         assert f'| NVIDIA / CUDA | {l1}' in first
-        assert f'L1 {l1}, L2 137, L3 10, L4 33' in first
+        assert f'L1 {l1}, L2 138, L3 10, L4 33' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 308 | 200 | 108 | {l1} | 137 | 10 | 33 |' in summary
+        assert f'| 634 | 309 | 201 | 108 | {l1} | 138 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -108,9 +108,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '200/634' in cuda_cell
-        assert f'L1 {l1} · L2 137 · L3 10 · L4 33' in cuda_cell
-        assert '308/634' in cuda_cell
+        assert '201/634' in cuda_cell
+        assert f'L1 {l1} · L2 138 · L3 10 · L4 33' in cuda_cell
+        assert '309/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -1023,3 +1023,70 @@ def test_omni_v1_tie_and_prefix_boundary():
     assert all(row['engine_core_forced_exit'] for row in audio['cleanup'].values())
     for suffix in ('', '.en'):
         assert 'omni-v1-319431.json' in (evidence / f'cuda-unit-315450{suffix}.md').read_text()
+
+
+def test_mpo_image_archive_distinguishes_test_file_from_full_tree():
+    import hashlib
+    import json
+
+    evidence = ROOT / 'support' / 'evidence'
+    audit = json.loads((evidence / 'mpo-image-audit-279267.json').read_text())
+    source = audit['source_review']
+    test = ROOT / 'upstream' / 'snapshot' / audit['nodeid'].split('::')[0]
+    assert hashlib.sha256(test.read_bytes()).hexdigest() == source['archived_test_sha256']
+    assert source['candidate_staged_diff_sha256'] == 'a274084df31727babfb8c7059eb88ac1129831f5953769ed56233a33d5fa1bb7'
+    assert source['model_meta_sha256'] == 'e391622fe7f782a14bd8d6764f20da65ecd6c2c3b8788b5f200b5b0a38ad3bc8'
+    assert source['native_step_script_archived_in_run'] is False
+    assert source['full_pinned_tree_verified'] is audit['baseline_accepted'] is False
+    for name, label in [('validation.en.md', 'passed 25 input checks'), ('validation.md', '25 项输入校验均通过')]:
+        assert label in (ROOT / 'docs' / name).read_text()
+
+
+def test_glm4v_v1_reference_with_fixed_blocks():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'glm4v-v1-319512.json').read_text())
+    old = json.loads((evidence / data['earlier_comparison']).read_text())
+    assert not any(data[k] for k in ('pinned_acceptance', 'l2_passed', 'pytest_rerun'))
+    assert data['native']['engine'] == old['candidate']['engine']
+    assert data['native']['engine']['num_gpu_blocks_override'] == 512
+    assert data['elapsed_seconds'] == 192 and data['native']['gpu_count'] == 1
+    assert data['candidate_step'] == '315929.0'
+    native, candidate = data['top_scores']
+    assert native['rows'][0]['tied'] == [24161]
+    assert candidate['rows'][0]['tied'] == [6414, 24161]
+    pair = data['comparison']
+    assert pair['first_token_difference'] == old['comparison']['first_token_difference'] == 50
+    assert len(pair['rows']) == 51 and not pair['text_equal']
+    totals = data['reference_change']['totals']
+    assert totals['persistent'] + totals['resolved'] == old['comparison']['outside_001']
+    assert totals['persistent'] + totals['introduced'] == pair['outside_001'] == 1613695
+    assert totals['stable_native_outside'] == 171595
+    for suffix in ('', '.en'):
+        assert 'glm4v-v1-319512.json' in (evidence / f'cuda-unit-315396{suffix}.md').read_text()
+
+
+def test_gemma3_two_step_review_keeps_native_template_boundary():
+    import json
+
+    path = ROOT / 'support/evidence/gemma3-cuda13-318867.json'
+    report_data = json.loads(path.read_text())
+    assert report_data['job_state'] == 'TIMEOUT' and not report_data['accepted']
+    review = report_data['first_turn_prefix_review']
+    assert review['additional_cuda_runs'] == 0
+    assert (review['reference'], review['other_reference']) == ('Native Swift', 'Native Jinja')
+    assert review['rtol'] == review['atol'] == 0.01
+    rows = review['rows']
+    assert [r['first'] for r in rows] == [173279, 177709]
+    assert [r['identical_native_outside'] for r in rows] == [19433, 24958]
+    for row in rows:
+        assert len(set(row['top_tokens'].values())) == 1
+        assert row['both'] == row['below'] + row['above'] + row['between']
+        assert row['both'] <= min(row['first'], row['other']) <= row['size'] == 262144
+        assert row['identical_native_outside'] <= min(row['identical_native'], row['both'])
+        witness = row['witness']
+        assert len(set(witness['candidate'])) == 1
+        lo, hi = witness['native']
+        gap = hi - lo - 2 * review['atol'] - (abs(lo) + abs(hi)) * review['rtol']
+        assert gap > 0 and abs(gap - witness['gap']) < 1e-6

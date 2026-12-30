@@ -17,3 +17,9 @@ GLM used fixed-point rounding on both axes. The candidate logged a forced engine
 The first token mismatch was at position 51 (one-based). For IDs 24161 / 6414, native scores were 36.25 / 36.0 and candidate scores were 36.0 / 36.0. Only the first 51 steps shared a prefix, including the divergent sample. Using the native reference and diagnostic absolute and relative tolerances of 0.01 each, 1,400,007 / 7,729,152 values exceeded tolerance. Maximum absolute error was 1.0. L2 and pinned acceptance remain open.
 
 [Per-step data](vlm-score-316066.json) · [Probe code](https://github.com/JittorEcosystem/jittor-ms-swift/commit/d386d8ac0ebcd9dedc5ab9c00951449b87831442)
+
+## Synchronous V1 with fixed cache blocks
+
+[Native 319512.0](glm4v-v1-319512.json) ran on one RTX 4090 on qh09 for 192 seconds with a sampled peak of 13,194 MiB. This comparison reused candidate 315929.0. Both used synchronous V1, Triton decoder attention, LBHNC layout, 512 blocks of 16 tokens and a 16 GiB weight offload setting. Both recorded forced EngineCore cleanup after score capture. The new native run also reported a semaphore cleanup warning.
+
+Both native references first differed from the candidate at step 51. Both assigned 36.25 to token 24161 and 36.0 to token 6414. These two tokens tied at 36.0 for the highest candidate score and the candidate selected 6414. Across the first 51 steps, 1,613,695 of 7,729,152 scores exceeded tolerance, an increase of 213,688. Even where the native references agreed exactly, 171,595 candidate scores exceeded tolerance. Pytest was not repeated. L2 and pinned acceptance remain open.
