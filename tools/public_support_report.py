@@ -1348,13 +1348,17 @@ def unit_lines(registry,lock,english):
                'passed 25 input checks, including the model type alias fix. Only the Jittor run retained its step script. '
                'The full Swift source tree remains unverified against the pinned version. The [archive review](../support/evidence/mpo-image-audit-279267.json) '
                'verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays '
-               'were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Training and '
+               'were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Both decoded replies matched the assertions. At image step 28, '
+               'token 100137 and EOS tied at 23.125. Both engines chose 100137 and stopped at step 38, '
+               'when EOS led by 3.875. Training and '
                'performance do not apply to this inference check. No speed claim or change to pinned totals.'
                if english else '[InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。'
                '两端归档的测试文件均与上游原件一致，包含模型类型别名修复的 25 项输入校验均通过。'
                '仅 Jittor 运行目录保留了步骤脚本，尚无法确认整个 Swift 源码目录与固定版一致。'
                '[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。'
                '两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。'
+               '两段回复独立解码后均符合原断言。图片第 28 步词元 100137 与结束符同为 23.125 分，两端均选 100137。'
+               '第 38 步结束符领先 3.875 分，两端均停止。'
                '本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。')]
     lines += ['', ('[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly. [Load checks](../support/evidence/phi3-buffers-315743.json) 315743.0 and 315743.1 ran on the same RTX 4090. Neither process exposed named buffers at construction. All 32 rotary frequency tensors were still uninitialized. This check covers only the eager configuration before its first forward pass.'
                    if english else '[Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。[加载对照](../support/evidence/phi3-buffers-315743.json) 315743.0 和 315743.1 在同一张 RTX 4090 上完成。两端构造时均无具名缓冲区，32 层旋转频率均尚未初始化。此项检查仅覆盖 eager 配置首次前向前的状态。')]

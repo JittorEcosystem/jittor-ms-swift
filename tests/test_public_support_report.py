@@ -1033,6 +1033,17 @@ def test_mpo_image_archive_distinguishes_test_file_from_full_tree():
     evidence = ROOT / 'support' / 'evidence'
     audit = json.loads((evidence / 'mpo-image-audit-279267.json').read_text())
     source = audit['source_review']
+    decode = audit['decode_review']
+    assert decode['pytest_rerun'] is False and list(decode['raw_log_sha256']) == audit['steps']
+    replies = decode['both_backends']
+    assert [r['generated'] for r in replies] == [29, 38]
+    assert sum(r['next_inputs'] for r in replies) == 65
+    assert all(r['stop'] == 151645 and not r['non_argmax'] for r in replies)
+    assert replies[1]['ties'] == [[28, [100137, 151645]], [33, [105787, 116076]]]
+    first, second, stop = replies[1]['scores']
+    assert first['maximum'] == first['eos'] == 23.125
+    assert [first['selected'], second['selected'], stop['selected']] == [100137, 105787, 151645]
+    assert stop['position'] == 38 and stop['gap_to_next_distinct'] == 3.875
     test = ROOT / 'upstream' / 'snapshot' / audit['nodeid'].split('::')[0]
     assert hashlib.sha256(test.read_bytes()).hexdigest() == source['archived_test_sha256']
     assert source['candidate_staged_diff_sha256'] == 'a274084df31727babfb8c7059eb88ac1129831f5953769ed56233a33d5fa1bb7'

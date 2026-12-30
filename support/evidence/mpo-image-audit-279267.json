@@ -47,5 +47,85 @@
       "swift/utils/hub_utils.py"
     ],
     "full_pinned_tree_verified": false
+  },
+  "decode_review": {
+    "method": "Offline argmax, cache positions, masks and next inputs from archived arrays. Byte decoding of each response before EOS matched both the archived assistant message and the original assertion. Positions are one-based.",
+    "pytest_rerun": false,
+    "vocab_sha256": "87a257b04b17642a0688c98cd1df89c398bda4fee532d6f88b38a659ecb4ac8d",
+    "raw_log_sha256": {
+      "274612.0": "8c03dfa4f717f85b37c0550fc3de14733ee6b0fc42d7731e0210ccc6e6ed7874",
+      "279267.0": "2366e331f76edf306d5407c8c723d4412c99dccadecfa22cd93378bf47860165"
+    },
+    "both_backends": [
+      {
+        "response_sha256": "ee8a8bad4e2f192369f596d3ad2b3815aa7f169f4bb508149cd51ff1f57aeb34",
+        "scores": [
+          {
+            "position": 29,
+            "selected": 151645,
+            "maximum": 32.0,
+            "eos": 32.0,
+            "gap_to_next_distinct": 8.625
+          }
+        ],
+        "prompt": 51,
+        "generated": 29,
+        "next_inputs": 28,
+        "stop": 151645,
+        "ids_sha256": "60c6556b4b6d31b52f434bff204467934fd08f338d28ae7cb16f55fa5ac4a37b",
+        "ties": [],
+        "non_argmax": [],
+        "min_positive_gap": 1.25
+      },
+      {
+        "response_sha256": "a9be165b6ddb1c0b41449b439739ee9853557cbc2fdd3dfdb780b1dbfbbe1426",
+        "scores": [
+          {
+            "position": 28,
+            "selected": 100137,
+            "maximum": 23.125,
+            "eos": 23.125,
+            "gap_to_next_distinct": 1.375
+          },
+          {
+            "position": 33,
+            "selected": 105787,
+            "maximum": 24.875,
+            "eos": 4.0,
+            "gap_to_next_distinct": 0.125
+          },
+          {
+            "position": 38,
+            "selected": 151645,
+            "maximum": 26.75,
+            "eos": 26.75,
+            "gap_to_next_distinct": 3.875
+          }
+        ],
+        "prompt": 1330,
+        "generated": 38,
+        "next_inputs": 37,
+        "stop": 151645,
+        "ids_sha256": "b5a6a1fc63d515ac2a27009ccfbea1236e8cebea77e7d5690dc933793f3afdfc",
+        "ties": [
+          [
+            28,
+            [
+              100137,
+              151645
+            ]
+          ],
+          [
+            33,
+            [
+              105787,
+              116076
+            ]
+          ]
+        ],
+        "non_argmax": [],
+        "min_positive_gap": 0.125
+      }
+    ]
   }
 }
