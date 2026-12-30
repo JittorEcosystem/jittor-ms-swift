@@ -136,6 +136,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.en.md) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. The two native runs differed beyond tolerance at 3,291 positions. Of 1,157,251 positions where they agreed exactly, the candidate exceeded tolerance at 7. L2 failed. No pinned credit.
 
+[MiniCPM-V 2.5 score comparison](../support/evidence/minicpmv25-variants-320386.json) · With 317251.0 as the reference, vision SDPA (318967.0) had 4,961 scores outside tolerance and FP32 vision GELU (319739.0) had 3,574. The CUDA 13 run (320386.0) reproduced every baseline score. All four candidates exceeded tolerance at the same 61 positions, including 3 where all four also exceeded tolerance against 316273.0. L2 remains open.
+
 <a id="candidate-314744"></a>
 
 ### Keye-VL-8B-Preview
