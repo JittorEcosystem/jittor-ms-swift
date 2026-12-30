@@ -162,6 +162,8 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 [设备和加载记录复核](../support/evidence/vision-template-devices-20261230.json) · 68 个 Step 各用一张 RTX 4090。65 个 Step 的 11,552 条显存采样与分配设备及记录峰值一致，另 3 个 Step 仅核对运行时峰值。两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。
 
+[DeepSeek-OCR 对照](../support/evidence/cuda-unit-300951.md) · 原生 318831.0 与 Jittor 300951.0 各在单张 RTX 4090 上通过。原例只打印回复。原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，保留 L1。
+
 [离线位置对照](../support/evidence/vision-position-controls-20261230.json) · DeepSeek-OCR 和 Unlimited-OCR 各自的 2,710 个参数、13 个缓冲区及 257 个位置 ID 在两端加载后均一致。局部位置插值仍分别有 385 和 346 个值不同，独立计算复现了原生位置表。单独运行 DocOwl2 旋转模块时，第二轮提示的 511,744 个 FP16 值中有 10 个不同，涉及第 1、3 页。下标 2,047 之后新增的 44 行全部一致。CUDA 分数仍待核对。
 
 [词嵌入核对](../support/evidence/vision-template-lookups-20261230.json) · GLM-OCR、PaddleOCR-VL-1.5 和 PaliGemma2 按记录的词元读取原权重，复现了原生 CUDA 的全部 30 个采样点的词嵌入摘要。PaddleOCR-VL-1.5 每次处理完整前缀，另两项在预填充后的采样点只处理一个词元。双端离线加载的 1,845 个具名参数张量一致。PaliGemma2 旋转频率存在差异，但 1,028 个提示位置的 BF16 正余弦值均一致。仍需核对 Jittor CUDA 的 logits。

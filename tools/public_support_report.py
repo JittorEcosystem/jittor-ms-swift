@@ -1094,6 +1094,12 @@ def unit_lines(registry,lock,english):
                '65 个 Step 的 11,552 条显存采样与分配设备及记录峰值一致，另 3 个 Step 仅核对运行时峰值。'
                '两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。'
                'DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。'), '']
+    lines += [('[DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · '
+               'Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. '
+               'The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.'
+               if english else '[DeepSeek-OCR 对照](../support/evidence/cuda-unit-300951.md) · '
+               '原生 318831.0 与 Jittor 300951.0 各在单张 RTX 4090 上通过。原例只打印回复。'
+               '原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，保留 L1。'), '']
     lines += [('[Offline position checks](../support/evidence/vision-position-controls-20261230.json) · '
                'For each of DeepSeek-OCR and Unlimited-OCR, both loaders agreed on 2,710 parameters, 13 buffers and all 257 position IDs. '
                'Local position interpolation still differed at 385 and 346 values respectively. An independent calculation reproduced the native tables. '
