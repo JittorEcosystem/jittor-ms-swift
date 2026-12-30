@@ -180,6 +180,10 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.
 
+[dots.ocr and Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · Both offline loads matched all 643 and 713 parameter tensors in the respective archives. Each model had a one-ULP difference in one rotary frequency. Historical CUDA outputs first differed at tokens 1 and 4, respectively. The cause remains open.
+
+[Ovis2 visual head](../support/evidence/ovis2-head-319031.json) · In 319031.0, a separate normalization kernel on one RTX 4090 matched all 2,621,240 values in 40 saved rows using device rsqrtf. The FP64 inverse square root variant differed at 11 values. The full softmax remains open.
+
 [GLM-4.1V template inputs](../support/evidence/glm41v-template-inputs-20261230.json) · The original resize differed on 2,013,898 of 8,128,512 values. With isolated uint8 antialiasing and per-axis rounding, both Swift and Jinja matched the native pixel values, 1,747 IDs, masks, positions and grids offline. CUDA remains unverified.
 
 [Offline position checks](../support/evidence/vision-position-controls-20261230.json) · For each of DeepSeek-OCR and Unlimited-OCR, both loaders agreed on 2,710 parameters, 13 buffers and all 257 position IDs. Local position interpolation still differed at 385 and 346 values respectively. An independent calculation reproduced the native tables. In the isolated DocOwl2 rotary module, 10 of 511,744 FP16 prompt values differed on pages 1 and 3. All 44 rows added beyond position 2,047 matched. These checks establish no CUDA score parity.
