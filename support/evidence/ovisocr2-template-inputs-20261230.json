@@ -1,0 +1,55 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_ovis_ocr2",
+  "model": "ATH-MaaS/OvisOCR2",
+  "revision": "31d93d3981cc93eca8b1ccd05afead7a0ffd122d",
+  "image_sha256": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69",
+  "historical_steps": [
+    "280243.0",
+    "280810.0"
+  ],
+  "historical_raw_log_sha256": [
+    "c5cdb62bcbad0f0cf5d03bad96d48aac65f3ef1b62fa03ac28bf770f1a70cac8",
+    "4fd0a07fb265f98b706afa43ec1cc3042869a9a28d0c9027844c7a9c0e08ecde"
+  ],
+  "transformers": "5.13.0",
+  "native_source_variants": [
+    "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "5562a754f173e8fcae62299413b9e8fa0e249517",
+    "working directory inspected on 2026-12-30"
+  ],
+  "working_directory_differences_from_pin": [
+    "swift/model/constant.py",
+    "swift/model/models/internlm.py",
+    "swift/template/templates/qwen.py",
+    "swift/utils/hub_utils.py"
+  ],
+  "jittor_swift_source": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "shared_result": {
+    "ids": "818de7bc85c6e377b5defda38b2b3c2608df16069b2cf4529325960ba7d99c39",
+    "count": 933,
+    "grid": [
+      [
+        1,
+        52,
+        62
+      ]
+    ],
+    "pixels": "9ca9f5cee79ee7fc6b0962d4d5ef080dd4fe09c0a08c59f8b233f0e379efb807",
+    "dtype": "torch.float32",
+    "shape": [
+      3224,
+      1536
+    ],
+    "template": "Qwen3_5Template"
+  },
+  "match_line_sha256": "f1320578956daa87d7189479e40a8ac02185cdfe6209c8de2d10b43c846c8413",
+  "script_sha256": {
+    "pin_input.py": "108f8e4b2300f87f906aae868e841bee6d667cd89fd01db90c6eba45e99f7a27",
+    "pin_jt.py": "9d673fe10ee25112cb5801ed78cf182069ab46e57d34c634a32e80914fd6091a"
+  },
+  "native_log_sha256": "4b11a01cb5feaabc1586cdb43b18cc06684f4efd42dcad0e14b78c62b2f41e4c",
+  "jittor_log_sha256": "23c889a2750e4b65adead0cafeb0a0d5c14d4166572ae07396365290c4354376",
+  "scope": "Offline processor and Swift template only. The official prompt and original image were used. All four reconstructions matched both historical input ID lists. Pixel digests cover reconstructed inputs only. These checks do not establish the full historical source tree, loaded model state or baseline CUDA generation.",
+  "gpu_count": 0,
+  "baseline_accepted": false
+}
