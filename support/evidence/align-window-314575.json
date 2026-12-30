@@ -1,0 +1,465 @@
+{
+  "source_sha256": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "scope": "Offline template and permutation reconstruction. Counts compatible with rounded metrics, not observed predictions. Only Full first batches have separate forward captures.",
+  "held_out": [
+    [
+      12,
+      "b95bebced28463124dc9ca55ccc80f0b509cd5862746be4e71bfa930e2146343"
+    ],
+    [
+      14,
+      "4b569090cf0d6b557e8e3b2991bddc40ecc4a635d1e52ba071c6534acbc976d3"
+    ]
+  ],
+  "windows": {
+    "native": [
+      {
+        "indices": [
+          [
+            34,
+            26
+          ],
+          [
+            18,
+            22
+          ],
+          [
+            28,
+            37
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "images": [
+          2,
+          1,
+          2,
+          2
+        ],
+        "labels": [
+          30,
+          68,
+          24,
+          24
+        ]
+      },
+      {
+        "indices": [
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            33
+          ],
+          [
+            30,
+            17
+          ],
+          [
+            29,
+            10
+          ]
+        ],
+        "images": [
+          1,
+          0,
+          2,
+          1
+        ],
+        "labels": [
+          106,
+          170,
+          35,
+          330
+        ]
+      },
+      {
+        "indices": [
+          [
+            31,
+            12
+          ],
+          [
+            25,
+            36
+          ],
+          [
+            11,
+            27
+          ],
+          [
+            23,
+            6
+          ]
+        ],
+        "images": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "labels": [
+          876,
+          195,
+          26,
+          249
+        ]
+      },
+      {
+        "indices": [
+          [
+            21,
+            13
+          ],
+          [
+            16,
+            9
+          ],
+          [
+            35,
+            8
+          ],
+          [
+            3,
+            19
+          ]
+        ],
+        "images": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "labels": [
+          26,
+          984,
+          22,
+          133
+        ]
+      },
+      {
+        "indices": [
+          [
+            20,
+            15
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            32,
+            14
+          ]
+        ],
+        "images": [
+          0,
+          0,
+          0
+        ],
+        "labels": [
+          164,
+          198,
+          38
+        ]
+      }
+    ],
+    "candidate": [
+      {
+        "indices": [
+          [
+            0,
+            31
+          ],
+          [
+            32,
+            23
+          ],
+          [
+            18,
+            10
+          ],
+          [
+            25,
+            16
+          ]
+        ],
+        "images": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "labels": [
+          449,
+          265,
+          68,
+          498
+        ]
+      },
+      {
+        "indices": [
+          [
+            5,
+            30
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            17,
+            4
+          ]
+        ],
+        "images": [
+          2,
+          0,
+          0,
+          1
+        ],
+        "labels": [
+          25,
+          35,
+          617,
+          207
+        ]
+      },
+      {
+        "indices": [
+          [
+            29,
+            13
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            20
+          ]
+        ],
+        "images": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "labels": [
+          329,
+          24,
+          24,
+          143
+        ]
+      },
+      {
+        "indices": [
+          [
+            24,
+            36
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            37,
+            35
+          ],
+          [
+            19,
+            11
+          ]
+        ],
+        "images": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "labels": [
+          190,
+          108,
+          31,
+          31
+        ]
+      },
+      {
+        "indices": [
+          [
+            21,
+            26
+          ],
+          [
+            12,
+            34
+          ],
+          [
+            6,
+            33
+          ]
+        ],
+        "images": [
+          2,
+          1,
+          1
+        ],
+        "labels": [
+          28,
+          456,
+          170
+        ]
+      }
+    ]
+  },
+  "runs": [
+    {
+      "node": "tests/train/test_freeze.py::test_full_aligner",
+      "step": "314071.0",
+      "side": "native",
+      "log": "b205519571465ea017f71d3dca30d937c360a3dc6de04308e63b229197baa241",
+      "step1": {
+        "display": "0.5068",
+        "compatible_correct": 74,
+        "denominator": 146
+      },
+      "steps2_to_5": {
+        "display": "0.6965",
+        "compatible_correct": 2474,
+        "denominator": 3552
+      },
+      "eval": {
+        "display": "0.5769",
+        "compatible_correct": 15,
+        "denominator": 26
+      },
+      "step5_grad_norm": "0",
+      "step5_images": 0
+    },
+    {
+      "node": "tests/train/test_freeze.py::test_full_aligner",
+      "step": "314548.0",
+      "side": "candidate",
+      "log": "8cce8527f43d532a2f88b6bb968ae26160ecb1b3f02ad5d9952e2f44cb9166c7",
+      "step1": {
+        "display": "0.04063",
+        "compatible_correct": 52,
+        "denominator": 1280
+      },
+      "steps2_to_5": {
+        "display": "0.07279",
+        "compatible_correct": 176,
+        "denominator": 2418
+      },
+      "eval": {
+        "display": "0.1154",
+        "compatible_correct": 3,
+        "denominator": 26
+      },
+      "step5_grad_norm": "4.634",
+      "step5_images": 4
+    },
+    {
+      "node": "tests/train/test_freeze.py::test_lora_aligner",
+      "step": "299815.0",
+      "side": "native",
+      "log": "1b7edb9e0bd1929807b3e2a2f88b8f1bfd410abf720738f9a2797472b9aa6c37",
+      "step1": {
+        "display": "0.5068",
+        "compatible_correct": 74,
+        "denominator": 146
+      },
+      "steps2_to_5": {
+        "display": "0.6962",
+        "compatible_correct": 2473,
+        "denominator": 3552
+      },
+      "eval": {
+        "display": "0.5769",
+        "compatible_correct": 15,
+        "denominator": 26
+      },
+      "step5_grad_norm": "0",
+      "step5_images": 0
+    },
+    {
+      "node": "tests/train/test_freeze.py::test_lora_aligner",
+      "step": "314575.0",
+      "side": "candidate",
+      "log": "e6dd3f8fe0346e116a6c4233534230c3df4bb07ade78383f8342ad2155e6f897",
+      "step1": {
+        "display": "0.04063",
+        "compatible_correct": 52,
+        "denominator": 1280
+      },
+      "steps2_to_5": {
+        "display": "0.07237",
+        "compatible_correct": 175,
+        "denominator": 2418
+      },
+      "eval": {
+        "display": "0.1538",
+        "compatible_correct": 4,
+        "denominator": 26
+      },
+      "step5_grad_norm": "0.6963",
+      "step5_images": 4
+    }
+  ],
+  "cuda_credit": false,
+  "training_label_counts": [
+    13,
+    12,
+    95,
+    115,
+    186,
+    11,
+    12,
+    12,
+    4,
+    502,
+    13,
+    13,
+    440,
+    12,
+    10,
+    25,
+    482,
+    21,
+    55,
+    18,
+    139,
+    14,
+    13,
+    237,
+    11,
+    16,
+    14,
+    13,
+    11,
+    317,
+    14,
+    436,
+    28,
+    158,
+    16,
+    18,
+    179,
+    13
+  ],
+  "method": "For each displayed accuracy, identify integer counts within half a unit of its last displayed decimal place. The two training windows are step 1 and steps 2 through 5. The gradient norm is from step 5 alone. Evaluation uses the two held-out rows.",
+  "device": "One RTX 4090 on cscg-qh04 for each historical step."
+}

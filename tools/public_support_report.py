@@ -1458,6 +1458,15 @@ def unit_lines(registry,lock,english):
                    '两端最先发出的 4 个微批各含 8 条样本，仅 2 条重合。原生 315641.0 共 146 个有效标签，Jittor 315713.0 共 1,280 个。'
                    '两端都只对首个微批执行前向，分别有 30 和 449 个有效标签，均与历史标签摘要一致。'
                    '316395.0、316578.0 和 317239.0 已匹配原生的前 4 个微批顺序和首批标签。这些对照没有执行完整的参数更新步骤。')]
+    lines += ['', ('[Full and LoRA Aligner metric windows](../support/evidence/align-window-314575.json) · '
+                   'In the offline reconstruction, the last update used no images on native and four on Jittor. '
+                   'Both native runs logged zero final gradient norm. The final training accuracy covers steps 2–5. '
+                   'On the same 26 reconstructed evaluation labels, the rounded accuracies imply 15 correct on native for each run, '
+                   '3 on Jittor Full and 4 on Jittor LoRA. These are inferred counts. Numerical acceptance remains open.'
+                   if english else '[Full 和 LoRA Aligner 指标复核](../support/evidence/align-window-314575.json) · '
+                   '离线重建的末步中，原生没有图像，Jittor 有 4 张图。两次原生训练的末步梯度范数均为零。末次训练准确率覆盖第 2 至 5 步。'
+                   '用相同的 26 个重建验证标签和日志准确率反推，原生两例各答对 15 个词元，Jittor Full 和 LoRA 分别答对 3 和 4 个。'
+                   '这些计数来自推算，数值验收仍待完成。')]
     lines += ['', ('[Full Aligner loss reconstruction](../support/evidence/align-loss-grid-317239.json) used the first 30 labels and the 146-label accumulation group. '
                    'With FP32 division and rescaling, only one FP32 sum reproduces the native loss in 315641.0 (83.410469 before scaling). '
                    'Rounding that sum to BF16 gives 83.5 and a loss of 0.571918. The loss in 317239.0 (0.575342) requires 84 under the same BF16 sum hypothesis. '

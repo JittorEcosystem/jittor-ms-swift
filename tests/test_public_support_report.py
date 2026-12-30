@@ -1268,3 +1268,34 @@ def test_qwen3_vl_offline_decoding_matches_recorded_token_boundary():
     for suffix in ('.md', '.en.md'):
         assert name in (ROOT / 'docs' / ('validation' + suffix)).read_text()
         assert name in (evidence / ('f-astra3-qwen3-vl-profile-20261218' + suffix)).read_text()
+
+
+def test_aligner_metric_windows_match_recorded_precision():
+    import json
+    from decimal import Decimal
+
+    evidence = ROOT / 'support' / 'evidence'
+    data = json.loads((evidence / 'align-window-314575.json').read_text())
+    prior = json.loads((evidence / 'align-first-sample.json').read_text())
+    assert len(data['runs']) == len(prior) == 4 and not data['cuda_credit']
+    counts = data['training_label_counts']
+    assert len(counts) == 38 and sum(counts) == 3698
+    for run, log in zip(data['runs'], prior):
+        assert (run['node'], run['step'], run['log']) == (log['node'], log['step'], log['log_sha256'])
+        assert data['source_sha256'] == log['source']
+        windows = data['windows'][run['side']]
+        pairs = [pair for w in windows for pair in w['indices']]
+        assert len(pairs) == 19 and sorted(i for pair in pairs for i in pair) == list(range(38))
+        for w in windows:
+            assert w['labels'] == [sum(counts[i] for i in pair) for pair in w['indices']]
+        assert run['step5_images'] == sum(windows[-1]['images']) == (0 if run['side'] == 'native' else 4)
+        assert float(run['step5_grad_norm']) == log['metrics'][1]['grad_norm']
+        first = sum(windows[0]['labels'])
+        for key, n in [('step1', first), ('steps2_to_5', sum(counts) - first), ('eval', 26)]:
+            entry = run[key]
+            assert entry['denominator'] == n
+            value = Decimal(entry['display'])
+            half = Decimal(1).scaleb(value.as_tuple().exponent) / 2
+            assert [m for m in range(n + 1) if abs(Decimal(m) / n - value) <= half] == [entry['compatible_correct']]
+    assert sum(row[0] for row in data['held_out']) == 26
+    assert [r['eval']['compatible_correct'] for r in data['runs']] == [15, 3, 15, 4]
