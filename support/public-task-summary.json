@@ -6,11 +6,11 @@
     "categories": [
       {
         "id": "general",
-        "zh": "消息预处理",
-        "en": "Message preprocessing",
+        "zh": "消息预处理与模型加载",
+        "en": "Message preprocessing and model loading",
         "cpu_host": 14,
         "cuda": {
-          "L1": 0,
+          "L1": 1,
           "L2": 0,
           "L3": 0,
           "L4": 0
@@ -963,6 +963,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_audio.py::test_xcomposer2d5_ol",
         "evidence": "support/evidence/cuda-unit-318883.md"
+      },
+      {
+        "nodeid": "tests/general/test_model.py::test_qwen2",
+        "evidence": "support/evidence/cuda-unit-319146.md"
       }
     ],
     "additional_cuda_l4": [
