@@ -138,6 +138,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [`test_keye_vl`](../support/evidence/cuda-unit-314744.en.md) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The baseline remains unverified.
 
+[Vision attention and position embeddings](../support/evidence/keye-vision-319017.json) · Each follow-up used one RTX 4090. In 318992.0 all 9,723,904 scores matched candidate 317109.0. Restoring BF16 position embeddings in 319017.0 also changed FlashAttention dispatch. Across the first 30 steps, 686,838 scores returned within tolerance of native 317108.0 and 750,905 moved outside it. At step 30 token 279 overtook 803 without a tie. L2 failed.
+
 <a id="reward-contract-305037"></a>
 
 ### Reward model assertions

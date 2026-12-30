@@ -867,3 +867,24 @@ def test_kimi_score_report_stops_at_first_different_token():
     assert data['first_divergence']['candidate'] == [15.75, 15.75]
     for suffix in ('', '.en'):
         assert path.name in (path.parent / f'cuda-unit-319377{suffix}.md').read_text()
+
+
+def test_keye_visual_dispatch_checks_both_directions():
+    import json
+
+    path = ROOT / 'support/evidence/keye-vision-319017.json'
+    data = json.loads(path.read_bytes())
+    before, after = data['records']
+    assert not data['l2_passed'] and not before['accepted'] and not after['accepted']
+    assert before['flash_stats_at_first_token']['misses'] == {'dtype': 54}
+    assert after['flash_stats_at_first_token']['hits'] == 54
+    pair = data['comparison']
+    assert pair['unchanged_sdpa_scores'] == 64 * 151936
+    assert pair['common_prefix_elements'] == 30 * 151936
+    counts = pair['summary']
+    assert counts['both'] + counts['recovered'] == 2058892
+    assert counts['both'] + counts['lost'] == after['comparison']['bad'] == 2122959
+    assert pair['first_token_mismatch']['ties'] == [1, 1, 1]
+    assert pair['first_token_mismatch']['tokens'] == [803, 279]
+    for page in ('validation.md', 'validation.en.md'):
+        assert path.name in (ROOT / 'docs' / page).read_text()
