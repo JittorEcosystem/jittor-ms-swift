@@ -1323,6 +1323,8 @@ def unit_lines(registry,lock,english):
             result += f' · [{label}](../support/evidence/mpo-video-l2-319947{suffix}.md)'
         if stem == 'a-r1-tool-profile-313336':
             result += f' · [FlashAttention](../support/evidence/r1-tool-l2-317722{suffix}.md)'
+            label = 'Adapted timing' if english else '修复配置计时'
+            result += f' · [{label}](../support/evidence/r1-tool-timing-322338{suffix}.md)'
         functional = passed
         if stem == 'e-astra3-minicpm4-profile-20261217':
             data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())

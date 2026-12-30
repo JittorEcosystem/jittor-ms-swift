@@ -258,7 +258,7 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 | 模型与证据 | 官方用例 | CUDA Step | 功能验收 | 数值对照 L2（原生 → Jittor） |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md) | `test_deepseek_r1_distill` | `274291.0` | 通过 | — |
-| [DeepSeek-R1-Distill-Qwen-7B (test_tool.py)](../support/evidence/a-r1-tool-profile-313336.md) | `test_deepseek_r1_distill` | `313336.0` | 通过 | 通过 · `313335.0` → `317722.0` · [FlashAttention](../support/evidence/r1-tool-l2-317722.md) |
+| [DeepSeek-R1-Distill-Qwen-7B (test_tool.py)](../support/evidence/a-r1-tool-profile-313336.md) | `test_deepseek_r1_distill` | `313336.0` | 通过 | 通过 · `313335.0` → `317722.0` · [FlashAttention](../support/evidence/r1-tool-l2-317722.md) · [修复配置计时](../support/evidence/r1-tool-timing-322338.md) |
 | [GPT-OSS-20B MXFP4](../support/evidence/a-gpt-oss-profile-313733.md) | `test_gpt_oss` | `313733.0` | 通过 | 未通过 · 313435.0 → 313733.0 |
 | [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.md) | `test_minicpm` | `274291.1` | 通过 · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.md) | `test_internlm3` | `274404.0` | 通过 | — |

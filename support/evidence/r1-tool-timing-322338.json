@@ -1,0 +1,89 @@
+{
+  "step": "322338.0",
+  "node": "tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill",
+  "gpu_count": 1,
+  "duration": "00:01:20",
+  "answer_sha256": "ee146989a542209516a57ce35e612a9768c1bfba6cd39a61e0bec6bfb4bc7891",
+  "native": {
+    "median_ns": 739038571,
+    "peak_mib": 15056,
+    "warmup_ns": [
+      1175488209,
+      737056143
+    ],
+    "samples_ns": [
+      739038571,
+      739082303,
+      737942739,
+      738596425,
+      744478345
+    ],
+    "attention": "sdpa"
+  },
+  "candidate": {
+    "median_ns": 1141583359,
+    "peak_mib": 15178,
+    "warmup_ns": [
+      1956865145,
+      1147177124
+    ],
+    "samples_ns": [
+      1141583359,
+      1141213901,
+      1142572750,
+      1147569236,
+      1141557720
+    ],
+    "attention": "sdpa"
+  },
+  "time_ratio": 1.54468711620195,
+  "peak_ratio": 1.0081030818278427,
+  "within_limits": true,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "test_sha256": "097fbe19ce177121a67e5d83f2ccae2ad73e118a5465b93ab758a058a5f7c78f",
+  "gpu": "RTX 4090",
+  "exit": "0:0",
+  "same_device": true,
+  "scope": "Adapted tool helper only. Candidate SWIFT_DEBUG=1. Unmodified acceptance count unchanged.",
+  "warmups": 2,
+  "repetitions": 5,
+  "synchronized": true,
+  "monitor_interval_ms": 100,
+  "flash_hits": [
+    1064,
+    1064,
+    1064,
+    1064,
+    1064,
+    1064,
+    1064
+  ],
+  "fallback": 0,
+  "limits": {
+    "time_ratio": 3,
+    "peak_ratio": 2
+  },
+  "prior_scores": [
+    "313335.0",
+    "317722.0"
+  ],
+  "runner_sha256": "9225eb03952c82cabe641df93dca0e05b5ede413c80835888358b40bca0e8f7b",
+  "prompt_tokens": 105,
+  "generated_tokens": 38,
+  "receipts": {
+    "native": {
+      "receipt.json": "53336e16599aba0827c75a275ef6ac95595d8e6808525b90ac1d3f180e1d4322",
+      "gpu-monitor.csv": "7aba27e99f2dce822fe211c17eb49ddf0ee407f2ff329d532c4c9f41ab725ecf",
+      "raw.log": "204713beb2382504cbce7d5fe580738bf98625114999cef7e7b3e6e6c3af04b8",
+      "step-full.txt": "18c8f4f612608a6ce233eabd6eb8122e0b5ae7d40f8ad702645cba98cf146758",
+      "cgroup.txt": "e34f481268aade63b43cb440552ced56b04f4ae40c24c71b9e5dbb66a66b9228"
+    },
+    "candidate": {
+      "receipt.json": "2e9341e163036521779b9837a9acec07c0b4867368af55c3f4d343823dc84a5d",
+      "gpu-monitor.csv": "7c547d3f5d1c92776da14710e6c29147a9978ba2bc57b22abe810c3b4a8944cf",
+      "raw.log": "8b98956609e24b234eb4e1b14a57ee211247eff000a7f82a40314bc882ecaf4a",
+      "step-full.txt": "18c8f4f612608a6ce233eabd6eb8122e0b5ae7d40f8ad702645cba98cf146758",
+      "cgroup.txt": "e34f481268aade63b43cb440552ced56b04f4ae40c24c71b9e5dbb66a66b9228"
+    }
+  }
+}
