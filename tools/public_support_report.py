@@ -1127,8 +1127,8 @@ def unit_lines(registry,lock,english):
                if english else '[DeepSeek-OCR 对照](../support/evidence/cuda-unit-300951.md) · '
                '原生 318831.0 与 Jittor 300951.0 各在单张 RTX 4090 上通过。原例只打印回复。'
                '原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，保留 L1。'), '']
-    lines += [('[GLM-4.1V template inputs](../support/evidence/glm41v-template-inputs-20261230.json) · Both backends and both templates matched on all 1,747 IDs, positions, masks and image grids offline. The decoded RGB inputs matched. After resizing and patch layout, 2,013,898 of 8,128,512 values differed. This does not establish CUDA parity.'
-               if english else '[GLM-4.1V 模板输入](../support/evidence/glm41v-template-inputs-20261230.json) · 两端 Swift 与 Jinja 模板离线重建的 1,747 个 ID、位置、掩码和图像网格均一致。原图解码后的 RGB 全等，缩放并排列图块后有 2,013,898 / 8,128,512 个值不同。尚未验证 CUDA 对齐。'), '']
+    lines += [('[GLM-4.1V template inputs](../support/evidence/glm41v-template-inputs-20261230.json) · The original resize differed on 2,013,898 of 8,128,512 values. With isolated uint8 antialiasing and per-axis rounding, both Swift and Jinja matched the native pixel values, 1,747 IDs, masks, positions and grids offline. CUDA remains unverified.'
+               if english else '[GLM-4.1V 模板输入](../support/evidence/glm41v-template-inputs-20261230.json) · 原始缩放结果有 2,013,898 / 8,128,512 个值不同。隔离配置采用 uint8 抗锯齿缩放并逐轴取整后，Swift 和 Jinja 两套模板的全部像素、1,747 个 ID、掩码、位置和网格均与原生离线结果一致。尚未验证 CUDA 对齐。'), '']
     lines += [('[Offline position checks](../support/evidence/vision-position-controls-20261230.json) · '
                'For each of DeepSeek-OCR and Unlimited-OCR, both loaders agreed on 2,710 parameters, 13 buffers and all 257 position IDs. '
                'Local position interpolation still differed at 385 and 346 values respectively. An independent calculation reproduced the native tables. '

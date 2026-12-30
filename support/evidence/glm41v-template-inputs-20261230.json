@@ -217,5 +217,219 @@
       ]
     }
   },
-  "candidate_cuda_verified": false
+  "candidate_cuda_verified": false,
+  "isolated_offline_profile": {
+    "scope": "Only the original two images in the GLM-4.1V template case. No candidate generation or CUDA validation. The original fields and pixel_stages above retain the unmodified comparison.",
+    "reference": {
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "resize": "Antialiased bicubic on uint8 RGB, cubic coefficient -0.5. Compute normalized weights in float64. Round coefficients to signed fixed point. Filter horizontally then vertically, rounding and clipping each result to uint8.",
+    "axes": "Image index followed by axis. Axis 1 is horizontal, axis 0 vertical. Each pair gives the largest coefficient at 15 fractional bits and the fractional bit count used to fit signed int16.",
+    "axis_precision": {
+      "0-1": [
+        32377,
+        15
+      ],
+      "0-0": [
+        32377,
+        15
+      ],
+      "1-1": [
+        32862,
+        14
+      ],
+      "1-0": [
+        32377,
+        15
+      ]
+    },
+    "ablation_order": "For each image and reference resize variant, [different elements, maximum absolute error] against native and unmodified Jittor, in that order. One RGB frame per image. aa1 enables antialiasing. Floating results are clipped and rounded to uint8.",
+    "resize_ablation": [
+      {
+        "torch.float32-aa1": [
+          [
+            247794,
+            9
+          ],
+          [
+            293400,
+            14
+          ]
+        ],
+        "torch.uint8-aa1": [
+          [
+            0,
+            0
+          ],
+          [
+            408248,
+            14
+          ]
+        ],
+        "torch.float32-aa0": [
+          [
+            408261,
+            14
+          ],
+          [
+            245,
+            1
+          ]
+        ],
+        "torch.uint8-aa0": [
+          [
+            323599,
+            14
+          ],
+          [
+            272738,
+            15
+          ]
+        ]
+      },
+      {
+        "torch.float32-aa1": [
+          [
+            283761,
+            11
+          ],
+          [
+            492311,
+            17
+          ]
+        ],
+        "torch.uint8-aa1": [
+          [
+            0,
+            0
+          ],
+          [
+            598701,
+            20
+          ]
+        ],
+        "torch.float32-aa0": [
+          [
+            598696,
+            20
+          ],
+          [
+            561,
+            1
+          ]
+        ],
+        "torch.uint8-aa0": [
+          [
+            517565,
+            17
+          ],
+          [
+            311349,
+            17
+          ]
+        ]
+      }
+    ],
+    "stage_order": "Each pair gives the mismatch count and reconstructed FP32 SHA-256 for 8,128,512 elements including repeated frames. The full reconstruction uses the processor mean and standard deviation cast to float32 before multiplication by 255.",
+    "offline_reconstruction": {
+      "resize": [
+        0,
+        "f090c8bfbb3d7ec0ea78fa0a7e8da38714e5217addc4136e4b05ee979ecf6d29"
+      ],
+      "rescale": [
+        0,
+        "d1d9c88963fe077d7131c4d49dbd6cac53fbc90f6a0ce0af837d76c416645765"
+      ],
+      "full": [
+        0,
+        "b43e328d3f04f24577095e162b1d6f734bfc2f5187de3eb547c34a861843c630"
+      ]
+    },
+    "candidate_template_fields": {
+      "swift": {
+        "input_ids": [
+          [
+            1,
+            1747
+          ],
+          "6ad4e3021f6ed3f2cc1fef237e900cc230c69c0b056f79c872c567680d4862f1"
+        ],
+        "attention_mask": [
+          [
+            1,
+            1747
+          ],
+          "f13121b8dcae2cdf572467dace52e4b29df27379e14f1eff4f0c7bc26d22fc5b"
+        ],
+        "position_ids": [
+          [
+            4,
+            1,
+            1747
+          ],
+          "5ac747028601ea39fa8f7ed0b78668af206ea0048cdd8f19eff4abb327306221"
+        ],
+        "image_grid_thw": [
+          [
+            2,
+            3
+          ],
+          "e46f0567f4d86c4f80e06de7dbc09ab3b3858361f0bba11999da7caf19c0d3f1"
+        ],
+        "pixel_values": [
+          [
+            6912,
+            1176
+          ],
+          "b43e328d3f04f24577095e162b1d6f734bfc2f5187de3eb547c34a861843c630"
+        ]
+      },
+      "jinja": {
+        "input_ids": [
+          [
+            1,
+            1747
+          ],
+          "6ad4e3021f6ed3f2cc1fef237e900cc230c69c0b056f79c872c567680d4862f1"
+        ],
+        "attention_mask": [
+          [
+            1,
+            1747
+          ],
+          "f13121b8dcae2cdf572467dace52e4b29df27379e14f1eff4f0c7bc26d22fc5b"
+        ],
+        "position_ids": [
+          [
+            4,
+            1,
+            1747
+          ],
+          "5ac747028601ea39fa8f7ed0b78668af206ea0048cdd8f19eff4abb327306221"
+        ],
+        "image_grid_thw": [
+          [
+            2,
+            3
+          ],
+          "e46f0567f4d86c4f80e06de7dbc09ab3b3858361f0bba11999da7caf19c0d3f1"
+        ],
+        "pixel_values": [
+          [
+            6912,
+            1176
+          ],
+          "b43e328d3f04f24577095e162b1d6f734bfc2f5187de3eb547c34a861843c630"
+        ]
+      }
+    },
+    "probe_sha256": {
+      "fixed_resize.py": "a0e1386267218f6d64500bfbd5763f7a8f833b89b09164c2ceac205af08a1737",
+      "prompt_gate.py": "6aee2b66ca75e33c88d5bed71dbd1837566645ab9d9bf4f8360cf02dbbfd9d09",
+      "fixed_prompt.py": "1ef36c24ae5aa3ac6cbe6ae9e0df48409cd7221eef8e45f80198409986c93f7e",
+      "resize_review.py": "3688c2b8308f5da98073101a5632f14afa9ff02793068f6e08b501613b093085",
+      "fixed_check.py": "f9112fdb73eb416067403560104999f961d5d8cedfe5cb08cc07129cddaa20b8"
+    }
+  }
 }
