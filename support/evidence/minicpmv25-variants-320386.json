@@ -1,0 +1,170 @@
+{
+  "node_id": "tests/test_align/test_vllm_vlm.py::test_minicpmv_2_5",
+  "pinned_acceptance": false,
+  "pytest_rerun": false,
+  "l2_passed": false,
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "arrays_verified": 384,
+  "all_64_tokens_equal": true,
+  "response_sha256": "69df1ca94972f5f84fc44592860068768a0eb8c2ab0a1e9885baffc0dca3924f",
+  "reference_step": "317251.0",
+  "baseline_step": "316274.0",
+  "elements": 8208384,
+  "outside_rule": "100 * abs(candidate - reference) > 1 + abs(reference) in float64",
+  "recovered_introduced_retained_relative_to": "316274.0",
+  "histogram_index": "Sum of weights for candidates outside tolerance against 317251.0",
+  "histogram_weights": {
+    "316274.0": 1,
+    "318967.0": 2,
+    "319739.0": 4
+  },
+  "equal_native_subset": "Positions with identical scores in 316273.0 and 317251.0",
+  "same_scores_as_baseline": "320386.0",
+  "all_three_outside": {
+    "count": 61,
+    "distinct_steps": 25,
+    "same_sign": 61,
+    "all_three_outside_against_earlier_native": 3,
+    "none_outside_against_earlier_native": 50
+  },
+  "engine": {
+    "dtype": "float16",
+    "model": "OpenBMB/MiniCPM-Llama3-V-2_5",
+    "offload": 7.0,
+    "params": [
+      "mlp.down_proj",
+      "mlp.gate_up_proj"
+    ],
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.6,
+    "limit_mm_per_prompt": {
+      "image": 5,
+      "video": 0
+    },
+    "enforce_eager": true
+  },
+  "steps": {
+    "316273.0": {
+      "tokens_sha256": "c2acc402408a3765c3cd6bdca8d6abe64e94d2b0a91ca921728dbf07d3738244",
+      "fallback": null,
+      "host": "cscg-qh04",
+      "elapsed": "00:02:26",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "exit_code": "0:0",
+      "configuration": "earlier native"
+    },
+    "317251.0": {
+      "tokens_sha256": "d73e59414129f26c4401bc1d018cfd77126f86d6ceb99bc4a403bb334e583758",
+      "fallback": null,
+      "host": "cscg-qh06",
+      "elapsed": "00:02:04",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "exit_code": "0:0",
+      "configuration": "V1 native reference"
+    },
+    "316274.0": {
+      "tokens_sha256": "2507bfa4749ce3d98f384c92880b9c6a094c6f1e0098e0cb7b8e6c1e386ade97",
+      "fallback": 0,
+      "host": "cscg-qh04",
+      "elapsed": "00:02:09",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "exit_code": "0:0",
+      "configuration": "baseline candidate",
+      "outside": 3409,
+      "outside_native_equal": 7,
+      "recovered": 0,
+      "introduced": 0,
+      "retained": 3409,
+      "rows_outside": 64,
+      "peak_abs": 0.03125
+    },
+    "318967.0": {
+      "tokens_sha256": "b91c29558ead840679325d624f5c1b704b138ab86e57397629778826ca95c64e",
+      "fallback": 0,
+      "host": "cscg-qh13",
+      "elapsed": "00:02:36",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "exit_code": "0:0",
+      "configuration": "vision TORCH_SDPA",
+      "outside": 4961,
+      "outside_native_equal": 24,
+      "recovered": 3019,
+      "introduced": 4571,
+      "retained": 390,
+      "rows_outside": 64,
+      "peak_abs": 0.03125,
+      "flash_stats": {
+        "hits": 27,
+        "misses": {
+          "mask": 27
+        },
+        "casts": {},
+        "backend": "flashattn_jittor_official"
+      }
+    },
+    "319739.0": {
+      "tokens_sha256": "7b842d188d5f037d349858adb47a296d92774230f4cc74a38d9f5491f81c7dfb",
+      "fallback": 0,
+      "host": "cscg-qh04",
+      "elapsed": "00:02:18",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "exit_code": "0:0",
+      "configuration": "vision GELU(tanh) with FP32 intermediate",
+      "outside": 3574,
+      "outside_native_equal": 32,
+      "recovered": 3088,
+      "introduced": 3253,
+      "retained": 321,
+      "rows_outside": 64,
+      "peak_abs": 0.0390625,
+      "vision_activation_calls": 54
+    },
+    "320386.0": {
+      "tokens_sha256": "2d2f3c822a4fbcf724c95670f3cd542686c570452304bd6fcadd27c159c79130",
+      "fallback": 0,
+      "host": "cscg-qh15",
+      "elapsed": "00:01:57",
+      "gpu_count": 1,
+      "gpu": "RTX 4090",
+      "exit_code": "0:0",
+      "configuration": "CUDA 13 runtime",
+      "outside": 3409,
+      "outside_native_equal": 7,
+      "recovered": 0,
+      "introduced": 0,
+      "retained": 3409,
+      "rows_outside": 64,
+      "peak_abs": 0.03125,
+      "library_sha256": {
+        "libcublas.so.13": "25cde432108543626df85d887c730bf2cab96803ca16f9654e4abc8d2b45833e",
+        "libcublasLt.so.13": "1489aeb75d55ee55782798343ac66f57771d561cc1fe1e0491568deefa0e6515",
+        "libcudart.so.13": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0"
+      }
+    }
+  },
+  "mask_hist": [
+    8197479,
+    2759,
+    4243,
+    329,
+    2925,
+    260,
+    328,
+    61
+  ],
+  "equal_native_hist": [
+    1157192,
+    6,
+    21,
+    0,
+    28,
+    1,
+    3,
+    0
+  ]
+}
