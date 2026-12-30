@@ -909,6 +909,8 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 
 [Relative log probabilities](../support/evidence/deploy-logprob-gaps-306867.json) differed from the first token. In each mode, 19 of 21 positions ruled out a common additive shift followed by FP32 rounding. At position 17 both backends ranked the incorrect digit 6 first and the correct digit 7 third. The logs show different attention and sampling backends, but do not isolate the cause.
 
+[Regular and streaming requests on each backend](../support/evidence/deploy-request-modes-306867.json) returned the same 21 tokens. Relative scores ruled out a common shift followed by FP32 rounding at 20 positions on native PyTorch and 18 on Jittor, including the first position on both. The streaming request also set `top_k=20` and `top_p=0.8`, so this comparison cannot isolate the effect of streaming.
+
 <a id="d-logprobs-original-cuda-20261209"></a>
 
 ### Group D: two original logprobs CUDA functions

@@ -1161,3 +1161,38 @@ def test_qwen2_vl_quickgelu_three_way_comparison():
     for suffix in ('', '.en'):
         text = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
         assert name in text and all(f'{d[k]:.6f}' in text for k in ('old_mae', 'new_mae'))
+
+
+def test_qwen2_deploy_request_mode_witnesses():
+    import json
+    import struct
+    from fractions import Fraction
+
+    def bounds(score):
+        bits, = struct.unpack('<I', struct.pack('<f', score))
+        if score == 0:
+            half_ulp = Fraction(1, 2 ** 150)
+            return -half_ulp, half_ulp
+        assert score < 0
+        adjacent = [Fraction(struct.unpack('<f', struct.pack('<I', bits + i))[0]) for i in (1, 0, -1)]
+        assert adjacent[1] == score
+        return (adjacent[0] + adjacent[1]) / 2, (adjacent[1] + adjacent[2]) / 2
+
+    base = ROOT / 'support/evidence'
+    record = json.loads((base / 'deploy-request-modes-306867.json').read_text())
+    assert record['nodeid'] == 'tests/deploy/test_logprobs.py::test_vllm'
+    assert not record['official_rerun'] and not record['numerical_credit']
+    prior = json.loads((base / record['source']).read_text())
+    assert set(record['runs']) == {'274132.0', '306867.0'}
+    for step, column, count in [('274132.0', 'native', 20), ('306867.0', 'candidate', 18)]:
+        run = record['runs'][step]
+        assert run['log_sha256'] == prior['runs'][step]['sha256'][column + '.log']
+        a, b = (prior['pairs'][key] for key in ('non_stream', 'stream'))
+        assert run['positions'] == len(a) == len(b) == 21
+        assert run['equal_chosen_scores'] == sum(x[column] == y[column] for x, y in zip(a, b))
+        positions = [item[0] for item in run['witnesses']]
+        assert len(positions) == len(set(positions)) == count
+        assert min(positions) == 1 and max(positions) <= 21
+        for _, regular_a, stream_a, regular_b, stream_b in run['witnesses']:
+            # Even the smallest streaming gap exceeds the largest regular gap.
+            assert bounds(stream_a)[0] - bounds(stream_b)[1] > bounds(regular_a)[1] - bounds(regular_b)[0]
