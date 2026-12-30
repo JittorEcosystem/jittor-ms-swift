@@ -1373,3 +1373,31 @@ def test_padding_side_checkpoint_comparisons_use_the_archived_adapters():
         for pad in ('left', 'right'):
             assert init['native_' + pad]['compatible'] == 196
             assert init['jittor_' + pad]['compatible'] == 0
+
+
+def test_padding_meta_constructor_control_does_not_add_cuda_credit():
+    import json
+
+    root = ROOT / 'support/evidence'
+    data = json.loads((root / 'padding-mllm-meta-283471.json').read_text())
+    history = json.loads((root / data['archive']).read_text())
+    assert data['nodeid'] == history['nodeid'] and data['source_sha256'] == history['source_sha256']
+    assert not any(data[k] for k in ('gpu_run', 'baseline_accepted', 'training_rerun'))
+    assert data['different_initial_A'] == history['modules'] == 196
+    native = data['constructors']['native']
+    assert native['a_sha256'] == history['constructors']['shared_fp32_a_hashes_sha256']
+    for side, item in data['constructors'].items():
+        reference = side == 'native'
+        assert (item['before'] == item['after_structure']) == reference
+        assert item['cpu_visual_parameters'] == (0 if reference else 131)
+        controls = item['controls']
+        for key in ('empty', 'norm'):
+            assert controls[key]['after'] == item['before']
+        for key in ('conv', 'patch'):
+            assert controls[key]['after'] == item['after_structure']
+            assert controls[key]['shape'] == [1280, 3, 2, 14, 14]
+            assert controls[key]['device'] == ('meta' if reference else 'cpu')
+        assert controls['conv']['first'] == controls['patch']['first']
+        assert (controls['conv']['first'] == controls['empty']['first']) == reference
+        for tag, comparison in item['checkpoint_comparison'].items():
+            assert comparison['within_0015'] == (196 if tag.startswith(side) else 0)
