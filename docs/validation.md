@@ -2449,9 +2449,9 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 官方入口 | 已公开结果 |
 |---|---|
 | [`examples/export/quantize/bert/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-bert-local.md) |
-| [`examples/export/quantize/bert/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-bert-local.md#cudnn-sdpa) |
+| [`examples/export/quantize/bert/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/gptq.sh) | [cuDNN SDPA 下合并、4-bit 导出和重载通过](cuda-evidence/quantize-gptq-bert-local.md#cudnn-sdpa) · [独立单测 · 500 条留出集](validation-d-export-bert-gptq-original-20261205.md) |
 | [`examples/export/quantize/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-qwen25-local.md) |
-| [`examples/export/quantize/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/fp8.sh) | [限定结果](cuda-evidence/quantize-fp8-qwen25-local.md) |
+| [`examples/export/quantize/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/fp8.sh) | [Qwen2.5-3B-Instruct FP8 导出通过](cuda-evidence/quantize-fp8-qwen25-local.md) · [独立单测 · 512 条困惑度对照](validation-d-export-fp8-native-20261205.md) |
 | [`examples/export/quantize/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-qwen25-local.md) |
 | [`examples/export/quantize/gptq_v2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq_v2.sh) | [限定结果](cuda-evidence/quantize-gptqv2-qwen25-local.md) |
 | [`examples/export/quantize/mllm/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-qwen25vl-local.md) |
@@ -2464,7 +2464,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-reward-local.md) |
 
-各脚本的运行命令、配置和验收范围见对应证据页。
+BERT GPTQ 默认 FlashAttention 路径仍有数值差异。FP8 导出后追加的广泛回归失败，后续 12 项定向回归通过。独立单测补充质量证据，不重复计入脚本覆盖数。
 
 已选配置：
 

@@ -2449,9 +2449,9 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Official entrypoint | Published result |
 |---|---|
 | [`examples/export/quantize/bert/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-bert-local.md) |
-| [`examples/export/quantize/bert/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-bert-local.md#cudnn-sdpa) |
+| [`examples/export/quantize/bert/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/gptq.sh) | [Merge, 4-bit export and reload passed with cuDNN SDPA](cuda-evidence/quantize-gptq-bert-local.md#cudnn-sdpa) · [Separate unit test · 500 held-out samples](validation-d-export-bert-gptq-original-20261205.md) |
 | [`examples/export/quantize/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-qwen25-local.md) |
-| [`examples/export/quantize/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/fp8.sh) | [Bounded result](cuda-evidence/quantize-fp8-qwen25-local.md) |
+| [`examples/export/quantize/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/fp8.sh) | [Qwen2.5-3B-Instruct FP8 export passed](cuda-evidence/quantize-fp8-qwen25-local.md) · [Separate unit test · perplexity on 512 samples](validation-d-export-fp8-native-20261205.md) |
 | [`examples/export/quantize/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-qwen25-local.md) |
 | [`examples/export/quantize/gptq_v2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq_v2.sh) | [Bounded result](cuda-evidence/quantize-gptqv2-qwen25-local.md) |
 | [`examples/export/quantize/mllm/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-qwen25vl-local.md) |
@@ -2464,7 +2464,7 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-reward-local.md) |
 
-See each evidence page for the commands, runtime configuration and scope of its result.
+BERT GPTQ still shows numerical differences with default FlashAttention. The additional broad regression after FP8 export failed. The 12 focused checks passed. Independent unit tests add quality evidence without increasing script coverage.
 
 Selected configurations:
 

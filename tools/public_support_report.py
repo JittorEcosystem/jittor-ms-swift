@@ -633,6 +633,10 @@ def support(registry,titles,lock,english):
                 value = 'Verified · 1 single-GPU configuration' if english else '已验证 · 1 单卡配置'
                 target = 'adaptation-execution-qwen3-reasoning-parser-201895'
             cell = '['+value+'](validation'+suffix+'.md#'+target+')'
+            if key == QUANTIZE_TASK and dev == 'cuda':
+                configs = 'BERT GPTQ (cuDNN SDPA) · Qwen2.5-3B FP8'
+                prefix = 'Verified configurations' if english else '已验证配置'
+                cell += f'<br>[{prefix} · {configs}]({validation}#quantization-entrypoint-evidence)'
             if dev == 'cuda' and key in limits:
                 for kind in ('blocked', 'repartition', 'pending'):
                     paths = [
@@ -2225,13 +2229,29 @@ def validation(registry,titles,lock,english):
                 evidence_link = evidence_page if evidence_page.startswith('../') else 'cuda-evidence/'+evidence_page
                 label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK, OCR_NOTEBOOK_TASK) else (
                     'Bounded result' if english else '限定结果')
-                lines.append('| [`'+script+'`]('+source_url+') | ['+label+']('+evidence_link+fragment+') |')
+                extra = ''
+                if script == QUANTIZE_TASK + '/bert/gptq.sh':
+                    label = ('Merge, 4-bit export and reload passed with cuDNN SDPA' if english
+                             else 'cuDNN SDPA 下合并、4-bit 导出和重载通过')
+                    quality = 'Separate unit test · 500 held-out samples' if english else '独立单测 · 500 条留出集'
+                    extra = f' · [{quality}](validation-d-export-bert-gptq-original-20261205.md)'
+                elif script == QUANTIZE_TASK + '/fp8.sh':
+                    label = ('Qwen2.5-3B-Instruct FP8 export passed' if english
+                             else 'Qwen2.5-3B-Instruct FP8 导出通过')
+                    quality = 'Separate unit test · perplexity on 512 samples' if english else '独立单测 · 512 条困惑度对照'
+                    extra = f' · [{quality}](validation-d-export-fp8-native-20261205.md)'
+                lines.append(f'| [`{script}`]({source_url}) | [{label}]({evidence_link}{fragment}){extra} |')
             if key == AGENT_INFER_TASK:
                 label = 'Verified' if english else '已验证'
                 page = AGENT_INFER_EVIDENCE + ('.en.md' if english else '.md')
                 lines.append(f'| `infer_stream` (`demo_agent.py`) | [{label}](cuda-evidence/{page}#infer-stream) |')
             if key == 'examples/export/quantize':
-                lines += ['', ('See each evidence page for the commands, runtime configuration and scope of its result.' if english else '各脚本的运行命令、配置和验收范围见对应证据页。'), '']
+                lines += ['', ('BERT GPTQ still shows numerical differences with default FlashAttention. '
+                               'The additional broad regression after FP8 export failed. The 12 focused checks passed. '
+                               'Independent unit tests add quality evidence without increasing script coverage.'
+                               if english else 'BERT GPTQ 默认 FlashAttention 路径仍有数值差异。'
+                               'FP8 导出后追加的广泛回归失败，后续 12 项定向回归通过。'
+                               '独立单测补充质量证据，不重复计入脚本覆盖数。'), '']
             elif key in (AGENT_DEPLOY_TASK, 'examples/deploy/bert', 'examples/deploy/lora', 'examples/deploy/seq_cls'):
                 lines += ['', ('The server and client entrypoints share one tested service configuration; they do not add two configuration passes.' if english else 'server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
