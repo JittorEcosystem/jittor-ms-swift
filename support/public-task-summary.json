@@ -709,6 +709,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_audio.py::test_qwen_audio",
         "evidence": "support/evidence/cuda-unit-318643.md"
+      },
+      {
+        "nodeid": "tests/deploy/test_dataset.py::test_lmdeploy",
+        "evidence": "support/evidence/cuda-unit-318900.md"
       }
     ],
     "additional_cuda_l2": [

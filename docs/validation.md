@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 305 | 197 | 108 | 233 | 134 | 9 | 33 |
+| 634 | 305 | 197 | 108 | 234 | 134 | 9 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -389,7 +389,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 233 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 234 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -641,6 +641,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/train/test_freeze.py::test_lora_aligner` · [复核证据](../support/evidence/cuda-unit-314575.md)
 - `tests/test_align/test_template/test_audio.py::test_step_audio2_mini` · [复核证据](../support/evidence/cuda-unit-315202.md)
 - `tests/test_align/test_template/test_audio.py::test_qwen_audio` · [复核证据](../support/evidence/cuda-unit-318643.md)
+- `tests/deploy/test_dataset.py::test_lmdeploy` · [复核证据](../support/evidence/cuda-unit-318900.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.md)
@@ -808,7 +809,7 @@ Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整
 
 [Qwen-VL-Chat](../support/evidence/cuda-unit-313979.md) 首轮回复和第二轮 303 个输入 ID 均一致。图片回复首个词元即分叉，原生 295410.0 为 43288，Jittor 299802.0 为 3838。离线 CPU 对照中，嵌套索引赋值未改变 Jittor 原张量。CUDA 写入仍待验证。
 
-[LMDeploy 数据集输入](../support/evidence/lmdeploy-dataset-inputs-311470.json) · 原生 311470.0 在 KV 缓存比例 0.5 下完成 1,000 条请求。两端离线重建的完整请求与 154,531 个提示 ID 均一致。原服务日志仅能核对词元总数，尚待 Jittor CUDA 推理验证。
+[LMDeploy 数据集输入](../support/evidence/lmdeploy-dataset-inputs-311470.json) · 原生 311470.0 在 KV 缓存比例 0.5 下完成 1,000 条请求。两端离线重建的完整请求与 154,531 个提示 ID 均一致。原服务日志仅能核对词元总数。[Jittor 318900.0](../support/evidence/cuda-unit-318900.md) 返回 1,000 条带候选的响应，其中 558 条首个候选文本为空或缺失。逐词元分数尚未核对。
 
 [Qwen2 数据集部署](../support/evidence/dataset-usage-306982.json)两端各完成 1,000 个请求，提示词元总数均为 154,531。原生 306505.0 生成 29,937 个词元，Jittor 306982.0 生成 29,098 个。日志缺逐条回复，注意力和采样后端也不同。仅计功能证据。
 
@@ -958,7 +959,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 233, L2 134, L3 9, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 234, L2 134, L3 9, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
