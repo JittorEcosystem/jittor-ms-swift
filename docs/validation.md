@@ -10058,6 +10058,34 @@ SAMPLING_RATE=16000 SWIFT_AUDIO_LOAD_BACKEND=librosa $P -BSu worker.py
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
+<a id="execution-astra2-qwen2-managed-candidate-319117"></a>
+
+### Jittor · astra2-qwen2-managed-candidate-319117
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/general/test_model.py::test_qwen2`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_model.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -Bu "$BASE/run.py" cuda
+```
+
+原任务启动脚本：`astra2 Qwen2 managed CUDA candidate`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：319117.0 · qh04 · 1 × RTX 4090 · Qwen2-7B-Instruct · Jittor 托管分配器，参数校验后回退计数为 0。限定配置通过原例。离线解析 ModelScope 和 Hugging Face 分词器，保留 cuda:0、FP32 和 FlashAttention 2 设置。339 个参数均为 CUDA 托管内存，逐张量 SHA-256 与源权重转 FP32 后一致，共 30,462,466,048 字节。仅验证加载，未执行前向或注意力内核。 JUnit SHA-256 ecda01d74fdd4eba9baf0ce0ad4ef6f24b4d9a4f925db4ce3532cb82d6848d6c.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
 <a id="execution-performance-companions"></a>
 
 ### 配套性能测量（非官方 pytest）

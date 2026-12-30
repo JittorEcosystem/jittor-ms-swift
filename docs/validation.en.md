@@ -10058,6 +10058,34 @@ Run boundary: 318977.0 on one RTX 4090 on qh04. Transformers 5.13.0 loaded Qwen2
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-astra2-qwen2-managed-candidate-319117"></a>
+
+### Jittor · astra2-qwen2-managed-candidate-319117
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/general/test_model.py::test_qwen2`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_model.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -Bu "$BASE/run.py" cuda
+```
+
+Original task launcher: `astra2 Qwen2 managed CUDA candidate`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original pytest node under an isolated managed allocator. Slurm 0:0..
+
+Run boundary: 319117.0 · qh04 · 1 × RTX 4090 · Qwen2-7B-Instruct · Jittor managed allocator with zero fallbacks at the end of parameter verification. The original test passed under this configuration. Both ModelScope and Hugging Face tokenizer paths resolved offline. The loader retained cuda:0, FP32 and the FlashAttention 2 setting. All 339 parameters used managed CUDA memory and matched the per-tensor SHA-256 digests of the source weights converted to FP32, totaling 30,462,466,048 bytes. Loading only. No forward pass or attention kernel ran. JUnit SHA-256 ecda01d74fdd4eba9baf0ce0ad4ef6f24b4d9a4f925db4ce3532cb82d6848d6c.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
