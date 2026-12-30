@@ -88,8 +88,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'test_deepseek_v4_flash_thinking' in first
         assert 'test_preserve_thinking' in first
         assert '303483.0' in first and 'host-unit-303483' in first
-        assert len(report.repaired_l2_steps(lock)) == 5
-        assert ('including 5 L2 passes' if english else '其中 L2 通过 5 项') in cuda_cell
+        assert len(report.repaired_l2_steps(lock)) == 6
+        assert 'mpo-video-l2-319947' in first
+        assert ('including 6 L2 passes' if english else '其中 L2 通过 6 项') in cuda_cell
         assert 'cuda-unit-313154' in first
         assert 'cuda-unit-317143' in first
         assert all(model != 'Qwen3-4B' for model, *_ in report.repaired_templates(lock))

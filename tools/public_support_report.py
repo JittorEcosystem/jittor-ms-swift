@@ -785,6 +785,30 @@ def repaired_l2_steps(lock):
     """Keep numerical evidence within the exact repaired profile that produced it."""
     steps = {}
     for _, _, step, stem in repaired_templates(lock):
+        if stem == 'f-astra3-internvl25-mpo-video-profile-20261219':
+            evidence = ROOT / 'support/evidence'
+            old = json.loads((evidence / (stem + '.json')).read_text())
+            data = json.loads((evidence / 'mpo-video-l2-319947.json').read_text())
+            native, jt, pair = data['native'], data['jittor'], data['comparison']
+            identity = ('test_sha256', 'framework_source_commit', 'media_sha256', 'generated_ids_sha256', 'transformers')
+            ok = (all(data[k] == old['jittor'][k] for k in identity)
+                  and data['node_id'] == old['node_id'] and data['model'] == old['model']
+                  and data['upstream_commit'] == lock['commit'] and data['baseline_accepted'] is False
+                  and step == '278951.0' and native['step'] == '306550.0' and jt['step'] == '319947.0'
+                  and native['step_exit'] == '1:0' and native['phase_complete'] is True
+                  and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+                  and jt['step_exit'] == '0:0' and jt['original_assertion'] is True and jt['fallback'] == 0
+                  and jt['prefill_calls'] == 24 and jt['decode_calls'] == 1680
+                  and data['parameters_verified'] == 637 and data['assets_verified'] == 20
+                  and all(pair[k] is True for k in ('same_response', 'same_tokens', 'finite'))
+                  and pair['shape'] == [71, 151674] and pair['compared'] == 10768854
+                  and pair['atol'] == pair['rtol'] == 0.01 and pair['over'] == pair['different'] == pair['max_abs'] == 0
+                  and native['scores_sha256'] == jt['scores_sha256']
+                  == '53c594164d98a16c4db379694dc19d1faf0567ee4b2d675bd30f9b0effb22df0')
+            if not ok:
+                raise ValueError('Review video score evidence: ' + stem)
+            steps[stem] = (native['step'], jt['step'])
+            continue
         if stem == 'a-r1-tool-profile-313336':
             evidence = ROOT / 'support/evidence'
             old = json.loads((evidence / (stem + '.json')).read_text())
@@ -1278,6 +1302,9 @@ def unit_lines(registry,lock,english):
 
         if stem == 'a-gpt-oss-profile-313733':
             result = 'Failed · 313435.0 → 313733.0' if english else '未通过 · 313435.0 → 313733.0'
+        if stem == 'f-astra3-internvl25-mpo-video-profile-20261219':
+            label = 'Native phase only · ordered softmax' if english else '仅复用原生阶段 · 固定归约顺序的 softmax'
+            result += f' · [{label}](../support/evidence/mpo-video-l2-319947{suffix}.md)'
         if stem == 'a-r1-tool-profile-313336':
             result += f' · [FlashAttention](../support/evidence/r1-tool-l2-317722{suffix}.md)'
         functional = passed
