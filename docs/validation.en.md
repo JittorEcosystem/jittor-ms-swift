@@ -183,6 +183,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [`test_qwen2_audio`](../support/evidence/cuda-unit-315681.en.md) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. L2 and pinned acceptance remain open.
 
+[Matched V1 comparison](../support/evidence/audio-v1-319426.json) · Native 319426.0 matched all 17 candidate tokens. Of 2,652,544 scores, 1,283,823 exceeded tolerance.
+
 <a id="offload-319377"></a>
 
 ### Kimi-VL-A3B-Instruct

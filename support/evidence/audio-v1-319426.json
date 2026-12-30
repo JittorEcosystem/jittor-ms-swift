@@ -1,0 +1,393 @@
+{
+  "node_id": "tests/test_align/test_vllm_vlm.py::test_qwen2_audio",
+  "pinned_acceptance": false,
+  "l2_passed": false,
+  "pytest_rerun": false,
+  "earlier_comparison": "vlm-score-316111.json",
+  "candidate_step": "316112.0",
+  "native": {
+    "node": "tests/test_align/test_vllm_vlm.py::test_qwen2_audio",
+    "side": "native",
+    "step": "319426.0",
+    "host": "cscg-qh04",
+    "gpu_count": 1,
+    "rows": 17,
+    "fallback": null,
+    "peak_mib": 14986,
+    "engine": {
+      "dtype": "bfloat16",
+      "model": "Qwen/Qwen2-Audio-7B-Instruct",
+      "offload": 13.0,
+      "params": [
+        "mlp.down_proj",
+        "mlp.gate_up_proj",
+        "self_attn.o_proj",
+        "self_attn.qkv_proj"
+      ],
+      "max_model_len": 8192,
+      "gpu_memory_utilization": 0.6,
+      "limit_mm_per_prompt": {
+        "audio": 2
+      },
+      "enforce_eager": true
+    },
+    "hashes": {
+      "raw.log": "0f92e47d5c270717c72ab26ab9754e640f9c8cc15930e5e41a66d982820bacf1",
+      "tokens.jsonl": "88b881cad432f2bf35d8373547387f88c35768385fadedb59d928ad38a978557",
+      "l2-response.json": "9161a2cec2dcca8601b0f1100521fe80e808071501a3984a17c9a2fe51676b47",
+      "step-full.txt": "75d8d8aaadd81e73041dbc75d7c4070fd46f784849ab8fc50667e361a02d20db",
+      "gpu-monitor.csv": "6f717168776b148ce5cf0bc891d651ff7a6730b155c369ff9ad1f6c1617dfdd9",
+      "l2-end.json": "65d844a7ade307dec7081fda6d48ac80242a0a97117e0e5fee5e282d130e40dd",
+      "source-check": "77a6dbec217434f5d1cab8116254394bad1c2658ff85140331d3e3ec92a0d9f3"
+    }
+  },
+  "elapsed_seconds": 144,
+  "shutdown_warning": "resource_tracker reported one leaked semaphore",
+  "runner": "V1",
+  "attention": "TRITON_ATTN",
+  "layout": "LBNHC",
+  "async_scheduling": false,
+  "comparison": {
+    "node": "test_qwen2_audio",
+    "source": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+    "lengths": [
+      17,
+      17
+    ],
+    "text_equal": true,
+    "comparable_steps": 17,
+    "elements": 2652544,
+    "max_abs": 0.453125,
+    "outside_001": 1283823,
+    "first_outside_001": 0,
+    "rows": [
+      {
+        "step": 0,
+        "size": 156032,
+        "max_abs": 0.4375,
+        "mean_abs": 0.06791622519884274,
+        "outside_001": 80802,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 1,
+        "size": 156032,
+        "max_abs": 0.40625,
+        "mean_abs": 0.07581077023448271,
+        "outside_001": 86305,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 2,
+        "size": 156032,
+        "max_abs": 0.359375,
+        "mean_abs": 0.06331937451838493,
+        "outside_001": 79400,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 3,
+        "size": 156032,
+        "max_abs": 0.328125,
+        "mean_abs": 0.05258287611196675,
+        "outside_001": 64217,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 4,
+        "size": 156032,
+        "max_abs": 0.453125,
+        "mean_abs": 0.058807721943690015,
+        "outside_001": 66833,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 5,
+        "size": 156032,
+        "max_abs": 0.4375,
+        "mean_abs": 0.08392780500909557,
+        "outside_001": 98364,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 6,
+        "size": 156032,
+        "max_abs": 0.34375,
+        "mean_abs": 0.05682239951023418,
+        "outside_001": 62326,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 7,
+        "size": 156032,
+        "max_abs": 0.375,
+        "mean_abs": 0.05577931777131763,
+        "outside_001": 59817,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 8,
+        "size": 156032,
+        "max_abs": 0.28125,
+        "mean_abs": 0.045334802737262425,
+        "outside_001": 58796,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 9,
+        "size": 156032,
+        "max_abs": 0.359375,
+        "mean_abs": 0.056794758230582235,
+        "outside_001": 70015,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 10,
+        "size": 156032,
+        "max_abs": 0.25,
+        "mean_abs": 0.03945385533006032,
+        "outside_001": 74270,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 11,
+        "size": 156032,
+        "max_abs": 0.3125,
+        "mean_abs": 0.08116674532776147,
+        "outside_001": 117956,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 12,
+        "size": 156032,
+        "max_abs": 0.40625,
+        "mean_abs": 0.06483256403078692,
+        "outside_001": 108501,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 13,
+        "size": 156032,
+        "max_abs": 0.25,
+        "mean_abs": 0.03616321485235957,
+        "outside_001": 48093,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 14,
+        "size": 156032,
+        "max_abs": 0.28125,
+        "mean_abs": 0.03836830211398394,
+        "outside_001": 71847,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 15,
+        "size": 156032,
+        "max_abs": 0.3125,
+        "mean_abs": 0.0704111724780984,
+        "outside_001": 96959,
+        "argmax_equal": true,
+        "token_equal": true
+      },
+      {
+        "step": 16,
+        "size": 156032,
+        "max_abs": 0.25,
+        "mean_abs": 0.03520370972166304,
+        "outside_001": 39322,
+        "argmax_equal": true,
+        "token_equal": true
+      }
+    ],
+    "first_raw_trace_difference": null,
+    "tokens_equal_through_eos": true,
+    "eos": 151645,
+    "post_eos_rows": [
+      [],
+      []
+    ]
+  },
+  "reference_change": {
+    "steps": 17,
+    "totals": {
+      "size": 2652544,
+      "native_changed": 2008234,
+      "native_outside": 719918,
+      "persistent": 956180,
+      "resolved": 315005,
+      "introduced": 327643,
+      "stable_native_outside": 227050
+    },
+    "rows": [
+      {
+        "size": 156032,
+        "native_changed": 133387,
+        "native_outside": 59184,
+        "persistent": 55628,
+        "resolved": 18814,
+        "introduced": 25174,
+        "stable_native_outside": 8705
+      },
+      {
+        "size": 156032,
+        "native_changed": 101484,
+        "native_outside": 24360,
+        "persistent": 65264,
+        "resolved": 9847,
+        "introduced": 21041,
+        "stable_native_outside": 23450
+      },
+      {
+        "size": 156032,
+        "native_changed": 110768,
+        "native_outside": 35850,
+        "persistent": 60134,
+        "resolved": 14216,
+        "introduced": 19266,
+        "stable_native_outside": 15540
+      },
+      {
+        "size": 156032,
+        "native_changed": 110633,
+        "native_outside": 34989,
+        "persistent": 47349,
+        "resolved": 17497,
+        "introduced": 16868,
+        "stable_native_outside": 11825
+      },
+      {
+        "size": 156032,
+        "native_changed": 126948,
+        "native_outside": 39995,
+        "persistent": 44445,
+        "resolved": 17232,
+        "introduced": 22388,
+        "stable_native_outside": 9315
+      },
+      {
+        "size": 156032,
+        "native_changed": 107963,
+        "native_outside": 30139,
+        "persistent": 85068,
+        "resolved": 16839,
+        "introduced": 13296,
+        "stable_native_outside": 29869
+      },
+      {
+        "size": 156032,
+        "native_changed": 104346,
+        "native_outside": 27732,
+        "persistent": 47113,
+        "resolved": 17314,
+        "introduced": 15213,
+        "stable_native_outside": 14603
+      },
+      {
+        "size": 156032,
+        "native_changed": 100886,
+        "native_outside": 24285,
+        "persistent": 44629,
+        "resolved": 14269,
+        "introduced": 15188,
+        "stable_native_outside": 13759
+      },
+      {
+        "size": 156032,
+        "native_changed": 119942,
+        "native_outside": 40222,
+        "persistent": 42038,
+        "resolved": 22014,
+        "introduced": 16758,
+        "stable_native_outside": 9071
+      },
+      {
+        "size": 156032,
+        "native_changed": 126031,
+        "native_outside": 48717,
+        "persistent": 46034,
+        "resolved": 18161,
+        "introduced": 23981,
+        "stable_native_outside": 9099
+      },
+      {
+        "size": 156032,
+        "native_changed": 127655,
+        "native_outside": 54745,
+        "persistent": 49997,
+        "resolved": 20496,
+        "introduced": 24273,
+        "stable_native_outside": 7927
+      },
+      {
+        "size": 156032,
+        "native_changed": 124281,
+        "native_outside": 41398,
+        "persistent": 94015,
+        "resolved": 8106,
+        "introduced": 23941,
+        "stable_native_outside": 19764
+      },
+      {
+        "size": 156032,
+        "native_changed": 125287,
+        "native_outside": 50326,
+        "persistent": 92537,
+        "resolved": 14792,
+        "introduced": 15964,
+        "stable_native_outside": 19719
+      },
+      {
+        "size": 156032,
+        "native_changed": 116848,
+        "native_outside": 31834,
+        "persistent": 34590,
+        "resolved": 21943,
+        "introduced": 13503,
+        "stable_native_outside": 8299
+      },
+      {
+        "size": 156032,
+        "native_changed": 147571,
+        "native_outside": 109297,
+        "persistent": 51851,
+        "resolved": 55882,
+        "introduced": 19996,
+        "stable_native_outside": 3319
+      },
+      {
+        "size": 156032,
+        "native_changed": 122091,
+        "native_outside": 41191,
+        "persistent": 70756,
+        "resolved": 13187,
+        "introduced": 26203,
+        "stable_native_outside": 16562
+      },
+      {
+        "size": 156032,
+        "native_changed": 102113,
+        "native_outside": 25654,
+        "persistent": 24732,
+        "resolved": 14396,
+        "introduced": 14590,
+        "stable_native_outside": 6224
+      }
+    ]
+  }
+}

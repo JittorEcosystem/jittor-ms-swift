@@ -952,3 +952,28 @@ def test_offline_vision_checks_keep_original_scope():
     for page, limit in [('validation.md', '未测量 CUDA 实载状态'), ('validation.en.md', 'Neither check measured CUDA')]:
         row, = [s for s in (ROOT / 'docs' / page).read_text().splitlines() if 'vision-offline-checks-276321' in s]
         assert '150,528' in row and limit in row
+
+
+def test_audio_v1_reference_change():
+    import json
+
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'audio-v1-319426.json').read_text())
+    prior = json.loads((evidence / data['earlier_comparison']).read_text())
+    assert not any(data[k] for k in ('pinned_acceptance', 'l2_passed', 'pytest_rerun'))
+    assert data['native']['step'] == '319426.0'
+    assert data['candidate_step'] == prior['candidate']['step'] == '316112.0'
+    assert data['native']['engine'] == prior['candidate']['engine']
+    pair = data['comparison']
+    assert pair['text_equal'] and pair['tokens_equal_through_eos']
+    assert pair['lengths'] == [17, 17] and pair['post_eos_rows'] == [[], []]
+    changes = data['reference_change']
+    assert len(changes['rows']) == changes['steps'] == 17
+    for key, total in changes['totals'].items():
+        assert total == sum(row[key] for row in changes['rows'])
+    t = changes['totals']
+    assert t['persistent'] + t['resolved'] == prior['comparison']['outside_001']
+    assert t['persistent'] + t['introduced'] == pair['outside_001'] == 1283823
+    assert t['stable_native_outside'] == 227050
+    for suffix in ('', '.en'):
+        assert 'audio-v1-319426.json' in (evidence / f'cuda-unit-315681{suffix}.md').read_text()

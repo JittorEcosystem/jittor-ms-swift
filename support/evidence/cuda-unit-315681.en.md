@@ -17,3 +17,9 @@ Native 316111.0 and candidate 316112.0 retained their respective offload setting
 Both sides selected identical tokens over 17 steps through EOS 151645. The native trace includes one additional post-EOS sample, ID 198, retained separately from the response. With native scores as reference and diagnostic absolute and relative tolerances of 0.01 each, differences exceeded tolerance from the first step. Across the 17 steps, 1,271,185 of 2,652,544 scores exceeded tolerance. Maximum absolute error was 0.625. L2 and pinned acceptance remain open.
 
 [Per-step data](vlm-score-316111.json) · [Probe and checks](https://github.com/JittorEcosystem/jittor-ms-swift/commit/62c5aeff86b91e5a6177c9dbb3cbd2e3588188fa)
+
+## Matched runner and weight offload
+
+[Native 319426.0](audio-v1-319426.json) ran on one RTX 4090 on qh04 for 144 seconds with a sampled peak of 14,986 MiB. This comparison reused candidate 316112.0. Both sides used V1, synchronous scheduling, Triton attention, LBNHC layout and the same 13 GiB offload settings. The native resource tracker reported one leaked semaphore at shutdown.
+
+All 17 tokens through EOS and the response still matched. With unchanged tolerances, 1,283,823 of 2,652,544 scores exceeded tolerance. Maximum absolute error was 0.453125. Compared with the previous reference, 315,005 scores moved within tolerance and 327,643 moved outside. Even where both native scores were identical, 227,050 candidate scores exceeded tolerance. Pytest was not repeated. L2 and pinned acceptance remain open.
