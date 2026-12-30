@@ -165,7 +165,7 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 ### MiniCPM-V 2.6
 
-[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.md) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败，未计双端或 L2 验收。
+[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.md) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败。原生 321231.0 采用 MATH 视觉注意力后单卡通过。两端 64 个词元相同，1,362,741 个分数超差，固定版未验收。
 
 <a id="offload-315396"></a>
 
@@ -10228,6 +10228,34 @@ timeout -k 10s 14m "$P" -B -u "$LOCAL_WRAPPER/full58/run.py"
 命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
 
 阶段边界：282726.0 在 qh04 单张 RTX 4090 上通过原生 pytest。左右填充各训练 124 步，四次推理各 20 条。Jittor 原例在推理时退出，分段结果另列。
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-astra2-hf-dpo-native-321082"></a>
+
+### 独立 PyTorch · astra2-hf-dpo-native-321082
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/megatron/test_rlhf.py::test_hf`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_rlhf.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -Bu "$DIR/run.py"
+```
+
+原任务启动脚本：`astra2 HF DPO single-GPU native wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：321082.0 · qh09 · 1 × RTX 4090 · Qwen2.5-3B-Instruct · Transformers 4.56.2. 原生 pytest 通过。使用离线模型和原数据集，收集后恢复 Slurm 分配的单卡。DPO 完成 100 次更新并保存 LoRA 适配器。1,598 个训练微批次的输入、标签和位置与预处理摘要一致，损失均有限。PyTorch 报告一次检查点输入不要求梯度的警告，21 次记录的梯度范数均为有限正值。仅登记原生结果，跨框架验收待完成。 JUnit SHA-256 683848656a4ebfbed66dc2504125754858886656528566242c4b4649440df742.
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
