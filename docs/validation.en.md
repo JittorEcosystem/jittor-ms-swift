@@ -203,7 +203,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### GLM-4.1V · vLLM
 
-[`test_glm4_1v`](../support/evidence/cuda-unit-320740.en.md) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. Token-level L2 and pinned acceptance are tracked separately.
+[`test_glm4_1v`](../support/evidence/cuda-unit-320740.en.md) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. Pinned acceptance remains open.
 
 <a id="vl-deploy-314030"></a>
 

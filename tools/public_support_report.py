@@ -578,7 +578,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{offload_label_315681}]({validation}#offload-315681)'
     offload_label_319377 = 'Kimi-VL-A3B-Instruct · adapted tokens match, L2 failed' if english else 'Kimi-VL-A3B-Instruct · 修复配置词元一致，L2 未通过'
     cuda_cell += f'<br>[{offload_label_319377}]({validation}#offload-319377)'
-    glm41_label = 'GLM-4.1V · adapted functional pass' if english else 'GLM-4.1V · 修复配置功能通过'
+    glm41_label = 'GLM-4.1V · adapted functional pass, L2 failed' if english else 'GLM-4.1V · 修复配置功能通过，L2 未通过'
     cuda_cell += f'<br>[{glm41_label}]({validation}#offload-320740)'
     guard_label = 'Guard last-token L2 (2 repaired)' if english else 'Guard 末位 L2（修复配置 2 项）'
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
@@ -1197,8 +1197,8 @@ def unit_lines(registry,lock,english):
                if english else f'[`test_kimi_vl`]({offload_link_319377}) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，未计入固定版验收。'), '']
     glm41_link = f'../support/evidence/cuda-unit-320740{vl_suffix}.md'
     lines += ['<a id="offload-320740"></a>', '', '### GLM-4.1V · vLLM', '',
-              (f'[`test_glm4_1v`]({glm41_link}) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. Token-level L2 and pinned acceptance are tracked separately.'
-               if english else f'[`test_glm4_1v`]({glm41_link}) 修复配置 314868.0 与 320740.0 各用一张 RTX 4090 通过，完整回复及两个位置网格一致。逐词元 L2 和固定版验收另计。'), '']
+              (f'[`test_glm4_1v`]({glm41_link}) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. Pinned acceptance remains open.'
+               if english else f'[`test_glm4_1v`]({glm41_link}) 修复配置 314868.0 与 320740.0 各用一张 RTX 4090 通过，完整回复及两个位置网格一致。统一 V1 后端的逐词元 L2 未通过，首次选词分歧在第 64 步。固定版仍未验收。'), '']
     vl_link = f'../support/evidence/cuda-unit-314030{vl_suffix}.md'
     lines += ['<a id="vl-deploy-314030"></a>', '',
               '### ' + ('Qwen2-VL deployment with fixes' if english else 'Qwen2-VL 部署修复配置'), '',
