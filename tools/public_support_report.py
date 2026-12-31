@@ -739,7 +739,6 @@ def repaired_templates(lock):
             ('Glyph', 'f-astra3-glyph-profile-20261219'),
             ('Keye-VL-8B-Preview', 'f-astra3-keye-vl-profile-20261219'),
             ('Qwen2.5-VL-7B-Instruct', 'f-astra3-qwen25-vl-batch-profile-20261219'),
-            ('DeepSeek-OCR', 'f-astra3-deepseek-ocr-profile-20261219'),
             ('Unlimited-OCR', 'f-astra3-unlimited-ocr-profile-20261219'),
             ('Phi-4-multimodal-instruct', 'f-astra3-phi4-vision-profile-20261219'),
             ('Keye-VL-1_5-8B', 'f-astra3-keye-vl-15-image-profile-20261219'),
@@ -1033,6 +1032,20 @@ def accepted_unit_totals(lock):
             and [native['targets'], candidate['targets']] == [644, 580]
             and video['language_cache']['unequal'] == 103 and not video['comparison']['all_scores']):
         raise ValueError('Check scoped Qwen2.5-VL video assertion and load records')
+    evidence = ROOT / 'support/evidence'
+    ocr = json.loads((evidence / 'f-astra3-deepseek-ocr-profile-20261219.json').read_text())
+    native, candidate = ocr['native'], ocr['jittor']
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (ocr['node_id'] == 'tests/test_align/test_template/test_vision.py::test_deepseek_ocr'
+            and ocr['node_id'] in data['groups']['F']['cuda']
+            and ocr['upstream_commit'] == native['swift_commit'] == candidate['swift_commit'] == lock['commit']
+            and candidate['fallback_before'] == candidate['fallback_after'] == 0
+            and [native['step'], candidate['step']] == ['274299.0', '277991.0']
+            and native['manifest_sha256'] == candidate['manifest_sha256'] and native['media'] == candidate['media']
+            and native['model_revision'] == candidate['model_revision'] == '99e7e2063f5efd86e50e69c41d37f53b1438caad'
+            and all(r['allocated_gpu_count'] == 1 and r['files_verified'] == 13
+                    and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
+        raise ValueError('Check DeepSeek-OCR full text assertion')
     verify_ovis_ocr2(lock, data)
     verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
@@ -1331,6 +1344,10 @@ def unit_lines(registry,lock,english):
                'The unused language cache differs. No full sequence score credit.'
                if english else '[Qwen2.5-VL 视频](../support/evidence/cuda-unit-312953.md) · 307014.0 / 312953.0。'
                '双端全文断言通过。324037.0 与 324056.0 核对全部 824 个源张量。未使用的语言缓存有差异，不计全序列分数通过。'), '']
+    lines += [('[DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md) · 274299.0 / 277991.0. '
+               'Both templates returned the same click at (246, 113) on both backends. Only the scoped text assertion counts.'
+               if english else '[DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md) · 274299.0 / 277991.0。'
+               '双端均使用 FlashAttention 2，全文 420 字与原断言一致，仅验收限定配置的文本断言。'), '']
     lines += ['<a id="chatglm4-317620"></a>', '', '### ChatGLM4', '',
               ('[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.'
                if english else '[工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。'), '']
@@ -1870,6 +1887,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/e-astra2-mimo-profile-20261218.md',
             'support/evidence/f-astra3-hunyuanocr-profile-20261218.md',
             'support/evidence/f-astra3-ui-tars-profile-20261218.md',
+            'support/evidence/f-astra3-deepseek-ocr-profile-20261219.md',
             'support/evidence/e-astra2-chatglm4-profile-20261218.md',
             'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
