@@ -138,6 +138,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [MiMo with square causal prefill](../support/evidence/mimo-packed-323521.json) · Step 323521.0 reused the Guard split-KV fix from King-Wood-Shen/jittor commit 873ab3b in the CUDA 13 direct packed path. On one RTX 4090, both templates matched native step 317411.0 for all 128 second-turn tokens and all 38,830,080 BF16 scores. The run recorded zero fallbacks and a sampled peak of 15,662 MiB. This result covers the second turn only. First-turn scores and timings from other configurations remain separate.
 
+[MiMo two-turn score comparison](../support/evidence/mimo-packed-323539.json) · Step 323539.0 supplied the first turn for the same direct packed fix as 323521.0. Each step used one RTX 4090. The four loaded library hashes matched, and the first response matched the second prompt history. Across Swift and Jinja, all 512 generated tokens and 77,660,160 BF16 scores matched native step 317411.0 exactly. The two turns ran separately. The fixed-version acceptance count is unchanged.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
