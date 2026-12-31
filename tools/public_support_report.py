@@ -737,7 +737,6 @@ def repaired_templates(lock):
             ('Glyph', 'f-astra3-glyph-profile-20261219'),
             ('Keye-VL-8B-Preview', 'f-astra3-keye-vl-profile-20261219'),
             ('Qwen2.5-VL-7B-Instruct', 'f-astra3-qwen25-vl-batch-profile-20261219'),
-            ('Unlimited-OCR', 'f-astra3-unlimited-ocr-profile-20261219'),
             ('Phi-4-multimodal-instruct', 'f-astra3-phi4-vision-profile-20261219'),
             ('Keye-VL-1_5-8B', 'f-astra3-keye-vl-15-image-profile-20261219'),
             ('Janus-Pro-7B', 'f-astra3-janus-pro-cu13-profile-20261219'),
@@ -1101,6 +1100,23 @@ def accepted_unit_totals(lock):
                 and record['pinned_swift_files'] == 532 and len(set(record['responses'])) == 1
                 and len(record['responses']) == 2 and all(len(h) == 64 for h in record['responses'])):
             raise ValueError('Check dots.ocr run ' + step)
+    evidence = ROOT / 'support/evidence'
+    ocr = json.loads((evidence / 'f-astra3-unlimited-ocr-profile-20261219.json').read_text())
+    output = json.loads((evidence / 'unlimited-ocr-278000.json').read_text())
+    native, candidate = ocr['native'], ocr['jittor']
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (ocr['node_id'] == 'tests/test_align/test_template/test_vision.py::test_unlimited_ocr'
+            and output['node'] == ocr['node_id'] and output['non_box_text_matches'] and output['partial_sixth_box']
+            and [r['raw'] for r in output['runs']] == [native['raw_log_sha256'], candidate['raw_log_sha256']]
+            and ocr['node_id'] in data['groups']['F']['cuda']
+            and ocr['upstream_commit'] == native['swift_commit'] == candidate['swift_commit'] == lock['commit']
+            and candidate['fallback_before'] == candidate['fallback_after'] == 0
+            and [native['step'], candidate['step']] == ['275395.0', '278000.0']
+            and native['manifest_sha256'] == candidate['manifest_sha256'] and native['media'] == candidate['media']
+            and native['model_revision'] == candidate['model_revision'] == 'cd0bb2cd523778810abb511e84013ca7823075db'
+            and all(r['allocated_gpu_count'] == 1 and r['files_verified'] == 16
+                    and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
+        raise ValueError('Check Unlimited-OCR print test')
     verify_ovis_ocr2(lock, data)
     verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
@@ -1402,17 +1418,21 @@ def unit_lines(registry,lock,english):
                if english else '[Qwen2.5-VL 视频](../support/evidence/cuda-unit-312953.md) · 307014.0 / 312953.0。'
                '双端全文断言通过。324037.0 与 324056.0 核对全部 824 个源张量。未使用的语言缓存有差异，不计全序列分数通过。'), '']
     lines += [('[DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md) · 274299.0 / 277991.0. '
-               'Both templates returned the same click at (246, 113) on both backends. Only the scoped text assertion counts.'
+               'Both backends matched all 420 characters with FlashAttention 2.'
                if english else '[DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md) · 274299.0 / 277991.0。'
                '双端均使用 FlashAttention 2，全文 420 字与原断言一致，仅验收限定配置的文本断言。'), '']
     lines += [('[Ovis2](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.en.md) · 278141.0 / 278701.0. '
-               'Both templates returned the same click at (246, 113) on both backends. Only the scoped text assertion counts.'
+               'Both backends matched the original 200-character prefix using math SDPA.'
                if english else '[Ovis2](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md) · 278141.0 / 278701.0。'
                '两端使用数学 SDPA，前 200 字符与原断言一致，仅验收限定配置的文本断言。'), '']
     lines += [('[dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md) · 275359.0 / 275802.0. '
                'Swift and Jinja matched within each backend. Replies differed across backends. Only the scoped text assertion counts.'
                if english else '[dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.md) · 275359.0 / 275802.0。'
                '两端各自的两套模板回复相同，跨端回复不同，仅验收限定配置的文本断言。'), '']
+    lines += [('[Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.en.md) · 275395.0 / 278000.0. '
+               'Both printed OCR text and reached the original generation limit inside the sixth box.'
+               if english else '[Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.md) · 275395.0 / 278000.0。'
+               '双端均打印识别文本并在第六个框内达到原生成上限。仅验收原打印用例。'), '']
     lines += ['<a id="chatglm4-317620"></a>', '', '### ChatGLM4', '',
               ('[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.'
                if english else '[工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。'), '']
@@ -1956,6 +1976,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/f-astra3-deepseek-ocr-profile-20261219.md',
             'support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md',
             'support/evidence/f-astra3-dots-ocr-profile-20261218.md',
+            'support/evidence/f-astra3-unlimited-ocr-profile-20261219.md',
             'support/evidence/e-astra2-chatglm4-profile-20261218.md',
             'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',

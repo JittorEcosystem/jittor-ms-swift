@@ -71,6 +71,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
     assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_deepseek_ocr' for r in registry['unit_tests']['additional_cuda_l1']) == 1
     assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_ovis2' for r in registry['unit_tests']['additional_cuda_l1']) == 1
     assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_dots_ocr' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_unlimited_ocr' for r in registry['unit_tests']['additional_cuda_l1']) == 1
     ovis = 'tests/test_align/test_template/test_vision.py::test_ovis_ocr2'
     assert sum(r['nodeid'] == ovis for r in registry['unit_tests']['additional_cuda_l2']) == 1
     assert 'f-astra3-ovisocr2-l2-profile-20261220' not in report.repaired_l2_steps(lock)
@@ -80,7 +81,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
     omni = 'tests/test_align/test_template/test_vision.py::test_megrez_omni'
     assert sum(r['nodeid'] == omni for r in supplemental) == 1
     assert all(r['nodeid'] != omni for r in registry['unit_tests']['additional_cuda_l2'])
-    l1 = 230 + len(new_nodes)
+    l1 = 231 + len(new_nodes)
     assert report.unit_totals(registry['unit_tests']) == {
         'cpu_host': 32, 'L1': l1, 'L2': 143, 'L3': 10, 'L4': 33}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
@@ -100,7 +101,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 338 | 230 | 108 | {l1} | 143 | 10 | 33 |' in summary
+        assert f'| 634 | 339 | 231 | 108 | {l1} | 143 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -117,6 +118,12 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'test_deepseek_v4_flash_thinking' in first
         assert 'test_preserve_thinking' in first
         assert '303483.0' in first and 'host-unit-303483' in first
+        if english:
+            for label, expected in [('DeepSeek-OCR', '420 characters'), ('Ovis2', '200-character prefix'),
+                                    ('Unlimited-OCR', 'sixth box'), ('UI-TARS', 'click at (246, 113)')]:
+                row, = [line for line in first.splitlines() if line.startswith(f'[{label}](../support/evidence/f-astra3-')]
+                assert expected in row
+                assert ('click at' in row) == (label == 'UI-TARS')
         assert len(report.repaired_l2_steps(lock)) == 2
         assert 'mpo-video-l2-319947' in first
         assert ('including 2 L2 passes' if english else '其中 L2 通过 2 项') in cuda_cell
@@ -138,9 +145,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '230/634' in cuda_cell
+        assert '231/634' in cuda_cell
         assert f'L1 {l1} · L2 143 · L3 10 · L4 33' in cuda_cell
-        assert '338/634' in cuda_cell
+        assert '339/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
