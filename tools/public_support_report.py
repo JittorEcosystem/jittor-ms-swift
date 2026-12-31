@@ -718,8 +718,6 @@ def repaired_templates(lock):
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
             ('TeleChat2-7B-32K', 'e-astra2-telechat2-profile-20261219'),
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
-            ('Qwen3-VL-4B-Instruct', 'f-astra3-qwen3-vl-profile-20261218'),
-            ('InternVL3-8B', 'b-astra2-internvl3-8b-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
     ]:
@@ -1243,6 +1241,30 @@ def accepted_unit_totals(lock):
                 and review['same_text'] == (name == 'deepseek_vl_v2')
                 and all(result[side][f] in page for side in ('native', 'candidate') for f in ('junit.xml', 'receipt.json'))):
             raise ValueError('Check DeepSeek vLLM pair ' + node)
+    templates = json.loads((ROOT / 'support/evidence/vision-template-pairs-1231.json').read_text())
+    test_path = 'tests/test_align/test_template/test_vision.py'
+    source = hashlib.sha256((ROOT / 'upstream/snapshot' / test_path).read_bytes()).hexdigest()
+    for case, group, steps in [('internvl3_8b', 'B', ['249391.0', '277208.0']),
+                               ('qwen3_vl', 'F', ['271505.0', '276128.0'])]:
+        node = test_path + '::test_' + case
+        pair = templates[node]
+        evidence = json.loads((ROOT / pair['file']).read_text())
+        n, j = evidence['native'], evidence['jittor']
+        a, b = pair['runs']
+        if group == 'B':
+            logs = [n['sha256']['log'], j['sha256']['log']]
+            junit = [n['sha256']['junit'], j['sha256']['junit']]
+        else:
+            logs = [n['hashes']['native-console.log'], j['raw_log_sha256']]
+            junit = [n['hashes']['native-junit.xml'], j['junit_xml_sha256']]
+        if not (node == evidence['node_id'] and node in data['groups'][group]['cuda']
+                and source == pair['test_sha256'] and lock['commit'] == evidence['upstream_commit']
+                and [a['step'], b['step']] == steps == [n['step'], j['step']]
+                and [a['log'], b['log']] == logs and [a['xml'], b['xml']] == junit
+                and pair['same_reply'] == (a['reply'] == b['reply']) == (group == 'B')
+                and j['fallback_before'] == j['fallback_after'] == 0
+                and n['allocated_gpu_count'] == j['allocated_gpu_count'] == a['gpu_count'] == b['gpu_count'] == 1):
+            raise ValueError('Check paired template replies for ' + node)
     verify_ovis_ocr2(lock, data)
     verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
@@ -1562,6 +1584,14 @@ def unit_lines(registry,lock,english):
         check = pair['en' if english else 'zh']
         lines.append(f"| [{node.split('::')[-1]}]({link}) | {runs[0]} | {runs[1]} | {check} | {same} |")
     lines += ['', '### Other CUDA checks' if english else '### 其他 CUDA 复核', '']
+    lines += [('[InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md) · 249391.0 / 277208.0. '
+               'Both templates matched on the 48-character follow-up across both backends.'
+               if english else '[InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.md) · 249391.0 / 277208.0。'
+               '两端两套模板的带图追问均返回相同的 48 字符。'), '',
+              ('[Qwen3-VL-4B](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md) · 271505.0 / 276128.0. '
+               'Default, Jinja and HF replies matched within each backend. Wording differed across backends.'
+               if english else '[Qwen3-VL-4B](../support/evidence/f-astra3-qwen3-vl-profile-20261218.md) · 271505.0 / 276128.0。'
+               '各端默认模板、Jinja 与 HF 回复相等，跨端措辞不同。'), '']
     lines += [('[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) · 275348.0 / 275444.0. '
                'Both templates returned the same 266 characters on both backends. Only the scoped text assertion counts.'
                if english else '[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) · 275348.0 / 275444.0。'
@@ -2140,6 +2170,8 @@ def unit_lines(registry,lock,english):
             'support/evidence/f-astra3-dots-ocr-profile-20261218.md',
             'support/evidence/f-astra3-unlimited-ocr-profile-20261219.md',
             'support/evidence/f-astra3-janus-pro-cu13-profile-20261219.md',
+            'support/evidence/b-astra2-internvl3-8b-profile-20261218.md',
+            'support/evidence/f-astra3-qwen3-vl-profile-20261218.md',
             'support/evidence/e-astra2-chatglm4-profile-20261218.md',
             'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
