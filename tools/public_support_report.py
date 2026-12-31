@@ -1019,6 +1019,20 @@ def accepted_unit_totals(lock):
             and reply['matched'] and reply['records'] == 4 and reply['tokens'] == 75
             and reply['action'] == 'click' and reply['point'] == [246, 113] and not reply['gui_executed']):
         raise ValueError('Check UI-TARS template evidence')
+    video = json.loads((ROOT / 'support/evidence/qwen25-video-324056.json').read_text())
+    path = 'tests/test_align/test_vllm_vlm.py'
+    native, candidate = video['load_only']
+    runs = video['official']
+    if not (video['node'] == path + '::test_qwen2_5_vl_video' and video['node'] in data['groups']['B']['cuda']
+            and hashlib.sha256((ROOT / 'upstream/snapshot' / path).read_bytes()).hexdigest() == video['source']
+            and runs['307014.0']['native'] and not runs['312953.0']['native']
+            and all(r['pytest'] and r['gpus'] == 1 and r['output'] == 64 for r in runs.values())
+            and [native['step'], candidate['step']] == ['324037.0', '324056.0']
+            and all(r['source_count'] == 824 and r['gpu_count'] == 1 and r['tied'] for r in video['load_only'])
+            and native['source_digest'] == candidate['source_digest'] and candidate['fallback'] == 0
+            and [native['targets'], candidate['targets']] == [644, 580]
+            and video['language_cache']['unequal'] == 103 and not video['comparison']['all_scores']):
+        raise ValueError('Check scoped Qwen2.5-VL video assertion and load records')
     verify_ovis_ocr2(lock, data)
     verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
@@ -1312,6 +1326,11 @@ def unit_lines(registry,lock,english):
                'Both templates returned the same click at (246, 113) on both backends. Only the scoped text assertion counts.'
                if english else '[UI-TARS](../support/evidence/f-astra3-ui-tars-profile-20261218.md) · 275432.0 / 275619.0。'
                '两端两套模板的回复均为点击 (246, 113)，仅验收限定配置的文本断言。'), '']
+    lines += [('[Qwen2.5-VL video](../support/evidence/cuda-unit-312953.en.md) · 307014.0 / 312953.0. '
+               'Both passed the full text assertion. Load checks 324037.0 and 324056.0 matched all 824 source tensors. '
+               'The unused language cache differs. No full sequence score credit.'
+               if english else '[Qwen2.5-VL 视频](../support/evidence/cuda-unit-312953.md) · 307014.0 / 312953.0。'
+               '双端全文断言通过。324037.0 与 324056.0 核对全部 824 个源张量。未使用的语言缓存有差异，不计全序列分数通过。'), '']
     lines += ['<a id="chatglm4-317620"></a>', '', '### ChatGLM4', '',
               ('[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.'
                if english else '[工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。'), '']

@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 333 | 225 | 108 | 243 | 143 | 10 | 33 |
+| 634 | 334 | 226 | 108 | 243 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -129,6 +129,8 @@ CUDA v2 acceptance covers the identity assertion in the final message only. Gene
 [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) · 275348.0 / 275444.0. Both templates returned the same 266 characters on both backends. Only the scoped text assertion counts.
 
 [UI-TARS](../support/evidence/f-astra3-ui-tars-profile-20261218.en.md) · 275432.0 / 275619.0. Both templates returned the same click at (246, 113) on both backends. Only the scoped text assertion counts.
+
+[Qwen2.5-VL video](../support/evidence/cuda-unit-312953.en.md) · 307014.0 / 312953.0. Both passed the full text assertion. Load checks 324037.0 and 324056.0 matched all 824 source tensors. The unused language cache differs. No full sequence score credit.
 
 <a id="chatglm4-317620"></a>
 
