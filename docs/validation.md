@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 328 | 220 | 108 | 239 | 142 | 10 | 33 |
+| 634 | 329 | 221 | 108 | 239 | 143 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -325,7 +325,6 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 | [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.md) | `test_ovis1_6_llama3` | `278902.0` | 通过 | — |
 | [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.md) | `test_internvl2_5_mpo` | `278951.0` | 通过 | 通过 · `306550.0` → `319947.0` · [仅复用原生阶段 · 固定归约顺序的 softmax](../support/evidence/mpo-video-l2-319947.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md) | `test_internvl2_5_mpo` | `279267.0` | 通过 | 通过 · `274612.0` → `279267.0` |
-| [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) | `test_ovis_ocr2` | `280810.0` | 通过 | 通过 · `280243.0` → `280810.0` |
 | [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.md) | `test_paligemma2` | `281915.0` | 通过 | — |
 | [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.md) | `test_paddle_ocr_1_5` | `282659.0` | 通过 | — |
 | [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.md) | `test_glm_ocr` | `282807.0` | 通过 | — |
@@ -393,7 +392,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [OvisOCR2 输入](../support/evidence/ovisocr2-template-inputs-20261230.json) · 在 Swift `ff512877` 下，两端均复现了 280243.0 和 280810.0 记录的 933 个提示词元。离线重建的 4,952,064 个 FP32 图像值全部一致。两端解码器从历史词元还原了断言中的 480 个字符，模板停止条件均在第 226 个词元首次命中。历史 CUDA 结果仍仅适用于修复配置。
 
-[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 在 280810.0 通过，24 个语言层输出和 226 步 logits 全部逐位一致。
+[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 按 CUDA v2 验收记录配置 · `280243.0` → `280810.0`。24 个语言层输出和 226 步 logits 全部逐位一致。
 
 <a id="qwen-vl-replay"></a>
 
@@ -839,6 +838,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · CUDA L2 · [双侧复核证据](../support/evidence/r1-tool-l2-317722.md) · `313335.0` → `317722.0` · [Jinja 已给天气结果的回复 · 计时](../support/evidence/r1-tool-timing-322338.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · CUDA L2 · [双侧复核证据](../support/evidence/phi3-eager-v2-279445.md)
 - `tests/test_align/test_template/test_vision.py::test_got_ocr_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis_ocr2` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L3 · [训练与优化器状态](../support/evidence/cuda-unit-319199.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [同卡推理测量](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [同卡推理测量](../support/evidence/f-astra2-minicpmo-image-l4-20261221.md)
@@ -1109,7 +1109,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 239, L2 142, L3 10, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 239, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

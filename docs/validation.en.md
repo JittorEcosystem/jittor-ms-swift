@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 328 | 220 | 108 | 239 | 142 | 10 | 33 |
+| 634 | 329 | 221 | 108 | 239 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -325,7 +325,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.en.md) | `test_ovis1_6_llama3` | `278902.0` | Passed | — |
 | [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.en.md) | `test_internvl2_5_mpo` | `278951.0` | Passed | Passed · `306550.0` → `319947.0` · [Native phase only · ordered softmax](../support/evidence/mpo-video-l2-319947.en.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) | `test_internvl2_5_mpo` | `279267.0` | Passed | Passed · `274612.0` → `279267.0` |
-| [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) | `test_ovis_ocr2` | `280810.0` | Passed | Passed · `280243.0` → `280810.0` |
 | [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | `test_paligemma2` | `281915.0` | Passed | — |
 | [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md) | `test_paddle_ocr_1_5` | `282659.0` | Passed | — |
 | [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.en.md) | `test_glm_ocr` | `282807.0` | Passed | — |
@@ -393,7 +392,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [OvisOCR2 inputs](../support/evidence/ovisocr2-template-inputs-20261230.json) · With Swift `ff512877`, both processors reproduced the 933 prompt IDs recorded in 280243.0 and 280810.0. All 4,952,064 FP32 image values matched between the offline runs. Both decoders reproduced the 480-character assertion from the saved IDs and first matched the template stop condition at token 226. The archived CUDA results remain specific to the repaired configuration.
 
-[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.
+[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed under CUDA v2 for the recorded configuration · `280243.0` → `280810.0`. All 24 language layer outputs and 226 logits arrays matched exactly.
 
 <a id="qwen-vl-replay"></a>
 
@@ -839,6 +838,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · CUDA L2 · [Reviewed paired evidence](../support/evidence/r1-tool-l2-317722.en.md) · `313335.0` → `317722.0` · [Jinja reply to supplied weather data · timing](../support/evidence/r1-tool-timing-322338.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/phi3-eager-v2-279445.en.md)
 - `tests/test_align/test_template/test_vision.py::test_got_ocr_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis_ocr2` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L3 · [Training and optimizer states](../support/evidence/cuda-unit-319199.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmo-image-l4-20261221.en.md)
@@ -1109,7 +1109,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 239, L2 142, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 239, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

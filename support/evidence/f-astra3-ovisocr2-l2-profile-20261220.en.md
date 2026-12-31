@@ -10,3 +10,11 @@ The four-warp reduction order matched all 12 sums in 280807.0. Its cache snapsho
 `CUDA 13, BF16, JITTOR_OVISOCR2_LANGUAGE=1, JITTOR_OVISOCR2_CUDA_LINSPACE=1, JITTOR_GOT_OCR_WELFORD=1, JITTOR_FLASH_ATTN_JITTOR=1, JITTOR_FLASH_ATTN_DIRECT_PACKED=1`
 
 [ff512877](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py) · [2d17831e2](https://github.com/King-Wood-Shen/jittor/commit/2d17831e2c0929b88297926e83b6c683bde31ea4) · [JSON](f-astra3-ovisocr2-l2-profile-20261220.json) · [L1](f-astra3-ovisocr2-profile-20261220.en.md)
+
+## CUDA v2 review of the recorded configuration
+
+Acceptance covers only this configuration. Native 280243.0 on qh04 and candidate 280810.0 on qh13 each used one RTX 4090. Both launch scripts compared the test file against ff512877 with Git before pytest. All four assertions remained intact, covering model type, template type, disabled thinking and the entire reply. The historical Swift checkout was 5562a754. This evidence makes no default installation claim.
+
+The [input and decoding review](ovisocr2-template-inputs-20261230.json) covers four files differing from the pin. The two InternVL registration changes do not select OvisOCR2. Path normalization preserves the model ID because it has no trailing slash or triple underscore. The image uses Qwen3_5Template v3, so neither the v2.5 video metadata branch nor the v2 position removal condition applies. Both offline pinned processors reproduced the inputs and decoded all 480 characters from the recorded IDs. Both first stopped at token 226.
+
+[Independent load checks](ocr-load-315536.json) 315538.0 and 315538.1 matched 473 parameters and three buffers. The [archived CUDA runs](ocr-archive.json) matched all 79,049,728 finite values per side. L1 and L2 count once. L3 and L4 do not apply because the test has no training, recovery or performance target and makes no performance claim.

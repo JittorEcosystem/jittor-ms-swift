@@ -754,7 +754,6 @@ def repaired_templates(lock):
             ('Ovis1.6-Llama3.2-3B', 'f-astra3-ovis16-siglip-profile-20261219'),
             ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
-            ('OvisOCR2', 'f-astra3-ovisocr2-l2-profile-20261220'),
             ('paligemma2-3b-ft-docci-448', 'f-astra3-paligemma2-profile-20261220'),
             ('PaddleOCR-VL-1.5', 'f-astra3-paddleocr-vl15-profile-20261220'),
             ('GLM-OCR', 'f-astra3-glm-ocr-profile-20261220'),
@@ -806,7 +805,6 @@ def repaired_l2_steps(lock):
             continue
         if stem not in {
             'f-astra3-internvl25-mpo-image-profile-20261219',
-            'f-astra3-ovisocr2-l2-profile-20261220',
         }:
             continue
         data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
@@ -840,6 +838,38 @@ def repaired_l2_steps(lock):
             raise ValueError('Review paired numerical evidence: ' + stem)
         steps[stem] = (native['step'], step)
     return steps
+
+
+def verify_ovis_ocr2(lock, inventory):
+    node = 'tests/test_align/test_template/test_vision.py::test_ovis_ocr2'
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'f-astra3-ovisocr2-l2-profile-20261220.json').read_text())
+    archive = json.loads((evidence / 'ocr-archive.json').read_text())[node]
+    inputs = json.loads((evidence / 'ovisocr2-template-inputs-20261230.json').read_text())
+    state, = [r for r in json.loads((evidence / 'ocr-load-315536.json').read_text()) if r['node'] == node]
+    source = ROOT / 'upstream/snapshot' / node.partition('::')[0]
+    pair, native, jt = data['comparison'], data['native'], data['jittor']
+    replay = inputs['output_replay']
+    if not (node in inventory['groups']['F']['cuda'] and data['node_id'] == inputs['node'] == node
+            and hashlib.sha256(source.read_bytes()).hexdigest() == replay['test_sha256']
+            and data['upstream_commit'] == state['upstream'] == lock['commit']
+            and data['model'] == inputs['model'] == 'ATH-MaaS/OvisOCR2'
+            and state['model_revision'] == inputs['revision'] and data['media_sha256'] == inputs['image_sha256']
+            and inputs['historical_raw_log_sha256'] == [r['hashes']['raw.log'] for r in (native, jt)]
+            and [native['step'], jt['step']] == archive['steps'] == inputs['historical_steps'] == ['280243.0', '280810.0']
+            and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+            and jt['fallback_before'] == jt['fallback_after'] == state['candidate_fallback'] == 0
+            and inputs['shared_result']['count'] == data['input_ids_count'] == 933
+            and inputs['keyword_control']['version'] == 'v3'
+            and replay['sides']['native'] == replay['sides']['candidate']
+            and replay['sides']['native']['exact'] is True and replay['sides']['native']['hit'] == [226]
+            and data['full_model_L2_pass'] is True and pair['pass'] is True and not pair['errors'] and not pair['missing']
+            and data['atol'] == data['rtol'] == 0.01 and pair['exact'] == pair['count'] == archive['arrays'] == 250
+            and archive['finite_equal'] == 79049728 and archive['logits'] == 56120320
+            and archive == state['prior'] and state['parameter']['count'] == 473 and state['buffer']['count'] == 3
+            and [r['step'] for r in state['runs']] == ['315538.0', '315538.1']
+            and all(r['exit'] == '0:0' and r['gpu'] == '1 × RTX 4090' for r in state['runs'])):
+        raise ValueError('Review OvisOCR2 profile evidence')
 
 
 def verify_got_image(lock, inventory):
@@ -960,6 +990,7 @@ def verify_qwen3_pinned(lock, inventory):
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_qwen3_pinned(lock, data)
+    verify_ovis_ocr2(lock, data)
     verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
     verify_r1_tool(lock, data)
@@ -1628,8 +1659,8 @@ def unit_lines(registry,lock,english):
                    '275834.0 与 279410.0 的像素相同，投影输出有 476 项不同，其中 1 项超出容差。修复配置 280049.0 的投影输出与 279410.0 完全一致。未新增 CUDA 通过项。')]
     lines += ['', ('[OvisOCR2 inputs](../support/evidence/ovisocr2-template-inputs-20261230.json) · With Swift `ff512877`, both processors reproduced the 933 prompt IDs recorded in 280243.0 and 280810.0. All 4,952,064 FP32 image values matched between the offline runs. Both decoders reproduced the 480-character assertion from the saved IDs and first matched the template stop condition at token 226. The archived CUDA results remain specific to the repaired configuration.')
                if english else '[OvisOCR2 输入](../support/evidence/ovisocr2-template-inputs-20261230.json) · 在 Swift `ff512877` 下，两端均复现了 280243.0 和 280810.0 记录的 933 个提示词元。离线重建的 4,952,064 个 FP32 图像值全部一致。两端解码器从历史词元还原了断言中的 480 个字符，模板停止条件均在第 226 个词元首次命中。历史 CUDA 结果仍仅适用于修复配置。']
-    lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'
-                   if english else '[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 在 280810.0 通过，24 个语言层输出和 226 步 logits 全部逐位一致。')]
+    lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed under CUDA v2 for the recorded configuration · `280243.0` → `280810.0`. All 24 language layer outputs and 226 logits arrays matched exactly.'
+                   if english else '[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 按 CUDA v2 验收记录配置 · `280243.0` → `280810.0`。24 个语言层输出和 226 步 logits 全部逐位一致。')]
     lines += ['', '<a id="qwen-vl-replay"></a>', '',
               ('On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native block 1 outputs. All final vision features matched for [Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md) and [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.en.md). In continuous Qwen2-VL inference, 283400.0 also matched the answer and all 76 argmax IDs from 282514.0. Across the vocabulary, 3,077,918 scores exceeded tolerance. Qwen2.5-VL run 286090.0 matched the answer and all 65 argmax IDs from 282539.0, with 4,972,256 scores outside tolerance. In isolated first-layer replay 283551.0, passing verified alignment attributes to Triton eliminated one RMSNorm and eight QKV differences for Qwen2-VL. Continuous probes 286500.0 and 286501.0 matched native visual features and prefill scores. Both replies diverged during decoding. With four warps, checked alignment and specialized reduction strides, both models reached fixed-request L2. Swift and pipeline matched all 19,751,680 scores for Qwen2.5-VL and 23,094,272 for Qwen2-VL. Same-GPU steps 286997.0 and 286945.0 reproduced all replies but exceeded the 3× latency limit for L4.'
                if english else '283298.0 在单张 RTX 4090 上从原生首块输出重放第 2 至 32 块和合并层。[Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.md) 和 [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.md) 的最终视觉特征均逐位一致。Qwen2-VL 连续推理 283400.0 的回答和 76 步最高分 ID 与 282514.0 一致，全词表分数中 3,077,918 个超差。Qwen2.5-VL 连续推理 286090.0 的回答和 65 步最高分 ID 与 282539.0 一致，4,972,256 个分数超差。首层独立回放 283551.0 向 Triton 传入已核实的对齐属性后，Qwen2-VL 的 1 个 RMSNorm 差异和 8 个 QKV 差异均消失。连续推理探针 286500.0 和 286501.0 的视觉特征与预填充分数均匹配原生，解码时两项回复均分叉。固定 4 个 warp、检查对齐并特化归约步长后，两项通过固定请求 L2。Swift 和 pipeline 两路的 Qwen2.5-VL 共 19,751,680 个分数、Qwen2-VL 共 23,094,272 个分数均一致。同卡对照 286997.0 和 286945.0 的回复均一致，延迟比均高于 L4 的 3 倍上限。')]
