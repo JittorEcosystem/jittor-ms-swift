@@ -340,7 +340,8 @@
         "tests/test_align/test_template/test_vision.py::test_hunyuan_ocr",
         "tests/test_align/test_template/test_vision.py::test_ui_tars",
         "tests/test_align/test_template/test_vision.py::test_deepseek_ocr",
-        "tests/test_align/test_template/test_vision.py::test_ovis2"
+        "tests/test_align/test_template/test_vision.py::test_ovis2",
+        "tests/test_align/test_template/test_vision.py::test_dots_ocr"
       ]
     },
     "G": {
