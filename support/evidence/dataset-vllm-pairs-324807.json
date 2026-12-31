@@ -1,0 +1,89 @@
+{
+  "source_sha256": "f163a546b336949f9147c82961a6289124ea1a8e357339eb9f3028ed9d2a82bc",
+  "dataset": "AI-ModelScope/alpaca-gpt4-data-zh#1000",
+  "train_csv_sha256": "8383d6dacfd4f03a99b29ecf0e18a21b13fc46e46acf57a7436d1562fb144a0d",
+  "protocol_sha256": "535912bd33437c9903ceddbc47a011236d208a60ded3185361f85edaaaf8b030",
+  "overlay_sha256": "8fc209d83e97ceb737a507f22554a22297527248a43f0c30bc017149ed495eef",
+  "gpu_worker_sha256": "f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545",
+  "worker_guard": "At each GPUWorker.execute_model entry require backend_fallback=error and a zero fallback counter. No final worker counter was recorded.",
+  "model": "Qwen/Qwen2-7B-Instruct",
+  "revision": "39693e977abe9d530648468641ad032a02ba93f7",
+  "vllm": "0.29.0",
+  "request": {
+    "seed": 42,
+    "max_tokens": 256,
+    "temperature": 0.8
+  },
+  "pairs": [
+    {
+      "node": "tests/deploy/test_dataset.py::test_vllm",
+      "native": {
+        "step": "306505.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "pytest_passed": 1,
+        "http_200": 1000,
+        "nonempty_choices": 1000,
+        "printed_count": 1000,
+        "receipt_sha256": "f32b4b1c8aae95b4bacc684e13c2291f88dbc31aff83a3906dc84d9c35c40ec3",
+        "log_sha256": "9e401a5c37529476fe1b7effd7b5a42dd3d5299b513d11d8dac9a64dffd2f6a4",
+        "junit_sha256": "4de4bfaf449e875c695e4d0c7f113a5ff97e977823f57a637d3caf9cf5224514"
+      },
+      "candidate": {
+        "step": "306982.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "pytest_passed": 1,
+        "http_200": 1000,
+        "nonempty_choices": 1000,
+        "printed_count": 1000,
+        "receipt_sha256": "e7ca102743bfc9ce4a76c57fbd905cadb60637d17ea08fcf7d1e76620377adf5",
+        "log_sha256": "a2dcadca638985291946cf60e623025e14aff324c2306b2628cccb6474371386",
+        "junit_sha256": "f0ff5be8dd6f71b37da724a7524805e1b7562729632bc7f5757e236917008b8b",
+        "parent_fallback": [
+          0,
+          0
+        ],
+        "first_worker_fallback": 0,
+        "strict_fallback_processes": 3,
+        "worker_parameters": 7615616512,
+        "profile": "Jittor eager"
+      }
+    },
+    {
+      "node": "tests/deploy/test_dataset.py::test_vllm_origin",
+      "native": {
+        "step": "306504.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "pytest_passed": 1,
+        "http_200": 1000,
+        "nonempty_choices": 1000,
+        "printed_count": 1000,
+        "receipt_sha256": "d4f6c0085946fbe62bf128647a89aa89b61af4e391142b50fa1c7e1d4156e6ff",
+        "log_sha256": "270e1358f4f27f30bc9925d1ac9bce307d2edabdbf651e25e80372224166e6ec",
+        "junit_sha256": "779aff068cf24ca3c09ad6dff773de3c9baf1c6f7f1631a9c76b082660f74121"
+      },
+      "candidate": {
+        "step": "324807.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "pytest_passed": 1,
+        "http_200": 1000,
+        "nonempty_choices": 1000,
+        "printed_count": 1000,
+        "receipt_sha256": "c443b230c81ebcf5de3583d8ed68c168087a159190582ca3bfcda78fd570cf1d",
+        "log_sha256": "b51d51dcdf915c0d6e22dd5393b950ffbf1e578846801f556eefede5251190aa",
+        "junit_sha256": "a763ead1e45bcbd35e146c98ca89641d5c47f3a1a99677239dbc1e07100eaac6",
+        "parent_fallback": [
+          0,
+          0
+        ],
+        "first_worker_fallback": 0,
+        "strict_fallback_processes": 3,
+        "worker_parameters": 7615616512,
+        "profile": "Jittor eager"
+      }
+    }
+  ]
+}

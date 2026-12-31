@@ -21,3 +21,9 @@ SHA-256
 - step 3a30f1da64e36b25942fa5fbd94a794c20f826c409efe151b2681951d2392faf
 - devices.csv 973b7e3fc5dd3db570b771577fe8a90819da788c5c82753d8018474c5efdf230
 - archive-status.txt 0a5248d6594eff4b2c9f8c945686f6aa290f34eaa828c7bb9b0ab11f83b5a993
+
+## Original batch deployment scope
+
+The [paired records](dataset-vllm-pairs-324807.json) cover the official client, which prints the response count. Each backend returned 1,000 HTTP 200 responses with nonempty choices. Both candidate runs required fail-on-fallback mode and checked the fallback counter before every GPU worker model execution. No final worker counter was collected. The original workflow is accepted for the recorded eager configuration. It specifies no text accuracy, training or speed threshold. No numerical L2 credit.
+
+Native step 306504.0 logged EngineDeadError after the final response and the server shutdown request. The application completed shutdown.

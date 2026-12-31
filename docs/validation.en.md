@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 377 | 269 | 108 | 279 | 143 | 10 | 33 |
+| 634 | 379 | 271 | 108 | 279 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -1026,6 +1026,8 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 [Transformers deployment](../support/evidence/transformers-dataset-318977.json) · The native backend returned choices for all 1,000 requests in 318977.0. The original test prints the response count. This check does not measure answer quality.
 
 [LMDeploy dataset inputs](../support/evidence/lmdeploy-dataset-inputs-311470.json) · Native step 311470.0 served 1,000 requests with a KV cache fraction of 0.5. Both offline reconstructions matched on the full requests and all 154,531 prompt IDs. Only the token total can be checked against the server log. [Jittor step 318900.0](../support/evidence/cuda-unit-318900.en.md) returned 1,000 responses with choices. In 558 cases the first choice had empty or missing text. Per-token score parity remains unverified.
+
+[Batch deployment](../support/evidence/dataset-vllm-pairs-324807.json) passed for Swift vLLM (306505.0 and 306982.0) and direct vLLM (306504.0 and 324807.0). All four runs printed 1,000, with HTTP 200 and nonempty choices for every request. Each candidate used the guarded eager worker. This covers the batch API only. Native 306504.0 logged EngineDeadError during shutdown after all responses.
 
 [Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. Both reported 154,531 prompt tokens. Native 306505.0 reported 29,937 generated tokens and Jittor 306982.0 reported 29,098. The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.
 

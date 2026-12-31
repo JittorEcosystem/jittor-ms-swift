@@ -21,3 +21,9 @@ SHA-256
 - step 3a30f1da64e36b25942fa5fbd94a794c20f826c409efe151b2681951d2392faf
 - devices.csv 973b7e3fc5dd3db570b771577fe8a90819da788c5c82753d8018474c5efdf230
 - archive-status.txt 0a5248d6594eff4b2c9f8c945686f6aa290f34eaa828c7bb9b0ab11f83b5a993
+
+## 批量部署原例验收
+
+[双端回执](dataset-vllm-pairs-324807.json)对应原客户端打印的回复数量。两端各有 1000 条 HTTP 200 响应，每条均有非空 choices。候选端在 GPU 工作进程每次执行模型前检查回退即报错策略和回退计数，未另采集退出计数。原例在所列 eager 配置下通过批量部署验收。原例未规定文本准确率、训练或速度门槛，不计数值 L2。
+
+原生 306504.0 在最后一条回复和服务关停请求之后记录 EngineDeadError，随后应用完成关停。

@@ -6,7 +6,7 @@ The original test passed on one RTX 4090 on cscg-qh04. Slurm exited 0:0. JUnit r
 
 This result covers only the private Jittor 2.0.2 and vLLM 0.29.0 eager configuration. The [profile notes](https://github.com/JittorEcosystem/jittor-ms-swift/commit/0123e02584de6a71ee4810568775a65210d09428) document child-process resolution. VLLM_USE_FLASHINFER_SAMPLER=0 selected the built-in sampler. The external watchdog was 1200 seconds. Inputs, request parameters and test source were unchanged. All 7,615,616,512 worker parameters were Jittor tensors on cuda:0. The worker reported zero fallbacks at first execution and the parent recorded zero before and after the test.
 
-API functionality only. InferRequest accepted dataset routing metadata without forwarding the field to the server. The earlier external timeout at 306713.0 is retained. Optional DeepGEMM import reported a missing libtorch.so. The server child exited with -15 during cleanup. Default compilation, numerical alignment, performance and full acceptance remain unverified.
+API functionality only. InferRequest accepted dataset routing metadata without forwarding the field to the server. The earlier external timeout at 306713.0 is retained. Optional DeepGEMM import reported a missing libtorch.so. The server child exited with -15 during cleanup. Default compilation, numerical alignment, performance and text quality remain unverified.
 
 Qwen/Qwen2-7B-Instruct · 39693e977abe9d530648468641ad032a02ba93f7
 
@@ -26,3 +26,7 @@ SHA-256
 [Swift InferStats totals](dataset-usage-306982.json) cover 1,000 completed requests per run across two native reporting windows and 30 Jittor windows. Each run reported 154,531 prompt tokens. Native generated 29,937 tokens and Jittor generated 29,098, a difference of 839. Equal prompt totals do not establish per-request input identity.
 
 Both runs used seed 42, temperature 0.8 and max_tokens 256. Native used FLASH_ATTN and FlashInfer sampling. Jittor used TRITON_ATTN with FlashInfer sampling disabled. Both set result_path=None and retained no individual replies. These records cannot establish the cause of the difference or assess answer quality.
+
+## Original batch deployment scope
+
+The [paired records](dataset-vllm-pairs-324807.json) cover the official client, which prints the response count. Each backend returned 1,000 HTTP 200 responses with nonempty choices. Both candidate runs required fail-on-fallback mode and checked the fallback counter before every GPU worker model execution. No final worker counter was collected. The original workflow is accepted for the recorded eager configuration. It specifies no text accuracy, training or speed threshold. No numerical L2 credit.

@@ -1083,9 +1083,35 @@ def verify_realworldqa(lock, inventory):
         raise ValueError('Check the ten-item RealWorldQA pytest and per-item evidence')
 
 
+def verify_dataset_deployment(inventory):
+    evidence = ROOT / 'support/evidence'
+    record = json.loads((evidence / 'dataset-vllm-pairs-324807.json').read_text())
+    source = ROOT / 'upstream/snapshot/tests/deploy/test_dataset.py'
+    if (record['source_sha256'] != hashlib.sha256(source.read_bytes()).hexdigest()
+            or record['dataset'] != 'AI-ModelScope/alpaca-gpt4-data-zh#1000'
+            or record['request'] != {'seed': 42, 'max_tokens': 256, 'temperature': 0.8}
+            or record['model'] != 'Qwen/Qwen2-7B-Instruct' or record['vllm'] != '0.29.0'
+            or record['revision'] != '39693e977abe9d530648468641ad032a02ba93f7'
+            or record['gpu_worker_sha256'] != 'f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545'):
+        raise ValueError('Check the pinned vLLM dataset deployment inputs')
+    expected = [('test_vllm', '306505.0', '306982.0'), ('test_vllm_origin', '306504.0', '324807.0')]
+    for pair, (case, native_step, candidate_step) in zip(record['pairs'], expected, strict=True):
+        native, candidate = pair['native'], pair['candidate']
+        if not (pair['node'] == 'tests/deploy/test_dataset.py::' + case
+                and pair['node'] in inventory['groups']['B']['cuda']
+                and native['step'] == native_step and candidate['step'] == candidate_step
+                and all(r['gpu_count'] == r['pytest_passed'] == 1
+                        and r['printed_count'] == r['nonempty_choices'] == r['http_200'] == 1000
+                        for r in (native, candidate))
+                and candidate['parent_fallback'] == [0, 0] and candidate['first_worker_fallback'] == 0
+                and candidate['strict_fallback_processes'] == 3 and candidate['worker_parameters'] == 7615616512):
+            raise ValueError('Check vLLM batch responses and worker fallback evidence')
+
+
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_realworldqa(lock, data)
+    verify_dataset_deployment(data)
     mpo = json.loads((ROOT / 'support/evidence/mpo-video-324100.json').read_text())
     video_source = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_video.py'
     if not (mpo['node'] == 'tests/test_align/test_template/test_video.py::test_internvl2_5_mpo'
@@ -2529,6 +2555,8 @@ def unit_lines(registry,lock,english):
                if english else '[Transformers 部署](../support/evidence/transformers-dataset-318977.json) · 318977.0 原生端的 1,000 条响应均包含候选项。原例打印响应数量，未评估答案质量。'), '']
     lines += [('[LMDeploy dataset inputs](../support/evidence/lmdeploy-dataset-inputs-311470.json) · Native step 311470.0 served 1,000 requests with a KV cache fraction of 0.5. Both offline reconstructions matched on the full requests and all 154,531 prompt IDs. Only the token total can be checked against the server log. [Jittor step 318900.0](../support/evidence/cuda-unit-318900.en.md) returned 1,000 responses with choices. In 558 cases the first choice had empty or missing text. Per-token score parity remains unverified.'
                if english else '[LMDeploy 数据集输入](../support/evidence/lmdeploy-dataset-inputs-311470.json) · 原生 311470.0 在 KV 缓存比例 0.5 下完成 1,000 条请求。两端离线重建的完整请求与 154,531 个提示 ID 均一致。原服务日志仅能核对词元总数。[Jittor 318900.0](../support/evidence/cuda-unit-318900.md) 返回 1,000 条带候选的响应，其中 558 条首个候选文本为空或缺失。逐词元分数尚未核对。'), '']
+    lines += [('[Batch deployment](../support/evidence/dataset-vllm-pairs-324807.json) passed for Swift vLLM (306505.0 and 306982.0) and direct vLLM (306504.0 and 324807.0). All four runs printed 1,000, with HTTP 200 and nonempty choices for every request. Each candidate used the guarded eager worker. This covers the batch API only. Native 306504.0 logged EngineDeadError during shutdown after all responses.'
+               if english else '[批量部署](../support/evidence/dataset-vllm-pairs-324807.json)在 Swift vLLM（306505.0、306982.0）和直启 vLLM（306504.0、324807.0）两条路径通过。四次均打印 1000，每条请求均返回 HTTP 200 和非空 choices。候选端采用逐次检查回退的 eager 配置。验收仅覆盖批量接口。原生 306504.0 在全部回复完成后的关停阶段记录 EngineDeadError。'), '']
     lines += [('[Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. '
                'Both reported 154,531 prompt tokens. Native 306505.0 reported 29,937 generated tokens and Jittor 306982.0 reported 29,098. '
                'The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.'
