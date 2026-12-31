@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 355 | 247 | 108 | 264 | 143 | 10 | 33 |
+| 634 | 356 | 248 | 108 | 264 | 143 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -780,7 +780,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/deploy/test_dataset.py::test_vllm` · [复核证据](../support/evidence/cuda-unit-306982.md)
 - `tests/test_align/test_template/test_llm.py::test_llama` · [复核证据](../support/evidence/cuda-unit-311527.md)
 - `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video` · [复核证据](../support/evidence/cuda-unit-312953.md)
-- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [复核证据](../support/evidence/cuda-unit-313798.md) · 316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。独立配置 317529.0 的第 0 层 15 个测点一致。
+- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [复核证据](../support/evidence/cuda-unit-313798.md) · CUDA v2 按限定配置验收图片全文。306934.0 和 313798.0 均匹配 318 字符。316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。独立配置 317529.0 的第 0 层 15 个测点一致。
 - `tests/test_align/test_template/test_vision.py::test_qwen_vl` · [复核证据](../support/evidence/cuda-unit-313979.md)
 - `tests/train/test_freeze.py::test_full_aligner` · [复核证据](../support/evidence/cuda-unit-314548.md)
 - `tests/train/test_freeze.py::test_lora_aligner` · [复核证据](../support/evidence/cuda-unit-314575.md)

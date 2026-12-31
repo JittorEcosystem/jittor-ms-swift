@@ -42,3 +42,7 @@ The probe restored the original candidate decoding path after prefill. At the fi
 The [operator comparison](qwen25-image-split-317529.json) reused native step 317133.0. Capture 317136.0 failed to reproduce the historical output and was excluded. Step 317429.0 read 755 positions across 48 blocks using the live block table. Both K and V matched the native digests, while 195 of 2,048 attention context elements differed. Step 317492.0 tested one through six splits on saved inputs. Only six matched exactly.
 
 Step 317529.0 kept cache writes and scheduling intact and used the six-split output only for layer 0 at the first decode step. All 15 measurements matched bitwise with zero Jittor fallbacks. The remaining 35 layers and scores are unverified for this profile. Acceptance is unchanged.
+
+## CUDA v2 image test
+
+[Native 306934.0 and candidate 313798.0](qwen25-image-313798.json) each used one RTX 4090 on qh04 with vLLM 0.7.3 and 0.29.0 respectively. The native launcher verified the image. Both sides matched all 12 model files, prompt and generated IDs and the entire 318-character caption. Both JUnit reports passed the pinned assertion. Count this configuration once with existing L1 credit. The 306511.0 native failure and later probe differences remain recorded. The video load checks are separate. No model L2, training or performance credit.

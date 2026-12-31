@@ -1155,6 +1155,16 @@ def accepted_unit_totals(lock):
                     and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
         raise ValueError('Check Janus-Pro-7B full text assertion')
     verify_vision_pairs(lock, data)
+    image = json.loads((ROOT / 'support/evidence/qwen25-image-313798.json').read_text())
+    path = 'tests/test_align/test_vllm_vlm.py'
+    native, candidate = image['runs']
+    if not (image['node'] == path + '::test_qwen2_5_vl' and image['node'] in data['groups']['B']['cuda']
+            and hashlib.sha256((ROOT / 'upstream/snapshot' / path).read_bytes()).hexdigest() == image['source']
+            and [native['step'], candidate['step']] == ['306934.0', '313798.0'] and candidate['fallback'] == 0
+            and all(r['gpu_count'] == 1 and r['parameters'] == 3754622976 for r in image['runs'])
+            and len(image['files']) == 12 and image['caption_chars'] == 318
+            and image['prompt'] == 26 and image['generated'] == 64):
+        raise ValueError('Check Qwen2.5-VL image caption receipts')
     verify_ovis_ocr2(lock, data)
     verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
@@ -2161,8 +2171,8 @@ def unit_lines(registry,lock,english):
         lines.append('- `' + record['nodeid'] + '` · ['
                      + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
         if record['evidence'] == 'support/evidence/cuda-unit-313798.md':
-            lines[-1] += (' · 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.'
-                          if english else ' · 316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。独立配置 317529.0 的第 0 层 15 个测点一致。')
+            lines[-1] += (' · CUDA v2 image caption accepted on the recorded profile. 306934.0 and 313798.0 matched all 318 characters. 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.'
+                          if english else ' · CUDA v2 按限定配置验收图片全文。306934.0 和 313798.0 均匹配 318 字符。316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。独立配置 317529.0 的第 0 层 15 个测点一致。')
         if record['evidence'] == 'support/evidence/cuda-unit-301155.md':
             control = json.loads((ROOT / 'support/evidence/cuda-unit-301155-native.json').read_text())
             if (control['nodeid'] != record['nodeid'] or control['exit_code'] != '0:0'

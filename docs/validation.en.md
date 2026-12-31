@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 355 | 247 | 108 | 264 | 143 | 10 | 33 |
+| 634 | 356 | 248 | 108 | 264 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -780,7 +780,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/deploy/test_dataset.py::test_vllm` · [Reviewed evidence](../support/evidence/cuda-unit-306982.en.md)
 - `tests/test_align/test_template/test_llm.py::test_llama` · [Reviewed evidence](../support/evidence/cuda-unit-311527.en.md)
 - `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video` · [Reviewed evidence](../support/evidence/cuda-unit-312953.en.md)
-- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313798.en.md) · 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.
+- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313798.en.md) · CUDA v2 image caption accepted on the recorded profile. 306934.0 and 313798.0 matched all 318 characters. 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.
 - `tests/test_align/test_template/test_vision.py::test_qwen_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313979.en.md)
 - `tests/train/test_freeze.py::test_full_aligner` · [Reviewed evidence](../support/evidence/cuda-unit-314548.en.md)
 - `tests/train/test_freeze.py::test_lora_aligner` · [Reviewed evidence](../support/evidence/cuda-unit-314575.en.md)
