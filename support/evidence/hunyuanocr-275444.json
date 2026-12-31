@@ -1,0 +1,36 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_hunyuan_ocr",
+  "sides": {
+    "native": {
+      "step": "275348.0",
+      "host": "cscg-qh04",
+      "log": "64002834af5e074794253c86b312dcebf8760602d0bd41aec58ef1f9bfcdc431",
+      "xml": "8c7e2fd3a55e012b1ef80eadaa24fcd3e223359fb2000849b5293b59368ec828",
+      "responses": [
+        "f3cba3fe228de84af08ad6fd8321dc28116d6feeacb17952cee64568c70d79d7",
+        "f3cba3fe228de84af08ad6fd8321dc28116d6feeacb17952cee64568c70d79d7"
+      ],
+      "lengths": [
+        266,
+        266
+      ],
+      "pinned_swift_files": 532
+    },
+    "jittor": {
+      "step": "275444.0",
+      "host": "cscg-qh06",
+      "log": "8eaf0c832184512261d7f59efbb7abbc9f05d0f0f613ab35a455f5d516bebcc5",
+      "xml": "fba0171cd21e3cfff15346bfcceaf517798632ba4cdce598de32aef09e43480a",
+      "responses": [
+        "f3cba3fe228de84af08ad6fd8321dc28116d6feeacb17952cee64568c70d79d7",
+        "f3cba3fe228de84af08ad6fd8321dc28116d6feeacb17952cee64568c70d79d7"
+      ],
+      "lengths": [
+        266,
+        266
+      ],
+      "pinned_swift_files": 532
+    }
+  },
+  "cuda_scores_verified": false
+}

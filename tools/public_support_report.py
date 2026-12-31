@@ -717,7 +717,6 @@ def repaired_templates(lock):
             ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
             ('TeleChat2-7B-32K', 'e-astra2-telechat2-profile-20261219'),
-            ('HunyuanOCR', 'f-astra3-hunyuanocr-profile-20261218'),
             ('UI-TARS-2B-SFT', 'f-astra3-ui-tars-profile-20261218'),
             ('dots.ocr', 'f-astra3-dots-ocr-profile-20261218'),
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
@@ -988,6 +987,23 @@ def verify_qwen3_pinned(lock, inventory):
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_qwen3_pinned(lock, data)
+    evidence = ROOT / 'support/evidence'
+    hun = json.loads((evidence / 'f-astra3-hunyuanocr-profile-20261218.json').read_text())
+    review = json.loads((evidence / 'hunyuanocr-275444.json').read_text())
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (hun['node_id'] == review['node'] in data['groups']['F']['cuda']
+            and hun['upstream_commit'] == lock['commit']
+            and hun['jittor']['fallback_before'] == hun['jittor']['fallback_after'] == 0
+            and len({h for item in review['sides'].values() for h in item['responses']}) == 1):
+        raise ValueError('Check HunyuanOCR template evidence')
+    for side, step in [('native', '275348.0'), ('jittor', '275444.0')]:
+        run, record = hun[side], review['sides'][side]
+        if not (run['step'] == record['step'] == step and run['allocated_gpu_count'] == 1
+                and run['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest()
+                and run['raw_log_sha256'] == record['log'] and run['junit_xml_sha256'] == record['xml']
+                and record['pinned_swift_files'] == 532 and record['lengths'] == [266, 266]
+                and len(record['responses']) == 2 and all(len(h) == 64 for h in record['responses'])):
+            raise ValueError('Check HunyuanOCR run ' + step)
     verify_ovis_ocr2(lock, data)
     verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
@@ -1273,6 +1289,10 @@ def unit_lines(registry,lock,english):
                '候选 318836.0 复用原生 318177.0 的分数。两种模板的词元和回复均与原生一致。'
                '每种模板的 1,179,648 个分数中有 688,025 个超差，比 318178.0 多 9,782 个，最大绝对误差为 0.0361328125。'
                '日志有类型转换溢出警告，全部分数均为有限值。'), '']
+    lines += [('[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) · 275348.0 / 275444.0. '
+               'Both templates returned the same 266 characters on both backends. Only the scoped text assertion counts.'
+               if english else '[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) · 275348.0 / 275444.0。'
+               '两端两套模板的 266 字回复相同，仅验收限定配置的文本断言。'), '']
     lines += ['<a id="chatglm4-317620"></a>', '', '### ChatGLM4', '',
               ('[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.'
                if english else '[工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。'), '']
@@ -1810,6 +1830,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/f-astra3-gemma3-llm-profile-20261219.md',
             'support/evidence/a-gpt-oss-profile-313733.md',
             'support/evidence/e-astra2-mimo-profile-20261218.md',
+            'support/evidence/f-astra3-hunyuanocr-profile-20261218.md',
             'support/evidence/e-astra2-chatglm4-profile-20261218.md',
             'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
