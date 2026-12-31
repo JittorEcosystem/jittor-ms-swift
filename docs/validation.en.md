@@ -140,6 +140,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [MiMo two-turn score comparison](../support/evidence/mimo-packed-323539.json) · Step 323539.0 supplied the first turn for the same direct packed fix as 323521.0. Each step used one RTX 4090. The four loaded library hashes matched, and the first response matched the second prompt history. Across Swift and Jinja, all 512 generated tokens and 77,660,160 BF16 scores matched native step 317411.0 exactly. The two turns ran separately. The fixed-version acceptance count is unchanged.
 
+[MiMo direct packed timing](../support/evidence/mimo-timing-323546.json) · Step 323546.0 ran both backends on the same RTX 4090. Each sample sums the synchronized two-turn Swift and Jinja calls, excluding loading. After two warmups, five samples gave medians of 12.6869 s for native and 20.4294 s for the candidate (1.610×). Peak memory sampled every 100 ms including loading was 15516 and 15658 MiB (1.009×). All 28 requests per backend matched the archived prompt and generation IDs. The candidate recorded zero fallbacks. The CUDA 13 configuration with the Guard prefill fix met the 3× time and 2× memory limits. The pinned count is unchanged.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5

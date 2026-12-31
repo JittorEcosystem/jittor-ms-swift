@@ -1,0 +1,138 @@
+{
+  "step": "323546.0",
+  "node": "tests/test_align/test_template/test_llm.py::test_mimo",
+  "gpu_count": 1,
+  "duration": "00:05:37",
+  "answer_sha256": "331cbae51530172e6feef688480ecb633629565714e6754e7c28f375c207abbb",
+  "native": {
+    "median_ns": 12686946604,
+    "peak_mib": 15516,
+    "warmup_ns": [
+      15239058391,
+      12489191287
+    ],
+    "samples_ns": [
+      12492254327,
+      12946426480,
+      12686946604,
+      12426873348,
+      13031556955
+    ],
+    "template_medians": {
+      "swift": 6272209511,
+      "jinja": 6263262617
+    },
+    "shard_progress_cumulative_whole_s": {
+      "1": 3,
+      "2": 5,
+      "3": 10,
+      "4": 18
+    },
+    "monitor_samples": 1250,
+    "max_sample_interval_s": 6.461,
+    "sha256": {
+      "receipt.json": "0a044bf819745a8b90980c31ad82e318211f90ca9129f96f7b033da2668e330a",
+      "gpu-monitor.csv": "b0ee3a1232141e587b4f60ed83f656b3f0aebe36f71c2372c6031d455b4122e7",
+      "raw.log": "a800ed191e60840158fafe255925e795c29aeb877f502c7bac21d1cc84943e51",
+      "step-full.txt": "fcdc7395a5d9be7431e7a15baed31980be2361e81f5bdf757919e0770cc5dc11",
+      "cgroup.txt": "3ffdb8b62024fed4148cdb7f0b86e9e1b188f22e23e89b61f7f077caa942d137"
+    }
+  },
+  "same_libraries": {
+    "jittor_core.": true,
+    "jit_utils_core.": true,
+    "flash_attn_2_cuda_jittor.": true,
+    "flash_attn_2_cuda_jittor_packed.": true
+  },
+  "candidate": {
+    "median_ns": 20429396351,
+    "peak_mib": 15658,
+    "warmup_ns": [
+      21441043597,
+      21753661677
+    ],
+    "samples_ns": [
+      19955614297,
+      20901968078,
+      21225813294,
+      20262555094,
+      20429396351
+    ],
+    "template_medians": {
+      "swift": 10045030596,
+      "jinja": 10316943196
+    },
+    "shard_progress_cumulative_whole_s": {
+      "1": 9,
+      "2": 15,
+      "3": 21,
+      "4": 27
+    },
+    "monitor_samples": 1886,
+    "max_sample_interval_s": 3.881,
+    "sha256": {
+      "receipt.json": "47d49e1b91700c86737c8cb9dde49771dbf3fd920ebc6bb03a922d232c74c9b5",
+      "gpu-monitor.csv": "9ebbd8621aa3224d6c8fc8c70b0a13f3b18c4d57b61127676847654255e5c5eb",
+      "raw.log": "91195e94a22b3bd498763b751070d1b5233aace61155f0f73ec9f88de8e6cca9",
+      "step-full.txt": "fcdc7395a5d9be7431e7a15baed31980be2361e81f5bdf757919e0770cc5dc11",
+      "cgroup.txt": "3ffdb8b62024fed4148cdb7f0b86e9e1b188f22e23e89b61f7f077caa942d137"
+    },
+    "flash_hits": [
+      18432,
+      18432,
+      18432,
+      18432,
+      18432,
+      18432,
+      18432
+    ],
+    "fallback": 0
+  },
+  "time_ratio": 1.6102689629480214,
+  "peak_ratio": 1.0091518432585718,
+  "within_limits": true,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "transformers": "4.56.2",
+  "model": "XiaomiMiMo/MiMo-7B-RL-0530",
+  "prior_evidence_sha256": "2535d27bdbd5e8b5c6020b32191dafaa3f2c369f646e2c4340de7d5d112c2371",
+  "loaded_library_sha256": {
+    "jittor_core.": "ed7a02d3175dbd04628e706c413427bdcceb1d517e733674c74ec4348276257f",
+    "jit_utils_core.": "32d92ac87465177ddfd43fd6bca8ea3b81d8a897456f671606aea161b8a699fe",
+    "flash_attn_2_cuda_jittor.": "4cab4e78b71d96e645a3b1c180eca5195703181556835e16d0987eb5afb7463a",
+    "flash_attn_2_cuda_jittor_packed.": "21113c9d4ce58359e676d35071326dc7d02874a02645a193e8201fbb08c863d9"
+  },
+  "templates": [
+    "swift",
+    "jinja"
+  ],
+  "assertion": "Both template replies equal the archived second response in all seven pairs.",
+  "timed_helper": "_infer_model",
+  "packed_source_commit": "873ab3b9233c7f7f5d8477455c156e916116dd43",
+  "model_loader_excluded": true,
+  "scope": "Two successive turns with Swift and Jinja. Timing only, CUDA 13 direct packed configuration with the Guard square causal prefill fix.",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "prior_scores": [
+    "317411.0",
+    "323539.0",
+    "323521.0"
+  ],
+  "gpu": "RTX 4090",
+  "same_device": true,
+  "warmups": 2,
+  "measured": 5,
+  "prompt_lengths": [
+    26,
+    168
+  ],
+  "generated_per_turn": 128,
+  "timing": "Sum of two synchronized _infer_model calls per sample, one per template. Both use SWIFT_DEBUG=1.",
+  "limits": {
+    "time_ratio": 3,
+    "peak_ratio": 2
+  },
+  "sampling_ms": 100,
+  "exit": "0:0",
+  "input_and_generation_ids_verified_per_backend": 28,
+  "runner_sha256": "7de9200ecfee3ac45ae0d1b60379b0fda625978c665ce087c894fce85c5fa136"
+}
