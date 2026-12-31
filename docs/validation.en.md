@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 337 | 229 | 108 | 246 | 143 | 10 | 33 |
+| 634 | 338 | 230 | 108 | 247 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -125,6 +125,8 @@ CUDA v2 acceptance covers the identity assertion in the final message only. Gene
 [FP16 score comparison](../support/evidence/telechat2-l2-318178.json) failed L2. Native 318177.0 used FlashAttention 2.8.3.post2 instead of the earlier 2.8.4. Each step used one RTX 4090. All 303 parameters matched the converted checkpoint on both sides. Candidate 318178.0 logged a cast overflow warning, but all collected logits were finite. Both templates matched all nine generated tokens. In each template, 678,243 of 1,179,648 scores exceeded tolerance starting at the first token. The largest absolute difference was 0.03125.
 
 [Ordered FP16 RMSNorm](../support/evidence/telechat2-ordered-318836.json) also failed L2. Candidate 318836.0 reused native scores from 318177.0. Both templates produced the same tokens and replies as the reference. Each had 688,025 of 1,179,648 scores outside tolerance, up 9,782 from 318178.0. The maximum absolute error was 0.0361328125. All scores were finite despite a cast overflow warning.
+
+[Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md) · 276893.0 and 277131.0 matched the 99-character image and audio assertion. A separate score check timed out.
 
 [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) · 275348.0 / 275444.0. Both templates returned the same 266 characters on both backends. Only the scoped text assertion counts.
 
@@ -314,7 +316,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [LLaVA-OneVision-1.5-4B-Instruct](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.en.md) | `test_llava_onevision1_5` | `276722.0` | Passed | — |
 | [Phi-3.5-vision-instruct](../support/evidence/f-astra3-phi35-vision-profile-20261218.en.md) | `test_phi3_vision` | `276841.0` | Passed | — |
 | [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md) | `test_internvl3_8b` | `277208.0` | Passed | — |
-| [Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md) | `test_megrez_omni` | `277131.0` | Passed | — |
 | [llava-v1.6-mistral-7b-hf](../support/evidence/f-astra3-llava-hf-profile-20261218.en.md) | `test_llava_hf` | `277165.0` | Passed | — |
 | [SenseNova-SI-1.1-InternVL3-8B](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md) | `test_sensenova_si` | `277333.0` | Passed | — |
 | [llava-v1.6-mistral-7b](../support/evidence/f-astra3-llava-next-profile-20261218.en.md) | `test_llava` | `277314.0` | Passed | — |
@@ -521,7 +522,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 246 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 247 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -786,6 +787,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_deepseek_ocr` · [Reviewed evidence](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_ovis2` · [Reviewed evidence](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_dots_ocr` · [Reviewed evidence](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_megrez_omni` · [Reviewed evidence](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1125,7 +1127,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 246, L2 143, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 247, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

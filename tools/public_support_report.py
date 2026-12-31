@@ -727,7 +727,6 @@ def repaired_templates(lock):
             ('LLaVA-OneVision-1.5-4B-Instruct', 'f-astra3-llava-onevision-15-profile-20261218'),
             ('Phi-3.5-vision-instruct', 'f-astra3-phi35-vision-profile-20261218'),
             ('InternVL3-8B', 'b-astra2-internvl3-8b-profile-20261218'),
-            ('Megrez-3B-Omni', 'f-astra3-megrez-omni-profile-20261218'),
             ('llava-v1.6-mistral-7b-hf', 'f-astra3-llava-hf-profile-20261218'),
             ('SenseNova-SI-1.1-InternVL3-8B', 'f-astra3-sensenova-si-profile-20261218'),
             ('llava-v1.6-mistral-7b', 'f-astra3-llava-next-profile-20261218'),
@@ -984,6 +983,28 @@ def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_qwen3_pinned(lock, data)
     evidence = ROOT / 'support/evidence'
+    omni = json.loads((evidence / 'f-astra3-megrez-omni-profile-20261218.json').read_text())
+    weather = json.loads((evidence / 'megrez-omni-277131.json').read_text())
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (omni['node_id'] == weather['node'] in data['groups']['F']['cuda']
+            and omni['upstream_commit'] == lock['commit'] and len(weather['runs']) == 2
+            and omni['jittor']['fallback_before'] == omni['jittor']['fallback_after'] == 0):
+        raise ValueError('Check Megrez Omni template evidence')
+    for name, step, rec in zip(('native', 'jittor'), ('276893.0', '277131.0'), weather['runs']):
+        run = omni[name]
+        logs = run['hashes'] if name == 'native' else {
+            'raw.log': run['raw_log_sha256'], 'junit.xml': run['junit_xml_sha256'],
+            'receipt.json': run['receipt_sha256'], 'received.json': run['received_sha256']}
+        if not (run['step'] == rec['step'] == step and run['allocated_gpu_count'] == 1
+                and run['test_sha256'] == rec['source'] == hashlib.sha256(pinned.read_bytes()).hexdigest()
+                and run['swift_commit'] == rec['loader'] == omni['loader_commit']
+                and rec['manifest'] == omni['native']['manifest_sha256'] and rec['files'] == 29
+                and rec['media'] == run['media'] == omni['native']['media']
+                and rec['audio'] == run['audio_sha256'] == omni['native']['audio_sha256']
+                and all(rec['hashes'][k] == v for k, v in logs.items())
+                and rec['chars'] == 99 and rec['weather'] == weather['weather_sha256']
+                and rec['weather'] == 'd93816296635f8dd14a349a76b35287239ebbfc748b38bd628f60dd39a0d3161'):
+            raise ValueError('Check Megrez Omni run ' + step)
     hun = json.loads((evidence / 'f-astra3-hunyuanocr-profile-20261218.json').read_text())
     review = json.loads((evidence / 'hunyuanocr-275444.json').read_text())
     pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
@@ -1365,6 +1386,8 @@ def unit_lines(registry,lock,english):
                '候选 318836.0 复用原生 318177.0 的分数。两种模板的词元和回复均与原生一致。'
                '每种模板的 1,179,648 个分数中有 688,025 个超差，比 318178.0 多 9,782 个，最大绝对误差为 0.0361328125。'
                '日志有类型转换溢出警告，全部分数均为有限值。'), '']
+    lines += [('[Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md) · 276893.0 and 277131.0 matched the 99-character image and audio assertion. A separate score check timed out.'
+               if english else '[Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.md) · 276893.0 和 277131.0 均通过图像与音频联合输入的 99 字全文断言。独立分数对照超时。'), '']
     lines += [('[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) · 275348.0 / 275444.0. '
                'Both templates returned the same 266 characters on both backends. Only the scoped text assertion counts.'
                if english else '[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) · 275348.0 / 275444.0。'
@@ -1927,6 +1950,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/f-astra3-gemma3-llm-profile-20261219.md',
             'support/evidence/a-gpt-oss-profile-313733.md',
             'support/evidence/e-astra2-mimo-profile-20261218.md',
+            'support/evidence/f-astra3-megrez-omni-profile-20261218.md',
             'support/evidence/f-astra3-hunyuanocr-profile-20261218.md',
             'support/evidence/f-astra3-ui-tars-profile-20261218.md',
             'support/evidence/f-astra3-deepseek-ocr-profile-20261219.md',
