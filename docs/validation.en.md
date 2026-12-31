@@ -1041,6 +1041,8 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 
 [Padding checkpoint comparison](../support/evidence/padding-mllm-deltas-283471.json) · All four step-124 adapters used seed 42. Across 196 LoRA updates, cosine similarity between left and right padding was 0.9753 for PyTorch and 0.9750 for Jittor. With padding matched across backends, it was 0.0152 for both sides. The saved weights differed before inference. The printed 147-token example and labels matched across runs. The full first batch was not recorded. Both isolated CPU constructors produced identical initial A matrices for all 196 modules. The original training-time initialization remains unverified.
 
+[Padding updates](../support/evidence/padding-mllm-updates-283471.json) · For each padding side all 392 Jittor LoRA tensors changed between steps 100 and 124. At step 124 each of the 196 A matrices on each side differed from its PyTorch counterpart by at least 0.02328 in one coordinate. This exceeds the conditional shared-start bound of 0.01352 under ideal AdamW with cosine decay. The inference crash remains unresolved.
+
 [Qwen2-VL initialization](../support/evidence/padding-mllm-meta-283471.json) · With the model structure included, PEFT created the same 196 modules in the same order, but every initial LoRA A matrix differed. On Jittor, constructing just the visual Conv3d on CPU reproduced the random state after model construction and the first A matrix. PyTorch kept this weight on meta and preserved the random state. This offline comparison does not establish the cause of the inference crash.
 
 <a id="d-logprobs-original-cuda-20261209"></a>

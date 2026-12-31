@@ -1,0 +1,116 @@
+{
+  "node": "tests/test_align/test_padding_side.py::test_mllm",
+  "source_sha256": "7214308dee0f4daec87f279149a1bae4bb9022e184cc2f00b0e60d866bff56f0",
+  "config": "padding-mllm-deltas-283471.json",
+  "steps": 124,
+  "scope": "Read-only FP32 checkpoint comparison. No rerun or acceptance change. No original training-time initialization or native step 100 available.",
+  "hash_order": [
+    "candidate_100",
+    "candidate_124",
+    "native_124"
+  ],
+  "padding": {
+    "283017": "left",
+    "283471": "right"
+  },
+  "metrics": [
+    "changed matrices",
+    "minimum across matrices of maximum absolute coordinate difference",
+    "maximum across matrices of maximum absolute coordinate difference"
+  ],
+  "comparisons": {
+    "updates": "candidate 100 vs candidate 124",
+    "cross100_124": "candidate 100 vs native 124",
+    "cross124_124": "candidate 124 vs native 124"
+  },
+  "runs": {
+    "283017": {
+      "hashes": [
+        "096b4027aa43c08177d1804438b603a2f94fd1786c06e2887828a1be654b21ac",
+        "82a2b1e640061a9180bbf52c9e7ec689f651d0a7c32cdebb2e5e34af4048d766",
+        "8e26aea3b0ca7a60853e1fd5e7a84e6f684a76a6399fe3a8c19515229f97dd70"
+      ],
+      "updates": {
+        "A": [
+          196,
+          4.450790584087372e-05,
+          6.518966984003782e-05
+        ],
+        "B": [
+          196,
+          4.1132705518975854e-05,
+          6.151525303721428e-05
+        ]
+      },
+      "cross100_124": {
+        "A": [
+          196,
+          0.023270408622920513,
+          0.05445393547415733
+        ],
+        "B": [
+          196,
+          0.0032117399387061596,
+          0.007404526229947805
+        ]
+      },
+      "cross124_124": {
+        "A": [
+          196,
+          0.023288222029805183,
+          0.05447650887072086
+        ],
+        "B": [
+          196,
+          0.003212733892723918,
+          0.00741503294557333
+        ]
+      }
+    },
+    "283471": {
+      "hashes": [
+        "2731f397fa4163ed6e7764ef9594134cff89b84188b2eb488ce478d784bf8929",
+        "85f8042f90e7996e169dcd5684e1b41018e2a035e388834ca39cb0c1cac76dfb",
+        "fb3538e1103e3b1df6e9e1f2cc4455c950536004153390151f5b812931aa5ed7"
+      ],
+      "updates": {
+        "A": [
+          196,
+          4.347506910562515e-05,
+          6.420002318918705e-05
+        ],
+        "B": [
+          196,
+          4.124263068661094e-05,
+          6.238458445295691e-05
+        ]
+      },
+      "cross100_124": {
+        "A": [
+          196,
+          0.023342042230069637,
+          0.05490311607718468
+        ],
+        "B": [
+          196,
+          0.003255279269069433,
+          0.007454882608726621
+        ]
+      },
+      "cross124_124": {
+        "A": [
+          196,
+          0.023341739550232887,
+          0.054923608899116516
+        ],
+        "B": [
+          196,
+          0.0032567441230639815,
+          0.007466290378943086
+        ]
+      }
+    }
+  },
+  "ideal_pair_bound": 0.013518134881968054,
+  "method": "Assume identical initial weights and contracting decay, exact bias-corrected AdamW with beta1=0.9 and beta2=0.95. For normalized moment weights p and q, sum 2 * lr(t-1) * sqrt(sum(p_i^2 / q_i)) over steps 1 to 124 by Cauchy-Schwarz. lr(k)=0.00005*(1+cos(pi*k/124)). All 100 printed post-step learning rates match lr(t) rounded to eight decimals. Unprinted steps follow the assumed schedule. This conditional bound does not certify the actual optimizer or identify a crash cause."
+}

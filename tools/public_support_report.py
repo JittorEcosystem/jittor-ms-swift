@@ -2596,6 +2596,11 @@ def unit_lines(registry,lock,english):
                '合并比较 196 个 LoRA 权重增量，左右填充间的余弦相似度在 PyTorch 为 0.9753，在 Jittor 为 0.9750。'
                '固定填充方向跨后端比较，左右两组均为 0.0152。推理前保存的权重已出现差异。四次训练打印的 147 个词元及标签一致，未记录完整首批。'
                '两端独立 CPU 构造的 196 个初始 A 矩阵逐位一致，实际训练时的初始化仍待核对。'), '']
+    lines += [('[Padding updates](../support/evidence/padding-mllm-updates-283471.json) · For each padding side all 392 Jittor LoRA tensors changed between steps 100 and 124. '
+               'At step 124 each of the 196 A matrices on each side differed from its PyTorch counterpart by at least 0.02328 in one coordinate. '
+               'This exceeds the conditional shared-start bound of 0.01352 under ideal AdamW with cosine decay. The inference crash remains unresolved.'
+               if english else '[填充训练更新](../support/evidence/padding-mllm-updates-283471.json) · 从第 100 步到第 124 步，左右填充各有 392 个 Jittor LoRA 张量发生变化。'
+               '第 124 步每侧的 196 个 A 矩阵各有至少一个坐标与 PyTorch 相差 0.02328 以上，超过相同初值、理想 AdamW 和余弦学习率假设下的差异上界 0.01352。推理崩溃仍未解决。'), '']
     lines += [('[Qwen2-VL initialization](../support/evidence/padding-mllm-meta-283471.json) · With the model structure included, PEFT created the same 196 modules in the same order, but every initial LoRA A matrix differed. '
                'On Jittor, constructing just the visual Conv3d on CPU reproduced the random state after model construction and the first A matrix. PyTorch kept this weight on meta and preserved the random state. '
                'This offline comparison does not establish the cause of the inference crash.'
