@@ -745,7 +745,6 @@ def repaired_templates(lock):
             ('Janus-Pro-7B', 'f-astra3-janus-pro-cu13-profile-20261219'),
             ('SAIL-VL2-2B', 'f-astra3-sailvl2-cudnn19-profile-20261219'),
             ('DocOwl2', 'f-astra3-docowl2-attention-profile-20261219'),
-            ('Ovis2-2B', 'f-astra3-ovis2-ordered-rms-profile-20261219'),
             ('Ovis1.6-Llama3.2-3B', 'f-astra3-ovis16-siglip-profile-20261219'),
             ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
@@ -1046,6 +1045,23 @@ def accepted_unit_totals(lock):
             and all(r['allocated_gpu_count'] == 1 and r['files_verified'] == 13
                     and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
         raise ValueError('Check DeepSeek-OCR full text assertion')
+    evidence = ROOT / 'support/evidence'
+    ocr = json.loads((evidence / 'f-astra3-ovis2-ordered-rms-profile-20261219.json').read_text())
+    received = json.loads((evidence / 'ovis2-received-278701.json').read_text())
+    native, candidate = ocr['native'], ocr['jittor']
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (ocr['node_id'] == 'tests/test_align/test_template/test_vision.py::test_ovis2'
+            and ocr['node_id'] in data['groups']['F']['cuda']
+            and ocr['upstream_commit'] == native['swift_commit'] == candidate['swift_commit'] == lock['commit']
+            and candidate['fallback_before'] == candidate['fallback_after'] == 0
+            and [native['step'], candidate['step']] == ['278141.0', '278701.0']
+            and native['manifest_sha256'] == received['sha'] and native['media'] == candidate['media']
+            and native['model_revision'] == received['revision'] == '63d303670a24612b2d0dd368490fcd7f75989d73'
+            and received['step'] == candidate['step'] and received['received_sha256'] == candidate['received_sha256']
+            and candidate['ordered_rms'] and native['files_verified'] == received['files_verified'] == 14
+            and all(r['allocated_gpu_count'] == 1
+                    and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
+        raise ValueError('Check Ovis2 prefix assertion')
     verify_ovis_ocr2(lock, data)
     verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
@@ -1348,6 +1364,10 @@ def unit_lines(registry,lock,english):
                'Both templates returned the same click at (246, 113) on both backends. Only the scoped text assertion counts.'
                if english else '[DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md) · 274299.0 / 277991.0。'
                '双端均使用 FlashAttention 2，全文 420 字与原断言一致，仅验收限定配置的文本断言。'), '']
+    lines += [('[Ovis2](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.en.md) · 278141.0 / 278701.0. '
+               'Both templates returned the same click at (246, 113) on both backends. Only the scoped text assertion counts.'
+               if english else '[Ovis2](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md) · 278141.0 / 278701.0。'
+               '两端使用数学 SDPA，前 200 字符与原断言一致，仅验收限定配置的文本断言。'), '']
     lines += ['<a id="chatglm4-317620"></a>', '', '### ChatGLM4', '',
               ('[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.'
                if english else '[工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。'), '']
@@ -1888,6 +1908,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/f-astra3-hunyuanocr-profile-20261218.md',
             'support/evidence/f-astra3-ui-tars-profile-20261218.md',
             'support/evidence/f-astra3-deepseek-ocr-profile-20261219.md',
+            'support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md',
             'support/evidence/e-astra2-chatglm4-profile-20261218.md',
             'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
