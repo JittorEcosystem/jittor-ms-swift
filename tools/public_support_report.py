@@ -721,8 +721,6 @@ def repaired_templates(lock):
             ('Qwen3-VL-4B-Instruct', 'f-astra3-qwen3-vl-profile-20261218'),
             ('InternVL3-8B', 'b-astra2-internvl3-8b-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
-            ('Glyph', 'f-astra3-glyph-profile-20261219'),
-            ('Qwen2.5-VL-7B-Instruct', 'f-astra3-qwen25-vl-batch-profile-20261219'),
             ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
     ]:
@@ -823,7 +821,7 @@ def verify_loader_vision(lock, inventory):
                 and page['upstream_commit'] == pair['pin'] == lock['commit']
                 and n['swift_commit'] == pair['native_swift'] and j['swift_commit'] == pair['swift']
                 and j['official_json_sha256'] == pair['official_sha256']
-                and module.name in ('mllm.py', 'mplug.py') and pair['applied'] != pair['pinned']
+                and module.name in ('mllm.py', 'mplug.py', 'glm.py', 'qwen.py') and pair['applied'] != pair['pinned']
                 and hashlib.sha256(module.read_bytes()).hexdigest() == pair['pinned']
                 and pair['source'] == n['test_sha256'] == j['test_sha256'] == digest
                 and n['manifest_sha256'] == a['asset_sha'] == b['asset_sha'] and n['media'] == j['media']

@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 366 | 258 | 108 | 272 | 143 | 10 | 33 |
+| 634 | 368 | 260 | 108 | 274 | 143 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -157,6 +157,8 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 | [test_keye_vl](../support/evidence/f-astra3-keye-vl-profile-20261219.md) | 277854.0 (qh06) | 277911.0 (qh06) | 双图视觉 SDPA。两端分别通过默认模板与 Jinja 相等断言，均区分小猫和羊群，跨端措辞不同 | 否 |
 | [test_keye_vl_1_5](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.md) | 276045.0 (qh06) | 278096.0 (qh04) | 候选使用视觉 SDPA，单图前 200 字符与原断言一致 | 是 |
 | [test_mplug_owl3](../support/evidence/f-astra3-mplug-owl3-profile-20261219.md) | 276839.0 (qh06) | 277572.0 (qh04) | 候选兼容未创建的钩子表，两模板的 10 字符回复一致 | 是 |
+| [test_glyph](../support/evidence/f-astra3-glyph-profile-20261219.md) | 277580.0 (qh04) | 277890.0 (qh04) | 禁用思考时按分词器补齐一次 /nothink。两端各自的双图模板回复相等，跨端措辞不同 | 否 |
+| [test_qwen2_5_vl_batch_infer](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md) | 277556.0 (qh04) | 277951.0 (qh06) | 两端按处理器默认帧率运行，批量图片与视频回复分别匹配各自的直接生成。跨端图片描述有差异 | 否 |
 
 ### 其他 CUDA 复核
 
@@ -346,8 +348,6 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 | [Qwen3-VL-4B-Instruct](../support/evidence/f-astra3-qwen3-vl-profile-20261218.md) | `test_qwen3_vl` | `276128.0` | 通过 | — |
 | [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.md) | `test_internvl3_8b` | `277208.0` | 通过 | — |
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.md) | `test_yi_vl` | `277438.0` | 通过 | — |
-| [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.md) | `test_glyph` | `277890.0` | 通过 | — |
-| [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | 通过 | — |
 | [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.md) | `test_internvl2_5_mpo` | `278951.0` | 通过 | 通过 · `306550.0` → `319947.0` · [仅复用原生阶段 · 固定归约顺序的 softmax](../support/evidence/mpo-video-l2-319947.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md) | `test_internvl2_5_mpo` | `279267.0` | 通过 | 通过 · `274612.0` → `279267.0` |
 
@@ -533,7 +533,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 272 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 274 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -824,6 +824,8 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_vision.py::test_keye_vl` · [复核证据](../support/evidence/f-astra3-keye-vl-profile-20261219.md)
 - `tests/test_align/test_template/test_vision.py::test_keye_vl_1_5` · [复核证据](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.md)
 - `tests/test_align/test_template/test_vision.py::test_mplug_owl3` · [复核证据](../support/evidence/f-astra3-mplug-owl3-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_glyph` · [复核证据](../support/evidence/f-astra3-glyph-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen2_5_vl_batch_infer` · [复核证据](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.md)
@@ -1163,7 +1165,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 272, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 274, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
