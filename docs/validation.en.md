@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 320 | 212 | 108 | 237 | 140 | 10 | 33 |
+| 634 | 321 | 213 | 108 | 237 | 140 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -426,7 +426,7 @@ On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native bloc
 
 <a id="keye-video-scores"></a>
 
-[Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) passed the prefix assertion in 280731.0 and 280791.0. All 854 parameters and 39 buffers matched, but 2,469,520 scores exceeded tolerance. The first token difference was at step 60.
+[Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) · CUDA v2 accepts the original 200-character assertion for `test_keye_vl_1_5` on Transformers 4.52.4. PyTorch 280731.0 and Jittor 280791.0 each used two RTX 4090 GPUs. All 854 parameters, 39 buffers and four generation inputs matched. Both runs produced finite scores and Jittor recorded zero fallbacks. The test does not assert full replies or scores. The separate L2 check failed on 2,469,520 of 9,116,160 scores with shared inputs. Token 60 differed. Training, recovery and performance do not apply.
 
 <a id="merge-training"></a>
 
