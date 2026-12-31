@@ -11,3 +11,9 @@ The native component in 279920.0 reproduced its first step. Direct candidate loa
 `Transformers 5.13.0, CUDA 13, BF16, JITTOR_GOT_OCR_WELFORD=1, JITTOR_GOT_OCR_SOFTMAX=1, JITTOR_FLASH_ATTN_JITTOR=1, JITTOR_FLASH_ATTN_DIRECT_PACKED=0`
 
 [ff512877](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py) · [bcc7828ff](https://github.com/King-Wood-Shen/jittor/commit/bcc7828ff8401036f6acbc7f6ff5e09319bf7c5f) · [JSON](f-astra3-got-ocr-l2-profile-20261220.json) · [L1](f-astra3-got-ocr-profile-20261218.en.md)
+
+## CUDA v2 review
+
+Each original pytest run used one RTX 4090 on qh04. Dataset paths in both logs point to the same separate Swift copy. At review time all 532 Swift files and the test file in that copy matched ff512877. The 289 input IDs, 128 generated IDs and 217-character replies matched. The test asserts only the first 200 characters.
+
+The [archive review](ocr-archive.json) verified 74,150,400 finite, matching values per side, including 19,438,080 scores. [Load checks](ocr-load-315536.json) 315536.0 and 315536.1 matched 471 parameters and two buffers on the same RTX 4090 on qh04 with zero candidate fallbacks. L1 and L2 apply only to the configuration above. The interpolation failure in 275719.0 and projection discrepancy in 275834.0 remain recorded. No training, recovery or performance target or claim applies, so L3 and L4 are inapplicable.

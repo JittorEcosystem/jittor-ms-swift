@@ -527,7 +527,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{snapshot_label}](validation-status-20261213{suffix}.md)'
     count = len(repaired_templates(lock))
     paired = len(repaired_l2_steps(lock))
-    profile_label = (f'CUDA with fixes · {count} functional passes, including {paired} L2 passes (separate)' if english
+    profile_label = (f'CUDA with fixes · {count} functional passes, including {paired} L2 pass{"" if paired == 1 else "es"} (separate)' if english
                      else f'CUDA 修复配置功能通过 {count} 项，其中 L2 通过 {paired} 项（单列）')
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
     review_label = 'OCR model state and array checks, aligner loss differences' if english else 'OCR 模型状态、数组复核与对齐层训练损失差异'
@@ -548,7 +548,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{prefix_label}]({validation}#prefix-scores-312319)'
     mx_label = 'GPT-OSS · score differences and offline compilation' if english else 'GPT-OSS · 分数差异与离线编译'
     cuda_cell += f'<br>[{mx_label}]({validation}#gpt-oss-check-313733)'
-    qvl_lm = 'Qwen-VL · LMDeploy score differences' if english else 'Qwen-VL · LMDeploy 分数差异'
+    qvl_lm = 'Qwen-VL · LMDeploy caption equality and score differences' if english else 'Qwen-VL · LMDeploy 图像描述相等及分数差异'
     cuda_cell += f'<br>[{qvl_lm}]({validation}#qvl-lmdeploy-311553)'
     valley_label = 'Valley image · matching replies, scores differ' if english else 'Valley 图像 · 回复一致，分数仍有差异'
     cuda_cell += f'<br>[{valley_label}]({validation}#valley-image-318087)'
@@ -594,7 +594,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{dpo_label}]({validation}#dpo-frozen)'
     prefix_label = 'Qwen2-7B prefix scores' if english else 'Qwen2-7B 前缀分数'
     cuda_cell += f'<br>[{prefix_label}]({validation}#qwen2-prefix-scores)'
-    keye_label = 'Keye video scores' if english else 'Keye 视频分数'
+    keye_label = 'Keye video · prefix passed, score L2 failed' if english else 'Keye 视频 · 前缀通过，分数 L2 未通过'
     gemma_audio_label = 'Gemma 3n audio scores' if english else 'Gemma 3n 音频得分'
     cuda_cell += f'<br>[{gemma_audio_label}]({validation}#gemma3n-audio-scores)'
     cuda_cell += f'<br>[{keye_label}]({validation}#keye-video-scores)'
@@ -713,59 +713,11 @@ def repaired_templates(lock):
     rows = []
     for model, stem in [
             ('DeepSeek-R1-Distill', 'e-astra3-deepseek-r1-profile-20261217'),
-            ('DeepSeek-R1-Distill-Qwen-7B (test_tool.py)', 'a-r1-tool-profile-313336'),
-            ('GPT-OSS-20B MXFP4', 'a-gpt-oss-profile-313733'),
-            ('MiniCPM4', 'e-astra3-minicpm4-profile-20261217'),
             ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
-            ('CodeGeeX4', 'e-astra2-codegeex4-profile-20261218'),
-            ('MiMo-7B-RL-0530', 'e-astra2-mimo-profile-20261218'),
-            ('TeleChat2-7B-32K', 'e-astra2-telechat2-profile-20261219'),
-            ('ChatGLM4', 'e-astra2-chatglm4-profile-20261218'),
-            ('HunyuanOCR', 'f-astra3-hunyuanocr-profile-20261218'),
-            ('UI-TARS-2B-SFT', 'f-astra3-ui-tars-profile-20261218'),
-            ('dots.ocr', 'f-astra3-dots-ocr-profile-20261218'),
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
-            ('Qwen3-VL-4B-Instruct', 'f-astra3-qwen3-vl-profile-20261218'),
-            ('gemma-3-4b-it', 'f-astra3-gemma3-vision-profile-20261218'),
-            ('paligemma-3b-mix-224', 'f-astra3-paligemma-profile-20261218'),
-            ('Intern-S1-mini', 'f-astra3-intern-s1-mini-profile-20261218'),
-            ('DeepSeek-OCR-2', 'f-astra3-deepseek-ocr-2-profile-20261218'),
-            ('MiniCPM-V-4', 'f-astra3-minicpm-v-4-profile-20261218'),
-            ('LLaVA-OneVision-1.5-4B-Instruct', 'f-astra3-llava-onevision-15-profile-20261218'),
-            ('Phi-3.5-vision-instruct', 'f-astra3-phi35-vision-profile-20261218'),
-            ('InternVL3-8B', 'b-astra2-internvl3-8b-profile-20261218'),
-            ('Megrez-3B-Omni', 'f-astra3-megrez-omni-profile-20261218'),
-            ('llava-v1.6-mistral-7b-hf', 'f-astra3-llava-hf-profile-20261218'),
-            ('SenseNova-SI-1.1-InternVL3-8B', 'f-astra3-sensenova-si-profile-20261218'),
-            ('llava-v1.6-mistral-7b', 'f-astra3-llava-next-profile-20261218'),
-            ('gemma-4-E2B-it', 'f-astra3-gemma4-vision-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
-            ('mPLUG-Owl3-7B-241101', 'f-astra3-mplug-owl3-profile-20261219'),
-            ('medgemma-4b-it', 'f-astra3-medgemma3-vision-profile-20261219'),
-            ('Valley-Eagle-7B', 'f-astra3-valley-image-profile-20261219'),
-            ('Glyph', 'f-astra3-glyph-profile-20261219'),
-            ('Keye-VL-8B-Preview', 'f-astra3-keye-vl-profile-20261219'),
-            ('Qwen2.5-VL-7B-Instruct', 'f-astra3-qwen25-vl-batch-profile-20261219'),
-            ('DeepSeek-OCR', 'f-astra3-deepseek-ocr-profile-20261219'),
-            ('Unlimited-OCR', 'f-astra3-unlimited-ocr-profile-20261219'),
-            ('Phi-4-multimodal-instruct', 'f-astra3-phi4-vision-profile-20261219'),
-            ('gemma-3-1b-it', 'f-astra3-gemma3-llm-profile-20261219'),
-            ('Keye-VL-1_5-8B', 'f-astra3-keye-vl-15-image-profile-20261219'),
-            ('Janus-Pro-7B', 'f-astra3-janus-pro-cu13-profile-20261219'),
-            ('SAIL-VL2-2B', 'f-astra3-sailvl2-cudnn19-profile-20261219'),
-            ('DocOwl2', 'f-astra3-docowl2-attention-profile-20261219'),
-            ('Ovis2-2B', 'f-astra3-ovis2-ordered-rms-profile-20261219'),
-            ('Ovis1.6-Llama3.2-3B', 'f-astra3-ovis16-siglip-profile-20261219'),
-            ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
-            ('Mini-InternVL-Chat-4B-V1-5', 'f-astra3-mini-internvl4b-phi3-profile-20261220'),
-            ('GOT-OCR HF', 'f-astra3-got-ocr-l2-profile-20261220'),
-            ('OvisOCR2', 'f-astra3-ovisocr2-l2-profile-20261220'),
-            ('paligemma2-3b-ft-docci-448', 'f-astra3-paligemma2-profile-20261220'),
-            ('PaddleOCR-VL-1.5', 'f-astra3-paddleocr-vl15-profile-20261220'),
-            ('GLM-OCR', 'f-astra3-glm-ocr-profile-20261220'),
-            ('gemma-3n-E2B-it', 'f-astra3-gemma3n-profile-20261220'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
@@ -783,80 +735,47 @@ def repaired_templates(lock):
     return rows
 
 
+def verify_legacy_mpo_video(lock):
+    stem = 'f-astra3-internvl25-mpo-video-profile-20261219'
+    evidence = ROOT / 'support/evidence'
+    old = json.loads((evidence / (stem + '.json')).read_text())
+    step = old['jittor']['step']
+    if not (old['baseline_accepted'] is False and old['upstream_commit'] == lock['commit']
+            and old['jittor']['allocated_gpu_count'] == 1
+            and old['jittor']['fallback_before'] == old['jittor']['fallback_after'] == 0):
+        raise ValueError('Review the legacy MPO video profile')
+    data = json.loads((evidence / 'mpo-video-l2-319947.json').read_text())
+    native, jt, pair = data['native'], data['jittor'], data['comparison']
+    identity = ('test_sha256', 'framework_source_commit', 'media_sha256', 'generated_ids_sha256', 'transformers')
+    ok = (all(data[k] == old['jittor'][k] for k in identity)
+          and data['node_id'] == old['node_id'] and data['model'] == old['model']
+          and data['upstream_commit'] == lock['commit'] and data['baseline_accepted'] is False
+          and step == '278951.0' and native['step'] == '306550.0' and jt['step'] == '319947.0'
+          and native['step_exit'] == '1:0' and native['phase_complete'] is True
+          and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+          and jt['step_exit'] == '0:0' and jt['original_assertion'] is True and jt['fallback'] == 0
+          and jt['prefill_calls'] == 24 and jt['decode_calls'] == 1680
+          and data['parameters_verified'] == 637 and data['assets_verified'] == 20
+          and all(pair[k] is True for k in ('same_response', 'same_tokens', 'finite'))
+          and pair['shape'] == [71, 151674] and pair['compared'] == 10768854
+          and pair['atol'] == pair['rtol'] == 0.01 and pair['over'] == pair['different'] == pair['max_abs'] == 0
+          and native['scores_sha256'] == jt['scores_sha256']
+          == '53c594164d98a16c4db379694dc19d1faf0567ee4b2d675bd30f9b0effb22df0')
+    if not ok:
+        raise ValueError('Review video score evidence: ' + stem)
+
+
 def repaired_l2_steps(lock):
     """Keep numerical evidence within the exact repaired profile that produced it."""
     steps = {}
     for _, _, step, stem in repaired_templates(lock):
-        if stem == 'f-astra3-internvl25-mpo-video-profile-20261219':
-            evidence = ROOT / 'support/evidence'
-            old = json.loads((evidence / (stem + '.json')).read_text())
-            data = json.loads((evidence / 'mpo-video-l2-319947.json').read_text())
-            native, jt, pair = data['native'], data['jittor'], data['comparison']
-            identity = ('test_sha256', 'framework_source_commit', 'media_sha256', 'generated_ids_sha256', 'transformers')
-            ok = (all(data[k] == old['jittor'][k] for k in identity)
-                  and data['node_id'] == old['node_id'] and data['model'] == old['model']
-                  and data['upstream_commit'] == lock['commit'] and data['baseline_accepted'] is False
-                  and step == '278951.0' and native['step'] == '306550.0' and jt['step'] == '319947.0'
-                  and native['step_exit'] == '1:0' and native['phase_complete'] is True
-                  and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
-                  and jt['step_exit'] == '0:0' and jt['original_assertion'] is True and jt['fallback'] == 0
-                  and jt['prefill_calls'] == 24 and jt['decode_calls'] == 1680
-                  and data['parameters_verified'] == 637 and data['assets_verified'] == 20
-                  and all(pair[k] is True for k in ('same_response', 'same_tokens', 'finite'))
-                  and pair['shape'] == [71, 151674] and pair['compared'] == 10768854
-                  and pair['atol'] == pair['rtol'] == 0.01 and pair['over'] == pair['different'] == pair['max_abs'] == 0
-                  and native['scores_sha256'] == jt['scores_sha256']
-                  == '53c594164d98a16c4db379694dc19d1faf0567ee4b2d675bd30f9b0effb22df0')
-            if not ok:
-                raise ValueError('Review video score evidence: ' + stem)
-            steps[stem] = (native['step'], jt['step'])
-            continue
-        if stem == 'a-r1-tool-profile-313336':
-            evidence = ROOT / 'support/evidence'
-            old = json.loads((evidence / (stem + '.json')).read_text())
-            data = json.loads((evidence / 'r1-tool-l2-317722.json').read_text())
-            pin = json.loads((ROOT / 'compatibility.json').read_text())
-            native, jt, pair = data['native'], data['jittor'], data['comparison']
-            identity = ('node_id', 'upstream_commit', 'test_sha256', 'profile', 'model', 'revision', 'transformers')
-            ok = (all(data[k] == old[k] for k in identity)
-                  and data['node_id'] == pair['node'] == 'tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill'
-                  and data['upstream_commit'] == lock['commit']
-                  and data['sha256']['adapter.py'] == old['sha256']['adapter.py']
-                  and data['framework_source_commit'] == pin['framework_source_commit']
-                  and data['baseline_accepted'] is False and data['full_model_L2_pass'] is True
-                  and native == old['native'] and native['step'] == pair['native'] == '313335.0'
-                  and step == old['jittor']['step'] == '313336.0'
-                  and jt['step'] == pair['candidate'] == '317722.0'
-                  and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
-                  and native['exit'] == jt['exit'] == '0:0'
-                  and jt['flash']['hits'] == 1064 and jt['fallback'] == 0
-                  and data['finite'] is True and data['prompt_tokens'] == 105
-                  and all(pair[k] is True for k in ('complete', 'same_inputs', 'same_tokens', 'same_text'))
-                  and pair['state_entries'] == 340 and pair['state_diff'] == []
-                  and pair['matched_prefix'] == 38 and pair['compared'] == 5778432
-                  and pair['over'] == pair['max_abs'] == 0
-                  and pair['native_sha'] == pair['candidate_sha'] == native['score_sha256'])
-            if not ok:
-                raise ValueError('Review paired numerical evidence: ' + stem)
-            steps[stem] = (native['step'], jt['step'])
-            continue
         if stem not in {
             'f-astra3-internvl25-mpo-image-profile-20261219',
-            'f-astra3-mini-internvl4b-phi3-profile-20261220',
-            'f-astra3-got-ocr-l2-profile-20261220',
-            'f-astra3-ovisocr2-l2-profile-20261220',
         }:
             continue
         data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         native, comparison = data['native'], data.get('comparison')
-        if stem.startswith('f-astra3-mini-internvl4b-'):
-            # Only the successful native phase of 269091.0 is reused.
-            ok = (native['native_pytest_exit'] == native['native_control_exit'] == 0
-                  and comparison['weight_digest_match'] is True
-                  and comparison['prefixes_and_generated_ids_exact'] is True
-                  and comparison['exact_fp32_score_arrays'] == 274
-                  and data['control']['fallback_before'] == data['control']['fallback_after'] == 0)
-        elif stem.startswith('f-astra3-internvl25-mpo-image-'):
+        if stem.startswith('f-astra3-internvl25-mpo-image-'):
             audit = json.loads((ROOT / 'support/evidence/mpo-image-audit-279267.json').read_text())
             source = audit['source_review']
             ok = (audit['nodeid'] == data['node_id'] and audit['source_sha256'] == data['source_sha256']
@@ -887,6 +806,226 @@ def repaired_l2_steps(lock):
     return steps
 
 
+def loader_vision_pairs():
+    return json.loads((ROOT / 'support/evidence/vision-loader-pairs-20261231.json').read_text())
+
+
+def verify_loader_vision(lock, inventory):
+    snapshot = ROOT / 'upstream/snapshot'
+    digest = hashlib.sha256((snapshot / 'tests/test_align/test_template/test_vision.py').read_bytes()).hexdigest()
+    for node, pair in loader_vision_pairs().items():
+        page = json.loads((ROOT / pair['file']).read_text())
+        n, j = page['native'], page['jittor']
+        a, b = pair['runs']
+        module = snapshot / 'source/swift' / pair['changed_file']
+        if not (node == page['node_id'] == pair['node'] and node in inventory['groups']['F']['cuda']
+                and page['upstream_commit'] == pair['pin'] == lock['commit']
+                and n['swift_commit'] == pair['native_swift'] and j['swift_commit'] == pair['swift']
+                and j['official_json_sha256'] == pair['official_sha256']
+                and module.name in ('mllm.py', 'mplug.py', 'glm.py', 'qwen.py') and pair['applied'] != pair['pinned']
+                and hashlib.sha256(module.read_bytes()).hexdigest() == pair['pinned']
+                and pair['source'] == n['test_sha256'] == j['test_sha256'] == digest
+                and n['manifest_sha256'] == a['asset_sha'] == b['asset_sha'] and n['media'] == j['media']
+                and n['model_revision'] == a['revision'] == b['revision']
+                and j['fallback_before'] == j['fallback_after'] == 0
+                and a['raw'] == n['hashes']['raw.log'] and b['raw'] == j['raw_log_sha256']
+                and a['junit'] == n['hashes']['junit.xml'] and b['junit'] == j['junit_xml_sha256']
+                and pair['text_equal'] == (a['replies'] == b['replies'])
+                and all(r['step'] == t['step'] and r['host'] == t['host'] and r['allocated_gpu_count'] == t['gpu_count'] == 1
+                        for r, t in [(n, a), (j, b)])):
+            raise ValueError('Check adapted vision loader ' + node)
+
+
+def versioned_vision_pairs():
+    return json.loads((ROOT / 'support/evidence/vision-version-pairs-20261231.json').read_text())
+
+
+def verify_versioned_vision(lock, inventory):
+    digest = hashlib.sha256((ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py').read_bytes()).hexdigest()
+    for node, item in versioned_vision_pairs().items():
+        evidence = json.loads((ROOT / item['file']).read_text())
+        n, j = evidence['native'], evidence['jittor']
+        a, b = item['runs']
+        if not (node == evidence['node_id'] == item['node'] and node in inventory['groups']['F']['cuda']
+                and item['source'] == n['test_sha256'] == j['test_sha256'] == digest
+                and evidence['upstream_commit'] == lock['commit'] and item['model'] == evidence['model']
+                and n['manifest_sha256'] == j['manifest_sha256'] and n['media'] == j['media']
+                and n['model_revision'] == j['model_revision'] and a['version'] == b['version']
+                and j['fallback_before'] == j['fallback_after'] == 0
+                and all(run['step'] == row['step'] and run['host'] == row['host']
+                        and run['allocated_gpu_count'] == row['gpus'] == 1 and run['transformers'] == row['version']
+                        and run['hashes']['receipt.json'] == row['receipt'] and run['hashes']['junit.xml'] == row['junit']
+                        and run['hashes']['raw.log'] == row['raw'] for run, row in [(n, a), (j, b)])):
+            raise ValueError('Check vision version profile ' + node)
+        if node.endswith('::test_gemma3n'):
+            if b['step'] != '282962.0' or item['characters'] != 200 or a['reply'] == b['reply']:
+                raise ValueError('Check Gemma3n instrumented prefix')
+        elif a['reply'] != item['asserted'] or b['reply'] != item['asserted']:
+            raise ValueError('Check full vision reply ' + node)
+
+
+def vision_pairs():
+    return json.loads((ROOT / 'support/evidence/vision-pairs-20261231.json').read_text())
+
+
+def verify_vision_pairs(lock, inventory):
+    path = 'tests/test_align/test_template/test_vision.py'
+    digest = hashlib.sha256((ROOT / 'upstream/snapshot' / path).read_bytes()).hexdigest()
+    pairs = vision_pairs()
+    for node, pair in pairs.items():
+        evidence = json.loads((ROOT / pair['file']).read_text())
+        a, b = pair['runs']
+        n, j = evidence['native'], evidence['jittor']
+        if not (node.startswith(path + '::test_') and node in inventory['groups']['F']['cuda']
+                and node == evidence['node_id'] == pair['node'] and pair['model'] == evidence['model']
+                and pair['pin'] == evidence['upstream_commit'] == pair['candidate_commit'] == lock['commit']
+                and pair['official_sha256'] == j['official_json_sha256']
+                and pair['source'] == n['test_sha256'] == j['test_sha256'] == digest
+                and j['fallback_before'] == j['fallback_after'] == 0
+                and a['asset_sha'] == b['asset_sha'] == n['manifest_sha256']
+                and a['files'] == b['files'] == n['files_verified']
+                and a['revision'] == b['revision'] == n['model_revision']
+                and a['media'] == b['media'] == [item[1] for item in n['media']]
+                and n['media'] == j['media'] and a['media']
+                and pair['text_equal'] == (a['replies'] == b['replies'])
+                and all(r['step'] == run['step'] and r['host'] == run['host']
+                        and r['gpu_count'] == run['allocated_gpu_count'] == 1
+                        and len(r['replies']) == len(r['chars']) and min(r['chars']) > 0
+                        and all(len(h) == 64 for h in r['replies']) for r, run in [(a, n), (b, j)])):
+            raise ValueError('Check CUDA vision profile ' + node)
+        for field, filename, name in [('raw', 'raw.log', 'raw_log'), ('junit', 'junit.xml', 'junit_xml'),
+                                      ('receipt', 'receipt.json', 'receipt'), ('received', 'received.json', 'received')]:
+            if a[field] != n['hashes'][filename] or b[field] != j[name + '_sha256']:
+                raise ValueError('Check archived ' + field + ' for ' + node)
+
+
+def verify_ovis_ocr2(lock, inventory):
+    node = 'tests/test_align/test_template/test_vision.py::test_ovis_ocr2'
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'f-astra3-ovisocr2-l2-profile-20261220.json').read_text())
+    archive = json.loads((evidence / 'ocr-archive.json').read_text())[node]
+    inputs = json.loads((evidence / 'ovisocr2-template-inputs-20261230.json').read_text())
+    state, = [r for r in json.loads((evidence / 'ocr-load-315536.json').read_text()) if r['node'] == node]
+    source = ROOT / 'upstream/snapshot' / node.partition('::')[0]
+    pair, native, jt = data['comparison'], data['native'], data['jittor']
+    replay = inputs['output_replay']
+    if not (node in inventory['groups']['F']['cuda'] and data['node_id'] == inputs['node'] == node
+            and hashlib.sha256(source.read_bytes()).hexdigest() == replay['test_sha256']
+            and data['upstream_commit'] == state['upstream'] == lock['commit']
+            and data['model'] == inputs['model'] == 'ATH-MaaS/OvisOCR2'
+            and state['model_revision'] == inputs['revision'] and data['media_sha256'] == inputs['image_sha256']
+            and inputs['historical_raw_log_sha256'] == [r['hashes']['raw.log'] for r in (native, jt)]
+            and [native['step'], jt['step']] == archive['steps'] == inputs['historical_steps'] == ['280243.0', '280810.0']
+            and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+            and jt['fallback_before'] == jt['fallback_after'] == state['candidate_fallback'] == 0
+            and inputs['shared_result']['count'] == data['input_ids_count'] == 933
+            and inputs['keyword_control']['version'] == 'v3'
+            and replay['sides']['native'] == replay['sides']['candidate']
+            and replay['sides']['native']['exact'] is True and replay['sides']['native']['hit'] == [226]
+            and data['full_model_L2_pass'] is True and pair['pass'] is True and not pair['errors'] and not pair['missing']
+            and data['atol'] == data['rtol'] == 0.01 and pair['exact'] == pair['count'] == archive['arrays'] == 250
+            and archive['finite_equal'] == 79049728 and archive['logits'] == 56120320
+            and archive == state['prior'] and state['parameter']['count'] == 473 and state['buffer']['count'] == 3
+            and [r['step'] for r in state['runs']] == ['315538.0', '315538.1']
+            and all(r['exit'] == '0:0' and r['gpu'] == '1 × RTX 4090' for r in state['runs'])):
+        raise ValueError('Review OvisOCR2 profile evidence')
+
+
+def verify_got_image(lock, inventory):
+    node = 'tests/test_align/test_template/test_vision.py::test_got_ocr_hf'
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'f-astra3-got-ocr-l2-profile-20261220.json').read_text())
+    archive = json.loads((evidence / 'ocr-archive.json').read_text())[node]
+    states = json.loads((evidence / 'ocr-load-315536.json').read_text())
+    state, = [row for row in states if row['node'] == node]
+    pair, native, jt = data['comparison'], data['native'], data['jittor']
+    source = ROOT / 'upstream/snapshot' / node.partition('::')[0]
+    if not (node in inventory['groups']['F']['cuda'] and data['node_id'] == node
+            and hashlib.sha256(source.read_bytes()).hexdigest() == 'dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0'
+            and data['upstream_commit'] == state['upstream'] == lock['commit']
+            and [native['step'], jt['step']] == archive['steps'] == ['279410.0', '280049.0']
+            and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+            and jt['fallback_before'] == jt['fallback_after'] == state['candidate_fallback'] == 0
+            and native['assets'] == jt['assets'] and len(jt['assets']) == 8
+            and data['full_model_L2_pass'] is True and pair['pass'] is True and not pair['errors']
+            and pair['atol'] == pair['rtol'] == 0.01 and pair['hashes_equal'] == pair['count'] == archive['arrays'] == 145
+            and archive['finite_equal'] == 74150400 and archive['logits'] == 19438080
+            and archive == state['prior'] and state['parameter']['count'] == 471 and state['buffer']['count'] == 2
+            and [r['step'] for r in state['runs']] == ['315536.0', '315536.1']
+            and all(r['exit'] == '0:0' and r['gpu'] == '1 × RTX 4090' for r in state['runs'])):
+        raise ValueError('Review GOT-OCR HF CUDA evidence')
+
+
+def verify_phi3_eager(lock, inventory):
+    node = 'tests/test_align/test_template/test_vision.py::test_internvl2_phi3'
+    evidence = ROOT / 'support/evidence'
+    path = evidence / 'f-astra3-mini-internvl4b-phi3-profile-20261220.json'
+    profile = json.loads(path.read_text())
+    state = json.loads((evidence / 'phi3-buffers-315743.json').read_text())
+    audit = json.loads((evidence / 'phi3-eager-v2-279445.json').read_text())
+    source = ROOT / 'upstream/snapshot' / node.partition('::')[0]
+    native, jt, control = (profile[k] for k in ('native', 'jittor', 'control'))
+    pair = profile['comparison']
+    ids = audit['input_and_output_id_sha256']
+    if not (node in inventory['groups']['B']['cuda'] and profile['node_id'] == state['node'] == audit['node'] == node
+            and profile['upstream_commit'] == audit['upstream_commit'] == lock['commit']
+            and profile['source_sha256'] == hashlib.sha256(source.read_bytes()).hexdigest()
+            and audit['archived_swift_and_test_files'] == 533
+            and audit['profile_sha256'] == state['prior_sha256'] == hashlib.sha256(path.read_bytes()).hexdigest()
+            and native['step'] == audit['native_phase_only'] == '269091.0' and native['job_state'] == 'FAILED'
+            and native['native_pytest_exit'] == native['native_control_exit'] == 0
+            and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == control['allocated_gpu_count'] == 1
+            and [audit['native_official'], jt['step'], control['step']] == ['253541.0', '279445.0', '279549.0']
+            and set(ids) == {'253541.0', '269091.0', '279445.0', '279549.0'} and len(set(ids.values())) == 1
+            and all(r['fallback_before'] == r['fallback_after'] == 0
+                    and audit['runs'][r['step']]['xml'] == r['hashes']['numeric.xml']
+                    and audit['runs'][r['step']]['log'] == r['hashes']['raw.log'] for r in (jt, control))
+            and state['candidate_fallbacks'] == state['buffers'] == 0 and state['unmaterialized_at_load'] == 32
+            and pair['parameters'] == state['parameters'] == 541 and pair['elements'] == state['values'] == 4146855936
+            and pair['weight_digest_match'] is True and pair['prefixes_and_generated_ids_exact'] is True
+            and pair['exact_fp32_score_arrays'] == 274 and audit['generated'] == [21, 104, 21, 128]
+            and audit['finite_equal_scores'] == state['prior']['scores'] == 274 * 32020):
+        raise ValueError('Review Phi-3 eager CUDA evidence')
+
+
+def verify_r1_tool(lock, inventory):
+    stem = 'a-r1-tool-profile-313336'
+    step = '313336.0'
+    evidence = ROOT / 'support/evidence'
+    old = json.loads((evidence / (stem + '.json')).read_text())
+    data = json.loads((evidence / 'r1-tool-l2-317722.json').read_text())
+    pin = json.loads((ROOT / 'compatibility.json').read_text())
+    native, jt, pair = data['native'], data['jittor'], data['comparison']
+    identity = ('node_id', 'upstream_commit', 'test_sha256', 'profile', 'model', 'revision', 'transformers')
+    ok = (all(data[k] == old[k] for k in identity)
+          and data['node_id'] == pair['node'] == 'tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill'
+          and data['upstream_commit'] == lock['commit']
+          and data['sha256']['adapter.py'] == old['sha256']['adapter.py']
+          and data['framework_source_commit'] == pin['framework_source_commit']
+          and data['baseline_accepted'] is False and data['full_model_L2_pass'] is True
+          and native == old['native'] and native['step'] == pair['native'] == '313335.0'
+          and step == old['jittor']['step'] == '313336.0'
+          and jt['step'] == pair['candidate'] == '317722.0'
+          and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+          and native['exit'] == jt['exit'] == '0:0'
+          and jt['flash']['hits'] == 1064 and jt['fallback'] == 0
+          and data['finite'] is True and data['prompt_tokens'] == 105
+          and all(pair[k] is True for k in ('complete', 'same_inputs', 'same_tokens', 'same_text'))
+          and pair['state_entries'] == 340 and pair['state_diff'] == []
+          and pair['matched_prefix'] == 38 and pair['compared'] == 5778432
+          and pair['over'] == pair['max_abs'] == 0
+          and pair['native_sha'] == pair['candidate_sha'] == native['score_sha256'])
+    if not ok:
+        raise ValueError('Review paired numerical evidence: ' + stem)
+    run = old['jittor']
+    source = ROOT / 'upstream/snapshot' / data['node_id'].partition('::')[0]
+    if not (data['node_id'] in inventory['groups']['B']['cuda']
+            and hashlib.sha256(source.read_bytes()).hexdigest() == data['test_sha256']
+            and old['baseline_accepted'] is False and run['allocated_gpu_count'] == 1
+            and run['exit'] == '0:0' and run['fallback_before'] == run['fallback_after'] == 0):
+        raise ValueError('Review R1 tool pytest evidence')
+
+
 def verify_qwen3_pinned(lock, inventory):
     node = 'tests/test_align/test_template/test_llm.py::test_qwen3'
     source = ROOT / 'upstream/snapshot' / node.partition('::')[0]
@@ -909,7 +1048,337 @@ def verify_qwen3_pinned(lock, inventory):
 
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    mpo = json.loads((ROOT / 'support/evidence/mpo-video-324100.json').read_text())
+    video_source = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_video.py'
+    if not (mpo['node'] == 'tests/test_align/test_template/test_video.py::test_internvl2_5_mpo'
+            and mpo['node'] in data['groups']['F']['cuda'] and mpo['commit'] == lock['commit']
+            and mpo['source_sha256'] == hashlib.sha256(video_source.read_bytes()).hexdigest()
+            and mpo['steps'] == ['324080.0', '324100.0'] and mpo['fallback'] == [0, 0]
+            and mpo['weights']['all_values_match'] and mpo['weights']['parameters'] == 637
+            and mpo['transformers'] == '4.56.2' and mpo['gpu_count_per_step'] == 1):
+        raise ValueError('Check the pinned InternVL2.5 MPO video pair')
+    verify_legacy_mpo_video(lock)
     verify_qwen3_pinned(lock, data)
+    evidence = ROOT / 'support/evidence'
+    omni = json.loads((evidence / 'f-astra3-megrez-omni-profile-20261218.json').read_text())
+    weather = json.loads((evidence / 'megrez-omni-277131.json').read_text())
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (omni['node_id'] == weather['node'] in data['groups']['F']['cuda']
+            and omni['upstream_commit'] == lock['commit'] and len(weather['runs']) == 2
+            and omni['jittor']['fallback_before'] == omni['jittor']['fallback_after'] == 0):
+        raise ValueError('Check Megrez Omni template evidence')
+    for name, step, rec in zip(('native', 'jittor'), ('276893.0', '277131.0'), weather['runs']):
+        run = omni[name]
+        logs = run['hashes'] if name == 'native' else {
+            'raw.log': run['raw_log_sha256'], 'junit.xml': run['junit_xml_sha256'],
+            'receipt.json': run['receipt_sha256'], 'received.json': run['received_sha256']}
+        if not (run['step'] == rec['step'] == step and run['allocated_gpu_count'] == 1
+                and run['test_sha256'] == rec['source'] == hashlib.sha256(pinned.read_bytes()).hexdigest()
+                and run['swift_commit'] == rec['loader'] == omni['loader_commit']
+                and rec['manifest'] == omni['native']['manifest_sha256'] and rec['files'] == 29
+                and rec['media'] == run['media'] == omni['native']['media']
+                and rec['audio'] == run['audio_sha256'] == omni['native']['audio_sha256']
+                and all(rec['hashes'][k] == v for k, v in logs.items())
+                and rec['chars'] == 99 and rec['weather'] == weather['weather_sha256']
+                and rec['weather'] == 'd93816296635f8dd14a349a76b35287239ebbfc748b38bd628f60dd39a0d3161'):
+            raise ValueError('Check Megrez Omni run ' + step)
+    hun = json.loads((evidence / 'f-astra3-hunyuanocr-profile-20261218.json').read_text())
+    review = json.loads((evidence / 'hunyuanocr-275444.json').read_text())
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (hun['node_id'] == review['node'] in data['groups']['F']['cuda']
+            and hun['upstream_commit'] == lock['commit']
+            and hun['jittor']['fallback_before'] == hun['jittor']['fallback_after'] == 0
+            and len({h for item in review['sides'].values() for h in item['responses']}) == 1):
+        raise ValueError('Check HunyuanOCR template evidence')
+    for side, step in [('native', '275348.0'), ('jittor', '275444.0')]:
+        run, record = hun[side], review['sides'][side]
+        if not (run['step'] == record['step'] == step and run['allocated_gpu_count'] == 1
+                and run['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest()
+                and run['raw_log_sha256'] == record['log'] and run['junit_xml_sha256'] == record['xml']
+                and record['pinned_swift_files'] == 532 and record['lengths'] == [266, 266]
+                and len(record['responses']) == 2 and all(len(h) == 64 for h in record['responses'])):
+            raise ValueError('Check HunyuanOCR run ' + step)
+    evidence = ROOT / 'support/evidence'
+    ui = json.loads((evidence / 'f-astra3-ui-tars-profile-20261218.json').read_text())
+    review = json.loads((evidence / 'ui-tars-input-rotary-20261230.json').read_text())
+    reply = review['archived_reply']
+    runs = [ui['native'], ui['jittor']]
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (ui['node_id'] == review['node'] in data['groups']['F']['cuda']
+            and ui['upstream_commit'] == lock['commit']
+            and ui['jittor']['fallback_before'] == ui['jittor']['fallback_after'] == 0
+            and review['historical_steps'] == [r['step'] for r in runs] == ['275432.0', '275619.0']
+            and review['raw_sha256'] == [r['raw_log_sha256'] for r in runs]
+            and all(r['allocated_gpu_count'] == 1 and r['test_sha256'] == review['test_sha256'] for r in runs)
+            and hashlib.sha256(pinned.read_bytes()).hexdigest() == review['test_sha256']
+            and reply['matched'] and reply['records'] == 4 and reply['tokens'] == 75
+            and reply['action'] == 'click' and reply['point'] == [246, 113] and not reply['gui_executed']):
+        raise ValueError('Check UI-TARS template evidence')
+    video = json.loads((ROOT / 'support/evidence/qwen25-video-324056.json').read_text())
+    path = 'tests/test_align/test_vllm_vlm.py'
+    native, candidate = video['load_only']
+    runs = video['official']
+    if not (video['node'] == path + '::test_qwen2_5_vl_video' and video['node'] in data['groups']['B']['cuda']
+            and hashlib.sha256((ROOT / 'upstream/snapshot' / path).read_bytes()).hexdigest() == video['source']
+            and runs['307014.0']['native'] and not runs['312953.0']['native']
+            and all(r['pytest'] and r['gpus'] == 1 and r['output'] == 64 for r in runs.values())
+            and [native['step'], candidate['step']] == ['324037.0', '324056.0']
+            and all(r['source_count'] == 824 and r['gpu_count'] == 1 and r['tied'] for r in video['load_only'])
+            and native['source_digest'] == candidate['source_digest'] and candidate['fallback'] == 0
+            and [native['targets'], candidate['targets']] == [644, 580]
+            and video['language_cache']['unequal'] == 103 and not video['comparison']['all_scores']):
+        raise ValueError('Check scoped Qwen2.5-VL video assertion and load records')
+    evidence = ROOT / 'support/evidence'
+    ocr = json.loads((evidence / 'f-astra3-deepseek-ocr-profile-20261219.json').read_text())
+    native, candidate = ocr['native'], ocr['jittor']
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (ocr['node_id'] == 'tests/test_align/test_template/test_vision.py::test_deepseek_ocr'
+            and ocr['node_id'] in data['groups']['F']['cuda']
+            and ocr['upstream_commit'] == native['swift_commit'] == candidate['swift_commit'] == lock['commit']
+            and candidate['fallback_before'] == candidate['fallback_after'] == 0
+            and [native['step'], candidate['step']] == ['274299.0', '277991.0']
+            and native['manifest_sha256'] == candidate['manifest_sha256'] and native['media'] == candidate['media']
+            and native['model_revision'] == candidate['model_revision'] == '99e7e2063f5efd86e50e69c41d37f53b1438caad'
+            and all(r['allocated_gpu_count'] == 1 and r['files_verified'] == 13
+                    and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
+        raise ValueError('Check DeepSeek-OCR full text assertion')
+    evidence = ROOT / 'support/evidence'
+    ocr = json.loads((evidence / 'f-astra3-ovis2-ordered-rms-profile-20261219.json').read_text())
+    received = json.loads((evidence / 'ovis2-received-278701.json').read_text())
+    native, candidate = ocr['native'], ocr['jittor']
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (ocr['node_id'] == 'tests/test_align/test_template/test_vision.py::test_ovis2'
+            and ocr['node_id'] in data['groups']['F']['cuda']
+            and ocr['upstream_commit'] == native['swift_commit'] == candidate['swift_commit'] == lock['commit']
+            and candidate['fallback_before'] == candidate['fallback_after'] == 0
+            and [native['step'], candidate['step']] == ['278141.0', '278701.0']
+            and native['manifest_sha256'] == received['sha'] and native['media'] == candidate['media']
+            and native['model_revision'] == received['revision'] == '63d303670a24612b2d0dd368490fcd7f75989d73'
+            and received['step'] == candidate['step'] and received['received_sha256'] == candidate['received_sha256']
+            and candidate['ordered_rms'] and native['files_verified'] == received['files_verified'] == 14
+            and all(r['allocated_gpu_count'] == 1
+                    and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
+        raise ValueError('Check Ovis2 prefix assertion')
+    evidence = ROOT / 'support/evidence'
+    hun = json.loads((evidence / 'f-astra3-dots-ocr-profile-20261218.json').read_text())
+    review = json.loads((evidence / 'dots-ocr-275802.json').read_text())
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (hun['node_id'] == review['node'] in data['groups']['F']['cuda']
+            and hun['upstream_commit'] == lock['commit']
+            and hun['jittor']['fallback_before'] == hun['jittor']['fallback_after'] == 0
+            and hun['files_verified'] == 16 and hun['cross_backend_text_equal'] is False
+            and hun['native']['image_sha256'] == hun['jittor']['image_sha256']
+            and len({h for item in review['sides'].values() for h in item['responses']}) == 2):
+        raise ValueError('Check dots.ocr template evidence')
+    for side, step in [('native', '275359.0'), ('jittor', '275802.0')]:
+        run, record = hun[side], review['sides'][side]
+        if not (run['step'] == record['step'] == step and run['allocated_gpu_count'] == 1
+                and run['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest()
+                and run['raw_log_sha256'] == record['log'] and run['junit_xml_sha256'] == record['xml']
+                and record['pinned_swift_files'] == 532 and len(set(record['responses'])) == 1
+                and len(record['responses']) == 2 and all(len(h) == 64 for h in record['responses'])):
+            raise ValueError('Check dots.ocr run ' + step)
+    evidence = ROOT / 'support/evidence'
+    ocr = json.loads((evidence / 'f-astra3-unlimited-ocr-profile-20261219.json').read_text())
+    output = json.loads((evidence / 'unlimited-ocr-278000.json').read_text())
+    native, candidate = ocr['native'], ocr['jittor']
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (ocr['node_id'] == 'tests/test_align/test_template/test_vision.py::test_unlimited_ocr'
+            and output['node'] == ocr['node_id'] and output['non_box_text_matches'] and output['partial_sixth_box']
+            and [r['raw'] for r in output['runs']] == [native['raw_log_sha256'], candidate['raw_log_sha256']]
+            and ocr['node_id'] in data['groups']['F']['cuda']
+            and ocr['upstream_commit'] == native['swift_commit'] == candidate['swift_commit'] == lock['commit']
+            and candidate['fallback_before'] == candidate['fallback_after'] == 0
+            and [native['step'], candidate['step']] == ['275395.0', '278000.0']
+            and native['manifest_sha256'] == candidate['manifest_sha256'] and native['media'] == candidate['media']
+            and native['model_revision'] == candidate['model_revision'] == 'cd0bb2cd523778810abb511e84013ca7823075db'
+            and all(r['allocated_gpu_count'] == 1 and r['files_verified'] == 16
+                    and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
+        raise ValueError('Check Unlimited-OCR print test')
+    evidence = ROOT / 'support/evidence'
+    ocr = json.loads((evidence / 'f-astra3-janus-pro-cu13-profile-20261219.json').read_text())
+    received = json.loads((evidence / 'janus7-278399.json').read_text())
+    native, candidate = ocr['native'], ocr['jittor']
+    pinned = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py'
+    if not (ocr['node_id'] == 'tests/test_align/test_template/test_vision.py::test_deepseek_janus'
+            and ocr['node_id'] in data['groups']['F']['cuda']
+            and ocr['upstream_commit'] == candidate['swift_commit'] == lock['commit']
+            and candidate['fallback_before'] == candidate['fallback_after'] == 0
+            and [native['step'], candidate['step']] == ['278103.0', '278399.0']
+            and native['manifest_sha256'] == received['manifest'] and native['media'] == candidate['media']
+            and native['model_revision'] == received['revision'] == 'a04c1cea177b70158b2fac94a0c1cfe9bc399943'
+            and native['vendor_commit'] == candidate['vendor_commit'] == '1daa72fa409002d40931bd7b36a9280362469ead'
+            and native['files_verified'] == received['files'] == 14 and candidate['received_sha256'] == received['received']
+            and native['cuda_sdpa'] == candidate['cuda_sdpa'] == 'math'
+            and all(r['allocated_gpu_count'] == 1
+                    and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
+        raise ValueError('Check Janus-Pro-7B full text assertion')
+    verify_loader_vision(lock, data)
+    verify_versioned_vision(lock, data)
+    verify_vision_pairs(lock, data)
+    image = json.loads((ROOT / 'support/evidence/qwen25-image-313798.json').read_text())
+    path = 'tests/test_align/test_vllm_vlm.py'
+    native, candidate = image['runs']
+    if not (image['node'] == path + '::test_qwen2_5_vl' and image['node'] in data['groups']['B']['cuda']
+            and hashlib.sha256((ROOT / 'upstream/snapshot' / path).read_bytes()).hexdigest() == image['source']
+            and [native['step'], candidate['step']] == ['306934.0', '313798.0'] and candidate['fallback'] == 0
+            and all(r['gpu_count'] == 1 and r['parameters'] == 3754622976 for r in image['runs'])
+            and len(image['files']) == 12 and image['caption_chars'] == 318
+            and image['prompt'] == 26 and image['generated'] == 64):
+        raise ValueError('Check Qwen2.5-VL image caption receipts')
+    paired = json.loads((ROOT / 'support/evidence/deepseek-vllm-pairs-318896.json').read_text())
+    for name, control, step in [('deepseek_vl_v2', '318896.0', '304709.0'), ('deepseek_ocr', '318831.0', '300951.0')]:
+        node = 'tests/test_align/test_vllm_vlm.py::test_' + name
+        result = paired[node]
+        profile, review = result['profile'], result['review']
+        page = (ROOT / ('support/evidence/cuda-unit-' + step[:-2] + '.md')).read_text()
+        if not (profile['node'] == review['node'] == node and node in data['groups']['G']['cuda']
+                and profile['step'] == review['compared'] == step and review['step'] == control
+                and profile['source_sha256'] == hashlib.sha256((ROOT / 'upstream/snapshot' / node.split('::')[0]).read_bytes()).hexdigest()
+                and result['gpus_per_step'] == 1 and result['fallback'] == 0 and not review['numerical_credit']
+                and review['same_text'] == (name == 'deepseek_vl_v2')
+                and all(result[side][f] in page for side in ('native', 'candidate') for f in ('junit.xml', 'receipt.json'))):
+            raise ValueError('Check DeepSeek vLLM pair ' + node)
+    qvl = json.loads((ROOT / 'support/evidence/qvl-numbered-324222.json').read_text())
+    qvl_source = ROOT / 'upstream/snapshot/tests/test_align/test_lmdeploy_vlm.py'
+    nr, jr, extra = qvl['runs']
+    if not (qvl['nodeid'] == 'tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl'
+            and qvl['nodeid'] in data['groups']['G']['cuda'] and qvl['upstream_commit'] == lock['commit']
+            and qvl['source_sha256'] == hashlib.sha256(qvl_source.read_bytes()).hexdigest()
+            and [r['step'] for r in qvl['runs']] == ['311553.0', '311520.0', '324222.0']
+            and [r['input_lengths'] for r in qvl['runs']] == [[285, 285], [280, 285], [285]]
+            and all(r['gpu_count'] == 1 for r in qvl['runs']) and qvl['candidate_fallback'] == 0
+            and nr['sha256']['junit.xml'] == '4d4265bf68a8074282e8d1a28d1ddd812a6a857db3ecdd91640d789e45081dba'
+            and jr['sha256']['junit.xml'] == '8fc14d1ce5c62fab6f3e1082728b41002c5deed2328fbf208e6cda2031f04cff'
+            and extra['role'] == 'numbered pipeline only' and 'junit.xml' not in extra['sha256']
+            and extra['reply_sha256'] == jr['reply_sha256'] and qvl['candidate_pipeline_scores_equal_archived_swift']
+            and not qvl['numerical_credit'] and not qvl['performance_credit']):
+        raise ValueError('Check Qwen-VL LMDeploy template receipts')
+    templates = json.loads((ROOT / 'support/evidence/vision-template-pairs-1231.json').read_text())
+    test_path = 'tests/test_align/test_template/test_vision.py'
+    source = hashlib.sha256((ROOT / 'upstream/snapshot' / test_path).read_bytes()).hexdigest()
+    turns = json.loads((ROOT / 'support/evidence/qwen-vl-turns-295410.json').read_text())
+    repair = json.loads((ROOT / 'support/evidence/qwen-vl-turn2-324833.json').read_text())
+    original, old = turns['native'], turns['candidate']
+    if not (repair['node'] == turns['node'] == test_path + '::test_qwen_vl'
+            and repair['node'] in data['groups']['F']['cuda'] and repair['source_sha256'] == source
+            and repair['native_step'] == original['step'] == '295410.0'
+            and repair['prior_step'] == old['step'] == '299802.0' and old['slurm_exit'] == '1:0'
+            and original['pytest_exit'] == old['pytest_exit'] == 0
+            and original['inputs'] == old['inputs'] and original['answers'][0] == old['answers'][0]
+            and repair['input_ids'] == original['inputs'][1]['digest']
+            and repair['answer_sha256'] == original['answers'][1] != old['answers'][1]
+            and repair['generation_sha256'] == original['outputs'][1]['digest']
+            and repair['step'] == '324833.0' and repair['gpu_count'] == repair['index_hits'] == 1
+            and repair['restored'] and repair['fallback'] == 0 and repair['slurm_exit'] == '0:0'
+            and not (repair['official_rerun'] or repair['numerical_credit'] or repair['baseline_accepted'])):
+        raise ValueError('Check the staged Qwen-VL-Chat second turn')
+    for case, group, steps in [('internvl3_8b', 'B', ['249391.0', '277208.0']),
+                               ('qwen3_vl', 'F', ['271505.0', '276128.0'])]:
+        node = test_path + '::test_' + case
+        pair = templates[node]
+        evidence = json.loads((ROOT / pair['file']).read_text())
+        n, j = evidence['native'], evidence['jittor']
+        a, b = pair['runs']
+        if group == 'B':
+            logs = [n['sha256']['log'], j['sha256']['log']]
+            junit = [n['sha256']['junit'], j['sha256']['junit']]
+        else:
+            logs = [n['hashes']['native-console.log'], j['raw_log_sha256']]
+            junit = [n['hashes']['native-junit.xml'], j['junit_xml_sha256']]
+        if not (node == evidence['node_id'] and node in data['groups'][group]['cuda']
+                and source == pair['test_sha256'] and lock['commit'] == evidence['upstream_commit']
+                and [a['step'], b['step']] == steps == [n['step'], j['step']]
+                and [a['log'], b['log']] == logs and [a['xml'], b['xml']] == junit
+                and pair['same_reply'] == (a['reply'] == b['reply']) == (group == 'B')
+                and j['fallback_before'] == j['fallback_after'] == 0
+                and n['allocated_gpu_count'] == j['allocated_gpu_count'] == a['gpu_count'] == b['gpu_count'] == 1):
+            raise ValueError('Check paired template replies for ' + node)
+    llama = json.loads((ROOT / 'support/evidence/llama32-pair-311527.json').read_text())
+    path = 'tests/test_align/test_template/test_llm.py'
+    if not (llama['node'] == path + '::test_llama' and llama['node'] in data['groups']['E']['cuda']
+            and hashlib.sha256((ROOT / 'upstream/snapshot' / path).read_bytes()).hexdigest()
+            == llama['source']['fixed_ff512877_file_sha256']
+            and [r['step'] for r in llama['runs']] == ['253777.0', '311527.0']
+            and all(r['gpu_count'] == 1 for r in llama['runs'])
+            and llama['parent_fallbacks'] == llama['worker_fallbacks'] == llama['replay'] == 0
+            and llama['parameters'] == 1235814400 and llama['worker_checks'] == 4
+            and llama['candidate_matching_turns'] == 2 and not llama['cross_engine_scores_verified']):
+        raise ValueError('Check Llama 3.2 template receipts')
+    verify_ovis_ocr2(lock, data)
+    verify_got_image(lock, data)
+    verify_phi3_eager(lock, data)
+    verify_r1_tool(lock, data)
+    source = 'tests/test_align/test_template/test_llm.py'
+    digest = hashlib.sha256((ROOT / 'upstream/snapshot' / source).read_bytes()).hexdigest()
+    pair = json.loads((ROOT / 'support/evidence/mimo-native-324041.json').read_text())
+    native, candidate = pair['runs']
+    if not (pair['nodeid'] == source + '::test_mimo' and pair['nodeid'] in data['groups']['E']['cuda']
+            and pair['source_sha256'] == digest and native['step'] == '324041.0' and candidate['step'] == '317410.0'
+            and candidate['fallback'] == 0 and all(r['gpu_count'] == 1 and len(r['generated']) == 4
+                                                   and len(r['sha256']['original-junit.xml']) == 64 for r in pair['runs'])):
+        raise ValueError('Check mimo template acceptance')
+    pair = json.loads((ROOT / 'support/evidence/chatglm4-native-324054.json').read_text())
+    native, candidate = pair['runs']
+    if not (pair['nodeid'] == source + '::test_chatglm4' and pair['nodeid'] in data['groups']['E']['cuda']
+            and pair['source_sha256'] == digest and native['step'] == '324054.0' and candidate['step'] == '317820.0'
+            and candidate['fallback'] == 0 and all(r['gpu_count'] == 1 and len(r['generated']) == 4
+                                                   and len(r['sha256']['original-junit.xml']) == 64 for r in pair['runs'])):
+        raise ValueError('Check chatglm4 template acceptance')
+    pair = json.loads((ROOT / 'support/evidence/telechat2-native-324246.json').read_text())
+    native, candidate = pair['runs']
+    if not (pair['nodeid'] == source + '::test_telechat2' and pair['nodeid'] in data['groups']['E']['cuda']
+            and pair['source_sha256'] == digest and native['step'] == '324246.0' and candidate['step'] == '318125.0'
+            and candidate['fallback'] == 0 and all(r['gpu_count'] == 1 and r['generated'] == [9, 9] for r in pair['runs'])
+            and native['sha256']['original-junit.xml'] == 'c349627879cd1020d4a4da0c8a7ca644d204d2e9b608fd0dd23a6e3345985ac6'
+            and candidate['sha256']['junit.xml'] == '129668aefabece6fa326c0cc44b6fe0ffbf072405f3b854ab441d8964e8efc92'):
+        raise ValueError('Check telechat2 template acceptance')
+    pair = json.loads((ROOT / 'support/evidence/minicpm-native-324267.json').read_text())
+    native, candidate = pair['runs']
+    profile = json.loads((ROOT / 'support/evidence/e-astra3-minicpm4-profile-20261217.json').read_text())
+    control = profile['paired_native_functional']
+    if not (pair['nodeid'] == source + '::test_minicpm' and pair['nodeid'] in data['groups']['E']['cuda']
+            and profile['baseline_accepted'] is False and profile['node_id'] == pair['nodeid']
+            and control['template_sha256'] == profile['template_sha256'] == pair['template_sha256']
+            and control['original_assertions'] == 'passed' and control['allocated_gpu_count'] == 1
+            and profile['jittor']['fallback_before'] == profile['jittor']['fallback_after'] == 0
+            and profile['jittor']['sha256']['junit.xml'] == candidate['sha256']['junit.xml']
+            and pair['model_files'] == profile['verified_files'] == 13
+            and pair['source_sha256'] == digest and native['step'] == '324267.0' and candidate['step'] == '274291.1'
+            and candidate['fallback'] == 0 and all(r['gpu_count'] == 1 and r['calls'] == 4 for r in pair['runs'])
+            and native['sha256']['original-junit.xml'] == '7d5519df5eba55af7892ed0115fc59641014c241906948a74416f4de6d9fea5d'
+            and candidate['sha256']['junit.xml'] == '05b45fad207698d04ec90724bfde453c46fa56174e37dcdbe59647b24cb55678'):
+        raise ValueError('Check minicpm template acceptance')
+    code = json.loads((ROOT / 'support/evidence/codegeex4-312409.json').read_text())
+    a, b = code['runs']
+    if not (code['nodeid'] == source + '::test_codegeex4' and code['nodeid'] in data['groups']['E']['cuda']
+            and code['source_sha256'] == digest and a['step'] == '312408.0' and b['step'] == '312409.0'
+            and a['backend'] == 'native' and b['backend'] == 'jittor' and b['fallback'] == 0
+            and all(r['gpu_count'] == 1 and len(r['tokens']) == 4 for r in (a, b))):
+        raise ValueError('Check CodeGeeX4 template receipts')
+    for name, stem, native_step, candidate_step in [
+            ('test_gemma3', 'f-astra3-gemma3-llm-profile-20261219', '247822.0', '278070.0'),
+            ('test_gpt_oss', 'a-gpt-oss-profile-313733', '313435.0', '313733.0')]:
+        record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
+        native, candidate = record['native'], record['jittor']
+        if not (record['node_id'] == source + '::' + name and record['node_id'] in data['groups']['E']['cuda']
+                and record['upstream_commit'] == lock['commit'] and record['baseline_accepted'] is False
+                and native['step'] == native_step and candidate['step'] == candidate_step
+                and candidate['fallback_before'] == candidate['fallback_after'] == 0
+                and all(r['allocated_gpu_count'] == 1 and r.get('test_sha256', record.get('test_sha256')) == digest
+                        for r in (native, candidate))):
+            raise ValueError('Review CUDA template receipts: ' + stem)
+    node = 'tests/test_align/test_template/test_vision.py::test_valley'
+    previous = json.loads((ROOT / 'support/evidence/f-astra3-valley-image-profile-20261219.json').read_text())
+    pairs = json.loads((ROOT / 'support/evidence/prefix-scores-312319.json').read_text())['pairs']
+    valley, = [pair for pair in pairs if pair['node'] == node]
+    if not (node in data['groups']['F']['cuda'] and previous['node_id'] == node
+            and previous['upstream_commit'] == lock['commit']
+            and valley['native']['step'] == '312834.0' and valley['candidate']['step'] == '312909.0'
+            and valley['native']['gpus'] == valley['candidate']['gpus'] == 1
+            and [r['matched_prefix_steps'] for r in valley['requests']] == [8, 7]
+            and all(r['same_generated_tokens'] for r in valley['requests'])):
+        raise ValueError('Review Valley image CUDA v2 receipts')
     if data['upstream_commit'] != lock['commit'] or set(data['collected']) != set(data['groups']):
         raise ValueError('Complete unit inventory differs from its upstream revision or groups')
     sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
@@ -952,6 +1421,12 @@ def accepted_unit_lines(lock, levels, english):
         '',
         '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
         + '](../support/accepted-unit-nodes.json)',
+        '',
+        ('[Earlier ordered softmax profile](../support/evidence/mpo-video-l2-319947.en.md) · 306550.0 native phase and 319947.0 only.'
+         if english else '[此前固定 softmax 归约顺序的配置](../support/evidence/mpo-video-l2-319947.md) · 仅限 306550.0 原生阶段和 319947.0。'),
+        '',
+        ('[InternVL2.5 MPO video](../support/evidence/mpo-video-324100.json) · PyTorch 324080.0 and Jittor 324100.0 each passed the full response assertion on one RTX 4090 with Transformers 4.56.2. Both resolved the legacy model name to internvl_chat and kept the original template. The earlier ordered softmax score check remains specific to its configuration.'
+         if english else '[InternVL2.5 MPO 视频](../support/evidence/mpo-video-324100.json) · 在 Transformers 4.56.2 下，PyTorch 324080.0 和 Jittor 324100.0 各用一张 RTX 4090，均通过完整回答断言。两端都将旧模型名解析为 internvl_chat，保留原模板。此前固定 softmax 归约顺序的分数结果仍仅适用于原限定配置。'),
         '',
         ('[December 13 rerun status](validation-status-20261213.en.md)'
          if english else '[12 月 13 日复测进度](validation-status-20261213.md)'),
@@ -1006,6 +1481,17 @@ def unit_lines(registry,lock,english):
     batches=load_records()['batches']
     lines=accepted_unit_lines(lock, total, english)
     vl_suffix = '.en' if english else ''
+    lines += [
+        '### LMDeploy · CUDA v2',
+        '',
+        f'[Qwen2-VL](../support/evidence/g-astra2-qwen2-vl-20261218{vl_suffix}.md) · '
+        f'[Qwen2.5-VL](../support/evidence/g-astra2-qwen2-5-vl-20261218{vl_suffix}.md)',
+        '',
+        ('Both tests passed for the documented configurations. The original assertions and independent comparisons passed. '
+         'Neither test trains or restores state. Separate latency checks failed. Neither test requires performance, and no speedup is claimed.'
+         if english else '两项均按记录的限定配置完成验收，原断言和独立原生对照均通过。两项均无训练或状态恢复要求。单独测速未通过，原例未要求性能，不宣称加速。'),
+        '',
+    ]
     lines += ['<a id="streaming-split-319156"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_sft.py::test_llm_streaming', '',
               ('[Three CUDA steps and timing data](../support/evidence/streaming-split-319156.json) each used one RTX 4090 on qh04. Native 313664.0 passed. Candidate 319065.0 completed 16 updates across 64 microbatches using 128-row FP32 cross-entropy tiles and releasing saved tensors after a single backward pass. The pytest run then failed because oneDNN was missing during the CPU LoRA merge. '
                'After merging the saved adapter offline with oneDNN 3.9.1, 319156.0 ran only the final inference call in 236 seconds, peaking at 15,150 MiB with zero fallbacks. Both replies to the greeting were nonempty and differed. No complete candidate pytest pass is counted.'
@@ -1029,6 +1515,8 @@ def unit_lines(registry,lock,english):
     janus_link = f'../support/evidence/f-astra3-janus-profile-20261218{vl_suffix}.md'
     gemma_turns = '../support/evidence/gemma3-turns-306559.json'
     lines += ['<a id="gemma3-306559"></a>', '', '### Gemma 3 1B · test_llm.py::test_gemma3', '',
+              ('[Template acceptance](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md) · 247822.0 and 278070.0 passed the original Swift versus Jinja assertion on each backend. The cross-backend score check below failed.'
+               if english else '[模板验收](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md) · 247822.0 和 278070.0 各自通过 Swift 与 Jinja 的原始相等断言。下方跨后端分数检查未通过。'), '',
               (f'[Step 306559.0]({gemma_turns}) failed on one RTX 4090. Swift and Jinja received identical tokens and produced matching replies within each backend. On native PyTorch, 1,832,069 of 4,194,304 first-turn scores exceeded tolerance across templates despite identical top tokens at all 16 steps. All 128 second-turn score arrays matched across templates.'
                if english else f'[306559.0]({gemma_turns}) 使用一张 RTX 4090，执行失败。两端各自使用 Swift 和 Jinja 时，输入词元和回复均一致。原生 PyTorch 首轮 16 步的最高分词元一致，但两个模板的 4,194,304 个分数中有 1,832,069 个超差。第二轮 128 步的原生分数数组全部一致。'), '',
               ('Across backends the second replies differed. The archived observer recorded 14,491,849 scores outside tolerance out of 28,311,552 over 108 steps with matching input prefixes. Candidate arrays were unavailable for a recount. The cause remains open. No acceptance credit.'
@@ -1044,6 +1532,8 @@ def unit_lines(registry,lock,english):
                if english else '[三次候选补测](../support/evidence/janus-variants-322076.json) 的两个词元均与原生一致。CUDA 13（318715.0）、关闭 BF16 低精度归约（320939.0）和标准 FlashAttention 入口（322076.0）分别有 2,592、2,641、780 项分数超差。原候选的超差数量仍最少（41 项），均未通过 L2。'), '']
     lines += ['<a id="prefix-scores-312319"></a>', '',
               '### ' + ('Scores at matching prefixes' if english else '同一输入前缀下的分数对照'), '',
+              ('[CodeGeeX4 template results](../support/evidence/e-astra2-codegeex4-profile-20261218.en.md) cover the two original template flows only. Both Jinja responses reached the token limit.'
+               if english else '[CodeGeeX4 模板验收](../support/evidence/e-astra2-codegeex4-profile-20261218.md) 仅覆盖两种模板的原始流程。两端 Jinja 回复均达到生成上限。'), '',
               ('[Eight archived requests](../support/evidence/prefix-scores-312319.json) cover 311 generation steps with matching inputs. '
                'Each of the six jobs used one RTX 4090. All eight requests showed differences beyond the diagnostic threshold at the first token. '
                'Only the eighth token of the second CodeGeeX4 request had a different top prediction. Comparison stopped there for that request. '
@@ -1060,6 +1550,8 @@ def unit_lines(registry,lock,english):
     lines += [('[CodeGeeX4 on CUDA 13](../support/evidence/codegeex4-318809.json) · Step 318809.0 reused native step 312408.0. All 284 state entries and three of four responses matched. The second response first diverged at token 26 instead of token 8. On the same 157 steps, the count above the diagnostic threshold rose from 5,317,579 to 5,416,233 of 23,793,664. L2 remains open.'
                if english else '[CodeGeeX4 的 CUDA 13 对照](../support/evidence/codegeex4-318809.json) · 318809.0 复用原生 312408.0。284 项模型状态和四次请求中的三次回复相同。第二次回复的首次分歧从第 8 个词元推迟到第 26 个。对照相同的 157 步，23,793,664 个分数中超出诊断阈值的数量从 5,317,579 增至 5,416,233。L2 仍未通过。'), '']
     lines += ['<a id="gpt-oss-check-313733"></a>', '', '### GPT-OSS-20B · MXFP4', '',
+              ('CUDA v2 acceptance covers the identity assertion in the final message only. General quantization quality remains unverified.'
+               if english else 'CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质量。'), '',
               ('[Native 313435.0 and candidate 313733.0](../support/evidence/a-gpt-oss-profile-313733.en.md) produced identical tokens across 128 steps. '
                'The original FP32 comparison flagged 9,916,611 of 25,739,264 scores. The FP64 check above placed 2,978 of them exactly at the tolerance boundary, leaving 9,913,633 above it. '
                'The largest difference was 4.859375 at step 80. L2 still failed.'
@@ -1078,6 +1570,16 @@ def unit_lines(registry,lock,english):
                '460 项模型状态和 128 个生成词元均与原生 313435.0 一致。按原 FP32 口径，25,739,264 个分数中超差项降至 9,268,067。'
                'FP64 复核仍有 9,265,725 项超差。最大绝对差增至 5.13427734375，出现在第 80 步。L2 仍未通过。'), '']
     lines += ['<a id="qvl-lmdeploy-311553"></a>', '', '### Qwen-VL-Chat · LMDeploy', '',
+              ('[CUDA v2 receipts](../support/evidence/qvl-numbered-324222.json) cover the original assertion that the pipeline and Swift captions match within each backend. '
+               'Native 311553.0 and candidate 311520.0 passed pytest on qh10. Both identified a grey and white kitten. Only the native reply mentioned blue eyes. '
+               'After an import failure in 324214.0, candidate 324222.0 on qh04 reused the original cache and ran only the pipeline with the picture number restored. '
+               'Its 285 input tokens, 14 generated tokens and finite scores matched the archived Swift path. Each step used one RTX 4090. Candidate fallback count was zero. '
+               'This adds no pytest run or cross-backend numerical credit. The test requires no training, recovery or performance measurement.'
+               if english else '[CUDA v2 回执](../support/evidence/qvl-numbered-324222.json) 按原例验收各端管线与 Swift 图像描述相等。'
+               '原生 311553.0 和候选 311520.0 均在 qh10 通过原始 pytest。两端均识别出灰白小猫，原生另提到蓝眼睛。'
+               '324214.0 导入失败后，候选 324222.0 在 qh04 复用原缓存，仅补测恢复图片编号的管线。'
+               '285 个输入词元、14 个生成词元和全部有限分数均与已存 Swift 路径一致。各步使用单张 RTX 4090，候选零回退。'
+               '补测不新增 pytest 次数或跨端数值通过记录。原例无训练、恢复或性能要求。'), '',
               ('[Archived scores](../support/evidence/qvl-lmdeploy-311553.json) for `test_lmdeploy_vlm.py::test_qwen_vl` come from native 311553.0 and candidate 311520.0, each on one RTX 4090. '
                'The configurations differed. Swift input IDs and image ranges matched. The first 12 generated tokens agreed. Token 13 differed, so the comparison stops at that step. '
                'The FP64 check above flagged 1,210,165 / 1,975,168 scores, including 118,577 at step 1. The pipeline inputs had 285 and 280 tokens and were excluded. Cross-backend L2 remains open.'
@@ -1085,6 +1587,17 @@ def unit_lines(registry,lock,english):
                '两端配置不同。Swift 路径的输入词元和图像区间一致，前 12 个生成词元相同，第 13 个不同，因此只比较到第 13 步。'
                '按上方 FP64 公式，超差分数为 1,210,165 / 1,975,168，首步即有 118,577 项超差。管线路径两端输入分别为 285 和 280 个词元，未纳入比较。跨框架 L2 仍未通过。'), '']
     lines += ['<a id="valley-image-318087"></a>', '', '### Valley-Eagle-7B', '',
+              (f'[Earlier configuration](../support/evidence/f-astra3-valley-image-profile-20261219{vl_suffix}.md) · 277521.0 / 277776.0'
+               if english else f'[历史配置](../support/evidence/f-astra3-valley-image-profile-20261219{vl_suffix}.md) · 277521.0 / 277776.0'), '',
+              ('[Original CUDA runs](../support/evidence/prefix-scores-312319.json) · `tests/test_align/test_template/test_vision.py::test_valley` passed under v2 for the adapted configuration. '
+               'Independent PyTorch 312834.0 on qh08 and Jittor 312909.0 on qh15 each passed pytest on one RTX 4090. '
+               'Both greeted the user and identified the kitten. All 1,187 state entries, inputs and 15 generated IDs matched. '
+               'All 2,275,185 scores per side were finite. Candidate fallbacks were zero. The helper returns text without a score assertion. '
+               'The additional score check still failed. No training, recovery or performance target applies.'
+               if english else '[原例 CUDA 记录](../support/evidence/prefix-scores-312319.json) · `tests/test_align/test_template/test_vision.py::test_valley` 按 v2 验收修复配置。'
+               '独立原生 312834.0 在 qh08、候选 312909.0 在 qh15 各用一张 RTX 4090 通过 pytest。两端均完成问候并识别出小猫。'
+               '1,187 项状态、输入及 15 个生成词元相同，每端 2,275,185 个分数全部有限，候选回退为零。原函数返回文本，没有分数断言。'
+               '额外分数对照仍未通过。训练、恢复和性能均不适用。'), '',
               ('[Image scoring records](../support/evidence/valley-image-318087.json) reuse native 312834.0. Step 317952.0 captured the first reply before the vision kernel failed. '
                'Step 318087.0 reused that reply and ran only the image request with BF16 head templates 96 and 128. Each step used one RTX 4090. '
                'All 1,187 state entries and both replies matched. The FP64 diagnostic guard flagged 313,284 of 1,213,432 scores and 522,078 of 1,061,753 scores. '
@@ -1092,13 +1605,18 @@ def unit_lines(registry,lock,english):
                if english else '[图像评分记录](../support/evidence/valley-image-318087.json) 复用原生 312834.0。317952.0 采集首轮回复后因缺视觉内核失败。'
                '318087.0 复用首轮回复，加载 96 和 128 维 BF16 模板，仅运行图像请求。每步各用一张 RTX 4090。'
                '1,187 项状态和两轮回复均相同。按 FP64 诊断口径，两轮分别有 313,284 / 1,213,432 和 522,078 / 1,061,753 个分数超差。分步结果不计 L2 通过。'), '']
+    lines += ['### MiniCPM4-0.5B', '',
+              ('[MiniCPM4 repaired template](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) · 324267.0 (cscg-qh04) / 274291.1 (cscg-qh09). Both passed Swift and Jinja reply equality. The requests for clarification differed across backends. The unmodified template failed in 304618.0. No numerical or performance credit.'
+               if english else '[MiniCPM4 修复模板](../support/evidence/e-astra3-minicpm4-profile-20261217.md) · 324267.0 (cscg-qh04) / 274291.1 (cscg-qh09)。双端各自通过 Swift 与 Jinja 回复相等断言。两端请求补充信息的措辞不同。未修复模板 304618.0 失败。未计数值和性能通过。'), '']
     lines += ['<a id="telechat2-318125"></a>', '', '### TeleChat2-7B-32K', '',
-              ('[Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. '
+              ('[Pinned pytest receipts](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) · 324246.0 (cscg-qh04) / 318125.0 (cscg-qh17). Both backends returned the same greeting with Swift and Jinja. Both independent score comparisons exceeded tolerance.'
+               if english else '[固定源码 pytest 回执](../support/evidence/e-astra2-telechat2-profile-20261219.md) · 324246.0 (cscg-qh04) / 318125.0 (cscg-qh17)。两端 Swift 和 Jinja 均回复相同问候。两次独立数值对照仍未通过。'), '',
+              ('Earlier candidate run [Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. '
                'The FP16 loader adaptation disabled automatic graph replay during inference, without reading intermediate layers. '
                'Swift and Jinja matched all 21 input and 9 generated tokens with zero backend fallbacks. '
                'The replies matched observed run 279415.0. This does not establish that intermediate values are finite or that native scores match. '
                'Fixed-build and performance totals are unchanged.'
-               if english else '[318125.0](../support/evidence/telechat2-318125.json) 在单张 RTX 4090 上通过原模板断言。'
+               if english else '此前的候选运行 [318125.0](../support/evidence/telechat2-318125.json) 在单张 RTX 4090 上通过原模板断言。'
                '沿用加载器修复和 FP16，仅在推理时关闭自动图回放，无逐层观测。'
                'Swift 与 Jinja 的 21 个输入词元、9 个生成词元逐项相同，后端回退为零。'
                '回复与带观测的 279415.0 一致。本次功能测试未检查中间值或原生分数。固定版和性能统计不变。'), '']
@@ -1117,9 +1635,80 @@ def unit_lines(registry,lock,english):
                '候选 318836.0 复用原生 318177.0 的分数。两种模板的词元和回复均与原生一致。'
                '每种模板的 1,179,648 个分数中有 688,025 个超差，比 318178.0 多 9,782 个，最大绝对误差为 0.0361328125。'
                '日志有类型转换溢出警告，全部分数均为有限值。'), '']
+    lines += [('[Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md) · 276893.0 and 277131.0 matched the 99-character image and audio assertion. A separate score check timed out.'
+               if english else '[Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.md) · 276893.0 和 277131.0 均通过图像与音频联合输入的 99 字全文断言。独立分数对照超时。'), '']
+    lines += [('### CUDA vision tests by configuration' if english else '### 按配置验收的 CUDA 视觉单测'), '',
+              ('Each step used one RTX 4090. Reply comparisons cover the logged Swift messages. '
+               'Only the original test counts. No model L2, training or performance credit.'
+               if english else '每个 Step 使用一张 RTX 4090。跨端对照范围为 Swift 日志中的回复。仅按原例验收，未计模型 L2、训练或性能。'), '',
+              ('| Test | Native | Jittor | Original check | Same replies across backends |' if english else
+               '| 用例 | 原生 | Jittor | 原例核查 | 跨端回复相同 |'), '|---|---|---|---|---|']
+    for node, pair in versioned_vision_pairs().items():
+        link = '../' + pair['file'].removesuffix('.json') + ('.en.md' if english else '.md')
+        a, b = pair['runs']
+        steps = [r['step'] + ' (' + r['host'].removeprefix('cscg-') + ')' for r in (a, b)]
+        if node.endswith('::test_gemma3n'):
+            check = ('200-character prefix with read-only hooks. 282934.0 failed without hooks' if english
+                     else '带只读钩子的 200 字符前缀。无钩子 282934.0 失败')
+            same = 'No' if english else '否'
+        else:
+            check = str(pair['characters']) + (' characters, full reply' if english else ' 字符全文')
+            same = 'Yes' if english else '是'
+        lines.append(f"| [{node.split('::')[-1]}]({link}) | {steps[0]} | {steps[1]} | {check} · Transformers {a['version']} | {same} |")
+    for node, pair in {**vision_pairs(), **loader_vision_pairs()}.items():
+        suffix = '.en.md' if english else '.md'
+        link = '../' + pair['file'].removesuffix('.json') + suffix
+        runs = [r['step'] + ' (' + r['host'].removeprefix('cscg-') + ')' for r in pair['runs']]
+        same = ('Yes' if english else '是') if pair['text_equal'] else ('No' if english else '否')
+        check = pair['en' if english else 'zh']
+        lines.append(f"| [{node.split('::')[-1]}]({link}) | {runs[0]} | {runs[1]} | {check} | {same} |")
+    lines += ['', '### Other CUDA checks' if english else '### 其他 CUDA 复核', '']
+    lines += [('[InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md) · 249391.0 / 277208.0. '
+               'Both templates matched on the 48-character follow-up across both backends.'
+               if english else '[InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.md) · 249391.0 / 277208.0。'
+               '两端两套模板的带图追问均返回相同的 48 字符。'), '',
+              ('[Qwen3-VL-4B](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md) · 271505.0 / 276128.0. '
+               'Default, Jinja and HF replies matched within each backend. Wording differed across backends.'
+               if english else '[Qwen3-VL-4B](../support/evidence/f-astra3-qwen3-vl-profile-20261218.md) · 271505.0 / 276128.0。'
+               '各端默认模板、Jinja 与 HF 回复相等，跨端措辞不同。'), '']
+    lines += [('[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) · 275348.0 / 275444.0. '
+               'Both templates returned the same 266 characters on both backends. Only the scoped text assertion counts.'
+               if english else '[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) · 275348.0 / 275444.0。'
+               '两端两套模板的 266 字回复相同，仅验收限定配置的文本断言。'), '']
+    lines += [('[UI-TARS](../support/evidence/f-astra3-ui-tars-profile-20261218.en.md) · 275432.0 / 275619.0. '
+               'Both templates returned the same click at (246, 113) on both backends. Only the scoped text assertion counts.'
+               if english else '[UI-TARS](../support/evidence/f-astra3-ui-tars-profile-20261218.md) · 275432.0 / 275619.0。'
+               '两端两套模板的回复均为点击 (246, 113)，仅验收限定配置的文本断言。'), '']
+    lines += [('[Qwen2.5-VL video](../support/evidence/cuda-unit-312953.en.md) · 307014.0 / 312953.0. '
+               'Both passed the full text assertion. Load checks 324037.0 and 324056.0 matched all 824 source tensors. '
+               'The unused language cache differs. No full sequence score credit.'
+               if english else '[Qwen2.5-VL 视频](../support/evidence/cuda-unit-312953.md) · 307014.0 / 312953.0。'
+               '双端全文断言通过。324037.0 与 324056.0 核对全部 824 个源张量。未使用的语言缓存有差异，不计全序列分数通过。'), '']
+    lines += [('[DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md) · 274299.0 / 277991.0. '
+               'Both backends matched all 420 characters with FlashAttention 2.'
+               if english else '[DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md) · 274299.0 / 277991.0。'
+               '双端均使用 FlashAttention 2，全文 420 字与原断言一致，仅验收限定配置的文本断言。'), '']
+    lines += [('[Ovis2](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.en.md) · 278141.0 / 278701.0. '
+               'Both backends matched the original 200-character prefix using math SDPA.'
+               if english else '[Ovis2](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md) · 278141.0 / 278701.0。'
+               '两端使用数学 SDPA，前 200 字符与原断言一致，仅验收限定配置的文本断言。'), '']
+    lines += [('[dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md) · 275359.0 / 275802.0. '
+               'Swift and Jinja matched within each backend. Replies differed across backends. Only the scoped text assertion counts.'
+               if english else '[dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.md) · 275359.0 / 275802.0。'
+               '两端各自的两套模板回复相同，跨端回复不同，仅验收限定配置的文本断言。'), '']
+    lines += [('[Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.en.md) · 275395.0 / 278000.0. '
+               'Both printed OCR text and reached the original generation limit inside the sixth box.'
+               if english else '[Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.md) · 275395.0 / 278000.0。'
+               '双端均打印识别文本并在第六个框内达到原生成上限。仅验收原打印用例。'), '']
+    lines += [('[Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.en.md) · 278103.0 / 278399.0. '
+               'Both backends matched all 114 characters with math SDPA.'
+               if english else '[Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.md) · 278103.0 / 278399.0。'
+               '双端均使用数学 SDPA，全文 114 字符与原断言一致，仅验收限定配置的文本断言。'), '']
     lines += ['<a id="chatglm4-317620"></a>', '', '### ChatGLM4', '',
               ('[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.'
                if english else '[工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。'), '']
+    lines += [('[Pinned template test](../support/evidence/e-astra2-chatglm4-profile-20261218.en.md) · 324054.0 (cscg-qh10) / 317820.0 (cscg-qh04). Both passed the original assertion. Both requested an image description with different wording.'
+               if english else '[固定版模板验收](../support/evidence/e-astra2-chatglm4-profile-20261218.md) · 324054.0 (cscg-qh10) / 317820.0 (cscg-qh04)。双端均通过原断言。两端均请求图片描述，第二轮措辞存在差异。'), '']
     lines += [('The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the original assertion on one RTX 4090 in step 317820.0. '
                'With CUDA threads set to 1024, shared reduction mode 2 and lazy execution disabled, Swift and Jinja matched all 56 score vectors. '
                'The rotary cache and TorchScript adaptations remained in place. Against 317621.0, token 32 of turn two differed and 7,278,364 of 14,548,992 scores over shared prefixes exceeded the comparison limits. '
@@ -1132,6 +1721,8 @@ def unit_lines(registry,lock,english):
     lines += [('[Agent 318895.0](../support/evidence/chatglm4-agent-318895.json) used shared reduction on one RTX 4090. The first 18 generated tokens matched 317620.0. At token 19 the candidate chose realtime_aqi for Beijing instead of weather for both cities. Across 19 comparable steps, 1,579,578 of 2,879,488 scores exceeded tolerance. The second prompts differed. L2 failed.'
                if english else '[工具调用 318895.0](../support/evidence/chatglm4-agent-318895.json) 使用单张 RTX 4090 和共享归约。前 18 个生成词元与原生 317620.0 一致。第 19 个词元起发生分歧，原生调用 weather 查询两座城市，候选调用 realtime_aqi 只查北京。19 个可比步骤中，2,879,488 个分数有 1,579,578 个超差。第二轮输入不同，L2 未通过。'), '']
     lines += ['<a id="mimo-317410"></a>', '', '### MiMo-7B-RL-0530', '',
+              ('[Pinned template test](../support/evidence/e-astra2-mimo-profile-20261218.en.md) · 324041.0 (cscg-qh06) / 317410.0 (cscg-qh15). Both passed the original assertion. Both reached the 128-token cap while reasoning. Final answers were not evaluated.'
+               if english else '[固定版模板验收](../support/evidence/e-astra2-mimo-profile-20261218.md) · 324041.0 (cscg-qh06) / 317410.0 (cscg-qh15)。双端均通过原断言。两端均在思考段达到 128 词元上限，未验证最终回答。'), '',
               ('[Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.'
                if english else '[候选 317410.0 和原生评分 317411.0](../support/evidence/mimo-scores-317410.json) 各用一张 RTX 4090。固定版 BF16 候选通过 Swift 与 Jinja 回答一致的原断言，零回退。复用原生 253602.0。451 个参数一致。两种模板的首轮 128 步分数均逐值相同。第二轮各有 12 步前缀相同，其中 1,820,160 个分数有 979,685 个超差，第 12 个生成词元分歧。L2 未通过。'), '']
     lines += [('[Second-turn comparison](../support/evidence/mimo-split-318738.json) · Step 318738.0 used one RTX 4090, CUDA 13.0 and cuBLAS 13.1.0.3 with zero fallbacks. Both templates reused the verified conversation and all 168 input tokens. All 38,830,080 second-turn BF16 scores matched native step 317411.0 exactly. Including the first turn from 317410.0, all 77,660,160 scores matched across 512 steps. The turns used different candidate configurations, so the pinned L2 count is unchanged.'
@@ -1142,16 +1733,22 @@ def unit_lines(registry,lock,english):
                if english else '[MiMo 同卡计时](../support/evidence/mimo-timing-322364.json) · 322364.0 在同一张 RTX 4090 上依次运行两端。每个样本合计 Swift 和 Jinja 两套模板的双轮同步耗时，排除加载。每端预热 2 次、计时 5 次，原生与候选中位数分别为 12.3805 秒和 19.5195 秒，耗时比 1.577。含加载期每 100 毫秒采样的显存峰值分别为 15516 和 15658 MiB，比值 1.009。每端 28 次请求的输入与生成词元均与归档一致，候选零回退。CUDA 13 修复配置满足 3 倍耗时、2 倍显存限值，固定版计数不变。'), '']
     lines += [('[CUDA 13 direct packed adapter](../support/evidence/mimo-direct-322391.json) · Step 322391.0 on one RTX 4090 reused the 168-token second-turn prompt and native reference 317411.0. Both templates diverged at token 12. Each had 933,486 of 1,820,160 scores outside the BF16 tolerance through that step. The first step already had a maximum absolute difference of 0.5. The four loaded libraries matched 318738.0, but the physical GPUs differed. The earlier match applies only to the separate prefill and decode paths. No additional acceptance credit.'
                if english else '[CUDA 13 默认 packed 入口](../support/evidence/mimo-direct-322391.json) · 322391.0 在一张 RTX 4090 上复用第二轮 168 个提示词元及原生 317411.0。两套模板均在第 12 步选词分歧。比较至该步，每套模板 1,820,160 个分数中有 933,486 个超出 BF16 容差，首步最大绝对差已达 0.5。实际加载的四个库与 318738.0 一致，物理卡不同。此前逐值一致的结论仅适用于预填充与解码分开分派的配置，验收计数不变。'), '']
+    lines += [('[MiMo with square causal prefill](../support/evidence/mimo-packed-323521.json) · Step 323521.0 reused the Guard split-KV fix from King-Wood-Shen/jittor commit 873ab3b in the CUDA 13 direct packed path. On one RTX 4090, both templates matched native step 317411.0 for all 128 second-turn tokens and all 38,830,080 BF16 scores. The run recorded zero fallbacks and a sampled peak of 15,662 MiB. This result covers the second turn only. First-turn scores and timings from other configurations remain separate.'
+               if english else '[MiMo 方阵因果预填充](../support/evidence/mimo-packed-323521.json) · 323521.0 在 CUDA 13 的直接 packed 路径复用 King-Wood-Shen/jittor 提交 873ab3b 的 Guard 分块修复。单张 RTX 4090 上，两套模板第二轮各 128 个词元和全部 38,830,080 个 BF16 分数均与原生 317411.0 逐值一致。回退 0 次，显存采样峰值 15,662 MiB。本次仅验第二轮，其他配置的首轮评分和计时单列。'), '']
+    lines += [('[MiMo two-turn score comparison](../support/evidence/mimo-packed-323539.json) · Step 323539.0 supplied the first turn for the same direct packed fix as 323521.0. Each step used one RTX 4090. The four loaded library hashes matched, and the first response matched the second prompt history. Across Swift and Jinja, all 512 generated tokens and 77,660,160 BF16 scores matched native step 317411.0 exactly. The two turns ran separately. The fixed-version acceptance count is unchanged.'
+               if english else '[MiMo 两轮分数对照](../support/evidence/mimo-packed-323539.json) · 323539.0 补齐 323521.0 同一直接 packed 修复配置的首轮。两次各用一张 RTX 4090，四个加载库的摘要一致，首轮回复与第二轮输入历史一致。Swift 和 Jinja 两套模板共 512 个生成词元及 77,660,160 个 BF16 分数与原生 317411.0 逐值一致。两轮分别运行，固定版验收计数不变。'), '']
+    lines += [('[MiMo direct packed timing](../support/evidence/mimo-timing-323546.json) · Step 323546.0 ran both backends on the same RTX 4090. Each sample sums the synchronized two-turn Swift and Jinja calls, excluding loading. After two warmups, five samples gave medians of 12.6869 s for native and 20.4294 s for the candidate (1.610×). Peak memory sampled every 100 ms including loading was 15516 and 15658 MiB (1.009×). All 28 requests per backend matched the archived prompt and generation IDs. The candidate recorded zero fallbacks. The CUDA 13 configuration with the Guard prefill fix met the 3× time and 2× memory limits. The pinned count is unchanged.'
+               if english else '[MiMo 直接 packed 同卡计时](../support/evidence/mimo-timing-323546.json) · 323546.0 在同一张 RTX 4090 上依次运行两端。每个样本合计 Swift 和 Jinja 两套模板的双轮同步耗时，排除加载。每端预热 2 次、计时 5 次，原生与候选中位数分别为 12.6869 秒和 20.4294 秒，耗时比 1.610。含加载期每 100 毫秒采样的显存峰值分别为 15516 和 15658 MiB，比值 1.009。每端 28 次请求的输入与生成词元均与归档一致，候选零回退。复用 Guard 预填充修复的 CUDA 13 配置满足 3 倍耗时、2 倍显存限值，固定版计数不变。'), '']
     offload_link_314602 = f'../support/evidence/cuda-unit-314602{vl_suffix}.md'
     lines += ['<a id="offload-314602"></a>', '', '### MiniCPM-V 2.5', '',
-              (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. The two native runs differed beyond tolerance at 3,291 positions. Of 1,157,251 positions where they agreed exactly, the candidate exceeded tolerance at 7. L2 failed. No pinned credit.'
-               if english else f'[`test_minicpmv_2_5`]({offload_link_314602}) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，独立对照 316273.0 和 316274.0 的 64 个词元均一致，分数有差异。[原生 317251.0](../support/evidence/minicpmv25-scores-317251.json) 与 316274.0 统一使用 V1、Triton 注意力和同步调度后，64 个词元仍一致，8,208,384 个分数中的超差项从 6,919 降至 3,409。两次原生运行之间有 3,291 个分数超差。在两次原生分数完全相同的 1,157,251 个位置中，候选仍有 7 个超差。L2 未通过，未计固定版验收。'), '']
+              (f'[`test_minicpmv_2_5`]({offload_link_314602}) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. The two native runs differed beyond tolerance at 3,291 positions. Of 1,157,251 positions where they agreed exactly, the candidate exceeded tolerance at 7. L2 failed. The scoped text test is accepted under v2.'
+               if english else f'[`test_minicpmv_2_5`]({offload_link_314602}) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，独立对照 316273.0 和 316274.0 的 64 个词元均一致，分数有差异。[原生 317251.0](../support/evidence/minicpmv25-scores-317251.json) 与 316274.0 统一使用 V1、Triton 注意力和同步调度后，64 个词元仍一致，8,208,384 个分数中的超差项从 6,919 降至 3,409。两次原生运行之间有 3,291 个分数超差。在两次原生分数完全相同的 1,157,251 个位置中，候选仍有 7 个超差。L2 未通过，按 v2 验收限定配置文本原例。'), '']
     lines += [('[MiniCPM-V 2.5 score comparison](../support/evidence/minicpmv25-variants-320386.json) · With 317251.0 as the reference, vision SDPA (318967.0) had 4,961 scores outside tolerance and FP32 vision GELU (319739.0) had 3,574. The CUDA 13 run (320386.0) reproduced every baseline score. All four candidates exceeded tolerance at the same 61 positions, including 3 where all four also exceeded tolerance against 316273.0. L2 remains open.'
                if english else '[MiniCPM-V 2.5 分数对照](../support/evidence/minicpmv25-variants-320386.json) · 以 317251.0 为参照，视觉 SDPA（318967.0）有 4,961 项超差，视觉 GELU 使用 FP32 中间计算（319739.0）有 3,574 项超差。CUDA 13 复测（320386.0）与基线分数逐值一致。四组候选共同超差 61 项，其中 3 项对照 316273.0 时四组也都超差。L2 未通过。'), '']
     candidate_link_314744 = f'../support/evidence/cuda-unit-314744{vl_suffix}.md'
     lines += ['<a id="candidate-314744"></a>', '', '### Keye-VL-8B-Preview', '',
-              (f'[`test_keye_vl`]({candidate_link_314744}) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The baseline remains unverified.'
-               if english else f'[`test_keye_vl`]({candidate_link_314744}) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败。[原生 316921.0](../support/evidence/cuda-unit-316921.json) 采用 V1、Triton 注意力和同步调度，在单张 RTX 4090 上通过原前 200 字符断言，显存峰值 14880 MiB。双端修复配置功能通过。[分数对照 317108.0 和 317109.0](../support/evidence/keye-scores-317108.json) 的 64 个生成词元均相同。从首步开始超差，9,723,904 个分数中有 4,002,253 个超出阈值，最大绝对差 0.75。L2 未通过，未计固定版验收。'), '']
+              (f'[`test_keye_vl`]({candidate_link_314744}) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The scoped text test is accepted under v2.'
+               if english else f'[`test_keye_vl`]({candidate_link_314744}) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败。[原生 316921.0](../support/evidence/cuda-unit-316921.json) 采用 V1、Triton 注意力和同步调度，在单张 RTX 4090 上通过原前 200 字符断言，显存峰值 14880 MiB。双端修复配置功能通过。[分数对照 317108.0 和 317109.0](../support/evidence/keye-scores-317108.json) 的 64 个生成词元均相同。从首步开始超差，9,723,904 个分数中有 4,002,253 个超出阈值，最大绝对差 0.75。L2 未通过，按 v2 验收限定配置文本原例。'), '']
     lines += [('[Vision attention and position embeddings](../support/evidence/keye-vision-319017.json) · Each follow-up used one RTX 4090. In 318992.0 all 9,723,904 scores matched candidate 317109.0. Restoring BF16 position embeddings in 319017.0 also changed FlashAttention dispatch. Across the first 30 steps, 686,838 scores returned within tolerance of native 317108.0 and 750,905 moved outside it. At step 30 token 279 overtook 803 without a tie. L2 failed.'
                if english else '[视觉注意力与位置嵌入](../support/evidence/keye-vision-319017.json) · 两次补测各用一张 RTX 4090。318992.0 的 9,723,904 个分数与候选 317109.0 逐值一致。319017.0 恢复 BF16 位置嵌入后，FlashAttention 的实际调用也随之变化。以原生 317108.0 为准，前 30 步有 686,838 项恢复到阈值内，750,905 项新超差。第 30 步词元 279 超过 803，未出现并列。L2 未通过。'), '']
     candidate_link_314748 = f'../support/evidence/cuda-unit-314748{vl_suffix}.md'
@@ -1177,18 +1774,18 @@ def unit_lines(registry,lock,english):
                '离线预处理的 83 个提示词元、10 帧视频和 30 个图像切片全部一致。期望文本和两份回复重编码后均为 64 个词元。'
                '原生从第 12 个重编码词元、候选从第 21 个开始偏离，均早于长度上限。两端语言注意力后端不同，差异原因仍待定位。'), '']
     lines += ['<a id="candidate-314748"></a>', '', '### MiniCPM-V 2.6', '',
-              (f'[`test_minicpmv_2_6`]({candidate_link_314748}) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Native step 321231.0 passed with MATH vision attention on one RTX 4090. All 64 tokens matched, but 1,362,741 scores exceeded tolerance. Baseline acceptance remains open.'
-               if english else f'[`test_minicpmv_2_6`]({candidate_link_314748}) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败。原生 321231.0 采用 MATH 视觉注意力后单卡通过。两端 64 个词元相同，1,362,741 个分数超差，固定版未验收。'), '']
+              (f'[`test_minicpmv_2_6`]({candidate_link_314748}) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Native step 321231.0 passed with MATH vision attention on one RTX 4090. All 64 tokens matched, but 1,362,741 scores exceeded tolerance. The scoped text test is accepted under v2.'
+               if english else f'[`test_minicpmv_2_6`]({candidate_link_314748}) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败。原生 321231.0 采用 MATH 视觉注意力后单卡通过。两端 64 个词元相同，1,362,741 个分数超差，按 v2 验收限定配置文本原例。'), '']
     offload_link_315396 = f'../support/evidence/cuda-unit-315396{vl_suffix}.md'
     lines += ['<a id="offload-315396"></a>', '', '### GLM-4V-9B', '',
-              (f'[`test_glm4v`]({offload_link_315396}) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. L2 and pinned acceptance remain open.'
-               if english else f'[`test_glm4v`]({offload_link_315396}) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，独立对照 316066.0 / 315929.0 在第 51 个词元首次分歧，未计入 L2 或固定版验收。'), '']
+              (f'[`test_glm4v`]({offload_link_315396}) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. Numerical L2 failed. The scoped response passed under v2 after checking the corrected input path.'
+               if english else f'[`test_glm4v`]({offload_link_315396}) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，独立对照 316066.0 / 315929.0 在第 51 个词元首次分歧，数值 L2 未通过。核对修复后的输入路径后，按 v2 验收限定配置的原例回复。'), '']
     lines += [('[Matched V1 reference](../support/evidence/glm4v-v1-319512.json) · Native 319512.0 confirmed the step 51 mismatch. Two candidate tokens tied for the highest score. L2 remains open.'
                if english else '[同配置 V1 对照](../support/evidence/glm4v-v1-319512.json) · 原生 319512.0 与候选仍在第 51 步首次分歧，候选两项最高分并列。L2 未通过。'), '']
     offload_link_315450 = f'../support/evidence/cuda-unit-315450{vl_suffix}.md'
     lines += ['<a id="offload-315450"></a>', '', '### Qwen2.5-Omni', '',
-              (f'[`test_qwen2_5_omni`]({offload_link_315450}) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. The first token mismatch in 316067.0 / 316017.0 was at position 13. L2 and pinned acceptance remain open.'
-               if english else f'[`test_qwen2_5_omni`]({offload_link_315450}) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，独立对照 316067.0 / 316017.0 在第 13 个词元首次分歧，未计入 L2 或固定版验收。'), '']
+              (f'[`test_qwen2_5_omni`]({offload_link_315450}) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. The first token mismatch in 316067.0 / 316017.0 was at position 13. Numerical L2 failed. The scoped response passed under v2 after checking the corrected input path.'
+               if english else f'[`test_qwen2_5_omni`]({offload_link_315450}) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，独立对照 316067.0 / 316017.0 在第 13 个词元首次分歧，数值 L2 未通过。核对修复后的输入路径后，按 v2 验收限定配置的原例回复。'), '']
     lines += [('[Vision SDPA check](../support/evidence/omni-sdpa-319002.json) · Candidate 319002.0 ran on one RTX 4090 with no backend fallback. Both candidates picked token 323 at position 13 where native picked 11. Against 316067.0, scores outside tolerance rose from 1,124,801 to 1,338,765 of 1,976,832. Offline, both processors produced identical BF16 video patches and rotary tables. The projection differed at 6,689 of 13,777,920 values, all within tolerance. This does not explain the CUDA mismatch. L2 remains open.'
                if english else '[视觉 SDPA 对照](../support/evidence/omni-sdpa-319002.json) · 候选 319002.0 使用单张 RTX 4090，零回退。两版候选在第 13 步均选中词元 323，原生选中 11。与 316067.0 比较，1,976,832 个分数中超差数从 1,124,801 增至 1,338,765。离线回放的 BF16 视频图块与旋转编码逐值一致。投影的 13,777,920 项中有 6,689 项不同，均在阈值内，尚无法解释 CUDA 分歧。L2 未通过。'), '']
     lines += [('[Synchronous V1](../support/evidence/omni-v1-319431.json) · Native 319431.0 and candidate 316017.0 first differed at token 27, where two candidate scores tied. L2 remains open.'
@@ -1197,20 +1794,20 @@ def unit_lines(registry,lock,english):
                if english else '[SDPA 分数复核](../support/evidence/omni-runtime-320500.json) · 候选 320500.0 与原生 319431.0 在第 13 步首次分歧。候选的词元 11 和 323 并列最高，最终选中 11。前 13 步共 1,976,832 个分数，超差数从旧候选 319002.0 的 1,012,863 增至 1,053,611。L2 未通过。'), '']
     offload_link_315681 = f'../support/evidence/cuda-unit-315681{vl_suffix}.md'
     lines += ['<a id="offload-315681"></a>', '', '### Qwen2-Audio', '',
-              (f'[`test_qwen2_audio`]({offload_link_315681}) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. L2 and pinned acceptance remain open.'
-               if english else f'[`test_qwen2_audio`]({offload_link_315681}) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，独立对照 316111.0 和 316112.0 的 17 个词元一致，分数有差异，未计入 L2 或固定版验收。'), '']
+              (f'[`test_qwen2_audio`]({offload_link_315681}) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. Numerical L2 failed. The scoped response passed under v2.'
+               if english else f'[`test_qwen2_audio`]({offload_link_315681}) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，独立对照 316111.0 和 316112.0 的 17 个词元一致，分数有差异，数值 L2 未通过。按 v2 验收限定配置的原例回复。'), '']
     lines += [('[Matched V1 comparison](../support/evidence/audio-v1-319426.json) · Native 319426.0 matched all 17 candidate tokens. Of 2,652,544 scores, 1,283,823 exceeded tolerance.'
                if english else '[统一 V1 配置的对照](../support/evidence/audio-v1-319426.json) · 原生 319426.0 与候选的 17 个词元一致，2,652,544 个分数中有 1,283,823 个超差。'), '']
     lines += [('[Candidate 320473.0](../support/evidence/audio-runtime-320473.json) matched all 17 tokens against the same reference. The count outside tolerance fell to 986,040, but maximum absolute error rose to 0.5. L2 remains open.'
                if english else '[候选 320473.0](../support/evidence/audio-runtime-320473.json) 与同一原生参考的 17 个词元一致。超差项降至 986,040，最大绝对误差升至 0.5，L2 仍未通过。'), '']
     offload_link_319377 = f'../support/evidence/cuda-unit-319377{vl_suffix}.md'
     lines += ['<a id="offload-319377"></a>', '', '### Kimi-VL-A3B-Instruct', '',
-              (f'[`test_kimi_vl`]({offload_link_319377}) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. Pinned acceptance remains open.'
-               if english else f'[`test_kimi_vl`]({offload_link_319377}) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，未计入固定版验收。'), '']
+              (f'[`test_kimi_vl`]({offload_link_319377}) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. The scoped response passed under v2.'
+               if english else f'[`test_kimi_vl`]({offload_link_319377}) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，按 v2 验收限定配置的原例回复。'), '']
     glm41_link = f'../support/evidence/cuda-unit-320740{vl_suffix}.md'
     lines += ['<a id="offload-320740"></a>', '', '### GLM-4.1V · vLLM', '',
-              (f'[`test_glm4_1v`]({glm41_link}) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. Pinned acceptance remains open.'
-               if english else f'[`test_glm4_1v`]({glm41_link}) 修复配置 314868.0 与 320740.0 各用一张 RTX 4090 通过，完整回复及两个位置网格一致。统一 V1 后端的逐词元 L2 未通过，首次选词分歧在第 64 步。固定版仍未验收。'), '']
+              (f'[`test_glm4_1v`]({glm41_link}) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. The scoped response passed under v2.'
+               if english else f'[`test_glm4_1v`]({glm41_link}) 修复配置 314868.0 与 320740.0 各用一张 RTX 4090 通过，完整回复及两个位置网格一致。统一 V1 后端的逐词元 L2 未通过，首次选词分歧在第 64 步。按 v2 验收限定配置的原例回复。'), '']
     lines += [('[Four candidate configurations](../support/evidence/glm41-variants-321033.json) · All four matched native 320776.0 for 63 tokens, then chose 13 instead of 323. Both scores were within tolerance at step 64, but all four exceeded tolerance at 45,869 common positions in step 1 alone. Baseline 320777.0 had the fewest errors across 64 steps. L2 remains open.'
                if english else '[四组候选分数对照](../support/evidence/glm41-variants-321033.json) · 四组候选的前 63 个词元均与原生 320776.0 一致，第 64 步均选中 13，原生选中 323。该步这两个词元的分数均在容差内，但仅首步就有 45,869 个位置在四组中均超差。64 步合计，基线 320777.0 超差最少。L2 未通过。'), '']
     vl_link = f'../support/evidence/cuda-unit-314030{vl_suffix}.md'
@@ -1272,15 +1869,15 @@ def unit_lines(registry,lock,english):
                '两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。'
                'DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。'), '']
     lines += [('[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · '
-               'Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. Token scores remain unverified.'
+               'Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. The caption test is accepted under v2. Token scores remain unverified.'
                if english else '[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.md) · '
-               '原生 318896.0 与 Jittor 304709.0 各用一张 RTX 4090 通过原全文断言，逐词元分数仍待验证。'), '']
+               '原生 318896.0 与 Jittor 304709.0 各用一张 RTX 4090 通过原全文断言，按 v2 验收图片描述。逐词元分数仍待验证。'), '']
     lines += [('[DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · '
                'Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. '
-               'The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.'
+               'The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. Only the print test counts under v2.'
                if english else '[DeepSeek-OCR 对照](../support/evidence/cuda-unit-300951.md) · '
                '原生 318831.0 与 Jittor 300951.0 各在单张 RTX 4090 上通过。原例只打印回复。'
-               '原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，保留 L1。'), '']
+               '原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，按 v2 仅验收打印用例。'), '']
     lines += [('[dots.ocr and Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · Both offline loads matched all 643 and 713 parameter tensors in the respective archives. Each model had a one-ULP difference in one rotary frequency. Historical CUDA outputs first differed at tokens 1 and 4, respectively. The cause remains open.'
                if english else '[dots.ocr 与 Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · 离线加载后，两端分别与归档中的 643 和 713 个参数张量全部一致。每个模型各有一项旋转频率相差 1 ULP。历史 CUDA 输出分别从第 1 和第 4 个词元开始分叉，原因尚未确定。'), '']
     lines += [('[Ovis2 visual head](../support/evidence/ovis2-head-319031.json) · In 319031.0, a separate normalization kernel on one RTX 4090 matched all 2,621,240 values in 40 saved rows using device rsqrtf. The FP64 inverse square root variant differed at 11 values. The full softmax remains open.'
@@ -1320,23 +1917,7 @@ def unit_lines(registry,lock,english):
             native, candidate = paired_steps[stem]
             result = f'{passed} · `{native}` → `{candidate}`'
 
-        if stem == 'a-gpt-oss-profile-313733':
-            result = 'Failed · 313435.0 → 313733.0' if english else '未通过 · 313435.0 → 313733.0'
-        if stem == 'f-astra3-internvl25-mpo-video-profile-20261219':
-            label = 'Native phase only · ordered softmax' if english else '仅复用原生阶段 · 固定归约顺序的 softmax'
-            result += f' · [{label}](../support/evidence/mpo-video-l2-319947{suffix}.md)'
-        if stem == 'a-r1-tool-profile-313336':
-            result += f' · [FlashAttention](../support/evidence/r1-tool-l2-317722{suffix}.md)'
-            label = 'Adapted timing' if english else '修复配置计时'
-            result += f' · [{label}](../support/evidence/r1-tool-timing-322338{suffix}.md)'
         functional = passed
-        if stem == 'e-astra3-minicpm4-profile-20261217':
-            data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
-            control = data['paired_native_functional']
-            if (control['template_sha256'] != data['template_sha256']
-                    or control['original_assertions'] != 'passed' or control['allocated_gpu_count'] != 1):
-                raise ValueError('Review MiniCPM4 native control')
-            functional += f" · PyTorch `{control['step']}`"
         lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {functional} | {result} |')
     lines += ['', ('A dash means no L2 pass is recorded for this profile. Only the successful native phase of 269091.0 is reused. Its job failed on an earlier candidate.'
                    if english else '破折号表示此配置未登记 L2 通过。269091.0 仅复用成功的原生阶段，旧候选失败导致该作业整体失败。')]
@@ -1356,8 +1937,8 @@ def unit_lines(registry,lock,english):
                    '主权重覆盖 CLIP 的 391 项中的 389 项。余下两个归一化张量在原文件中含 1,269 个无穷值。另用 Transformers 4.56.2 离线缩小复现时，这两个张量未完成初始化。原生 CUDA 日志未指明失败张量，不计通过。')]
     lines += ['', ('[UI-TARS inputs and rotary embeddings](../support/evidence/ui-tars-input-rotary-20261230.json) · Swift and Jinja reproduced the 1,513 prompt IDs from 275432.0 and 275619.0. Both backends matched on six input fields. For the prompt and 74 projected decode positions, all 406,272 selected BF16 sine and cosine values matched offline. In FP32, 19,848 differed. All four archived replies decoded to the logged text. Each ended with EOS at token 75 and requested a click at (246, 113). No GUI action was executed. CUDA score parity remains unverified.'
                    if english else '[UI-TARS 输入和旋转位置编码](../support/evidence/ui-tars-input-rotary-20261230.json) · Swift 和 Jinja 均复现了 275432.0 和 275619.0 的 1,513 个提示词元，双端六项输入一致。对提示及推算的后续 74 个解码位置，按模型分段选取的 406,272 个 BF16 正余弦值离线比对全部一致，FP32 有 19,848 项不同。四份归档回复解码后均与原日志全文相同，第 75 个词元为结束符，动作均为点击 (246, 113)。未执行界面操作，CUDA 分数仍待核对。')]
-    lines += ['', ('[Llama 3.2 prompt comparison](../support/evidence/cuda-unit-311527.en.md) · The first prompt changed by one date token between 311348.0 and 311527.0. Within 311348.0, repeating position 38 changed 48 of 49 tensor digests with identical token and KV slots. Native prompt IDs remain unavailable.'
-                   if english else '[Llama 3.2 提示对照](../support/evidence/cuda-unit-311527.md) · 311348.0 与 311527.0 的首轮输入相差一个日期词元。在 311348.0 内，相同词元和 KV 槽重复计算位置 38 时，49 处张量摘要中有 48 处改变。原生提示 ID 未留存。')]
+    lines += ['', ('[Llama 3.2 prompt comparison](../support/evidence/cuda-unit-311527.en.md) · CUDA v2 accepts template equality within each recorded engine. The first prompt changed by one date token between 311348.0 and 311527.0. Within 311348.0, repeating position 38 changed 48 of 49 tensor digests with identical token and KV slots. Native prompt IDs remain unavailable.'
+                   if english else '[Llama 3.2 提示对照](../support/evidence/cuda-unit-311527.md) · CUDA v2 按各端模板相等验收。311348.0 与 311527.0 的首轮输入相差一个日期词元。在 311348.0 内，相同词元和 KV 槽重复计算位置 38 时，49 处张量摘要中有 48 处改变。原生提示 ID 未留存。')]
     lines += ['', ('[PaliGemma and Keye-VL-1.5 offline checks](../support/evidence/vision-offline-checks-276321.json) · Both PaliGemma processors matched on 260 input IDs, token types, masks and 150,528 FP32 image values. The six archived tokens from 276173.0 and 276321.0 decoded to the expected cat box. All 854 Keye-VL-1.5 checkpoint tensors were finite. Neither check measured CUDA model state.'
                    if english else '[PaliGemma 和 Keye-VL-1.5 离线核验](../support/evidence/vision-offline-checks-276321.json) · PaliGemma 双端的 260 个输入词元、词元类型、掩码和 150,528 个 FP32 图像值一致。276173.0 和 276321.0 归档的 6 个生成词元均解码为预期的猫检测框。Keye-VL-1.5 的 854 个权重张量均为有限值。两项核验均未测量 CUDA 实载状态。')]
     lines += ['', ('[Keye-VL-1.5 inputs](../support/evidence/keye15-template-inputs-20261230.json) · Both backends reproduced the 754 prompt IDs from 276045.0 and 278096.0 with the original loader. The mask, grid and 1,714,608 FP32 image values matched offline. This check stops before the archived attention change takes effect.'
@@ -1382,8 +1963,10 @@ def unit_lines(registry,lock,english):
                '两段回复独立解码后均符合原断言。图片第 28 步词元 100137 与结束符同为 23.125 分，两端均选 100137。'
                '第 38 步结束符领先 3.875 分，两端均停止。'
                '本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。')]
-    lines += ['', ('[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly. [Load checks](../support/evidence/phi3-buffers-315743.json) 315743.0 and 315743.1 ran on the same RTX 4090. Neither process exposed named buffers at construction. All 32 rotary frequency tensors were still uninitialized. This check covers only the eager configuration before its first forward pass.'
-                   if english else '[Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。[加载对照](../support/evidence/phi3-buffers-315743.json) 315743.0 和 315743.1 在同一张 RTX 4090 上完成。两端构造时均无具名缓冲区，32 层旋转频率均尚未初始化。此项检查仅覆盖 eager 配置首次前向前的状态。')]
+    lines += ['', (f'[Mini-InternVL 4B Phi-3](../support/evidence/phi3-eager-v2-279445{vl_suffix}.md) · '
+                   + ('CUDA v2 accepts the eager configuration. Only the native phase of the failed job was reused. '
+                      if english else 'CUDA v2 验收 eager 配置，仅复用失败作业中成功的原生阶段。')
+                   + '`269091.0` → `279445.0` · [315743.0 / 315743.1](../support/evidence/phi3-buffers-315743.json)')]
     lines += ['', '<a id="ocr-aligner-review"></a>', '',
               ('[Archived OCR arrays](../support/evidence/ocr-archive.json) contain 74,150,400 GOT-OCR and '
                '79,049,728 OvisOCR2 values per backend. All were finite and byte-identical. '
@@ -1501,8 +2084,10 @@ def unit_lines(registry,lock,english):
                    '按 FP32 先求均值再缩放，只有一个 FP32 总和能复现原生 315641.0 的损失，缩放前约为 83.410469。'
                    '仅将总和舍入到 BF16 得到 83.5，对应损失 0.571918。同一假设下，317239.0 的损失 0.575342 对应总和 84。'
                    '仅靠最后一次舍入无法解释差异。该计算未确定实际调用的内核，验收等级不变。')]
-    lines += ['', ('[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.'
-                   if english else '[GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。')]
+    lines += ['', ('[GOT-OCR HF CUDA v2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) · '
+                   'The recorded Transformers 5.13.0 configuration passed the original 200-character assertion and L2. '
+                   if english else '[GOT-OCR HF CUDA v2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) · '
+                   '记录的 Transformers 5.13.0 配置通过前 200 字符原断言及 L2。') + '`279410.0` → `280049.0`']
     lines += ['', ('[GOT-OCR input comparison](../support/evidence/got-ocr-inputs-275719.json) · Swift `ff512877` with Transformers 5.13.0 reproduced all 289 prompt IDs and identical 3,145,728 FP32 pixel values on both backends offline. '
                    'The 4.56.2 slow processor reproduced the BF16 input of 275774.0. Between 275774.0 and 275834.0, 9,388 pixel values changed across the same 1,808 tiles that changed at the first vision block input. '
                    'With identical pixels in 275834.0 and 279410.0, projection outputs differed at 476 elements, one outside tolerance. The repaired 280049.0 matched 279410.0 exactly at projection. No new CUDA pass.'
@@ -1511,8 +2096,8 @@ def unit_lines(registry,lock,english):
                    '275834.0 与 279410.0 的像素相同，投影输出有 476 项不同，其中 1 项超出容差。修复配置 280049.0 的投影输出与 279410.0 完全一致。未新增 CUDA 通过项。')]
     lines += ['', ('[OvisOCR2 inputs](../support/evidence/ovisocr2-template-inputs-20261230.json) · With Swift `ff512877`, both processors reproduced the 933 prompt IDs recorded in 280243.0 and 280810.0. All 4,952,064 FP32 image values matched between the offline runs. Both decoders reproduced the 480-character assertion from the saved IDs and first matched the template stop condition at token 226. The archived CUDA results remain specific to the repaired configuration.')
                if english else '[OvisOCR2 输入](../support/evidence/ovisocr2-template-inputs-20261230.json) · 在 Swift `ff512877` 下，两端均复现了 280243.0 和 280810.0 记录的 933 个提示词元。离线重建的 4,952,064 个 FP32 图像值全部一致。两端解码器从历史词元还原了断言中的 480 个字符，模板停止条件均在第 226 个词元首次命中。历史 CUDA 结果仍仅适用于修复配置。']
-    lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'
-                   if english else '[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 在 280810.0 通过，24 个语言层输出和 226 步 logits 全部逐位一致。')]
+    lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed under CUDA v2 for the recorded configuration · `280243.0` → `280810.0`. All 24 language layer outputs and 226 logits arrays matched exactly.'
+                   if english else '[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 按 CUDA v2 验收记录配置 · `280243.0` → `280810.0`。24 个语言层输出和 226 步 logits 全部逐位一致。')]
     lines += ['', '<a id="qwen-vl-replay"></a>', '',
               ('On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native block 1 outputs. All final vision features matched for [Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md) and [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.en.md). In continuous Qwen2-VL inference, 283400.0 also matched the answer and all 76 argmax IDs from 282514.0. Across the vocabulary, 3,077,918 scores exceeded tolerance. Qwen2.5-VL run 286090.0 matched the answer and all 65 argmax IDs from 282539.0, with 4,972,256 scores outside tolerance. In isolated first-layer replay 283551.0, passing verified alignment attributes to Triton eliminated one RMSNorm and eight QKV differences for Qwen2-VL. Continuous probes 286500.0 and 286501.0 matched native visual features and prefill scores. Both replies diverged during decoding. With four warps, checked alignment and specialized reduction strides, both models reached fixed-request L2. Swift and pipeline matched all 19,751,680 scores for Qwen2.5-VL and 23,094,272 for Qwen2-VL. Same-GPU steps 286997.0 and 286945.0 reproduced all replies but exceeded the 3× latency limit for L4.'
                if english else '283298.0 在单张 RTX 4090 上从原生首块输出重放第 2 至 32 块和合并层。[Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.md) 和 [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.md) 的最终视觉特征均逐位一致。Qwen2-VL 连续推理 283400.0 的回答和 76 步最高分 ID 与 282514.0 一致，全词表分数中 3,077,918 个超差。Qwen2.5-VL 连续推理 286090.0 的回答和 65 步最高分 ID 与 282539.0 一致，4,972,256 个分数超差。首层独立回放 283551.0 向 Triton 传入已核实的对齐属性后，Qwen2-VL 的 1 个 RMSNorm 差异和 8 个 QKV 差异均消失。连续推理探针 286500.0 和 286501.0 的视觉特征与预填充分数均匹配原生，解码时两项回复均分叉。固定 4 个 warp、检查对齐并特化归约步长后，两项通过固定请求 L2。Swift 和 pipeline 两路的 Qwen2.5-VL 共 19,751,680 个分数、Qwen2-VL 共 23,094,272 个分数均一致。同卡对照 286997.0 和 286945.0 的回复均一致，延迟比均高于 L4 的 3 倍上限。')]
@@ -1537,8 +2122,8 @@ def unit_lines(registry,lock,english):
               ('[Gemma 3n E4B audio](../support/evidence/a-gemma3n-20261218.en.md) steps 283176.0 and 284036.0 matched all 1,676 parameters and 186 buffers. Each backend passed the template equality assertion. Both templates diverged across backends at token 8. Step 294471.0 matched all four inputs to layer 0 in an isolated AltUp replay. CUDA L2 remains open.'
                if english else '[Gemma 3n E4B 音频](../support/evidence/a-gemma3n-20261218.md) 283176.0 与 284036.0 的 1,676 个参数和 186 个缓冲区全部一致。两端均通过模板一致性断言。跨框架比较时，两路均在第 8 个词元出现分歧。294471.0 独立回放 AltUp，第 0 层四支输入均与原生一致。CUDA L2 仍待验收。')]
     lines += ['', '<a id="keye-video-scores"></a>', '',
-              ('[Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) passed the prefix assertion in 280731.0 and 280791.0. All 854 parameters and 39 buffers matched, but 2,469,520 scores exceeded tolerance. The first token difference was at step 60.'
-               if english else '[Keye 视频](../support/evidence/a-keye-vl-1-5-20261219.md) 在 280731.0 和 280791.0 通过前缀断言。854 个参数和 39 个缓冲区一致，2469520 个分数超差，第 60 步首次生成不同词元。')]
+              ('[Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) · CUDA v2 accepts the original 200-character assertion for `test_keye_vl_1_5` on Transformers 4.52.4. PyTorch 280731.0 and Jittor 280791.0 each used two RTX 4090 GPUs. All 854 parameters, 39 buffers and four generation inputs matched. Both runs produced finite scores and Jittor recorded zero fallbacks. The test does not assert full replies or scores. The separate L2 check failed on 2,469,520 of 9,116,160 scores with shared inputs. Token 60 differed. Training, recovery and performance do not apply.'
+               if english else '[Keye 视频](../support/evidence/a-keye-vl-1-5-20261219.md) · 按 CUDA v2 验收 Transformers 4.52.4 下 `test_keye_vl_1_5` 原例的前 200 字符断言。PyTorch 280731.0 与 Jittor 280791.0 各用两张 RTX 4090。854 个参数、39 个缓冲区和四个生成输入一致，两端分数全部有限，候选零回退。原例未断言完整回复或分数。独立分数 L2 未通过，同输入的 9,116,160 个分数中有 2,469,520 个超差，第 60 个词元不同。训练、恢复和性能不适用。')]
     lines += ['', '<a id="merge-training"></a>', '',
               ('[LoRA merge training](../support/evidence/b-lora-merge-unobserved-state-20261211.en.md) compared 280799.0 and 280803.0. After matching initial weights and both batches, relative gradient errors were 2.46% and 5.15%. Zero masks differed at four and six entries. A later controlled replay (285026.0) matched the first loss and all 336 gradient tensors exactly. [Step 290211.0](../support/evidence/a-merge-optimizer-20261222.md) matched both updates and all 672 moment tensors with archived gradients. Step 290243.0 matched both losses during consecutive training and all gradient, parameter and moment comparisons met tolerance with matching zero positions. Step 291267.0 matched all 290 merged tensors within tolerance and reproduced the saved response. Step 291451.0 matched all 23,550,080 scores across 155 generated tokens. Step 291729.0 restored all 672 AdamW moments on CUDA from a reconstructed checkpoint. Recovery from the original candidate checkpoint remains unverified.'
                if english else '[LoRA 合并前训练](../support/evidence/b-lora-merge-unobserved-state-20261211.md) 对照 280799.0 与 280803.0。统一初值及两批输入后，梯度相对误差为 2.46% 和 5.15%，零值位置分别差 4 处和 6 处。 后续受控回放 285026.0 的首批损失与 336 份梯度逐位一致，[290211.0](../support/evidence/a-merge-optimizer-20261222.md) 使用归档梯度，两次参数更新和 672 份动量均一致。290243.0 连续两批训练的损失均相同，梯度、参数与动量均无超差，零值位置一致。291267.0 的 290 份合并权重均在容差内，生成回复与存档一致，291451.0 的 155 个生成词元及 23,550,080 个分数逐值一致。291729.0 从重建检查点恢复全部 672 份 AdamW 动量至 CUDA，尚未验证原候选检查点的恢复。')]
@@ -1638,11 +2223,31 @@ def unit_lines(registry,lock,english):
                      else '主机 L1 两端均通过，尚未逐条比对输出。')
         lines += [f'<a id="host-{name}"></a>', '',
                   f"[`{row['nodeid']}`](../{evidence}) · {row.get('step', row.get('run'))} · {label}", '']
+    paired_pages = {r['file'].removesuffix('.json') + '.md' for r in vision_pairs().values()}
+    paired_pages.update(r['file'].removesuffix('.json') + '.md' for r in versioned_vision_pairs().values())
+    paired_pages.update(r['file'].removesuffix('.json') + '.md' for r in loader_vision_pairs().values())
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
-        if english and evidence.startswith('support/evidence/cuda-unit-'):
+        if english and (evidence.startswith('support/evidence/cuda-unit-') or evidence in paired_pages):
             evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence in {
+            'support/evidence/f-astra3-gemma3-llm-profile-20261219.md',
+            'support/evidence/a-gpt-oss-profile-313733.md',
+            'support/evidence/e-astra2-mimo-profile-20261218.md',
+            'support/evidence/f-astra3-megrez-omni-profile-20261218.md',
+            'support/evidence/f-astra3-hunyuanocr-profile-20261218.md',
+            'support/evidence/f-astra3-ui-tars-profile-20261218.md',
+            'support/evidence/f-astra3-deepseek-ocr-profile-20261219.md',
+            'support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md',
+            'support/evidence/f-astra3-dots-ocr-profile-20261218.md',
+            'support/evidence/f-astra3-unlimited-ocr-profile-20261219.md',
+            'support/evidence/f-astra3-janus-pro-cu13-profile-20261219.md',
+            'support/evidence/b-astra2-internvl3-8b-profile-20261218.md',
+            'support/evidence/f-astra3-qwen3-vl-profile-20261218.md',
+            'support/evidence/e-astra2-chatglm4-profile-20261218.md',
+            'support/evidence/e-astra2-telechat2-profile-20261219.md',
+            'support/evidence/e-astra3-minicpm4-profile-20261217.md',
+            'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
             'support/evidence/g-astra2-qwen2-5-vl-20261218.md',
             'support/evidence/g-astra2-internvl2-20261218.md',
@@ -1767,8 +2372,8 @@ def unit_lines(registry,lock,english):
         lines.append('- `' + record['nodeid'] + '` · ['
                      + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
         if record['evidence'] == 'support/evidence/cuda-unit-313798.md':
-            lines[-1] += (' · 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.'
-                          if english else ' · 316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。独立配置 317529.0 的第 0 层 15 个测点一致。')
+            lines[-1] += (' · CUDA v2 image caption accepted on the recorded profile. 306934.0 and 313798.0 matched all 318 characters. 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.'
+                          if english else ' · CUDA v2 按限定配置验收图片全文。306934.0 和 313798.0 均匹配 318 字符。316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。独立配置 317529.0 的第 0 层 15 个测点一致。')
         if record['evidence'] == 'support/evidence/cuda-unit-301155.md':
             control = json.loads((ROOT / 'support/evidence/cuda-unit-301155-native.json').read_text())
             if (control['nodeid'] != record['nodeid'] or control['exit_code'] != '0:0'
@@ -1795,6 +2400,10 @@ def unit_lines(registry,lock,english):
             evidence = evidence[:-3] + '.en.md'
         lines.append('- `' + record['nodeid'] + '` · CUDA L2 · ['
                      + ('Reviewed paired evidence' if english else '双侧复核证据') + '](../' + evidence + ')')
+        if record['nodeid'] == 'tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill':
+            suffix = '.en' if english else ''
+            label = 'Jinja reply to supplied weather data · timing' if english else 'Jinja 已给天气结果的回复 · 计时'
+            lines[-1] += f' · `313335.0` → `317722.0` · [{label}](../support/evidence/r1-tool-timing-322338{suffix}.md)'
         if record['nodeid'] == 'tests/test_align/test_template/test_llm.py::test_qwen3':
             suffix = '.en' if english else ''
             lines[-1] += (' · `257281.0` → `317143.0`'
@@ -1870,10 +2479,10 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="d-sglang-stream-original-cuda-20261209"></a>', '', '### ' + ('Group D: original SGLang streaming CUDA function' if english else 'D 组：SGLang原流式CUDA函数'), '', ('Native original reused; candidate original passes at251750.0 with170BF16 CUDA parameters, actual CUDA logits and worker fallback0. No nonempty-content, independent numerical-parity or default-pin credit. ' if english else '复用原生原例；候选251750.0原函数通过，170个BF16参数和实际logits在CUDA、worker fallback0。不计非空内容、独立数值对齐或默认依赖通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_sglang_file + ')', '']
     d_full_file = 'd-plain-full100-original-cuda-20261209.en.md' if english else 'd-plain-full100-original-cuda-20261209.md'
     lines += ['<a id="d-plain-full100-original-cuda-20261209"></a>', '', '### ' + ('Group D: original full100-request CUDA inference' if english else 'D 组：完整100请求原官方CUDA推理'), '', ('The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. ' if english else '原函数在251668.3通过：100条有效物化回复，339个BF16参数/logits在CUDA，fallback0。新增一项L1，独立数值对齐未测。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_full_file + ')', '']
-    lines += [('[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. '
-               'The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). An offline CPU control found that nested indexing left the Jittor parent tensor unchanged. The CUDA write remains unverified.'
-               if english else '[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.md) 首轮回复和第二轮 303 个输入 ID 均一致。'
-               '图片回复首个词元即分叉，原生 295410.0 为 43288，Jittor 299802.0 为 3838。离线 CPU 对照中，嵌套索引赋值未改变 Jittor 原张量。CUDA 写入仍待验证。'), '']
+    lines += [('[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) · CUDA v2 covers turn one from 299802.0 and the corrected image turn from 324833.0. '
+               'Both answers matched native 295410.0. The original image answer failed the quality check. No pytest rerun or tensor-level claim.'
+               if english else '[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.md) · CUDA v2 限定验收 299802.0 首轮和 324833.0 修复后的图片轮。'
+               '两轮回复均与原生 295410.0 一致。旧图片回复未通过质量检查，未重跑 pytest，不声明逐张量对齐。'), '']
     lines += [('[Qwen2-VL pretraining](../support/evidence/pt-vision-pair-318038.json) · Step 318038.0 on one RTX 4090 compared the first vision block with and without input gradients at the frozen projection. The first difference was in LayerNorm, with 527,756 of 1,884,160 values differing by at most 1.431 × 10⁻⁶. The cached kernels use different reduction orders. Runtime dispatch remains unverified. No training update or acceptance credit.'
                if english else '[Qwen2-VL 预训练](../support/evidence/pt-vision-pair-318038.json) · 318038.0 在单张 RTX 4090 上对比冻结投影开启和关闭输入梯度时的首个视觉块。首差出现在 LayerNorm，1,884,160 个值中有 527,756 个不同，最大绝对差约 1.431 × 10⁻⁶。两份缓存内核的归约次序不同，实际调用路径待核。未更新参数，不计入通过数。'), '']
     lines += [('[Transformers deployment](../support/evidence/transformers-dataset-318977.json) · The native backend returned choices for all 1,000 requests in 318977.0. The original test prints the response count. This check does not measure answer quality.'

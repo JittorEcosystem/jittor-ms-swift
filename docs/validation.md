@@ -18,13 +18,23 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 310 | 202 | 108 | 236 | 139 | 10 | 33 |
+| 634 | 376 | 268 | 108 | 278 | 143 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
+[此前固定 softmax 归约顺序的配置](../support/evidence/mpo-video-l2-319947.md) · 仅限 306550.0 原生阶段和 319947.0。
+
+[InternVL2.5 MPO 视频](../support/evidence/mpo-video-324100.json) · 在 Transformers 4.56.2 下，PyTorch 324080.0 和 Jittor 324100.0 各用一张 RTX 4090，均通过完整回答断言。两端都将旧模型名解析为 internvl_chat，保留原模板。此前固定 softmax 归约顺序的分数结果仍仅适用于原限定配置。
+
 [12 月 13 日复测进度](validation-status-20261213.md)
+
+### LMDeploy · CUDA v2
+
+[Qwen2-VL](../support/evidence/g-astra2-qwen2-vl-20261218.md) · [Qwen2.5-VL](../support/evidence/g-astra2-qwen2-5-vl-20261218.md)
+
+两项均按记录的限定配置完成验收，原断言和独立原生对照均通过。两项均无训练或状态恢复要求。单独测速未通过，原例未要求性能，不宣称加速。
 
 <a id="streaming-split-319156"></a>
 
@@ -46,6 +56,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 ### Gemma 3 1B · test_llm.py::test_gemma3
 
+[模板验收](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md) · 247822.0 和 278070.0 各自通过 Swift 与 Jinja 的原始相等断言。下方跨后端分数检查未通过。
+
 [306559.0](../support/evidence/gemma3-turns-306559.json) 使用一张 RTX 4090，执行失败。两端各自使用 Swift 和 Jinja 时，输入词元和回复均一致。原生 PyTorch 首轮 16 步的最高分词元一致，但两个模板的 4,194,304 个分数中有 1,832,069 个超差。第二轮 128 步的原生分数数组全部一致。
 
 跨框架比较时，第二轮回复不同。历史记录中，输入前缀一致的 108 步共有 28,311,552 个分数，其中 14,491,849 个超差。候选数组未留存，无法独立重算超差数量。原因尚未确定，未计入验收。
@@ -66,6 +78,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 ### 同一输入前缀下的分数对照
 
+[CodeGeeX4 模板验收](../support/evidence/e-astra2-codegeex4-profile-20261218.md) 仅覆盖两种模板的原始流程。两端 Jinja 回复均达到生成上限。
+
 [八轮归档请求](../support/evidence/prefix-scores-312319.json) 共覆盖 311 个输入前缀一致的生成步骤。每个作业使用一张 RTX 4090。八轮在生成首个词元时均有分数超出诊断阈值。仅 CodeGeeX4 第二轮的第 8 个词元出现最高分预测分歧，该轮对照止于此处。三项均未通过 L2。
 
 | 模型 | 原生 → 候选 | 超出诊断阈值的分数 / 可比分数 |
@@ -82,6 +96,8 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 ### GPT-OSS-20B · MXFP4
 
+CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质量。
+
 [原生 313435.0 与候选 313733.0](../support/evidence/a-gpt-oss-profile-313733.md) 的 128 个生成词元均相同。原 FP32 比较在 25,739,264 个分数中标出 9,916,611 项超差。按上方 FP64 公式复核，其中 2,978 项恰好位于容差边界，仍有 9,913,633 项超差。最大绝对差为 4.859375，出现在第 80 步。L2 仍未通过。
 
 [离线重编](../support/evidence/gpt-oss-check-313733.json) 逐字节复现了归档的 8 个 SM89 二进制文件。原生的四种矩阵乘内核各有 72 条 PTX 异步拷贝指令，候选均为 0 条。在保留 8 项原生参数属性的对照中，仅移除内积维度 K 的整除信息，72 条指令就全部消失。静态指令数无法证明实际耗时或解释分数差异。
@@ -92,29 +108,99 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 ### Qwen-VL-Chat · LMDeploy
 
+[CUDA v2 回执](../support/evidence/qvl-numbered-324222.json) 按原例验收各端管线与 Swift 图像描述相等。原生 311553.0 和候选 311520.0 均在 qh10 通过原始 pytest。两端均识别出灰白小猫，原生另提到蓝眼睛。324214.0 导入失败后，候选 324222.0 在 qh04 复用原缓存，仅补测恢复图片编号的管线。285 个输入词元、14 个生成词元和全部有限分数均与已存 Swift 路径一致。各步使用单张 RTX 4090，候选零回退。补测不新增 pytest 次数或跨端数值通过记录。原例无训练、恢复或性能要求。
+
 [归档分数](../support/evidence/qvl-lmdeploy-311553.json) 来自 `test_lmdeploy_vlm.py::test_qwen_vl` 的原生 311553.0 和候选 311520.0，各使用一张 RTX 4090。两端配置不同。Swift 路径的输入词元和图像区间一致，前 12 个生成词元相同，第 13 个不同，因此只比较到第 13 步。按上方 FP64 公式，超差分数为 1,210,165 / 1,975,168，首步即有 118,577 项超差。管线路径两端输入分别为 285 和 280 个词元，未纳入比较。跨框架 L2 仍未通过。
 
 <a id="valley-image-318087"></a>
 
 ### Valley-Eagle-7B
 
+[历史配置](../support/evidence/f-astra3-valley-image-profile-20261219.md) · 277521.0 / 277776.0
+
+[原例 CUDA 记录](../support/evidence/prefix-scores-312319.json) · `tests/test_align/test_template/test_vision.py::test_valley` 按 v2 验收修复配置。独立原生 312834.0 在 qh08、候选 312909.0 在 qh15 各用一张 RTX 4090 通过 pytest。两端均完成问候并识别出小猫。1,187 项状态、输入及 15 个生成词元相同，每端 2,275,185 个分数全部有限，候选回退为零。原函数返回文本，没有分数断言。额外分数对照仍未通过。训练、恢复和性能均不适用。
+
 [图像评分记录](../support/evidence/valley-image-318087.json) 复用原生 312834.0。317952.0 采集首轮回复后因缺视觉内核失败。318087.0 复用首轮回复，加载 96 和 128 维 BF16 模板，仅运行图像请求。每步各用一张 RTX 4090。1,187 项状态和两轮回复均相同。按 FP64 诊断口径，两轮分别有 313,284 / 1,213,432 和 522,078 / 1,061,753 个分数超差。分步结果不计 L2 通过。
+
+### MiniCPM4-0.5B
+
+[MiniCPM4 修复模板](../support/evidence/e-astra3-minicpm4-profile-20261217.md) · 324267.0 (cscg-qh04) / 274291.1 (cscg-qh09)。双端各自通过 Swift 与 Jinja 回复相等断言。两端请求补充信息的措辞不同。未修复模板 304618.0 失败。未计数值和性能通过。
 
 <a id="telechat2-318125"></a>
 
 ### TeleChat2-7B-32K
 
-[318125.0](../support/evidence/telechat2-318125.json) 在单张 RTX 4090 上通过原模板断言。沿用加载器修复和 FP16，仅在推理时关闭自动图回放，无逐层观测。Swift 与 Jinja 的 21 个输入词元、9 个生成词元逐项相同，后端回退为零。回复与带观测的 279415.0 一致。本次功能测试未检查中间值或原生分数。固定版和性能统计不变。
+[固定源码 pytest 回执](../support/evidence/e-astra2-telechat2-profile-20261219.md) · 324246.0 (cscg-qh04) / 318125.0 (cscg-qh17)。两端 Swift 和 Jinja 均回复相同问候。两次独立数值对照仍未通过。
+
+此前的候选运行 [318125.0](../support/evidence/telechat2-318125.json) 在单张 RTX 4090 上通过原模板断言。沿用加载器修复和 FP16，仅在推理时关闭自动图回放，无逐层观测。Swift 与 Jinja 的 21 个输入词元、9 个生成词元逐项相同，后端回退为零。回复与带观测的 279415.0 一致。本次功能测试未检查中间值或原生分数。固定版和性能统计不变。
 
 [FP16 分数对照](../support/evidence/telechat2-l2-318178.json) 未通过 L2。原生 318177.0 使用 FlashAttention 2.8.3.post2，历史功能测试使用 2.8.4。两端各用一张 RTX 4090，303 个参数均与转换后的权重一致。候选 318178.0 记录了类型转换溢出警告，采集的分数全部有限。两条模板各 9 个生成词元均相同。每条模板从首个词元开始出现超差，1,179,648 个分数中有 678,243 个超差，最大绝对差为 0.03125。
 
 [FP16 有序 RMSNorm](../support/evidence/telechat2-ordered-318836.json) 仍未通过 L2。候选 318836.0 复用原生 318177.0 的分数。两种模板的词元和回复均与原生一致。每种模板的 1,179,648 个分数中有 688,025 个超差，比 318178.0 多 9,782 个，最大绝对误差为 0.0361328125。日志有类型转换溢出警告，全部分数均为有限值。
+
+[Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.md) · 276893.0 和 277131.0 均通过图像与音频联合输入的 99 字全文断言。独立分数对照超时。
+
+### 按配置验收的 CUDA 视觉单测
+
+每个 Step 使用一张 RTX 4090。跨端对照范围为 Swift 日志中的回复。仅按原例验收，未计模型 L2、训练或性能。
+
+| 用例 | 原生 | Jittor | 原例核查 | 跨端回复相同 |
+|---|---|---|---|---|
+| [test_glm_ocr](../support/evidence/f-astra3-glm-ocr-profile-20261220.md) | 281890.0 (qh06) | 282807.0 (qh04) | 424 字符全文 · Transformers 5.1.0 | 是 |
+| [test_paligemma2](../support/evidence/f-astra3-paligemma2-profile-20261220.md) | 281911.0 (qh06) | 281915.0 (qh06) | 275 字符全文 · Transformers 4.47.1 | 是 |
+| [test_paddle_ocr_1_5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.md) | 281891.0 (qh11) | 282659.0 (qh04) | 453 字符全文 · Transformers 5.0.0 | 是 |
+| [test_gemma3n](../support/evidence/f-astra3-gemma3n-profile-20261220.md) | 282507.0 (qh04) | 282962.0 (qh04) | 带只读钩子的 200 字符前缀。无钩子 282934.0 失败 · Transformers 4.56.1 | 否 |
+| [test_deepseek_ocr_2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.md) | 276101.0 (qh04) | 276486.0 (qh04) | OCR 全文 415 字符 | 是 |
+| [test_gemma3_vision](../support/evidence/f-astra3-gemma3-vision-profile-20261218.md) | 276152.0 (qh04) | 276281.0 (qh06) | 两模板前 80 字符与原文一致 | 否 |
+| [test_gemma4](../support/evidence/f-astra3-gemma4-vision-profile-20261218.md) | 276674.0 (qh06) | 277336.0 (qh04) | 打印幼猫描述，无相等断言 | 否 |
+| [test_interns1](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.md) | 276181.0 (qh04) | 276401.0 (qh04) | 运行两模板，原断言比较默认回复和加上 `<think>` 前缀的 HF 回复 | 是 |
+| [test_llava](../support/evidence/f-astra3-llava-next-profile-20261218.md) | 276932.0 (qh06) | 277314.0 (qh04) | 完成带图追问并描述小猫，无相等断言 | 是 |
+| [test_llava_hf](../support/evidence/f-astra3-llava-hf-profile-20261218.md) | 276791.0 (qh06) | 277165.0 (qh06) | 两模板的 26 字符回复一致 | 是 |
+| [test_llava_onevision1_5](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.md) | 276302.0 (qh04) | 276722.0 (qh06) | 两模板的 605 字符回复一致 | 是 |
+| [test_medgemma3_vision](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.md) | 276373.0 (qh04) | 277723.0 (qh06) | 两模板的 557 字符回复一致 | 是 |
+| [test_minicpmv](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.md) | 276115.0 (qh04) | 276631.0 (qh06) | 前 100 字符与原文一致 | 否 |
+| [test_ovis1_6_llama3](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.md) | 278205.0 (qh15) | 278902.0 (qh06) | 默认回复全文 70 字符，另运行 Jinja | 是 |
+| [test_paligemma](../support/evidence/f-astra3-paligemma-profile-20261218.md) | 276173.0 (qh04) | 276321.0 (qh04) | 猫类别与四个位置标记全文一致 | 是 |
+| [test_phi3_vision](../support/evidence/f-astra3-phi35-vision-profile-20261218.md) | 276141.0 (qh04) | 276841.0 (qh06) | 两模板均完成幼猫问答，无相等断言 | 否 |
+| [test_phi4_vision](../support/evidence/f-astra3-phi4-vision-profile-20261219.md) | 276767.0 (qh09) | 278044.0 (qh06) | 图片描述和音频转写全文均通过 | 是 |
+| [test_sailvl2](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.md) | 278138.0 (qh04) | 278472.0 (qh09) | 回复包含原例指定段落 | 否 |
+| [test_sensenova_si](../support/evidence/f-astra3-sensenova-si-profile-20261218.md) | 276959.0 (qh06) | 277333.0 (qh04) | 两模板的 7 字符回复一致 | 是 |
+| [test_doc_owl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.md) | 278338.0 (qh04) | 278567.0 (qh09) | 先做文本问答，六页输入的 450 字符全文断言通过，视觉注意力按四个裁块分批 | 是 |
+| [test_keye_vl](../support/evidence/f-astra3-keye-vl-profile-20261219.md) | 277854.0 (qh06) | 277911.0 (qh06) | 双图视觉 SDPA。两端分别通过默认模板与 Jinja 相等断言，均区分小猫和羊群，跨端措辞不同 | 否 |
+| [test_keye_vl_1_5](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.md) | 276045.0 (qh06) | 278096.0 (qh04) | 候选使用视觉 SDPA，单图前 200 字符与原断言一致 | 是 |
+| [test_mplug_owl3](../support/evidence/f-astra3-mplug-owl3-profile-20261219.md) | 276839.0 (qh06) | 277572.0 (qh04) | 候选兼容未创建的钩子表，两模板的 10 字符回复一致 | 是 |
+| [test_glyph](../support/evidence/f-astra3-glyph-profile-20261219.md) | 277580.0 (qh04) | 277890.0 (qh04) | 禁用思考时按分词器补齐一次 /nothink。两端各自的双图模板回复相等，跨端措辞不同 | 否 |
+| [test_qwen2_5_vl_batch_infer](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md) | 277556.0 (qh04) | 277951.0 (qh06) | 两端按处理器默认帧率运行，批量图片与视频回复分别匹配各自的直接生成。跨端图片描述有差异 | 否 |
+
+### 其他 CUDA 复核
+
+[InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.md) · 249391.0 / 277208.0。两端两套模板的带图追问均返回相同的 48 字符。
+
+[Qwen3-VL-4B](../support/evidence/f-astra3-qwen3-vl-profile-20261218.md) · 271505.0 / 276128.0。各端默认模板、Jinja 与 HF 回复相等，跨端措辞不同。
+
+[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) · 275348.0 / 275444.0。两端两套模板的 266 字回复相同，仅验收限定配置的文本断言。
+
+[UI-TARS](../support/evidence/f-astra3-ui-tars-profile-20261218.md) · 275432.0 / 275619.0。两端两套模板的回复均为点击 (246, 113)，仅验收限定配置的文本断言。
+
+[Qwen2.5-VL 视频](../support/evidence/cuda-unit-312953.md) · 307014.0 / 312953.0。双端全文断言通过。324037.0 与 324056.0 核对全部 824 个源张量。未使用的语言缓存有差异，不计全序列分数通过。
+
+[DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md) · 274299.0 / 277991.0。双端均使用 FlashAttention 2，全文 420 字与原断言一致，仅验收限定配置的文本断言。
+
+[Ovis2](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md) · 278141.0 / 278701.0。两端使用数学 SDPA，前 200 字符与原断言一致，仅验收限定配置的文本断言。
+
+[dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.md) · 275359.0 / 275802.0。两端各自的两套模板回复相同，跨端回复不同，仅验收限定配置的文本断言。
+
+[Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.md) · 275395.0 / 278000.0。双端均打印识别文本并在第六个框内达到原生成上限。仅验收原打印用例。
+
+[Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.md) · 278103.0 / 278399.0。双端均使用数学 SDPA，全文 114 字符与原断言一致，仅验收限定配置的文本断言。
 
 <a id="chatglm4-317620"></a>
 
 ### ChatGLM4
 
 [工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。
+
+[固定版模板验收](../support/evidence/e-astra2-chatglm4-profile-20261218.md) · 324054.0 (cscg-qh10) / 317820.0 (cscg-qh04)。双端均通过原断言。两端均请求图片描述，第二轮措辞存在差异。
 
 [BF16 模板补测](../support/evidence/chatglm4-317820.json) 在单张 RTX 4090 上通过原断言。317820.0 保留旋转缓存和 TorchScript 适配，使用 1024 线程、共享归约模式 2 并关闭延迟执行。Swift 与 Jinja 的 56 组分数逐值相同。与原生 317621.0 比较，第二轮第 32 个词元不同，共同前缀下 14,548,992 个分数中有 7,278,364 个超差。固定版和 L2 通过数不变。
 
@@ -126,6 +212,8 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 ### MiMo-7B-RL-0530
 
+[固定版模板验收](../support/evidence/e-astra2-mimo-profile-20261218.md) · 324041.0 (cscg-qh06) / 317410.0 (cscg-qh15)。双端均通过原断言。两端均在思考段达到 128 词元上限，未验证最终回答。
+
 [候选 317410.0 和原生评分 317411.0](../support/evidence/mimo-scores-317410.json) 各用一张 RTX 4090。固定版 BF16 候选通过 Swift 与 Jinja 回答一致的原断言，零回退。复用原生 253602.0。451 个参数一致。两种模板的首轮 128 步分数均逐值相同。第二轮各有 12 步前缀相同，其中 1,820,160 个分数有 979,685 个超差，第 12 个生成词元分歧。L2 未通过。
 
 [第二轮补测](../support/evidence/mimo-split-318738.json) · 318738.0 使用单张 RTX 4090、CUDA 13.0 和 cuBLAS 13.1.0.3，回退 0 次。两种模板均复用已核验的对话和全部 168 个输入词元。第二轮 38,830,080 个 BF16 分数与原生 317411.0 逐值相同。合计 317410.0 的首轮，两种模板共 512 步、77,660,160 个分数全部一致。两轮候选配置不同，固定版 L2 计数不变。
@@ -136,11 +224,17 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 [CUDA 13 默认 packed 入口](../support/evidence/mimo-direct-322391.json) · 322391.0 在一张 RTX 4090 上复用第二轮 168 个提示词元及原生 317411.0。两套模板均在第 12 步选词分歧。比较至该步，每套模板 1,820,160 个分数中有 933,486 个超出 BF16 容差，首步最大绝对差已达 0.5。实际加载的四个库与 318738.0 一致，物理卡不同。此前逐值一致的结论仅适用于预填充与解码分开分派的配置，验收计数不变。
 
+[MiMo 方阵因果预填充](../support/evidence/mimo-packed-323521.json) · 323521.0 在 CUDA 13 的直接 packed 路径复用 King-Wood-Shen/jittor 提交 873ab3b 的 Guard 分块修复。单张 RTX 4090 上，两套模板第二轮各 128 个词元和全部 38,830,080 个 BF16 分数均与原生 317411.0 逐值一致。回退 0 次，显存采样峰值 15,662 MiB。本次仅验第二轮，其他配置的首轮评分和计时单列。
+
+[MiMo 两轮分数对照](../support/evidence/mimo-packed-323539.json) · 323539.0 补齐 323521.0 同一直接 packed 修复配置的首轮。两次各用一张 RTX 4090，四个加载库的摘要一致，首轮回复与第二轮输入历史一致。Swift 和 Jinja 两套模板共 512 个生成词元及 77,660,160 个 BF16 分数与原生 317411.0 逐值一致。两轮分别运行，固定版验收计数不变。
+
+[MiMo 直接 packed 同卡计时](../support/evidence/mimo-timing-323546.json) · 323546.0 在同一张 RTX 4090 上依次运行两端。每个样本合计 Swift 和 Jinja 两套模板的双轮同步耗时，排除加载。每端预热 2 次、计时 5 次，原生与候选中位数分别为 12.6869 秒和 20.4294 秒，耗时比 1.610。含加载期每 100 毫秒采样的显存峰值分别为 15516 和 15658 MiB，比值 1.009。每端 28 次请求的输入与生成词元均与归档一致，候选零回退。复用 Guard 预填充修复的 CUDA 13 配置满足 3 倍耗时、2 倍显存限值，固定版计数不变。
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
 
-[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.md) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，独立对照 316273.0 和 316274.0 的 64 个词元均一致，分数有差异。[原生 317251.0](../support/evidence/minicpmv25-scores-317251.json) 与 316274.0 统一使用 V1、Triton 注意力和同步调度后，64 个词元仍一致，8,208,384 个分数中的超差项从 6,919 降至 3,409。两次原生运行之间有 3,291 个分数超差。在两次原生分数完全相同的 1,157,251 个位置中，候选仍有 7 个超差。L2 未通过，未计固定版验收。
+[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.md) 修复配置功能通过。314545.0 和 314602.0 各用一张 RTX 4090，独立对照 316273.0 和 316274.0 的 64 个词元均一致，分数有差异。[原生 317251.0](../support/evidence/minicpmv25-scores-317251.json) 与 316274.0 统一使用 V1、Triton 注意力和同步调度后，64 个词元仍一致，8,208,384 个分数中的超差项从 6,919 降至 3,409。两次原生运行之间有 3,291 个分数超差。在两次原生分数完全相同的 1,157,251 个位置中，候选仍有 7 个超差。L2 未通过，按 v2 验收限定配置文本原例。
 
 [MiniCPM-V 2.5 分数对照](../support/evidence/minicpmv25-variants-320386.json) · 以 317251.0 为参照，视觉 SDPA（318967.0）有 4,961 项超差，视觉 GELU 使用 FP32 中间计算（319739.0）有 3,574 项超差。CUDA 13 复测（320386.0）与基线分数逐值一致。四组候选共同超差 61 项，其中 3 项对照 316273.0 时四组也都超差。L2 未通过。
 
@@ -148,7 +242,7 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 ### Keye-VL-8B-Preview
 
-[`test_keye_vl`](../support/evidence/cuda-unit-314744.md) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败。[原生 316921.0](../support/evidence/cuda-unit-316921.json) 采用 V1、Triton 注意力和同步调度，在单张 RTX 4090 上通过原前 200 字符断言，显存峰值 14880 MiB。双端修复配置功能通过。[分数对照 317108.0 和 317109.0](../support/evidence/keye-scores-317108.json) 的 64 个生成词元均相同。从首步开始超差，9,723,904 个分数中有 4,002,253 个超出阈值，最大绝对差 0.75。L2 未通过，未计固定版验收。
+[`test_keye_vl`](../support/evidence/cuda-unit-314744.md) 候选修复配置 314744.0 单张 RTX 4090 通过。原生 314626.0 文本断言失败。[原生 316921.0](../support/evidence/cuda-unit-316921.json) 采用 V1、Triton 注意力和同步调度，在单张 RTX 4090 上通过原前 200 字符断言，显存峰值 14880 MiB。双端修复配置功能通过。[分数对照 317108.0 和 317109.0](../support/evidence/keye-scores-317108.json) 的 64 个生成词元均相同。从首步开始超差，9,723,904 个分数中有 4,002,253 个超出阈值，最大绝对差 0.75。L2 未通过，按 v2 验收限定配置文本原例。
 
 [视觉注意力与位置嵌入](../support/evidence/keye-vision-319017.json) · 两次补测各用一张 RTX 4090。318992.0 的 9,723,904 个分数与候选 317109.0 逐值一致。319017.0 恢复 BF16 位置嵌入后，FlashAttention 的实际调用也随之变化。以原生 317108.0 为准，前 30 步有 686,838 项恢复到阈值内，750,905 项新超差。第 30 步词元 279 超过 803，未出现并列。L2 未通过。
 
@@ -173,13 +267,13 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 ### MiniCPM-V 2.6
 
-[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.md) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败。原生 321231.0 采用 MATH 视觉注意力后单卡通过。两端 64 个词元相同，1,362,741 个分数超差，固定版未验收。
+[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.md) 候选修复配置 314748.0 单张 RTX 4090 通过。原生 314338.0 和 316492.0 文本断言失败。原生 321231.0 采用 MATH 视觉注意力后单卡通过。两端 64 个词元相同，1,362,741 个分数超差，按 v2 验收限定配置文本原例。
 
 <a id="offload-315396"></a>
 
 ### GLM-4V-9B
 
-[`test_glm4v`](../support/evidence/cuda-unit-315396.md) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，独立对照 316066.0 / 315929.0 在第 51 个词元首次分歧，未计入 L2 或固定版验收。
+[`test_glm4v`](../support/evidence/cuda-unit-315396.md) 修复配置功能通过。315125.0 和 315396.0 各用一张 RTX 4090，独立对照 316066.0 / 315929.0 在第 51 个词元首次分歧，数值 L2 未通过。核对修复后的输入路径后，按 v2 验收限定配置的原例回复。
 
 [同配置 V1 对照](../support/evidence/glm4v-v1-319512.json) · 原生 319512.0 与候选仍在第 51 步首次分歧，候选两项最高分并列。L2 未通过。
 
@@ -187,7 +281,7 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 ### Qwen2.5-Omni
 
-[`test_qwen2_5_omni`](../support/evidence/cuda-unit-315450.md) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，独立对照 316067.0 / 316017.0 在第 13 个词元首次分歧，未计入 L2 或固定版验收。
+[`test_qwen2_5_omni`](../support/evidence/cuda-unit-315450.md) 修复配置功能通过。314248.0 和 315450.0 各用一张 RTX 4090，独立对照 316067.0 / 316017.0 在第 13 个词元首次分歧，数值 L2 未通过。核对修复后的输入路径后，按 v2 验收限定配置的原例回复。
 
 [视觉 SDPA 对照](../support/evidence/omni-sdpa-319002.json) · 候选 319002.0 使用单张 RTX 4090，零回退。两版候选在第 13 步均选中词元 323，原生选中 11。与 316067.0 比较，1,976,832 个分数中超差数从 1,124,801 增至 1,338,765。离线回放的 BF16 视频图块与旋转编码逐值一致。投影的 13,777,920 项中有 6,689 项不同，均在阈值内，尚无法解释 CUDA 分歧。L2 未通过。
 
@@ -199,7 +293,7 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 ### Qwen2-Audio
 
-[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.md) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，独立对照 316111.0 和 316112.0 的 17 个词元一致，分数有差异，未计入 L2 或固定版验收。
+[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.md) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，独立对照 316111.0 和 316112.0 的 17 个词元一致，分数有差异，数值 L2 未通过。按 v2 验收限定配置的原例回复。
 
 [统一 V1 配置的对照](../support/evidence/audio-v1-319426.json) · 原生 319426.0 与候选的 17 个词元一致，2,652,544 个分数中有 1,283,823 个超差。
 
@@ -209,13 +303,13 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 ### Kimi-VL-A3B-Instruct
 
-[`test_kimi_vl`](../support/evidence/cuda-unit-319377.md) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，未计入固定版验收。
+[`test_kimi_vl`](../support/evidence/cuda-unit-319377.md) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，按 v2 验收限定配置的原例回复。
 
 <a id="offload-320740"></a>
 
 ### GLM-4.1V · vLLM
 
-[`test_glm4_1v`](../support/evidence/cuda-unit-320740.md) 修复配置 314868.0 与 320740.0 各用一张 RTX 4090 通过，完整回复及两个位置网格一致。统一 V1 后端的逐词元 L2 未通过，首次选词分歧在第 64 步。固定版仍未验收。
+[`test_glm4_1v`](../support/evidence/cuda-unit-320740.md) 修复配置 314868.0 与 320740.0 各用一张 RTX 4090 通过，完整回复及两个位置网格一致。统一 V1 后端的逐词元 L2 未通过，首次选词分歧在第 64 步。按 v2 验收限定配置的原例回复。
 
 [四组候选分数对照](../support/evidence/glm41-variants-321033.json) · 四组候选的前 63 个词元均与原生 320776.0 一致，第 64 步均选中 13，原生选中 323。该步这两个词元的分数均在容差内，但仅首步就有 45,869 个位置在四组中均超差。64 步合计，基线 320777.0 超差最少。L2 未通过。
 
@@ -243,9 +337,9 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 
 [设备和加载记录复核](../support/evidence/vision-template-devices-20261230.json) · 68 个 Step 各用一张 RTX 4090。65 个 Step 的 11,552 条显存采样与分配设备及记录峰值一致，另 3 个 Step 仅核对运行时峰值。两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。
 
-[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.md) · 原生 318896.0 与 Jittor 304709.0 各用一张 RTX 4090 通过原全文断言，逐词元分数仍待验证。
+[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.md) · 原生 318896.0 与 Jittor 304709.0 各用一张 RTX 4090 通过原全文断言，按 v2 验收图片描述。逐词元分数仍待验证。
 
-[DeepSeek-OCR 对照](../support/evidence/cuda-unit-300951.md) · 原生 318831.0 与 Jittor 300951.0 各在单张 RTX 4090 上通过。原例只打印回复。原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，保留 L1。
+[DeepSeek-OCR 对照](../support/evidence/cuda-unit-300951.md) · 原生 318831.0 与 Jittor 300951.0 各在单张 RTX 4090 上通过。原例只打印回复。原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，按 v2 仅验收打印用例。
 
 [dots.ocr 与 Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · 离线加载后，两端分别与归档中的 643 和 713 个参数张量全部一致。每个模型各有一项旋转频率相差 1 ULP。历史 CUDA 输出分别从第 1 和第 4 个词元开始分叉，原因尚未确定。
 
@@ -262,59 +356,11 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 | 模型与证据 | 官方用例 | CUDA Step | 功能验收 | 数值对照 L2（原生 → Jittor） |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md) | `test_deepseek_r1_distill` | `274291.0` | 通过 | — |
-| [DeepSeek-R1-Distill-Qwen-7B (test_tool.py)](../support/evidence/a-r1-tool-profile-313336.md) | `test_deepseek_r1_distill` | `313336.0` | 通过 | 通过 · `313335.0` → `317722.0` · [FlashAttention](../support/evidence/r1-tool-l2-317722.md) · [修复配置计时](../support/evidence/r1-tool-timing-322338.md) |
-| [GPT-OSS-20B MXFP4](../support/evidence/a-gpt-oss-profile-313733.md) | `test_gpt_oss` | `313733.0` | 通过 | 未通过 · 313435.0 → 313733.0 |
-| [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.md) | `test_minicpm` | `274291.1` | 通过 · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.md) | `test_internlm3` | `274404.0` | 通过 | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) | `test_internlm` | `274437.0` | 通过 | — |
-| [CodeGeeX4](../support/evidence/e-astra2-codegeex4-profile-20261218.md) | `test_codegeex4` | `275342.0` | 通过 | — |
-| [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.md) | `test_mimo` | `275377.0` | 通过 | — |
-| [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.md) | `test_telechat2` | `279415.0` | 通过 | — |
-| [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.md) | `test_chatglm4` | `275416.0` | 通过 | — |
-| [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) | `test_hunyuan_ocr` | `275444.0` | 通过 | — |
-| [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.md) | `test_ui_tars` | `275619.0` | 通过 | — |
-| [dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.md) | `test_dots_ocr` | `275802.0` | 通过 | — |
 | [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.md) | `test_deepseek_janus_pro_gene` | `275928.0` | 通过 | — |
-| [Qwen3-VL-4B-Instruct](../support/evidence/f-astra3-qwen3-vl-profile-20261218.md) | `test_qwen3_vl` | `276128.0` | 通过 | — |
-| [gemma-3-4b-it](../support/evidence/f-astra3-gemma3-vision-profile-20261218.md) | `test_gemma3_vision` | `276281.0` | 通过 | — |
-| [paligemma-3b-mix-224](../support/evidence/f-astra3-paligemma-profile-20261218.md) | `test_paligemma` | `276321.0` | 通过 | — |
-| [Intern-S1-mini](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.md) | `test_interns1` | `276401.0` | 通过 | — |
-| [DeepSeek-OCR-2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.md) | `test_deepseek_ocr_2` | `276486.0` | 通过 | — |
-| [MiniCPM-V-4](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.md) | `test_minicpmv` | `276631.0` | 通过 | — |
-| [LLaVA-OneVision-1.5-4B-Instruct](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.md) | `test_llava_onevision1_5` | `276722.0` | 通过 | — |
-| [Phi-3.5-vision-instruct](../support/evidence/f-astra3-phi35-vision-profile-20261218.md) | `test_phi3_vision` | `276841.0` | 通过 | — |
-| [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.md) | `test_internvl3_8b` | `277208.0` | 通过 | — |
-| [Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.md) | `test_megrez_omni` | `277131.0` | 通过 | — |
-| [llava-v1.6-mistral-7b-hf](../support/evidence/f-astra3-llava-hf-profile-20261218.md) | `test_llava_hf` | `277165.0` | 通过 | — |
-| [SenseNova-SI-1.1-InternVL3-8B](../support/evidence/f-astra3-sensenova-si-profile-20261218.md) | `test_sensenova_si` | `277333.0` | 通过 | — |
-| [llava-v1.6-mistral-7b](../support/evidence/f-astra3-llava-next-profile-20261218.md) | `test_llava` | `277314.0` | 通过 | — |
-| [gemma-4-E2B-it](../support/evidence/f-astra3-gemma4-vision-profile-20261218.md) | `test_gemma4` | `277336.0` | 通过 | — |
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.md) | `test_yi_vl` | `277438.0` | 通过 | — |
-| [mPLUG-Owl3-7B-241101](../support/evidence/f-astra3-mplug-owl3-profile-20261219.md) | `test_mplug_owl3` | `277572.0` | 通过 | — |
-| [medgemma-4b-it](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.md) | `test_medgemma3_vision` | `277723.0` | 通过 | — |
-| [Valley-Eagle-7B](../support/evidence/f-astra3-valley-image-profile-20261219.md) | `test_valley` | `277776.0` | 通过 | — |
-| [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.md) | `test_glyph` | `277890.0` | 通过 | — |
-| [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.md) | `test_keye_vl` | `277911.0` | 通过 | — |
-| [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | 通过 | — |
-| [DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md) | `test_deepseek_ocr` | `277991.0` | 通过 | — |
-| [Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.md) | `test_unlimited_ocr` | `278000.0` | 通过 | — |
-| [Phi-4-multimodal-instruct](../support/evidence/f-astra3-phi4-vision-profile-20261219.md) | `test_phi4_vision` | `278044.0` | 通过 | — |
-| [gemma-3-1b-it](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md) | `test_gemma3` | `278070.0` | 通过 | — |
-| [Keye-VL-1_5-8B](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.md) | `test_keye_vl_1_5` | `278096.0` | 通过 | — |
-| [Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.md) | `test_deepseek_janus` | `278399.0` | 通过 | — |
-| [SAIL-VL2-2B](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.md) | `test_sailvl2` | `278472.0` | 通过 | — |
-| [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.md) | `test_doc_owl2` | `278567.0` | 通过 | — |
-| [Ovis2-2B](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md) | `test_ovis2` | `278701.0` | 通过 | — |
-| [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.md) | `test_ovis1_6_llama3` | `278902.0` | 通过 | — |
-| [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.md) | `test_internvl2_5_mpo` | `278951.0` | 通过 | 通过 · `306550.0` → `319947.0` · [仅复用原生阶段 · 固定归约顺序的 softmax](../support/evidence/mpo-video-l2-319947.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md) | `test_internvl2_5_mpo` | `279267.0` | 通过 | 通过 · `274612.0` → `279267.0` |
-| [Mini-InternVL-Chat-4B-V1-5](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md) | `test_internvl2_phi3` | `279445.0` | 通过 | 通过 · `269091.0` → `279445.0` |
-| [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) | `test_got_ocr_hf` | `280049.0` | 通过 | 通过 · `279410.0` → `280049.0` |
-| [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) | `test_ovis_ocr2` | `280810.0` | 通过 | 通过 · `280243.0` → `280810.0` |
-| [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.md) | `test_paligemma2` | `281915.0` | 通过 | — |
-| [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.md) | `test_paddle_ocr_1_5` | `282659.0` | 通过 | — |
-| [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.md) | `test_glm_ocr` | `282807.0` | 通过 | — |
-| [gemma-3n-E2B-it](../support/evidence/f-astra3-gemma3n-profile-20261220.md) | `test_gemma3n` | `282962.0` | 通过 | — |
 
 破折号表示此配置未登记 L2 通过。269091.0 仅复用成功的原生阶段，旧候选失败导致该作业整体失败。
 
@@ -332,7 +378,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [UI-TARS 输入和旋转位置编码](../support/evidence/ui-tars-input-rotary-20261230.json) · Swift 和 Jinja 均复现了 275432.0 和 275619.0 的 1,513 个提示词元，双端六项输入一致。对提示及推算的后续 74 个解码位置，按模型分段选取的 406,272 个 BF16 正余弦值离线比对全部一致，FP32 有 19,848 项不同。四份归档回复解码后均与原日志全文相同，第 75 个词元为结束符，动作均为点击 (246, 113)。未执行界面操作，CUDA 分数仍待核对。
 
-[Llama 3.2 提示对照](../support/evidence/cuda-unit-311527.md) · 311348.0 与 311527.0 的首轮输入相差一个日期词元。在 311348.0 内，相同词元和 KV 槽重复计算位置 38 时，49 处张量摘要中有 48 处改变。原生提示 ID 未留存。
+[Llama 3.2 提示对照](../support/evidence/cuda-unit-311527.md) · CUDA v2 按各端模板相等验收。311348.0 与 311527.0 的首轮输入相差一个日期词元。在 311348.0 内，相同词元和 KV 槽重复计算位置 38 时，49 处张量摘要中有 48 处改变。原生提示 ID 未留存。
 
 [PaliGemma 和 Keye-VL-1.5 离线核验](../support/evidence/vision-offline-checks-276321.json) · PaliGemma 双端的 260 个输入词元、词元类型、掩码和 150,528 个 FP32 图像值一致。276173.0 和 276321.0 归档的 6 个生成词元均解码为预期的猫检测框。Keye-VL-1.5 的 854 个权重张量均为有限值。两项核验均未测量 CUDA 实载状态。
 
@@ -344,7 +390,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。两端归档的测试文件均与上游原件一致，包含模型类型别名修复的 25 项输入校验均通过。仅 Jittor 运行目录保留了步骤脚本，尚无法确认整个 Swift 源码目录与固定版一致。[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。两段回复独立解码后均符合原断言。图片第 28 步词元 100137 与结束符同为 23.125 分，两端均选 100137。第 38 步结束符领先 3.875 分，两端均停止。本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。
 
-[Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。[加载对照](../support/evidence/phi3-buffers-315743.json) 315743.0 和 315743.1 在同一张 RTX 4090 上完成。两端构造时均无具名缓冲区，32 层旋转频率均尚未初始化。此项检查仅覆盖 eager 配置首次前向前的状态。
+[Mini-InternVL 4B Phi-3](../support/evidence/phi3-eager-v2-279445.md) · CUDA v2 验收 eager 配置，仅复用失败作业中成功的原生阶段。`269091.0` → `279445.0` · [315743.0 / 315743.1](../support/evidence/phi3-buffers-315743.json)
 
 <a id="ocr-aligner-review"></a>
 
@@ -372,13 +418,13 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [Full Aligner 损失复核](../support/evidence/align-loss-grid-317239.json)使用首个微批的 30 个标签和累积组的 146 个标签。按 FP32 先求均值再缩放，只有一个 FP32 总和能复现原生 315641.0 的损失，缩放前约为 83.410469。仅将总和舍入到 BF16 得到 83.5，对应损失 0.571918。同一假设下，317239.0 的损失 0.575342 对应总和 84。仅靠最后一次舍入无法解释差异。该计算未确定实际调用的内核，验收等级不变。
 
-[GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。
+[GOT-OCR HF CUDA v2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) · 记录的 Transformers 5.13.0 配置通过前 200 字符原断言及 L2。`279410.0` → `280049.0`
 
 [GOT-OCR 输入对照](../support/evidence/got-ocr-inputs-275719.json) · 使用 Swift `ff512877` 和 Transformers 5.13.0 离线复核，两端均复现 289 个提示词元，3,145,728 个 FP32 像素值全部一致。4.56.2 慢速处理器复现了 275774.0 的 BF16 输入。275774.0 与 275834.0 有 9,388 个像素值不同，涉及的 1,808 个图块与首个视觉块输入发生变化的位置完全重合。275834.0 与 279410.0 的像素相同，投影输出有 476 项不同，其中 1 项超出容差。修复配置 280049.0 的投影输出与 279410.0 完全一致。未新增 CUDA 通过项。
 
 [OvisOCR2 输入](../support/evidence/ovisocr2-template-inputs-20261230.json) · 在 Swift `ff512877` 下，两端均复现了 280243.0 和 280810.0 记录的 933 个提示词元。离线重建的 4,952,064 个 FP32 图像值全部一致。两端解码器从历史词元还原了断言中的 480 个字符，模板停止条件均在第 226 个词元首次命中。历史 CUDA 结果仍仅适用于修复配置。
 
-[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 在 280810.0 通过，24 个语言层输出和 226 步 logits 全部逐位一致。
+[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 按 CUDA v2 验收记录配置 · `280243.0` → `280810.0`。24 个语言层输出和 226 步 logits 全部逐位一致。
 
 <a id="qwen-vl-replay"></a>
 
@@ -412,7 +458,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="keye-video-scores"></a>
 
-[Keye 视频](../support/evidence/a-keye-vl-1-5-20261219.md) 在 280731.0 和 280791.0 通过前缀断言。854 个参数和 39 个缓冲区一致，2469520 个分数超差，第 60 步首次生成不同词元。
+[Keye 视频](../support/evidence/a-keye-vl-1-5-20261219.md) · 按 CUDA v2 验收 Transformers 4.52.4 下 `test_keye_vl_1_5` 原例的前 200 字符断言。PyTorch 280731.0 与 Jittor 280791.0 各用两张 RTX 4090。854 个参数、39 个缓冲区和四个生成输入一致，两端分数全部有限，候选零回退。原例未断言完整回复或分数。独立分数 L2 未通过，同输入的 9,116,160 个分数中有 2,469,520 个超差，第 60 个词元不同。训练、恢复和性能不适用。
 
 <a id="merge-training"></a>
 
@@ -498,7 +544,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 236 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 278 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -745,7 +791,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/deploy/test_dataset.py::test_vllm` · [复核证据](../support/evidence/cuda-unit-306982.md)
 - `tests/test_align/test_template/test_llm.py::test_llama` · [复核证据](../support/evidence/cuda-unit-311527.md)
 - `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video` · [复核证据](../support/evidence/cuda-unit-312953.md)
-- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [复核证据](../support/evidence/cuda-unit-313798.md) · 316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。独立配置 317529.0 的第 0 层 15 个测点一致。
+- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [复核证据](../support/evidence/cuda-unit-313798.md) · CUDA v2 按限定配置验收图片全文。306934.0 和 313798.0 均匹配 318 字符。316639.0 预填充的 72 个语言层返回值摘要一致。316714.0 预填充分数和 15 个词元一致，首次解码的分数不同。独立配置 317529.0 的第 0 层 15 个测点一致。
 - `tests/test_align/test_template/test_vision.py::test_qwen_vl` · [复核证据](../support/evidence/cuda-unit-313979.md)
 - `tests/train/test_freeze.py::test_full_aligner` · [复核证据](../support/evidence/cuda-unit-314548.md)
 - `tests/train/test_freeze.py::test_lora_aligner` · [复核证据](../support/evidence/cuda-unit-314575.md)
@@ -753,6 +799,48 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_audio.py::test_qwen_audio` · [复核证据](../support/evidence/cuda-unit-318643.md)
 - `tests/deploy/test_dataset.py::test_lmdeploy` · [复核证据](../support/evidence/cuda-unit-318900.md)
 - `tests/test_align/test_template/test_audio.py::test_xcomposer2d5_ol` · [复核证据](../support/evidence/cuda-unit-318883.md)
+- `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · [复核证据](../support/evidence/a-r1-tool-profile-313336.md)
+- `tests/test_align/test_template/test_llm.py::test_gemma3` · [复核证据](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md)
+- `tests/test_align/test_template/test_llm.py::test_gpt_oss` · [复核证据](../support/evidence/a-gpt-oss-profile-313733.md)
+- `tests/test_align/test_template/test_llm.py::test_mimo` · [复核证据](../support/evidence/e-astra2-mimo-profile-20261218.md)
+- `tests/test_align/test_template/test_llm.py::test_chatglm4` · [复核证据](../support/evidence/e-astra2-chatglm4-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_hunyuan_ocr` · [复核证据](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_ui_tars` · [复核证据](../support/evidence/f-astra3-ui-tars-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_deepseek_ocr` · [复核证据](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis2` · [复核证据](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_dots_ocr` · [复核证据](../support/evidence/f-astra3-dots-ocr-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_megrez_omni` · [复核证据](../support/evidence/f-astra3-megrez-omni-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_unlimited_ocr` · [复核证据](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_deepseek_janus` · [复核证据](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_deepseek_ocr_2` · [复核证据](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_gemma3_vision` · [复核证据](../support/evidence/f-astra3-gemma3-vision-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_gemma4` · [复核证据](../support/evidence/f-astra3-gemma4-vision-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_interns1` · [复核证据](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_llava` · [复核证据](../support/evidence/f-astra3-llava-next-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_llava_hf` · [复核证据](../support/evidence/f-astra3-llava-hf-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_llava_onevision1_5` · [复核证据](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_medgemma3_vision` · [复核证据](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv` · [复核证据](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis1_6_llama3` · [复核证据](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_paligemma` · [复核证据](../support/evidence/f-astra3-paligemma-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_phi3_vision` · [复核证据](../support/evidence/f-astra3-phi35-vision-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_phi4_vision` · [复核证据](../support/evidence/f-astra3-phi4-vision-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_sailvl2` · [复核证据](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_sensenova_si` · [复核证据](../support/evidence/f-astra3-sensenova-si-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_glm_ocr` · [复核证据](../support/evidence/f-astra3-glm-ocr-profile-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_paligemma2` · [复核证据](../support/evidence/f-astra3-paligemma2-profile-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_paddle_ocr_1_5` · [复核证据](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_gemma3n` · [复核证据](../support/evidence/f-astra3-gemma3n-profile-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_doc_owl2` · [复核证据](../support/evidence/f-astra3-docowl2-attention-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_keye_vl` · [复核证据](../support/evidence/f-astra3-keye-vl-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_keye_vl_1_5` · [复核证据](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_mplug_owl3` · [复核证据](../support/evidence/f-astra3-mplug-owl3-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_glyph` · [复核证据](../support/evidence/f-astra3-glyph-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen2_5_vl_batch_infer` · [复核证据](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_8b` · [复核证据](../support/evidence/b-astra2-internvl3-8b-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen3_vl` · [复核证据](../support/evidence/f-astra3-qwen3-vl-profile-20261218.md)
+- `tests/test_align/test_template/test_llm.py::test_telechat2` · [复核证据](../support/evidence/e-astra2-telechat2-profile-20261219.md)
+- `tests/test_align/test_template/test_llm.py::test_minicpm` · [复核证据](../support/evidence/e-astra3-minicpm4-profile-20261217.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.md)
@@ -818,6 +906,10 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/train/test_ppo.py::test_rm` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-319199.md)
 - `tests/train/test_cls.py::test_llm` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-319537.md)
 - `tests/train/test_liger.py::test_sft` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-320155.md)
+- `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · CUDA L2 · [双侧复核证据](../support/evidence/r1-tool-l2-317722.md) · `313335.0` → `317722.0` · [Jinja 已给天气结果的回复 · 计时](../support/evidence/r1-tool-timing-322338.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · CUDA L2 · [双侧复核证据](../support/evidence/phi3-eager-v2-279445.md)
+- `tests/test_align/test_template/test_vision.py::test_got_ocr_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis_ocr2` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L3 · [训练与优化器状态](../support/evidence/cuda-unit-319199.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [同卡推理测量](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [同卡推理测量](../support/evidence/f-astra2-minicpmo-image-l4-20261221.md)
@@ -924,7 +1016,7 @@ Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整
 
 原函数在251668.3通过：100条有效物化回复，339个BF16参数/logits在CUDA，fallback0。新增一项L1，独立数值对齐未测。[证据](../support/evidence/d-plain-full100-original-cuda-20261209.md)
 
-[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.md) 首轮回复和第二轮 303 个输入 ID 均一致。图片回复首个词元即分叉，原生 295410.0 为 43288，Jittor 299802.0 为 3838。离线 CPU 对照中，嵌套索引赋值未改变 Jittor 原张量。CUDA 写入仍待验证。
+[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.md) · CUDA v2 限定验收 299802.0 首轮和 324833.0 修复后的图片轮。两轮回复均与原生 295410.0 一致。旧图片回复未通过质量检查，未重跑 pytest，不声明逐张量对齐。
 
 [Qwen2-VL 预训练](../support/evidence/pt-vision-pair-318038.json) · 318038.0 在单张 RTX 4090 上对比冻结投影开启和关闭输入梯度时的首个视觉块。首差出现在 LayerNorm，1,884,160 个值中有 527,756 个不同，最大绝对差约 1.431 × 10⁻⁶。两份缓存内核的归约次序不同，实际调用路径待核。未更新参数，不计入通过数。
 
@@ -1088,7 +1180,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 236, L2 139, L3 10, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 278, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

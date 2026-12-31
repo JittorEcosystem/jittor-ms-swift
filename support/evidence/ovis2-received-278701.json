@@ -1,0 +1,10 @@
+{
+  "model": "AIDC-AI/Ovis2-2B",
+  "revision": "63d303670a24612b2d0dd368490fcd7f75989d73",
+  "sha": "af0bb29ce38699076af5c263052540ae7c1aa706474d747dc7a25ce7e246a14c",
+  "files_verified": 14,
+  "step": "278701.0",
+  "node": "cscg-qh06",
+  "receipt_sha256": "0cd522d4555d86278c3fb2ecad653bac32293a75a0a0a11339a891ceaf5581e9",
+  "received_sha256": "266418b78821b37071a7e080d06a5163f91c58854409060341f67fd075e5e197"
+}

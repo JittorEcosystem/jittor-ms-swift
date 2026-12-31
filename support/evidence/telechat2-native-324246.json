@@ -1,0 +1,48 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_telechat2",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "runs": [
+    {
+      "step": "324246.0",
+      "host": "cscg-qh04",
+      "device": "RTX 4090",
+      "gpu_count": 1,
+      "sha256": {
+        "original-junit.xml": "c349627879cd1020d4a4da0c8a7ca644d204d2e9b608fd0dd23a6e3345985ac6",
+        "raw.log": "90c7ee6052b81cf7af7386a34e0ecdecaea921d3c5709119aece204da3515dfc",
+        "received.json": "68ea0f532608e9cf210cf127663117f6d5de953d14efab2407d48d3e9fccc4e8",
+        "step-full.txt": "30ece10fd0ce6b414f5d7465e75878520b35ae037a46a3494ecd5eef077ca0bc",
+        "cgroup.txt": "e17ba8c2fc3c862a4b16866b1e079e57f1d661b25f0a243abafb77c8105d850e",
+        "allocation.json": "45dc2598b2effc32bcb5ae00808fe6f9a735a40a86c1756781572d24fcf87b78",
+        "gpu.csv": "d3ffb3b2e431ded9138d362e81aaa7d07cf0520f0f6739943281addd898a2f08",
+        "source-check": "73ae0077b5f437cd8bb15ca09e3914186d79331f25c601b2041664ca0d0570e7"
+      },
+      "generated": [
+        9,
+        9
+      ]
+    },
+    {
+      "step": "318125.0",
+      "host": "cscg-qh17",
+      "device": "RTX 4090",
+      "gpu_count": 1,
+      "sha256": {
+        "junit.xml": "129668aefabece6fa326c0cc44b6fe0ffbf072405f3b854ab441d8964e8efc92",
+        "raw.log": "5eca9eeddec3ef41c25ea9ae8069bf10347a2f1ea47b6384273c451e47b6ad98",
+        "received.json": "50f087f2497ef49e6ff3a68626917973a35fd88242a2c112661bc471b20cf5ed",
+        "step-full.txt": "678a8d8851aee870fe4d5481a882d4975915c14b40e9ac9c304c8971e3604049",
+        "cgroup.txt": "9a9e2dd6c506aef0e89e78e97fbba5dd9962b038872f30cf4a48449eb05c35e9",
+        "allocation.json": "cbd8d071f95280be05a03b5c97a0791dded388b7377e75d707fff86502db6911",
+        "gpu.csv": "e9fe2161205c2a4694ba6d459c7309221ca97534bf05ad65d8d2935f5fc6d37a",
+        "source-check": "1e5ff498cfb3cc3453edf082f8948e6c9f4705cb14a835316efc2552a891738d"
+      },
+      "fallback": 0,
+      "generated": [
+        9,
+        9
+      ]
+    }
+  ],
+  "scope": "Template equality only. Separate score differences retained."
+}

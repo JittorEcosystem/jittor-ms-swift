@@ -23,3 +23,7 @@ Jittor 日志只保留了回复文本。关闭特殊词元后重新编码得到 
 - Native receipt SHA256 `e510ff046f6d67153cb9883062317de54b8d5794dfdd0a3c79d1143f42a994cf`
 - Native worker evidence SHA256 `c576de76c62eeab86e68b12a533410ce4c39a0b659d045394c01643aa253d32c`
 - Native generation trace SHA256 `f492e1a604cc2701a62e06ec706d5584b846790d5e961cfd2953f39760e632e0`
+
+## CUDA v2 限定配置
+
+原例对猫图执行描述并打印，两端都描述了蓝眼幼猫，后续措辞不同。未测试文档识别质量。[双端回执](deepseek-vllm-pairs-318896.json)核实单卡设备、模型版本、同一原图和候选零回退。只计原用例一次，复用 L1。未计模型 L2、训练或性能。

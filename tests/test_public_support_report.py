@@ -48,12 +48,47 @@ def test_official_unit_counts_do_not_include_example_configurations():
     new_nodes = {r['nodeid'] for r in supplemental if r['evidence'].startswith('support/evidence/cuda-unit-')}
     for test in ('deepseek_ocr', 'paddleocr_vl'):
         assert 'tests/test_align/test_vllm_vlm.py::test_' + test in new_nodes
+    for case in ('deepseek_vl_v2', 'deepseek_ocr'):
+        assert 'tests/test_align/test_vllm_vlm.py::test_' + case in new_nodes
     qwen2 = 'tests/general/test_model.py::test_qwen2'
     assert qwen2 not in {r['nodeid'] for r in supplemental}
     assert sum(r['nodeid'] == qwen2 for r in registry['unit_tests']['additional_cuda_l2']) == 1
-    l1 = 219 + len(new_nodes)
+    r1_tool = 'tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill'
+    for level in ('additional_cuda_l1', 'additional_cuda_l2'):
+        assert sum(r['nodeid'] == r1_tool for r in registry['unit_tests'][level]) == 1
+    assert 'a-r1-tool-profile-313336' not in report.repaired_l2_steps(lock)
+    for case in ('test_minicpm', 'test_telechat2', 'test_mimo', 'test_gemma3', 'test_gpt_oss'):
+        node = 'tests/test_align/test_template/test_llm.py::' + case
+        assert sum(r['nodeid'] == node for r in supplemental) == 1
+        assert all(r['nodeid'] != node for r in registry['unit_tests']['additional_cuda_l2'])
+    # CodeGeeX4 already has a CUDA execution batch. Only full acceptance changes.
+    code = 'tests/test_align/test_template/test_llm.py::test_codegeex4'
+    assert all(r['nodeid'] != code for r in supplemental + registry['unit_tests']['additional_cuda_l2'])
+    got = 'tests/test_align/test_template/test_vision.py::test_got_ocr_hf'
+    assert sum(r['nodeid'] == got for r in registry['unit_tests']['additional_cuda_l2']) == 1
+    assert 'f-astra3-got-ocr-l2-profile-20261220' not in report.repaired_l2_steps(lock)
+    assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_hunyuan_ocr' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_ui_tars' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    assert sum(r['nodeid'] == 'tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_deepseek_ocr' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_ovis2' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_dots_ocr' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_unlimited_ocr' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    assert sum(r['nodeid'] == 'tests/test_align/test_template/test_vision.py::test_deepseek_janus' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    assert sum(r['nodeid'] == 'tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    assert sum(r['nodeid'] == 'tests/test_align/test_template/test_llm.py::test_llama' for r in registry['unit_tests']['additional_cuda_l1']) == 1
+    ovis = 'tests/test_align/test_template/test_vision.py::test_ovis_ocr2'
+    assert sum(r['nodeid'] == ovis for r in registry['unit_tests']['additional_cuda_l2']) == 1
+    assert 'f-astra3-ovisocr2-l2-profile-20261220' not in report.repaired_l2_steps(lock)
+    phi3 = 'tests/test_align/test_template/test_vision.py::test_internvl2_phi3'
+    assert sum(r['nodeid'] == phi3 for r in registry['unit_tests']['additional_cuda_l2']) == 1
+    assert 'f-astra3-mini-internvl4b-phi3-profile-20261220' not in report.repaired_l2_steps(lock)
+    omni = 'tests/test_align/test_template/test_vision.py::test_megrez_omni'
+    assert sum(r['nodeid'] == omni for r in supplemental) == 1
+    assert all(r['nodeid'] != omni for r in registry['unit_tests']['additional_cuda_l2'])
+    l1 = 261 + len(new_nodes)
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': l1, 'L2': 139, 'L3': 10, 'L4': 33}
+        'cpu_host': 32, 'L1': l1, 'L2': 143, 'L3': 10, 'L4': 33}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -67,11 +102,11 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
         assert f'| NVIDIA / CUDA | {l1}' in first
-        assert f'L1 {l1}, L2 139, L3 10, L4 33' in first
+        assert f'L1 {l1}, L2 143, L3 10, L4 33' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 310 | 202 | 108 | {l1} | 139 | 10 | 33 |' in summary
+        assert f'| 634 | 376 | 268 | 108 | {l1} | 143 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -88,9 +123,32 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'test_deepseek_v4_flash_thinking' in first
         assert 'test_preserve_thinking' in first
         assert '303483.0' in first and 'host-unit-303483' in first
-        assert len(report.repaired_l2_steps(lock)) == 6
+        if english:
+            for label, expected in [('DeepSeek-OCR', '420 characters'), ('Ovis2', '200-character prefix'),
+                                    ('Unlimited-OCR', 'sixth box'), ('UI-TARS', 'click at (246, 113)')]:
+                row, = [line for line in first.splitlines() if line.startswith(f'[{label}](../support/evidence/f-astra3-')]
+                assert expected in row
+                assert ('click at' in row) == (label == 'UI-TARS')
+        assert len(report.versioned_vision_pairs()) == 4
+        for node, pair in report.versioned_vision_pairs().items():
+            assert sum(r['nodeid'] == node for r in supplemental) == 1
+            assert pair['file'].removesuffix('.json') + ('.en.md' if english else '.md') in first
+        assert ('282934.0 failed without hooks' if english else '无钩子 282934.0 失败') in first
+        assert len(report.loader_vision_pairs()) == 6
+        for node, pair in report.loader_vision_pairs().items():
+            assert sum(r['nodeid'] == node for r in supplemental) == 1
+            assert pair['en' if english else 'zh'] in first
+        for case in ('internvl3_8b', 'qwen3_vl'):
+            node = 'tests/test_align/test_template/test_vision.py::test_' + case
+            assert sum(r['nodeid'] == node for r in supplemental) == 1
+        assert len(report.vision_pairs()) == 15
+        for node, pair in report.vision_pairs().items():
+            assert sum(r['nodeid'] == node for r in supplemental) == 1
+            assert pair['en' if english else 'zh'] in first
+            assert pair['file'].removesuffix('.json') + ('.en.md' if english else '.md') in first
+        assert len(report.repaired_l2_steps(lock)) == 1
         assert 'mpo-video-l2-319947' in first
-        assert ('including 6 L2 passes' if english else '其中 L2 通过 6 项') in cuda_cell
+        assert ('including 1 L2 pass' if english else '其中 L2 通过 1 项') in cuda_cell
         assert 'cuda-unit-313154' in first
         assert 'cuda-unit-317143' in first
         assert all(model != 'Qwen3-4B' for model, *_ in report.repaired_templates(lock))
@@ -109,9 +167,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '202/634' in cuda_cell
-        assert f'L1 {l1} · L2 139 · L3 10 · L4 33' in cuda_cell
-        assert '310/634' in cuda_cell
+        assert '268/634' in cuda_cell
+        assert f'L1 {l1} · L2 143 · L3 10 · L4 33' in cuda_cell
+        assert '376/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -575,6 +633,17 @@ def test_embedding_review_covers_native_samples_only():
     assert not expected
     for suffix in ('', '.en'):
         assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_qwen_vl_second_turn_is_scoped_to_the_image_request():
+    import json
+    evidence = ROOT / 'support/evidence'
+    row = json.loads((evidence / 'qwen-vl-turn2-324833.json').read_text())
+    assert row['receipt'] == 'd58bff9891cab289c3ce5812b1354bda16f117bed0f62587b496290434e2e15a'
+    assert row['turn'] == 2 and row['parameters'] == 853
+    assert row['output_length'] == 35 and row['first_id'] == 43288
+    assert row['native_text_match'] and row['native_ids_match']
+    assert not row['image_features_unchanged'] and not row['baseline_accepted']
 
 
 def test_qwen_vl_insertion_control_stays_offline():
@@ -1435,3 +1504,48 @@ def test_audio_candidate_runtime_comparison():
     for suffix in ('', '.en'):
         assert name in (evidence / f'cuda-unit-315681{suffix}.md').read_text()
         assert name in (ROOT / f'docs/validation{suffix}.md').read_text()
+
+
+
+def test_keye_video_prefix_preserves_score_failure():
+    import json
+    node = 'tests/test_align/test_template/test_video.py::test_keye_vl_1_5'
+    groups = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())['groups']
+    assert sum(g['cuda'].count(node) for g in groups.values()) == 1
+    for suffix, failure in [('', '独立分数 L2 未通过'), ('.en', 'L2 check failed')]:
+        doc = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+        row = doc.split('id="keye-video-scores"', 1)[1].split('\n\n')[1]
+        assert all(t in row for t in (failure, '280731.0', '280791.0', '2,469,520', '9,116,160'))
+
+
+def test_media_v2_distinguishes_pytest_from_helper_captures():
+    import hashlib
+    import json
+    evidence = ROOT / 'support/evidence'
+    record = json.loads((evidence / 'v2-media-319512.json').read_text())
+    inventory = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    source = 'tests/test_align/test_vllm_vlm.py'
+    assert hashlib.sha256((ROOT / 'upstream/snapshot' / source).read_bytes()).hexdigest() == record['source']
+    for name, group, first, size in [('test_glm4v', 'G', 51, 151552), ('test_qwen2_5_omni', 'B', 27, 152064)]:
+        node = source + '::' + name
+        assert inventory['groups'][group]['cuda'].count(node) == 1
+        case = record['cases'][node]
+        assert case['first_different_id_step'] == first
+        steps = case['pytest'] + case['separate_helper']
+        assert len({r['step'] for r in steps}) == 4 and all(r['gpus'] == 1 for r in steps)
+        assert all(len(r['junit_sha256']) == 64 for r in case['pytest'])
+        assert all(r['finite'] == 64 * size for r in case['separate_helper'])
+        assert case['separate_helper'][1]['fallback'] == 0
+        assert len(case['offline_preprocess_sha256']) == 64
+
+
+def test_mpo_video_pinned_pair_and_old_profile_stay_separate():
+    import json
+    evidence = ROOT / 'support/evidence'
+    old = json.loads((evidence / 'mpo-video-l2-319947.json').read_text())
+    pair = json.loads((evidence / 'mpo-video-324100.json').read_text())
+    assert old['baseline_accepted'] is False and old['node_id'] == pair['node']
+    assert set(pair['hashes']) == {'324080.0', '324100.0'}
+    for suffix in ('', '.en'):
+        doc = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+        assert all(t in doc for t in ('mpo-video-324100.json', '324080.0', '324100.0', 'mpo-video-l2-319947'))

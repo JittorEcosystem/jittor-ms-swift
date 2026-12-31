@@ -1,0 +1,122 @@
+{
+  "tests/test_align/test_template/test_vision.py::test_glm_ocr": {
+    "node": "tests/test_align/test_template/test_vision.py::test_glm_ocr",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model": "ZhipuAI/GLM-OCR",
+    "file": "support/evidence/f-astra3-glm-ocr-profile-20261220.json",
+    "runs": [
+      {
+        "step": "281890.0",
+        "host": "cscg-qh06",
+        "gpus": 1,
+        "receipt": "983cbf58639bfe64fa253cde984dd10065c1427fce461356e2e0806397e5cbfd",
+        "junit": "5cde069e57fff606521478cceba6106993d8bd142a2c516ae8863d7b23dd4709",
+        "raw": "97400d843999c9a648ecb11dc2b3eb055162d65d953116a1d8f6968cee21f27a",
+        "reply": "18fe19c8fe781bf1194cfa9df3ade0207ae2eb6dea5851d8a009775f48952a16",
+        "version": "5.1.0"
+      },
+      {
+        "step": "282807.0",
+        "host": "cscg-qh04",
+        "gpus": 1,
+        "receipt": "3995d9aeb92c74ea54b4cce6bc1463eb9c3db957b5443f81f6f744e5150a404a",
+        "junit": "e068e1fcaf962798a862ed594fc403e4aeab99c878a98dc6f7a8408f212ddeef",
+        "raw": "d06b5ec3795d9e4dbf967a0117bb07764efa7f18dfcb1bdab106f6676687d08b",
+        "reply": "18fe19c8fe781bf1194cfa9df3ade0207ae2eb6dea5851d8a009775f48952a16",
+        "version": "5.1.0"
+      }
+    ],
+    "characters": 424,
+    "asserted": "18fe19c8fe781bf1194cfa9df3ade0207ae2eb6dea5851d8a009775f48952a16"
+  },
+  "tests/test_align/test_template/test_vision.py::test_paligemma2": {
+    "node": "tests/test_align/test_template/test_vision.py::test_paligemma2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model": "AI-ModelScope/paligemma2-3b-ft-docci-448",
+    "file": "support/evidence/f-astra3-paligemma2-profile-20261220.json",
+    "runs": [
+      {
+        "step": "281911.0",
+        "host": "cscg-qh06",
+        "gpus": 1,
+        "receipt": "761183c5ed7a7bfffd1ffd64e81080c76b3fb02bf1f1f1425dbe5f56c25b7442",
+        "junit": "ae367e5abb505da7258300a1c453b72c130ed0b72a20303279bfef6b53f0375b",
+        "raw": "365bb3b02e385d79fa1513daff8838e34775839e680fdf812f81a5969a6a8543",
+        "reply": "81659d10f83bce872443d83424c617cff770025377889a4ac629419e392f6d1b",
+        "version": "4.47.1"
+      },
+      {
+        "step": "281915.0",
+        "host": "cscg-qh06",
+        "gpus": 1,
+        "receipt": "1d10f9496c335c37440caa3a45c6edf0bbd2415e2a6cc7d8b90857d36dcb916d",
+        "junit": "95b04a95b40b02088f4554ced91b923283d842e4a75c2016fa8913004cfc9dce",
+        "raw": "6a28942cb86d5c0bc0b92282639e6e1f956b577d9c2883883f3ee4f8362e95df",
+        "reply": "81659d10f83bce872443d83424c617cff770025377889a4ac629419e392f6d1b",
+        "version": "4.47.1"
+      }
+    ],
+    "characters": 275,
+    "asserted": "81659d10f83bce872443d83424c617cff770025377889a4ac629419e392f6d1b"
+  },
+  "tests/test_align/test_template/test_vision.py::test_paddle_ocr_1_5": {
+    "node": "tests/test_align/test_template/test_vision.py::test_paddle_ocr_1_5",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model": "PaddlePaddle/PaddleOCR-VL-1.5",
+    "file": "support/evidence/f-astra3-paddleocr-vl15-profile-20261220.json",
+    "runs": [
+      {
+        "step": "281891.0",
+        "host": "cscg-qh11",
+        "gpus": 1,
+        "receipt": "0933123f2253472b95a4b2071cbf7014072bab5c54f75ab5027c867f2bbc48ff",
+        "junit": "03ceb50620718f82d3dd700e034edbc75213e1df6714a6bf0c2ca01f6a79e8bc",
+        "raw": "4d42202afc8fb8e57c9f25c3f5ef9a195061e2fdc6f6ed5786ebe101fe12fae1",
+        "reply": "4f49fea0e15f5a61106691eaecedef1f331620eace8d41d88d687c5e03c56d59",
+        "version": "5.0.0"
+      },
+      {
+        "step": "282659.0",
+        "host": "cscg-qh04",
+        "gpus": 1,
+        "receipt": "a6518dab56c88addd1a78e89c4f7a4a2bebba10bc8bb19a6576269d4e178fce3",
+        "junit": "36d3878025573c02f59a4b6a932a85537b14972ca7e5d46c97fb7f95123e8f1a",
+        "raw": "1b5ebcfe4ce6d3c6a61bd476c66f2820020a9c495cc9750139c202785d148d53",
+        "reply": "4f49fea0e15f5a61106691eaecedef1f331620eace8d41d88d687c5e03c56d59",
+        "version": "5.0.0"
+      }
+    ],
+    "characters": 453,
+    "asserted": "4f49fea0e15f5a61106691eaecedef1f331620eace8d41d88d687c5e03c56d59"
+  },
+  "tests/test_align/test_template/test_vision.py::test_gemma3n": {
+    "node": "tests/test_align/test_template/test_vision.py::test_gemma3n",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model": "google/gemma-3n-E2B-it",
+    "file": "support/evidence/f-astra3-gemma3n-profile-20261220.json",
+    "runs": [
+      {
+        "step": "282507.0",
+        "host": "cscg-qh04",
+        "gpus": 1,
+        "receipt": "ed24edbb1d285872e338377b67c5d59eb9b57beda5873880c302cd3cec0eb389",
+        "junit": "2e42571b45e1525e093e62a9f077a0f675551c8c7ab5bcb21d51c1e77e555e8a",
+        "raw": "8eebe16ca5ca911d1086ca7715c7a5394f9ec06c29033f54d654e8265e8052d3",
+        "reply": "4c42729abc9682393e6060acb253a493a5fcaf13b8ce52668140121f1c3e741a",
+        "version": "4.56.1"
+      },
+      {
+        "step": "282962.0",
+        "host": "cscg-qh04",
+        "gpus": 1,
+        "receipt": "0df5fe21878c560762f9ba87f1110a5c34cde5cd1f30a2461410f7feede947fc",
+        "junit": "002f99c9eeed2ab17a1c15972838d7384928e8a0ad4a50c481a3e09b8161fdfe",
+        "raw": "46cfcbe2d0a301ab7217af6d23f37745529a39ced973cc1058d8dcddad0dbc32",
+        "reply": "c79b1278c6e918aae32d4597809097e9f56e2c710879de0f20d08b3f1ffbaa62",
+        "version": "4.56.1"
+      }
+    ],
+    "characters": 200,
+    "asserted": "02dc54714a1ba7049dd2ef726af6ee47157899e5d76f1e28fa6ed38313b73401"
+  }
+}

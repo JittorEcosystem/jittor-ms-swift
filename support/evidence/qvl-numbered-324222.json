@@ -1,0 +1,103 @@
+{
+  "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl",
+  "model": {
+    "kind": "exact_model",
+    "id": "Qwen/Qwen-VL-Chat",
+    "revision": "bd2c1edd206bd9c7da6531913e306b35d7db1a2c"
+  },
+  "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "runs": [
+    {
+      "step": "311553.0",
+      "host": "cscg-qh10",
+      "gpu_count": 1,
+      "role": "official pytest",
+      "reply_sha256": "4af8ee4a0b3eea092d2db0694e2ca6cf6704558475e28cd898c1d5f6cea41b28",
+      "input_lengths": [
+        285,
+        285
+      ],
+      "generated": [
+        17,
+        17
+      ],
+      "sha256": {
+        "cgroup.txt": "2d2ced15a917f2e532c7f41ec1be2f9e877cb694dc37c76a78a7a1bd7a22c4d3",
+        "step-full.txt": "038827d5d542fa998c786ee8acc6498bf8df03728c2ec290ba503ffdc9c63538",
+        "gpu.csv": "3b3ca407e93bcad1ecf4563e4147583c7707a5d5170bed4b10702f63ab1555e4",
+        "raw.log": "73b2a9020053259739cc7a597f056dc53e26b6d02a5b06636ab724163b7efa38",
+        "final.json": "014fb5b63fd30547586e19e83e9c32f270796138b5858873c2ed990cb85fb5a1",
+        "responses.jsonl": "8a7cafa326c2de05a5596730785ddc4961c71ae40f598c249f17475c469b534a",
+        "tokens.jsonl": "0d81a2f33e9cf3368744feaf80632eed18b3cb31634b6092532ee901c69a23c4",
+        "tmscores.jsonl": "50da235b0679f44f67b5e7a2dddd2c926b162e7ed8383ad47ee090e99ed07f16",
+        "asset-trace.jsonl": "08e6d1def900025ba1a7c81c68d28deb3951575b6172549a3c947fd8189238b8",
+        "tmweights.jsonl": "425e838b7f914e7ad7a83f658df509a9b3cf62a88f8556449d7592d43f39c5cc",
+        "vision.jsonl": "7ae5afd34911cecc28efffb5a5a252b6e9e8dcbeeffd235be9b9cb62d847d3c7",
+        "junit.xml": "4d4265bf68a8074282e8d1a28d1ddd812a6a857db3ecdd91640d789e45081dba"
+      }
+    },
+    {
+      "step": "311520.0",
+      "host": "cscg-qh10",
+      "gpu_count": 1,
+      "role": "official pytest",
+      "reply_sha256": "d690e5b0af767321453f7fc10b11ee3ba0b5320471f4848c85e3967244e54921",
+      "input_lengths": [
+        280,
+        285
+      ],
+      "generated": [
+        14,
+        14
+      ],
+      "sha256": {
+        "cgroup.txt": "273a03978ada1a289278943db85f80e1059853e951fa3f0aaebce14424d9e041",
+        "step-full.txt": "2615fdd90de629775d96f49ded1387b4537bc3d311c5edbe75020b885bd9c1aa",
+        "gpu.csv": "c0df1e516f08889367d032e818bddf0daf27a9e43577297c407f2e32599646ef",
+        "raw.log": "d5ac7470e0cef8c09a10d098a1c83e3c3af89fab2c0890fcd80eca446bbdaea4",
+        "final.json": "a33b07a6c6a64b899f33516d9316ffa93d77b853dee2ce7ff289461f2313b6b4",
+        "responses.jsonl": "ffdb0798713a1f07f667c41ec6c550c54e468a3e4d4de04e2636070f7be1a2ed",
+        "tokens.jsonl": "30ed22752579bc26090ab632328995a5b5728185071522b1f58f2cb12325ea60",
+        "tmscores.jsonl": "c99178c0faaf80ca5e1f1a1873f5f4b845d70b5338c488ab1e213fc3f42d41ca",
+        "asset-trace.jsonl": "08e6d1def900025ba1a7c81c68d28deb3951575b6172549a3c947fd8189238b8",
+        "tmweights.jsonl": "20bbcaac961e129546d7021e1e412dc0567cb79170504f09be620db2a7cae534",
+        "vision.jsonl": "3eb7a2cf51b1ac61b8630c08cfe59f053a8fe19d0a61faae2eb4ccd692b54201",
+        "junit.xml": "8fc14d1ce5c62fab6f3e1082728b41002c5deed2328fbf208e6cda2031f04cff"
+      }
+    },
+    {
+      "step": "324222.0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "role": "numbered pipeline only",
+      "reply_sha256": "d690e5b0af767321453f7fc10b11ee3ba0b5320471f4848c85e3967244e54921",
+      "input_lengths": [
+        285
+      ],
+      "generated": [
+        14
+      ],
+      "sha256": {
+        "cgroup.txt": "e30326163d16b1a6057e1a64b3fdfe488099d033933e134f8617eecba760eef8",
+        "step-full.txt": "0d76c237bc6699a3024921e3ff955ca824f696c333b4025ef1fd35f80fc50c86",
+        "gpu.csv": "435a54a0a32dd128421a0d3c0bf8598be93c385eb6cdfdef76a568a668a6965e",
+        "raw.log": "380ce7992e67a5f6fc5112630c8e3cc0ec939d058741b0f683d8100bef47048f",
+        "final.json": "395cf54a776dcf1e057e1df13cb468ca4410c622a3da41bfc8dd3b1ddb338f76",
+        "responses.jsonl": "65054bbd75a793117a6f8cbeee31fff3814043eb74cd9f57507817ceca61d17c",
+        "tokens.jsonl": "40d8424713851b23a91e06702746e32e8ddd7093800428cdee8c1e342737cf2d",
+        "tmscores.jsonl": "0c74f7b886a9cd21d13b08e0475433f27e0d4af9efdfcfb38eb828505b7c5e3b",
+        "asset-trace.jsonl": "c787d508f697abade8d2103041ab76f8aca26787d9f28e98fc3a16b0997933d7",
+        "tmweights.jsonl": "1d096c2278324d392ce650e08fdbe04831e9683982f3806e00f9c912486625bc",
+        "vision.jsonl": "7e6af79495d098c470ed3de7725de78c98c4b7601774871d4740618a9c8687d2"
+      }
+    }
+  ],
+  "candidate_fallback": 0,
+  "failed_before_inference": "324214.0",
+  "scope": "Text consistency within each backend. Corrected candidate pipeline compared with archived Swift. No additional pytest or L2 credit.",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255",
+  "candidate_pipeline_scores_equal_archived_swift": true,
+  "numerical_credit": false,
+  "performance_credit": false
+}

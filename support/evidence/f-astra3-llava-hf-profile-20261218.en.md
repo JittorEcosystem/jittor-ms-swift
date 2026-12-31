@@ -7,3 +7,7 @@ Native step 276791.0 and Jittor step 277165.0 passed the original ff512877 test 
 The default and Jinja templates each run a greeting followed by a question about an image. Both backends independently passed the original exact reply equality check. After cold builds timed out, step 277116.0 verified the 128- and 64-dimensional FP16 FlashAttention kernels on CUDA. The official run retained the original model precision, inputs and assertion.
 
 This functional check leaves pinned counts unchanged. Cross-backend numerical agreement and performance remain unverified.
+
+## CUDA v2 review
+
+Matching 26-character template replies. Logged replies matched across backends. Count this profile once for the original test. Earlier records remain above. No model L2, training or performance credit. [Paired receipts and reply digests](vision-pairs-20261231.json)

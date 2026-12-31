@@ -1,0 +1,111 @@
+{
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "results": {
+    "tests/test_align/test_vllm_vlm.py::test_qwen2_audio": {
+      "assertion": "response",
+      "steps": [
+        {
+          "step": "315541.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "junit_sha256": "60b46cf0fdc8a67ddaac908dfce68b4b29c972d040a8b933d2893bbda0d7f849"
+        },
+        {
+          "step": "315681.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "junit_sha256": "b975e614d40c0c282413d3f10f8d5e36687f36a5a635f2853987d27a8c56ac00"
+        },
+        {
+          "step": "316111.0",
+          "host": "cscg-qh06",
+          "gpu_count": 1,
+          "reply_sha256": "68cc4ecbdf0ff97777f26285d84df3f9edfbaf37bcd8c40004713cf9c8172c61",
+          "finite": 2652544,
+          "trace_sha256": "b2bc1d342dc1ecee919c0ed248d4a4e06d0cfa7b6c7231377a8a57a7499c6924"
+        },
+        {
+          "step": "316112.0",
+          "host": "cscg-qh06",
+          "gpu_count": 1,
+          "reply_sha256": "68cc4ecbdf0ff97777f26285d84df3f9edfbaf37bcd8c40004713cf9c8172c61",
+          "finite": 2652544,
+          "trace_sha256": "38ff5b4929e4e079898b2a81c4de8bfff946f4ef01bff2112fe3fce7269ca116"
+        }
+      ],
+      "matching_ids": 17
+    },
+    "tests/test_align/test_vllm_vlm.py::test_kimi_vl": {
+      "assertion": "print only",
+      "steps": [
+        {
+          "step": "315247.0",
+          "host": "cscg-qh10",
+          "gpu_count": 1,
+          "reply_sha256": "a9979f6477f5eb2cba23539e604f3eba651eeee86c3309df4fb5b1e0a5d60be3",
+          "junit_sha256": "8993a6bedb1593f7c46622975c6bd01cde8dd4ae5b80f32920e270d245b14856"
+        },
+        {
+          "step": "319377.0",
+          "host": "cscg-qh06",
+          "gpu_count": 1,
+          "reply_sha256": "fd87971a8260c27f32b0376b1809c480c9d33454e614d3223fedd15178734d91",
+          "junit_sha256": "8a0347c21db301a1654e5a16c5538d32771ec4ac2c676549af9e2252aca4f170"
+        },
+        {
+          "step": "319416.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "reply_sha256": "fd87971a8260c27f32b0376b1809c480c9d33454e614d3223fedd15178734d91",
+          "finite": 10485760,
+          "trace_sha256": "7b934c00e552dd96864ce5a69ed07ac6f9f5022559855c42d778068ba97469d7"
+        },
+        {
+          "step": "319392.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "reply_sha256": "fd87971a8260c27f32b0376b1809c480c9d33454e614d3223fedd15178734d91",
+          "finite": 10485760,
+          "trace_sha256": "6bab71013939da0f26a3632f277603297191299968fd20739710790a1a8f56e3"
+        }
+      ],
+      "matching_ids": 64
+    },
+    "tests/test_align/test_vllm_vlm.py::test_glm4_1v": {
+      "assertion": "print only",
+      "steps": [
+        {
+          "step": "314868.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "reply_sha256": "6e1fe9a00bdf86077c9e414dd61ccb130e6168ae0d13c0abecfac7df8a88cd61",
+          "junit_sha256": "22a4618d24d347092cf97345dffb7b737d5fc6e6fbdefb687603e6904f5672c8"
+        },
+        {
+          "step": "320740.0",
+          "host": "cscg-qh13",
+          "gpu_count": 1,
+          "reply_sha256": "6e1fe9a00bdf86077c9e414dd61ccb130e6168ae0d13c0abecfac7df8a88cd61",
+          "junit_sha256": "ec8f231fcba546830db53a02ccd4aa9ca0ea9b578acdb7b775fbf5a51197c33b"
+        },
+        {
+          "step": "320776.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "reply_sha256": "3387f0806c5434ebb26f93e2c31e50c1d50ee3b99979903a13dbef60a5d5a2b7",
+          "finite": 9699328,
+          "trace_sha256": "cff68c7f1ffacb32d0a9fe20e80e3d5d84f8863e33b94533d7722a14bcc9580e"
+        },
+        {
+          "step": "320777.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "reply_sha256": "6e1fe9a00bdf86077c9e414dd61ccb130e6168ae0d13c0abecfac7df8a88cd61",
+          "finite": 9699328,
+          "trace_sha256": "d686378f90531787cb8251d0097d633941cbc7f91311df8aecb5be8aea6b3e9f"
+        }
+      ],
+      "matching_ids": 63
+    }
+  }
+}

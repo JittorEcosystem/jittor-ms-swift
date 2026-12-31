@@ -1,5 +1,13 @@
 # DeepSeek-R1-Distill-Qwen-7B · test_tool.py · CUDA L1
 
+## CUDA v2 · 已提供天气结果的回复
+
+仅验收 Jinja 适配后的原例。工具请求已指定 get_current_weather、北京和摄氏度，随后提供成功结果。两端均正确回复北京 25°C、局部多云。没有自主选择工具、执行外部调用、训练、恢复或性能要求。
+
+原生和候选的原始 pytest 均通过。后续 [FlashAttention 数值补测](r1-tool-l2-317722.md) 复用同一原生数据，340 项状态、105 个输入词元、38 个生成词元和 5,778,432 个有限分数一致。保留下文初版候选的数值失败。默认缺失映射的配置仍未通过。
+
+## 历史运行
+
 `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · [ff512877](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_tool.py#L62) · [9cdfcf6](https://github.com/JittorEcosystem/jittor-ms-swift/tree/9cdfcf6e12d9b15ef8aa436e3bd7d9546c66c1c6/tools/unit_cuda_mac2/r1_tool) · [JSON](a-r1-tool-profile-313336.json)
 原生 313335.0 用时 50 秒，Jittor 313336.0 用时 13 分 59 秒。两端在 qh08 同一张 RTX 4090 上分时运行，均以 0:0 退出，JUnit 各通过一项且无跳过。候选零回退。
 

@@ -717,6 +717,174 @@
       {
         "nodeid": "tests/test_align/test_template/test_audio.py::test_xcomposer2d5_ol",
         "evidence": "support/evidence/cuda-unit-318883.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill",
+        "evidence": "support/evidence/a-r1-tool-profile-313336.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_gemma3",
+        "evidence": "support/evidence/f-astra3-gemma3-llm-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_gpt_oss",
+        "evidence": "support/evidence/a-gpt-oss-profile-313733.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_mimo",
+        "evidence": "support/evidence/e-astra2-mimo-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_chatglm4",
+        "evidence": "support/evidence/e-astra2-chatglm4-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_hunyuan_ocr",
+        "evidence": "support/evidence/f-astra3-hunyuanocr-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_ui_tars",
+        "evidence": "support/evidence/f-astra3-ui-tars-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_deepseek_ocr",
+        "evidence": "support/evidence/f-astra3-deepseek-ocr-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_ovis2",
+        "evidence": "support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_dots_ocr",
+        "evidence": "support/evidence/f-astra3-dots-ocr-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_megrez_omni",
+        "evidence": "support/evidence/f-astra3-megrez-omni-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_unlimited_ocr",
+        "evidence": "support/evidence/f-astra3-unlimited-ocr-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_deepseek_janus",
+        "evidence": "support/evidence/f-astra3-janus-pro-cu13-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_deepseek_ocr_2",
+        "evidence": "support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_gemma3_vision",
+        "evidence": "support/evidence/f-astra3-gemma3-vision-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_gemma4",
+        "evidence": "support/evidence/f-astra3-gemma4-vision-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_interns1",
+        "evidence": "support/evidence/f-astra3-intern-s1-mini-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_llava",
+        "evidence": "support/evidence/f-astra3-llava-next-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_llava_hf",
+        "evidence": "support/evidence/f-astra3-llava-hf-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_llava_onevision1_5",
+        "evidence": "support/evidence/f-astra3-llava-onevision-15-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_medgemma3_vision",
+        "evidence": "support/evidence/f-astra3-medgemma3-vision-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmv",
+        "evidence": "support/evidence/f-astra3-minicpm-v-4-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_ovis1_6_llama3",
+        "evidence": "support/evidence/f-astra3-ovis16-siglip-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_paligemma",
+        "evidence": "support/evidence/f-astra3-paligemma-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_phi3_vision",
+        "evidence": "support/evidence/f-astra3-phi35-vision-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_phi4_vision",
+        "evidence": "support/evidence/f-astra3-phi4-vision-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_sailvl2",
+        "evidence": "support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_sensenova_si",
+        "evidence": "support/evidence/f-astra3-sensenova-si-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_glm_ocr",
+        "evidence": "support/evidence/f-astra3-glm-ocr-profile-20261220.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_paligemma2",
+        "evidence": "support/evidence/f-astra3-paligemma2-profile-20261220.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_paddle_ocr_1_5",
+        "evidence": "support/evidence/f-astra3-paddleocr-vl15-profile-20261220.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_gemma3n",
+        "evidence": "support/evidence/f-astra3-gemma3n-profile-20261220.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_doc_owl2",
+        "evidence": "support/evidence/f-astra3-docowl2-attention-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_keye_vl",
+        "evidence": "support/evidence/f-astra3-keye-vl-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_keye_vl_1_5",
+        "evidence": "support/evidence/f-astra3-keye-vl-15-image-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_mplug_owl3",
+        "evidence": "support/evidence/f-astra3-mplug-owl3-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_glyph",
+        "evidence": "support/evidence/f-astra3-glyph-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_qwen2_5_vl_batch_infer",
+        "evidence": "support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_8b",
+        "evidence": "support/evidence/b-astra2-internvl3-8b-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_qwen3_vl",
+        "evidence": "support/evidence/f-astra3-qwen3-vl-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_telechat2",
+        "evidence": "support/evidence/e-astra2-telechat2-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_minicpm",
+        "evidence": "support/evidence/e-astra3-minicpm4-profile-20261217.md"
       }
     ],
     "additional_cuda_l2": [
@@ -979,6 +1147,22 @@
       {
         "nodeid": "tests/train/test_liger.py::test_sft",
         "evidence": "support/evidence/cuda-unit-320155.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill",
+        "evidence": "support/evidence/r1-tool-l2-317722.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+        "evidence": "support/evidence/phi3-eager-v2-279445.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_got_ocr_hf",
+        "evidence": "support/evidence/f-astra3-got-ocr-l2-profile-20261220.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_ovis_ocr2",
+        "evidence": "support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md"
       }
     ],
     "additional_cuda_l4": [

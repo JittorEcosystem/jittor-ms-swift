@@ -22,3 +22,7 @@ Both runs used the same model revision and image. Native generation reached the 
 - Native receipt SHA256 `0943be76b37790e005afcd438bfa88eace4774c070c86d60b1e4899466d37ca1`
 - Native worker evidence SHA256 `9e06b6670819feed5c89189bf8433563b93ae0e44a5a5e98cb5de1290128e0c3`
 - Native generation trace SHA256 `bd77df0de5880246f30c30f0eb942bd544cb8fc0b2aa9701cfc8460df9850b36`
+
+## CUDA v2 scoped profile
+
+Both passed the original English caption assertion. The candidate used a storage-preserving alias for serialization after the recorded 304622.0 failure. [Paired receipts](deepseek-vllm-pairs-318896.json) verify the single GPU per run, model revision, shared image and zero candidate fallback. Count the original test once with existing L1 credit. No model L2, training or performance credit.

@@ -23,3 +23,7 @@ The Jittor log retained text only. Encoding it without special tokens yielded 64
 - Native receipt SHA256 `e510ff046f6d67153cb9883062317de54b8d5794dfdd0a3c79d1143f42a994cf`
 - Native worker evidence SHA256 `c576de76c62eeab86e68b12a533410ce4c39a0b659d045394c01643aa253d32c`
 - Native generation trace SHA256 `f492e1a604cc2701a62e06ec706d5584b846790d5e961cfd2953f39760e632e0`
+
+## CUDA v2 scoped profile
+
+The test prints a caption for a cat image. Both replies described a blue-eyed kitten and differed in wording. The test does not evaluate document recognition. [Paired receipts](deepseek-vllm-pairs-318896.json) verify the single GPU per run, model revision, shared image and zero candidate fallback. Count the original test once with existing L1 credit. No model L2, training or performance credit.

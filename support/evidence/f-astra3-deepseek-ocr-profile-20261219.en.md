@@ -7,3 +7,7 @@ Native step 274299.0 and Jittor step 277991.0 passed the original ff512877 test 
 The original image, FlashAttention 2, 256-token limit and full OCR text equality assertion were preserved. All 13 model files matched for snapshot 99e7e206. Jittor e11e70293 fixes 1D linear interpolation with explicit output length on a rank-three input. The eight interpolation regression checks had passed earlier. Step 277981.0 verified the 64- and 128-dimensional BF16 kernels before the official test reused the compiled extensions. Both responses matched the full expected text.
 
 This functional check leaves pinned counts unchanged. Cross-backend numerical agreement and performance remain unverified.
+
+## CUDA v2 review
+
+Both runs used one RTX 4090 on qh04. All 532 Swift files matched ff512877 before and after each run. The test file also matched. Logs, JUnit and official receipts confirm BF16 and FlashAttention 2 with all 420 characters matching the original assertion. Count this configuration once. Both loaders reported position_ids initialization. Offline checks found positions 0 through 256. The CUDA position table and full sequence scores were unavailable. No L2, training or performance credit.

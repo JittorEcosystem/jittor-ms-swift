@@ -1,0 +1,82 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_megrez_omni",
+  "weather_sha256": "d93816296635f8dd14a349a76b35287239ebbfc748b38bd628f60dd39a0d3161",
+  "scope": "Pinned multimodal weather assertion only. Separate diagnostic scores did not pass.",
+  "runs": [
+    {
+      "step": "276893.0",
+      "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+      "model": "InfiniAI/Megrez-3B-Omni",
+      "loader": "f9ec2b8b9452a0f14a8a37a45b2cf9941c83b45a",
+      "node": "tests/test_align/test_template/test_vision.py::test_megrez_omni",
+      "revision": "1921e3c95e2183ea187d2170ef7b8d392aaf6931",
+      "manifest": "b06df4dc2c0078b5fee7c5b61c87b89d66565f730045c22b7dd0c8cf9bc560ba",
+      "files": 29,
+      "audio": "cb86b70e0c77767a97c7a6faebf520cd0ac73b948540a497560d5b2fbef3744c",
+      "media": [
+        [
+          "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        [
+          "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ]
+      ],
+      "hashes": {
+        "raw.log": "1d94c458db824d2423b19d86cf204ce6e660f316c0270787ba1b34c3489c63b6",
+        "junit.xml": "686ff7fde44f8edad0e3e9beef57ab167dfc14d1049fd5a4bea303f6c11e244e",
+        "received.json": "470983d406a15e2661253f338635d53a72582862a4ed961c32eb0551167251e3",
+        "receipt.json": "35d1870fcf5b24b980bfab59bf288e85fea10d5efd7ec4dad90199a0aa5b652b",
+        "step": "2a091cb69e1f3950c43a81a43db99e70c10f055f0b7aea96f54e0f31507efc3a",
+        "acct": "05b01726f1ff610814e0cbaca4d70678ea556370ae56964e6ec58bc5ddd13e67",
+        "audio.sha256": "70e9d56b2edc2fe870aa9ad347998ab5c7fda4fb206a1e3d0a9d6e4e4217e18f",
+        "device": "43e7382684dc7163c9b82d39fae8b65c9b76a7f5d35ec17188bb26e6e347fe93"
+      },
+      "answers": [
+        "eb26bcb11a954d7a46185f36b473375d74f9dd74b9ff02519ba7ff4e255ccf8a",
+        "4f774e1b79e19f03963052557db95abf148d92dce5256f4e2bf2dd1602e03772"
+      ],
+      "weather": "d93816296635f8dd14a349a76b35287239ebbfc748b38bd628f60dd39a0d3161",
+      "chars": 99
+    },
+    {
+      "step": "277131.0",
+      "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+      "model": "InfiniAI/Megrez-3B-Omni",
+      "loader": "f9ec2b8b9452a0f14a8a37a45b2cf9941c83b45a",
+      "node": "tests/test_align/test_template/test_vision.py::test_megrez_omni",
+      "revision": "1921e3c95e2183ea187d2170ef7b8d392aaf6931",
+      "manifest": "b06df4dc2c0078b5fee7c5b61c87b89d66565f730045c22b7dd0c8cf9bc560ba",
+      "files": 29,
+      "audio": "cb86b70e0c77767a97c7a6faebf520cd0ac73b948540a497560d5b2fbef3744c",
+      "media": [
+        [
+          "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        [
+          "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ]
+      ],
+      "hashes": {
+        "raw.log": "0a722d54ecfd5df7d208837233c2d41f9ac4dbeecde31b64c777e5b6609df2b8",
+        "junit.xml": "37306e9acb68f42781d052ce269d60d978685f712190e9f2abc3a14a2e1c977b",
+        "received.json": "3bc7af2292971ee927ccd9d7a11c02ccd9870ff73686596f696b838eb51aa661",
+        "receipt.json": "8d143ec9af762e2316703854f5dcdd5dd01595a0802a8af11761880229323b3f",
+        "step": "5c6b3232682cd586c86f82a406b0b70bec810b33be71e5f3a50633af05bd0185",
+        "acct": "09c76315c4fc4384ba2ee9b6ea4f802b945adddca5c2cd6486e2375123666c6e",
+        "audio.sha256": "e5bf30d2d3b73312e54895266cd975e37b226dbce88b016443c6d42428ccd4f4",
+        "device": "314b808b3c161d4d33aac562e4cbfb23d676caf4ab4ca9ef8d26bcdb2021a8ac",
+        "official.json": "6dc9e7bf3ccbce28b9a48da37f512033434d03be8bdf954815b40a97db0c7f52"
+      },
+      "answers": [
+        "eb26bcb11a954d7a46185f36b473375d74f9dd74b9ff02519ba7ff4e255ccf8a",
+        "ef52335e41a735150e9b685b0b0e5746caa4323d142921fdeb79f703e6a01b4a"
+      ],
+      "weather": "d93816296635f8dd14a349a76b35287239ebbfc748b38bd628f60dd39a0d3161",
+      "chars": 99
+    }
+  ]
+}

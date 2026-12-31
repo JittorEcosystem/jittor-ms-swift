@@ -1,0 +1,61 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_llama",
+  "source": {
+    "historical_file_sha256": "52c73abdcb5ee44ea8146114b2fd2d6bc2767033cb09e8b2dd677797797b50b8",
+    "fixed_ff512877_file_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "functions": {
+      "_infer_model": {
+        "ast_equal": true,
+        "ast_sha256": "e47c64b8cef45231f8bb168b97a3731acfba149c52d38326a22c8cf4b31b89c2"
+      },
+      "test_llama": {
+        "ast_equal": true,
+        "ast_sha256": "c362ef51bd808873bbe592abddef8a7389871077d6714143fc73f6e8b9f8d155"
+      }
+    }
+  },
+  "bindings_moved_under_main": [
+    "swift.infer_engine",
+    "swift.utils",
+    "logger"
+  ],
+  "steps": [
+    "253777.0",
+    "311527.0"
+  ],
+  "candidate_prompt_lengths": [
+    37,
+    71,
+    37,
+    71
+  ],
+  "candidate_matching_turns": 2,
+  "native_vllm": "0.11.0",
+  "candidate_vllm": "0.29.0",
+  "cross_engine_scores_verified": false,
+  "native_peak_mib": 22560,
+  "parameters": 1235814400,
+  "worker_fallbacks": 0,
+  "parent_fallbacks": 0,
+  "replay": 0,
+  "worker_checks": 4,
+  "native_prompt_ids_available": false,
+  "runs": [
+    {
+      "step": "253777.0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "junit_sha256": "257f48353cd3712b7dac38b2b5c15cd9cb7d19d303c9419fa7451bd5a095a7b0"
+    },
+    {
+      "step": "311527.0",
+      "host": "cscg-qh10",
+      "gpu_count": 1,
+      "junit_sha256": "f727bfbd90480a048fe4b6de48950667e47f09c64109c496a377c7c7aa6704c2"
+    }
+  ],
+  "response_sha256": [
+    "9b68e1d266a8b360bf9f0a83848ff544ae6ac2c9f447c93df1ed9d2fd342f1be",
+    "0f4252062d70b90483ecc4bc126db780c19d7091357b6452bcdd69a28431b0ea"
+  ]
+}

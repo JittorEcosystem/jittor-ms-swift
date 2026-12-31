@@ -1,0 +1,10 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_deepseek_janus",
+  "revision": "a04c1cea177b70158b2fac94a0c1cfe9bc399943",
+  "manifest": "1dc42f00f13603e4a3ba364fe466cd28d7fb9f630e9af6a03a109344beb18c30",
+  "files": 14,
+  "step": "278399.0",
+  "received": "a3903099290003486f67a8f6f18fcf41336227dd3a42317ccebdc9f979fc7abc",
+  "response_length": 114,
+  "full_text_sha256": "5f27f19932c55cfa7504feb6e740f340f3bcf8e76c162b188eecec1d2632be39"
+}

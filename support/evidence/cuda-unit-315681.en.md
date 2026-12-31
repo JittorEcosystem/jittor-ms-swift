@@ -1,5 +1,13 @@
 # Qwen2-Audio
 
+## CUDA v2 · scoped acceptance
+
+Native 315541.0 and candidate 315681.0 passed the single-GPU test. The test returns an audio description. Both backends passed the exact transcription assertion. Independent captures matched in reply and all 17 IDs through EOS. One native row after EOS is outside the response. Coverage is limited to Swift resampling at 16 kHz.
+
+Independent captures 316111.0 and 316112.0 each contained 2,652,544 valid scores, all finite. The candidate pytest used fail-on-fallback and reported zero parent fallbacks on exit. The separate candidate capture recorded zero fallbacks at every step. [Devices and digests](v2-infer-output-320777.json)
+
+Acceptance covers the official response in the documented configuration. The test does not return scores or require training, restoration or performance targets. Additional score comparisons still fail at the original tolerances. No numerical L2, L3 or L4 credit is added. Earlier stage results follow.
+
 `tests/test_align/test_vllm_vlm.py::test_qwen2_audio`
 
 315541.0 (cscg-qh04, 14730 MiB) · 315681.0 (cscg-qh04, 15580 MiB)

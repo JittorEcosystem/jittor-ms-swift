@@ -1,0 +1,52 @@
+{
+  "tests/test_align/test_template/test_vision.py::test_internvl3_8b": {
+    "runs": [
+      {
+        "step": "249391.0",
+        "host": "cscg-qh04",
+        "log": "b6737f3a30b135eb7d42f508d00d834f51220237cd85df8b14fdb98837e5a0a4",
+        "xml": "898f2036799a08deb13733555d1e89e0ac0cee5a4613ef585a1dc17f99bf6e22",
+        "reply": "f90268d785d4d8fb0ec36281ef61e7c34f901f8a36b0c0b2d449cf217992599a",
+        "chars": 48,
+        "gpu_count": 1
+      },
+      {
+        "step": "277208.0",
+        "host": "cscg-qh11",
+        "log": "4810d9e43f1496bb278130042f2ea9827effb8d6ccefacd03eca76fd0ba6d983",
+        "xml": "08ca7b9aeb2e73d86b695d339568eac33341927f8e8d47c5543357f31d79c82e",
+        "reply": "f90268d785d4d8fb0ec36281ef61e7c34f901f8a36b0c0b2d449cf217992599a",
+        "chars": 48,
+        "gpu_count": 1
+      }
+    ],
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "same_reply": true,
+    "file": "support/evidence/b-astra2-internvl3-8b-profile-20261218.json"
+  },
+  "tests/test_align/test_template/test_vision.py::test_qwen3_vl": {
+    "runs": [
+      {
+        "step": "271505.0",
+        "host": "cscg-qh09",
+        "log": "aa0ea243b685b55a746f290b910ba16806905fba7c3a9ac22a4859e49e0fde24",
+        "xml": "48e889ad1ccce1b6bc152290dcaf3bfedd41e5c64540a9112736e0a21ff94909",
+        "reply": "fc605bad73681ff8040167af06c1352a12870da1c5da776427c7a49875b8c3e8",
+        "chars": 622,
+        "gpu_count": 1
+      },
+      {
+        "step": "276128.0",
+        "host": "cscg-qh06",
+        "log": "60889250cc13797f3a111a7a954717c0159a06cdfbc810d371890d55876e70e0",
+        "xml": "914a15fd2085ccda21d389113c53b6df9bf4269e6291495333d685c34674dce9",
+        "reply": "793bae32c0e48e2383c4019cc6d171b405ba68ea82a72742612bfcdbbef93862",
+        "chars": 601,
+        "gpu_count": 1
+      }
+    ],
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "same_reply": false,
+    "file": "support/evidence/f-astra3-qwen3-vl-profile-20261218.json"
+  }
+}

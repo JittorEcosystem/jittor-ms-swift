@@ -1,0 +1,121 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_unlimited_ocr",
+  "runs": [
+    {
+      "step": "275395.0",
+      "boxes": [
+        [
+          "header",
+          [
+            47,
+            36,
+            90,
+            95
+          ]
+        ],
+        [
+          "header",
+          [
+            97,
+            35,
+            186,
+            93
+          ]
+        ],
+        [
+          "text",
+          [
+            38,
+            149,
+            938,
+            451
+          ]
+        ],
+        [
+          "text",
+          [
+            38,
+            489,
+            950,
+            636
+          ]
+        ],
+        [
+          "text",
+          [
+            38,
+            675,
+            927,
+            768
+          ]
+        ]
+      ],
+      "raw": "f6d5429c68b9d38dd7c27124463117c2c907049f1f6068dc88e63ef73b48a493",
+      "chars": 555,
+      "reply_sha256": "c621c86da98e90a153ff8e8f811c30335cce494c5472f392c990d83b7edb1728"
+    },
+    {
+      "step": "278000.0",
+      "boxes": [
+        [
+          "header",
+          [
+            47,
+            36,
+            90,
+            95
+          ]
+        ],
+        [
+          "header",
+          [
+            97,
+            36,
+            184,
+            93
+          ]
+        ],
+        [
+          "text",
+          [
+            38,
+            149,
+            938,
+            451
+          ]
+        ],
+        [
+          "text",
+          [
+            38,
+            490,
+            950,
+            636
+          ]
+        ],
+        [
+          "text",
+          [
+            38,
+            676,
+            927,
+            768
+          ]
+        ]
+      ],
+      "raw": "c8cf20386356a2d232dc21afb81490cf38f7c7d577d6273c54129fcb3361d68a",
+      "chars": 555,
+      "reply_sha256": "9eb3bd214ab6754e12faa58007e4e0381fc1264844ee303952f96337cf5c6e1e"
+    }
+  ],
+  "iou": [
+    1.0,
+    0.9606741573033708,
+    1.0,
+    0.9931972789115646,
+    0.989247311827957
+  ],
+  "non_box_text_matches": true,
+  "partial_sixth_box": true,
+  "scope": "Original print call only. Complete boxes paired in output order. No detection benchmark credit."
+}

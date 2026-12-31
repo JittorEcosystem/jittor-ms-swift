@@ -1,0 +1,78 @@
+{
+  "tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2": {
+    "profile": {
+      "step": "304709.0",
+      "node": "tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2",
+      "model_id": "deepseek-ai/deepseek-vl2-tiny",
+      "revision": "66c54660eae7e90c9ba259bfdf92d07d6e3ce8aa",
+      "image": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+      "parameters": 3370501440,
+      "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f"
+    },
+    "review": {
+      "node": "tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2",
+      "step": "318896.0",
+      "compared": "304709.0",
+      "host": "cscg-qh04",
+      "peak": 14994,
+      "same_text": true,
+      "numerical_credit": false
+    },
+    "gpus_per_step": 1,
+    "fallback": 0,
+    "native": {
+      "receipt.json": "0943be76b37790e005afcd438bfa88eace4774c070c86d60b1e4899466d37ca1",
+      "junit.xml": "963be3fcc230d066dcf062d3bc39dc4e1bd2e868095f0069c216349825c47cd1",
+      "native-worker-evidence.json": "9e06b6670819feed5c89189bf8433563b93ae0e44a5a5e98cb5de1290128e0c3",
+      "generation-trace.jsonl": "bd77df0de5880246f30c30f0eb942bd544cb8fc0b2aa9701cfc8460df9850b36",
+      "step": "3a9222f40d84a0cc89ac1c5ce730acbc226cf60ee9742fb742521e3123882caa",
+      "device": "300c14a2a7c2170c63948b722fb14f1473b52618a61d3bd9c47f9d64120d0d0a"
+    },
+    "candidate": {
+      "receipt.json": "b5905b8294b9145f1edb94cb4684015faa502576263c07cd7026e9ffa969fea7",
+      "junit.xml": "37ee955fed947e49025b7334d52a9f2e558a8e7c514a918233a64084f6c34214",
+      "worker-evidence.json": "bf1efc260a398155893c8de6588ebb46aa765316182764d7998440ee36d3c87c",
+      "step": "975833a24c7d0b1b7f177346bb2fdba82b9e601d0e4f6c2be85e09bc44b9541d",
+      "device": "537d62f0f530d2941e52f2d4185c144285cdc58670d571095bb5ac039136eed4",
+      "raw.log": "57933ea0d51e5415eb1413e5187cb8ad85b2efbb606de6c6a086ab63c1dd22a0"
+    }
+  },
+  "tests/test_align/test_vllm_vlm.py::test_deepseek_ocr": {
+    "profile": {
+      "step": "300951.0",
+      "node": "tests/test_align/test_vllm_vlm.py::test_deepseek_ocr",
+      "model_id": "deepseek-ai/DeepSeek-OCR",
+      "revision": "99e7e2063f5efd86e50e69c41d37f53b1438caad",
+      "image": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+      "parameters": 3336106240,
+      "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f"
+    },
+    "review": {
+      "node": "tests/test_align/test_vllm_vlm.py::test_deepseek_ocr",
+      "step": "318831.0",
+      "compared": "300951.0",
+      "host": "cscg-qh04",
+      "peak": 15122,
+      "same_text": false,
+      "numerical_credit": false
+    },
+    "gpus_per_step": 1,
+    "fallback": 0,
+    "native": {
+      "receipt.json": "e510ff046f6d67153cb9883062317de54b8d5794dfdd0a3c79d1143f42a994cf",
+      "junit.xml": "92e640c93de71797054a3a838ee95fe5588a7d6aae6563e79dedeef4c61f7374",
+      "native-worker-evidence.json": "c576de76c62eeab86e68b12a533410ce4c39a0b659d045394c01643aa253d32c",
+      "generation-trace.jsonl": "f492e1a604cc2701a62e06ec706d5584b846790d5e961cfd2953f39760e632e0",
+      "step": "71a3fe6ba5dffe601e8092bf8553012d45cb115c88f89a49fb88e6ab1363c755",
+      "device": "43e7382684dc7163c9b82d39fae8b65c9b76a7f5d35ec17188bb26e6e347fe93"
+    },
+    "candidate": {
+      "receipt.json": "2d95e315bb75476742cd3390d65db85b1bc0558efe53b41947ee8e5848767dfc",
+      "junit.xml": "055020bc8a3d3f69a142057c5db76fe3847b43bcd9714b587b2914d3d9be7d5d",
+      "worker-evidence.json": "0af18c8689ce69beefd429c1d55ae63265b8c3bf66bc4ef29c27a655d35c6579",
+      "step": "b4bda360aca245ea87976d51ab84bceb06ed549a1fa9cbf7ede35ef1dc65f56c",
+      "device": "314b808b3c161d4d33aac562e4cbfb23d676caf4ab4ca9ef8d26bcdb2021a8ac",
+      "raw.log": "17e3e9cc4fa92c398153a032b8ec948b816f93e84f08806ec8540d9ab3c7cb78"
+    }
+  }
+}

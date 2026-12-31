@@ -1,0 +1,35 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_dots_ocr",
+  "sides": {
+    "native": {
+      "step": "275359.0",
+      "log": "a1eda52e457219d6376f080bbf066914ff24d5b32a7974b38ba356dc54cac0cd",
+      "xml": "7d28ba343987666e415974baa57623b490ed88b2c008ae6e1eec9e22ac5c4c08",
+      "responses": [
+        "684fb22422c7142d836b757ba9a4af6b6e0c2f6626a9b60f3007b353b364a865",
+        "684fb22422c7142d836b757ba9a4af6b6e0c2f6626a9b60f3007b353b364a865"
+      ],
+      "lengths": [
+        216,
+        216
+      ],
+      "pinned_swift_files": 532
+    },
+    "jittor": {
+      "step": "275802.0",
+      "log": "1d7625cbf64fccefe1d06feffbd4fa2497d53d38bba7088a5e68b7ba4468725a",
+      "xml": "9dfd59c71dcfcb603d31cbba9dcfd9cea26ed5e2fb20ffa66674219790a6211b",
+      "responses": [
+        "1e6c298fb41b2886a78f60bc21ae2db83d86943b8881cec7936b474d150fdcef",
+        "1e6c298fb41b2886a78f60bc21ae2db83d86943b8881cec7936b474d150fdcef"
+      ],
+      "lengths": [
+        217,
+        217
+      ],
+      "pinned_swift_files": 532
+    }
+  },
+  "body_comparison": "Remove the candidate heading and whitespace for a separate body comparison. Preserve both original replies for template assertions.",
+  "shared_body_chars": 196
+}

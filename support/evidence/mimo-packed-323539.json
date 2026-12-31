@@ -1,0 +1,95 @@
+{
+  "step": "323539.0",
+  "seconds": "00:02:01",
+  "sampled_peak_mib": 15594,
+  "fallback": 0,
+  "libraries": {
+    "jittor_core.": "ed7a02d3175dbd04628e706c413427bdcceb1d517e733674c74ec4348276257f",
+    "jit_utils_core.": "32d92ac87465177ddfd43fd6bca8ea3b81d8a897456f671606aea161b8a699fe",
+    "flash_attn_2_cuda_jittor.": "4cab4e78b71d96e645a3b1c180eca5195703181556835e16d0987eb5afb7463a",
+    "flash_attn_2_cuda_jittor_packed.": "21113c9d4ce58359e676d35071326dc7d02874a02645a193e8201fbb08c863d9"
+  },
+  "checks": [
+    {
+      "step": "323539.0",
+      "turn": 1,
+      "template": "swift",
+      "prompt": 26,
+      "generated": 128,
+      "request": 0,
+      "total": 19415040,
+      "bad": 0,
+      "max_abs": 0,
+      "first": null
+    },
+    {
+      "step": "323539.0",
+      "turn": 1,
+      "template": "jinja",
+      "prompt": 26,
+      "generated": 128,
+      "request": 2,
+      "total": 19415040,
+      "bad": 0,
+      "max_abs": 0,
+      "first": null
+    },
+    {
+      "step": "323521.0",
+      "turn": 2,
+      "template": "swift",
+      "prompt": 168,
+      "generated": 128,
+      "request": 1,
+      "total": 19415040,
+      "bad": 0,
+      "max_abs": 0,
+      "first": null
+    },
+    {
+      "step": "323521.0",
+      "turn": 2,
+      "template": "jinja",
+      "prompt": 168,
+      "generated": 128,
+      "request": 3,
+      "total": 19415040,
+      "bad": 0,
+      "max_abs": 0,
+      "first": null
+    }
+  ],
+  "total": 77660160,
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_mimo",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "packed_source_commit": "873ab3b9233c7f7f5d8477455c156e916116dd43",
+  "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "model": "XiaomiMiMo/MiMo-7B-RL-0530",
+  "transformers": "4.56.2",
+  "packed_files_sha256": {
+    "official_build.py": "bb8f67f65fa934427726347ed38250de9712d022905dc991cf295f9e5ea08295",
+    "official_codegen.py": "78aaa531614ce0d18dc881b063087766ea11c573e728c5decf4959faa31a2ba6"
+  },
+  "fixed_adapter_sha256": "a42e37edadc5736512ef00ffcbddff3ae2d9f0c8c74fbf7fe91343ed64d8a319",
+  "scope": "Direct packed CUDA 13, Guard square causal prefill fix. First and second turns captured in separate allocations. No repeat of pytest. No fixed-version credit.",
+  "native_step": "317411.0",
+  "second_turn_step": "323521.0",
+  "second_turn_evidence_sha256": "2477423bdcc40775db6ba3299969b9694d998c1550fed139890aaa0ebf9732be",
+  "gpu_count": 1,
+  "gpu": "RTX 4090",
+  "exit": "0:0",
+  "parameter_records_equal": 451,
+  "first_answer_matches_second_context": true,
+  "historical_reference_note": "The historical native source has the import and logger movement described in mimo-cu13-318948.json. The optional vLLM integration was skipped during Transformers inference.",
+  "hashes": {
+    "full-trajectory-result.json": "713173c03884040abee67afac201b8c8b45584feaa4035e22b85b6b95bdddcce",
+    "raw.log": "7ae6168c85fed5b90b1d81ca5de9b619e5d5678e82d9eabb87d86cb7c983c692",
+    "gpu-monitor.csv": "7106a8ac30900db804a94c1bf5f740878b991c430e8df47eb297f19b32287959",
+    "step-full.txt": "5daf725946c1222d1be60b7efe32c225b18f31872225d1090fe649357b5a9330",
+    "cgroup.txt": "5c4f73923262391ff9d18ccc7b1009f5123b6edae6a594104182ce6927d6e398",
+    "loaded.json": "9916c7f3fd4dcb26b5ca66e6a0542205215ad9e1384e6ab961bcf20ea69617f8",
+    "reused-context.json": "4d2605a25c843f2892505ca8bcabea08383470b5b61623beddaed4a38c53f2e5",
+    "responses.json": "afb5eb849ec68d1893195c617980cf8047e2675c08003dbdff649d85839b406e"
+  }
+}

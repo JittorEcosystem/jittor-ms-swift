@@ -1,0 +1,35 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_minicpm",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "runs": [
+    {
+      "step": "324267.0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "calls": 4,
+      "sha256": {
+        "original-junit.xml": "7d5519df5eba55af7892ed0115fc59641014c241906948a74416f4de6d9fea5d",
+        "raw.log": "336f28f9357114aded5bd9831f959bdd578f8cac6e241db5e427531a5695a41a",
+        "device.json": "0bfeeed51c0728608a42b796e69067f3ab924de6cecfc4f28af8fc31a8f36709"
+      }
+    },
+    {
+      "step": "274291.1",
+      "host": "cscg-qh09",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "calls": 4,
+      "sha256": {
+        "junit.xml": "05b45fad207698d04ec90724bfde453c46fa56174e37dcdbe59647b24cb55678",
+        "raw.log": "c5c93d4dce7a115bc1303e9683f2082d20075fd2097734a875d8fe0dab5aaa7b"
+      },
+      "fallback": 0
+    }
+  ],
+  "template_sha256": "aa400a667d2a4d5770842eec2e36993d1a06033c6d44c9745603ed5b2923a85a",
+  "model_files": 13,
+  "model_manifest_sha256": "e77b944dbba67159a7b40a2b2882e9f31d989162e3a353b4ac3801e80ea8f3c7",
+  "swift_manifest_sha256": "9002e79d55d874ef2d01ea489039ab20b5c3fb00c2080cc9c36b28531d59a881",
+  "scope": "Repaired template only. Both requested clarification on text-only input. Second replies differ across frameworks. No numerical or performance credit."
+}

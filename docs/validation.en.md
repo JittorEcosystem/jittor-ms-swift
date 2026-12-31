@@ -18,13 +18,23 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 310 | 202 | 108 | 236 | 139 | 10 | 33 |
+| 634 | 376 | 268 | 108 | 278 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
+[Earlier ordered softmax profile](../support/evidence/mpo-video-l2-319947.en.md) · 306550.0 native phase and 319947.0 only.
+
+[InternVL2.5 MPO video](../support/evidence/mpo-video-324100.json) · PyTorch 324080.0 and Jittor 324100.0 each passed the full response assertion on one RTX 4090 with Transformers 4.56.2. Both resolved the legacy model name to internvl_chat and kept the original template. The earlier ordered softmax score check remains specific to its configuration.
+
 [December 13 rerun status](validation-status-20261213.en.md)
+
+### LMDeploy · CUDA v2
+
+[Qwen2-VL](../support/evidence/g-astra2-qwen2-vl-20261218.en.md) · [Qwen2.5-VL](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md)
+
+Both tests passed for the documented configurations. The original assertions and independent comparisons passed. Neither test trains or restores state. Separate latency checks failed. Neither test requires performance, and no speedup is claimed.
 
 <a id="streaming-split-319156"></a>
 
@@ -46,6 +56,8 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 ### Gemma 3 1B · test_llm.py::test_gemma3
 
+[Template acceptance](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md) · 247822.0 and 278070.0 passed the original Swift versus Jinja assertion on each backend. The cross-backend score check below failed.
+
 [Step 306559.0](../support/evidence/gemma3-turns-306559.json) failed on one RTX 4090. Swift and Jinja received identical tokens and produced matching replies within each backend. On native PyTorch, 1,832,069 of 4,194,304 first-turn scores exceeded tolerance across templates despite identical top tokens at all 16 steps. All 128 second-turn score arrays matched across templates.
 
 Across backends the second replies differed. The archived observer recorded 14,491,849 scores outside tolerance out of 28,311,552 over 108 steps with matching input prefixes. Candidate arrays were unavailable for a recount. The cause remains open. No acceptance credit.
@@ -66,6 +78,8 @@ The two archived Swift steps reproduced 173,279 and 177,709 scores outside toler
 
 ### Scores at matching prefixes
 
+[CodeGeeX4 template results](../support/evidence/e-astra2-codegeex4-profile-20261218.en.md) cover the two original template flows only. Both Jinja responses reached the token limit.
+
 [Eight archived requests](../support/evidence/prefix-scores-312319.json) cover 311 generation steps with matching inputs. Each of the six jobs used one RTX 4090. All eight requests showed differences beyond the diagnostic threshold at the first token. Only the eighth token of the second CodeGeeX4 request had a different top prediction. Comparison stopped there for that request. These results do not establish L2 parity.
 
 | Model | Native → candidate | Scores above threshold / compared |
@@ -82,6 +96,8 @@ The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 
 
 ### GPT-OSS-20B · MXFP4
 
+CUDA v2 acceptance covers the identity assertion in the final message only. General quantization quality remains unverified.
+
 [Native 313435.0 and candidate 313733.0](../support/evidence/a-gpt-oss-profile-313733.en.md) produced identical tokens across 128 steps. The original FP32 comparison flagged 9,916,611 of 25,739,264 scores. The FP64 check above placed 2,978 of them exactly at the tolerance boundary, leaving 9,913,633 above it. The largest difference was 4.859375 at step 80. L2 still failed.
 
 [Offline recompilation](../support/evidence/gpt-oss-check-313733.json) reproduced all eight archived SM89 binaries byte for byte. Each native matrix kernel had 72 asynchronous copy instructions in PTX. The candidate kernels had none. Removing the divisibility information for the inner dimension K from a controlled set of eight native attributes also removed all 72 instructions. These static counts do not establish runtime cost or explain the score differences.
@@ -92,29 +108,99 @@ The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 
 
 ### Qwen-VL-Chat · LMDeploy
 
+[CUDA v2 receipts](../support/evidence/qvl-numbered-324222.json) cover the original assertion that the pipeline and Swift captions match within each backend. Native 311553.0 and candidate 311520.0 passed pytest on qh10. Both identified a grey and white kitten. Only the native reply mentioned blue eyes. After an import failure in 324214.0, candidate 324222.0 on qh04 reused the original cache and ran only the pipeline with the picture number restored. Its 285 input tokens, 14 generated tokens and finite scores matched the archived Swift path. Each step used one RTX 4090. Candidate fallback count was zero. This adds no pytest run or cross-backend numerical credit. The test requires no training, recovery or performance measurement.
+
 [Archived scores](../support/evidence/qvl-lmdeploy-311553.json) for `test_lmdeploy_vlm.py::test_qwen_vl` come from native 311553.0 and candidate 311520.0, each on one RTX 4090. The configurations differed. Swift input IDs and image ranges matched. The first 12 generated tokens agreed. Token 13 differed, so the comparison stops at that step. The FP64 check above flagged 1,210,165 / 1,975,168 scores, including 118,577 at step 1. The pipeline inputs had 285 and 280 tokens and were excluded. Cross-backend L2 remains open.
 
 <a id="valley-image-318087"></a>
 
 ### Valley-Eagle-7B
 
+[Earlier configuration](../support/evidence/f-astra3-valley-image-profile-20261219.en.md) · 277521.0 / 277776.0
+
+[Original CUDA runs](../support/evidence/prefix-scores-312319.json) · `tests/test_align/test_template/test_vision.py::test_valley` passed under v2 for the adapted configuration. Independent PyTorch 312834.0 on qh08 and Jittor 312909.0 on qh15 each passed pytest on one RTX 4090. Both greeted the user and identified the kitten. All 1,187 state entries, inputs and 15 generated IDs matched. All 2,275,185 scores per side were finite. Candidate fallbacks were zero. The helper returns text without a score assertion. The additional score check still failed. No training, recovery or performance target applies.
+
 [Image scoring records](../support/evidence/valley-image-318087.json) reuse native 312834.0. Step 317952.0 captured the first reply before the vision kernel failed. Step 318087.0 reused that reply and ran only the image request with BF16 head templates 96 and 128. Each step used one RTX 4090. All 1,187 state entries and both replies matched. The FP64 diagnostic guard flagged 313,284 of 1,213,432 scores and 522,078 of 1,061,753 scores. The two steps do not constitute a full L2 pass.
+
+### MiniCPM4-0.5B
+
+[MiniCPM4 repaired template](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) · 324267.0 (cscg-qh04) / 274291.1 (cscg-qh09). Both passed Swift and Jinja reply equality. The requests for clarification differed across backends. The unmodified template failed in 304618.0. No numerical or performance credit.
 
 <a id="telechat2-318125"></a>
 
 ### TeleChat2-7B-32K
 
-[Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. The FP16 loader adaptation disabled automatic graph replay during inference, without reading intermediate layers. Swift and Jinja matched all 21 input and 9 generated tokens with zero backend fallbacks. The replies matched observed run 279415.0. This does not establish that intermediate values are finite or that native scores match. Fixed-build and performance totals are unchanged.
+[Pinned pytest receipts](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) · 324246.0 (cscg-qh04) / 318125.0 (cscg-qh17). Both backends returned the same greeting with Swift and Jinja. Both independent score comparisons exceeded tolerance.
+
+Earlier candidate run [Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. The FP16 loader adaptation disabled automatic graph replay during inference, without reading intermediate layers. Swift and Jinja matched all 21 input and 9 generated tokens with zero backend fallbacks. The replies matched observed run 279415.0. This does not establish that intermediate values are finite or that native scores match. Fixed-build and performance totals are unchanged.
 
 [FP16 score comparison](../support/evidence/telechat2-l2-318178.json) failed L2. Native 318177.0 used FlashAttention 2.8.3.post2 instead of the earlier 2.8.4. Each step used one RTX 4090. All 303 parameters matched the converted checkpoint on both sides. Candidate 318178.0 logged a cast overflow warning, but all collected logits were finite. Both templates matched all nine generated tokens. In each template, 678,243 of 1,179,648 scores exceeded tolerance starting at the first token. The largest absolute difference was 0.03125.
 
 [Ordered FP16 RMSNorm](../support/evidence/telechat2-ordered-318836.json) also failed L2. Candidate 318836.0 reused native scores from 318177.0. Both templates produced the same tokens and replies as the reference. Each had 688,025 of 1,179,648 scores outside tolerance, up 9,782 from 318178.0. The maximum absolute error was 0.0361328125. All scores were finite despite a cast overflow warning.
+
+[Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md) · 276893.0 and 277131.0 matched the 99-character image and audio assertion. A separate score check timed out.
+
+### CUDA vision tests by configuration
+
+Each step used one RTX 4090. Reply comparisons cover the logged Swift messages. Only the original test counts. No model L2, training or performance credit.
+
+| Test | Native | Jittor | Original check | Same replies across backends |
+|---|---|---|---|---|
+| [test_glm_ocr](../support/evidence/f-astra3-glm-ocr-profile-20261220.en.md) | 281890.0 (qh06) | 282807.0 (qh04) | 424 characters, full reply · Transformers 5.1.0 | Yes |
+| [test_paligemma2](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | 281911.0 (qh06) | 281915.0 (qh06) | 275 characters, full reply · Transformers 4.47.1 | Yes |
+| [test_paddle_ocr_1_5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md) | 281891.0 (qh11) | 282659.0 (qh04) | 453 characters, full reply · Transformers 5.0.0 | Yes |
+| [test_gemma3n](../support/evidence/f-astra3-gemma3n-profile-20261220.en.md) | 282507.0 (qh04) | 282962.0 (qh04) | 200-character prefix with read-only hooks. 282934.0 failed without hooks · Transformers 4.56.1 | No |
+| [test_deepseek_ocr_2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.en.md) | 276101.0 (qh04) | 276486.0 (qh04) | All 415 OCR characters | Yes |
+| [test_gemma3_vision](../support/evidence/f-astra3-gemma3-vision-profile-20261218.en.md) | 276152.0 (qh04) | 276281.0 (qh06) | Both templates matched the required 80-character prefix | No |
+| [test_gemma4](../support/evidence/f-astra3-gemma4-vision-profile-20261218.en.md) | 276674.0 (qh06) | 277336.0 (qh04) | Printed kitten description without an equality assertion | No |
+| [test_interns1](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.en.md) | 276181.0 (qh04) | 276401.0 (qh04) | Both templates ran. The assertion compared the default reply with the HF reply prefixed by `<think>` | Yes |
+| [test_llava](../support/evidence/f-astra3-llava-next-profile-20261218.en.md) | 276932.0 (qh06) | 277314.0 (qh04) | Image follow-up described a kitten without an equality assertion | Yes |
+| [test_llava_hf](../support/evidence/f-astra3-llava-hf-profile-20261218.en.md) | 276791.0 (qh06) | 277165.0 (qh06) | Matching 26-character template replies | Yes |
+| [test_llava_onevision1_5](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.en.md) | 276302.0 (qh04) | 276722.0 (qh06) | Matching 605-character template replies | Yes |
+| [test_medgemma3_vision](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.en.md) | 276373.0 (qh04) | 277723.0 (qh06) | Matching 557-character template replies | Yes |
+| [test_minicpmv](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.en.md) | 276115.0 (qh04) | 276631.0 (qh06) | Matched the required 100-character prefix | No |
+| [test_ovis1_6_llama3](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.en.md) | 278205.0 (qh15) | 278902.0 (qh06) | Full 70-character default reply plus a Jinja run | Yes |
+| [test_paligemma](../support/evidence/f-astra3-paligemma-profile-20261218.en.md) | 276173.0 (qh04) | 276321.0 (qh04) | Exact cat label and four location tokens | Yes |
+| [test_phi3_vision](../support/evidence/f-astra3-phi35-vision-profile-20261218.en.md) | 276141.0 (qh04) | 276841.0 (qh06) | Both templates described a kitten without an equality assertion | No |
+| [test_phi4_vision](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md) | 276767.0 (qh09) | 278044.0 (qh06) | Full image caption and audio transcription | Yes |
+| [test_sailvl2](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md) | 278138.0 (qh04) | 278472.0 (qh09) | Required passage present in the reply | No |
+| [test_sensenova_si](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md) | 276959.0 (qh06) | 277333.0 (qh04) | Matching seven-character template replies | Yes |
+| [test_doc_owl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.en.md) | 278338.0 (qh04) | 278567.0 (qh09) | Text-only turn followed by the full 450-character assertion on six pages with vision attention in groups of four crops | Yes |
+| [test_keye_vl](../support/evidence/f-astra3-keye-vl-profile-20261219.en.md) | 277854.0 (qh06) | 277911.0 (qh06) | Two images with vision SDPA. Both backends matched Swift to Jinja and distinguished the kitten from the sheep with different wording | No |
+| [test_keye_vl_1_5](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.en.md) | 276045.0 (qh06) | 278096.0 (qh04) | Candidate vision SDPA on one image. Both matched the required 200-character prefix | Yes |
+| [test_mplug_owl3](../support/evidence/f-astra3-mplug-owl3-profile-20261219.en.md) | 276839.0 (qh06) | 277572.0 (qh04) | Candidate handles an absent hook table. Both templates matched on the 10-character reply | Yes |
+| [test_glyph](../support/evidence/f-astra3-glyph-profile-20261219.en.md) | 277580.0 (qh04) | 277890.0 (qh04) | One /nothink marker per prompt with thinking disabled. Both templates matched within each backend. Wording differed across backends | No |
+| [test_qwen2_5_vl_batch_infer](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.en.md) | 277556.0 (qh04) | 277951.0 (qh06) | Processor frame rate on both sides. Each image and video batch matched direct generation on its backend. Image descriptions differed across backends | No |
+
+### Other CUDA checks
+
+[InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md) · 249391.0 / 277208.0. Both templates matched on the 48-character follow-up across both backends.
+
+[Qwen3-VL-4B](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md) · 271505.0 / 276128.0. Default, Jinja and HF replies matched within each backend. Wording differed across backends.
+
+[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) · 275348.0 / 275444.0. Both templates returned the same 266 characters on both backends. Only the scoped text assertion counts.
+
+[UI-TARS](../support/evidence/f-astra3-ui-tars-profile-20261218.en.md) · 275432.0 / 275619.0. Both templates returned the same click at (246, 113) on both backends. Only the scoped text assertion counts.
+
+[Qwen2.5-VL video](../support/evidence/cuda-unit-312953.en.md) · 307014.0 / 312953.0. Both passed the full text assertion. Load checks 324037.0 and 324056.0 matched all 824 source tensors. The unused language cache differs. No full sequence score credit.
+
+[DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md) · 274299.0 / 277991.0. Both backends matched all 420 characters with FlashAttention 2.
+
+[Ovis2](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.en.md) · 278141.0 / 278701.0. Both backends matched the original 200-character prefix using math SDPA.
+
+[dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md) · 275359.0 / 275802.0. Swift and Jinja matched within each backend. Replies differed across backends. Only the scoped text assertion counts.
+
+[Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.en.md) · 275395.0 / 278000.0. Both printed OCR text and reached the original generation limit inside the sixth box.
+
+[Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.en.md) · 278103.0 / 278399.0. Both backends matched all 114 characters with math SDPA.
 
 <a id="chatglm4-317620"></a>
 
 ### ChatGLM4
 
 [Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.
+
+[Pinned template test](../support/evidence/e-astra2-chatglm4-profile-20261218.en.md) · 324054.0 (cscg-qh10) / 317820.0 (cscg-qh04). Both passed the original assertion. Both requested an image description with different wording.
 
 The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the original assertion on one RTX 4090 in step 317820.0. With CUDA threads set to 1024, shared reduction mode 2 and lazy execution disabled, Swift and Jinja matched all 56 score vectors. The rotary cache and TorchScript adaptations remained in place. Against 317621.0, token 32 of turn two differed and 7,278,364 of 14,548,992 scores over shared prefixes exceeded the comparison limits. This adds no unmodified baseline or L2 credit.
 
@@ -126,6 +212,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### MiMo-7B-RL-0530
 
+[Pinned template test](../support/evidence/e-astra2-mimo-profile-20261218.en.md) · 324041.0 (cscg-qh06) / 317410.0 (cscg-qh15). Both passed the original assertion. Both reached the 128-token cap while reasoning. Final answers were not evaluated.
+
 [Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.
 
 [Second-turn comparison](../support/evidence/mimo-split-318738.json) · Step 318738.0 used one RTX 4090, CUDA 13.0 and cuBLAS 13.1.0.3 with zero fallbacks. Both templates reused the verified conversation and all 168 input tokens. All 38,830,080 second-turn BF16 scores matched native step 317411.0 exactly. Including the first turn from 317410.0, all 77,660,160 scores matched across 512 steps. The turns used different candidate configurations, so the pinned L2 count is unchanged.
@@ -136,11 +224,17 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [CUDA 13 direct packed adapter](../support/evidence/mimo-direct-322391.json) · Step 322391.0 on one RTX 4090 reused the 168-token second-turn prompt and native reference 317411.0. Both templates diverged at token 12. Each had 933,486 of 1,820,160 scores outside the BF16 tolerance through that step. The first step already had a maximum absolute difference of 0.5. The four loaded libraries matched 318738.0, but the physical GPUs differed. The earlier match applies only to the separate prefill and decode paths. No additional acceptance credit.
 
+[MiMo with square causal prefill](../support/evidence/mimo-packed-323521.json) · Step 323521.0 reused the Guard split-KV fix from King-Wood-Shen/jittor commit 873ab3b in the CUDA 13 direct packed path. On one RTX 4090, both templates matched native step 317411.0 for all 128 second-turn tokens and all 38,830,080 BF16 scores. The run recorded zero fallbacks and a sampled peak of 15,662 MiB. This result covers the second turn only. First-turn scores and timings from other configurations remain separate.
+
+[MiMo two-turn score comparison](../support/evidence/mimo-packed-323539.json) · Step 323539.0 supplied the first turn for the same direct packed fix as 323521.0. Each step used one RTX 4090. The four loaded library hashes matched, and the first response matched the second prompt history. Across Swift and Jinja, all 512 generated tokens and 77,660,160 BF16 scores matched native step 317411.0 exactly. The two turns ran separately. The fixed-version acceptance count is unchanged.
+
+[MiMo direct packed timing](../support/evidence/mimo-timing-323546.json) · Step 323546.0 ran both backends on the same RTX 4090. Each sample sums the synchronized two-turn Swift and Jinja calls, excluding loading. After two warmups, five samples gave medians of 12.6869 s for native and 20.4294 s for the candidate (1.610×). Peak memory sampled every 100 ms including loading was 15516 and 15658 MiB (1.009×). All 28 requests per backend matched the archived prompt and generation IDs. The candidate recorded zero fallbacks. The CUDA 13 configuration with the Guard prefill fix met the 3× time and 2× memory limits. The pinned count is unchanged.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
 
-[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.en.md) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. The two native runs differed beyond tolerance at 3,291 positions. Of 1,157,251 positions where they agreed exactly, the candidate exceeded tolerance at 7. L2 failed. No pinned credit.
+[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.en.md) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. The two native runs differed beyond tolerance at 3,291 positions. Of 1,157,251 positions where they agreed exactly, the candidate exceeded tolerance at 7. L2 failed. The scoped text test is accepted under v2.
 
 [MiniCPM-V 2.5 score comparison](../support/evidence/minicpmv25-variants-320386.json) · With 317251.0 as the reference, vision SDPA (318967.0) had 4,961 scores outside tolerance and FP32 vision GELU (319739.0) had 3,574. The CUDA 13 run (320386.0) reproduced every baseline score. All four candidates exceeded tolerance at the same 61 positions, including 3 where all four also exceeded tolerance against 316273.0. L2 remains open.
 
@@ -148,7 +242,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### Keye-VL-8B-Preview
 
-[`test_keye_vl`](../support/evidence/cuda-unit-314744.en.md) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The baseline remains unverified.
+[`test_keye_vl`](../support/evidence/cuda-unit-314744.en.md) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The scoped text test is accepted under v2.
 
 [Vision attention and position embeddings](../support/evidence/keye-vision-319017.json) · Each follow-up used one RTX 4090. In 318992.0 all 9,723,904 scores matched candidate 317109.0. Restoring BF16 position embeddings in 319017.0 also changed FlashAttention dispatch. Across the first 30 steps, 686,838 scores returned within tolerance of native 317108.0 and 750,905 moved outside it. At step 30 token 279 overtook 803 without a tie. L2 failed.
 
@@ -173,13 +267,13 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### MiniCPM-V 2.6
 
-[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.en.md) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Native step 321231.0 passed with MATH vision attention on one RTX 4090. All 64 tokens matched, but 1,362,741 scores exceeded tolerance. Baseline acceptance remains open.
+[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.en.md) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Native step 321231.0 passed with MATH vision attention on one RTX 4090. All 64 tokens matched, but 1,362,741 scores exceeded tolerance. The scoped text test is accepted under v2.
 
 <a id="offload-315396"></a>
 
 ### GLM-4V-9B
 
-[`test_glm4v`](../support/evidence/cuda-unit-315396.en.md) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. L2 and pinned acceptance remain open.
+[`test_glm4v`](../support/evidence/cuda-unit-315396.en.md) passed with runtime fixes in 315125.0 and 315396.0, each on one RTX 4090. The first token mismatch in 316066.0 / 315929.0 was at position 51. Numerical L2 failed. The scoped response passed under v2 after checking the corrected input path.
 
 [Matched V1 reference](../support/evidence/glm4v-v1-319512.json) · Native 319512.0 confirmed the step 51 mismatch. Two candidate tokens tied for the highest score. L2 remains open.
 
@@ -187,7 +281,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### Qwen2.5-Omni
 
-[`test_qwen2_5_omni`](../support/evidence/cuda-unit-315450.en.md) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. The first token mismatch in 316067.0 / 316017.0 was at position 13. L2 and pinned acceptance remain open.
+[`test_qwen2_5_omni`](../support/evidence/cuda-unit-315450.en.md) passed with runtime fixes in 314248.0 and 315450.0, each on one RTX 4090. The first token mismatch in 316067.0 / 316017.0 was at position 13. Numerical L2 failed. The scoped response passed under v2 after checking the corrected input path.
 
 [Vision SDPA check](../support/evidence/omni-sdpa-319002.json) · Candidate 319002.0 ran on one RTX 4090 with no backend fallback. Both candidates picked token 323 at position 13 where native picked 11. Against 316067.0, scores outside tolerance rose from 1,124,801 to 1,338,765 of 1,976,832. Offline, both processors produced identical BF16 video patches and rotary tables. The projection differed at 6,689 of 13,777,920 values, all within tolerance. This does not explain the CUDA mismatch. L2 remains open.
 
@@ -199,7 +293,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### Qwen2-Audio
 
-[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.en.md) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. L2 and pinned acceptance remain open.
+[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.en.md) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. Numerical L2 failed. The scoped response passed under v2.
 
 [Matched V1 comparison](../support/evidence/audio-v1-319426.json) · Native 319426.0 matched all 17 candidate tokens. Of 2,652,544 scores, 1,283,823 exceeded tolerance.
 
@@ -209,13 +303,13 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### Kimi-VL-A3B-Instruct
 
-[`test_kimi_vl`](../support/evidence/cuda-unit-319377.en.md) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. Pinned acceptance remains open.
+[`test_kimi_vl`](../support/evidence/cuda-unit-319377.en.md) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. The scoped response passed under v2.
 
 <a id="offload-320740"></a>
 
 ### GLM-4.1V · vLLM
 
-[`test_glm4_1v`](../support/evidence/cuda-unit-320740.en.md) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. Pinned acceptance remains open.
+[`test_glm4_1v`](../support/evidence/cuda-unit-320740.en.md) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. The scoped response passed under v2.
 
 [Four candidate configurations](../support/evidence/glm41-variants-321033.json) · All four matched native 320776.0 for 63 tokens, then chose 13 instead of 323. Both scores were within tolerance at step 64, but all four exceeded tolerance at 45,869 common positions in step 1 alone. Baseline 320777.0 had the fewest errors across 64 steps. L2 remains open.
 
@@ -243,9 +337,9 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. These warnings do not establish the loaded values. Both DotsOCR logs warned about sliding window support in SDPA.
 
-[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. Token scores remain unverified.
+[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. The caption test is accepted under v2. Token scores remain unverified.
 
-[DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.
+[DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. Only the print test counts under v2.
 
 [dots.ocr and Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · Both offline loads matched all 643 and 713 parameter tensors in the respective archives. Each model had a one-ULP difference in one rotary frequency. Historical CUDA outputs first differed at tokens 1 and 4, respectively. The cause remains open.
 
@@ -262,59 +356,11 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md) | `test_deepseek_r1_distill` | `274291.0` | Passed | — |
-| [DeepSeek-R1-Distill-Qwen-7B (test_tool.py)](../support/evidence/a-r1-tool-profile-313336.en.md) | `test_deepseek_r1_distill` | `313336.0` | Passed | Passed · `313335.0` → `317722.0` · [FlashAttention](../support/evidence/r1-tool-l2-317722.en.md) · [Adapted timing](../support/evidence/r1-tool-timing-322338.en.md) |
-| [GPT-OSS-20B MXFP4](../support/evidence/a-gpt-oss-profile-313733.en.md) | `test_gpt_oss` | `313733.0` | Passed | Failed · 313435.0 → 313733.0 |
-| [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) | `test_minicpm` | `274291.1` | Passed · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed | — |
-| [CodeGeeX4](../support/evidence/e-astra2-codegeex4-profile-20261218.en.md) | `test_codegeex4` | `275342.0` | Passed | — |
-| [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.en.md) | `test_mimo` | `275377.0` | Passed | — |
-| [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) | `test_telechat2` | `279415.0` | Passed | — |
-| [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.en.md) | `test_chatglm4` | `275416.0` | Passed | — |
-| [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) | `test_hunyuan_ocr` | `275444.0` | Passed | — |
-| [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.en.md) | `test_ui_tars` | `275619.0` | Passed | — |
-| [dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md) | `test_dots_ocr` | `275802.0` | Passed | — |
 | [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.en.md) | `test_deepseek_janus_pro_gene` | `275928.0` | Passed | — |
-| [Qwen3-VL-4B-Instruct](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md) | `test_qwen3_vl` | `276128.0` | Passed | — |
-| [gemma-3-4b-it](../support/evidence/f-astra3-gemma3-vision-profile-20261218.en.md) | `test_gemma3_vision` | `276281.0` | Passed | — |
-| [paligemma-3b-mix-224](../support/evidence/f-astra3-paligemma-profile-20261218.en.md) | `test_paligemma` | `276321.0` | Passed | — |
-| [Intern-S1-mini](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.en.md) | `test_interns1` | `276401.0` | Passed | — |
-| [DeepSeek-OCR-2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.en.md) | `test_deepseek_ocr_2` | `276486.0` | Passed | — |
-| [MiniCPM-V-4](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.en.md) | `test_minicpmv` | `276631.0` | Passed | — |
-| [LLaVA-OneVision-1.5-4B-Instruct](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.en.md) | `test_llava_onevision1_5` | `276722.0` | Passed | — |
-| [Phi-3.5-vision-instruct](../support/evidence/f-astra3-phi35-vision-profile-20261218.en.md) | `test_phi3_vision` | `276841.0` | Passed | — |
-| [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md) | `test_internvl3_8b` | `277208.0` | Passed | — |
-| [Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md) | `test_megrez_omni` | `277131.0` | Passed | — |
-| [llava-v1.6-mistral-7b-hf](../support/evidence/f-astra3-llava-hf-profile-20261218.en.md) | `test_llava_hf` | `277165.0` | Passed | — |
-| [SenseNova-SI-1.1-InternVL3-8B](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md) | `test_sensenova_si` | `277333.0` | Passed | — |
-| [llava-v1.6-mistral-7b](../support/evidence/f-astra3-llava-next-profile-20261218.en.md) | `test_llava` | `277314.0` | Passed | — |
-| [gemma-4-E2B-it](../support/evidence/f-astra3-gemma4-vision-profile-20261218.en.md) | `test_gemma4` | `277336.0` | Passed | — |
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.en.md) | `test_yi_vl` | `277438.0` | Passed | — |
-| [mPLUG-Owl3-7B-241101](../support/evidence/f-astra3-mplug-owl3-profile-20261219.en.md) | `test_mplug_owl3` | `277572.0` | Passed | — |
-| [medgemma-4b-it](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.en.md) | `test_medgemma3_vision` | `277723.0` | Passed | — |
-| [Valley-Eagle-7B](../support/evidence/f-astra3-valley-image-profile-20261219.en.md) | `test_valley` | `277776.0` | Passed | — |
-| [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.en.md) | `test_glyph` | `277890.0` | Passed | — |
-| [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.en.md) | `test_keye_vl` | `277911.0` | Passed | — |
-| [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.en.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | Passed | — |
-| [DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md) | `test_deepseek_ocr` | `277991.0` | Passed | — |
-| [Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.en.md) | `test_unlimited_ocr` | `278000.0` | Passed | — |
-| [Phi-4-multimodal-instruct](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md) | `test_phi4_vision` | `278044.0` | Passed | — |
-| [gemma-3-1b-it](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md) | `test_gemma3` | `278070.0` | Passed | — |
-| [Keye-VL-1_5-8B](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.en.md) | `test_keye_vl_1_5` | `278096.0` | Passed | — |
-| [Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.en.md) | `test_deepseek_janus` | `278399.0` | Passed | — |
-| [SAIL-VL2-2B](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md) | `test_sailvl2` | `278472.0` | Passed | — |
-| [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.en.md) | `test_doc_owl2` | `278567.0` | Passed | — |
-| [Ovis2-2B](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.en.md) | `test_ovis2` | `278701.0` | Passed | — |
-| [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.en.md) | `test_ovis1_6_llama3` | `278902.0` | Passed | — |
-| [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.en.md) | `test_internvl2_5_mpo` | `278951.0` | Passed | Passed · `306550.0` → `319947.0` · [Native phase only · ordered softmax](../support/evidence/mpo-video-l2-319947.en.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) | `test_internvl2_5_mpo` | `279267.0` | Passed | Passed · `274612.0` → `279267.0` |
-| [Mini-InternVL-Chat-4B-V1-5](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) | `test_internvl2_phi3` | `279445.0` | Passed | Passed · `269091.0` → `279445.0` |
-| [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) | `test_got_ocr_hf` | `280049.0` | Passed | Passed · `279410.0` → `280049.0` |
-| [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) | `test_ovis_ocr2` | `280810.0` | Passed | Passed · `280243.0` → `280810.0` |
-| [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | `test_paligemma2` | `281915.0` | Passed | — |
-| [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md) | `test_paddle_ocr_1_5` | `282659.0` | Passed | — |
-| [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.en.md) | `test_glm_ocr` | `282807.0` | Passed | — |
-| [gemma-3n-E2B-it](../support/evidence/f-astra3-gemma3n-profile-20261220.en.md) | `test_gemma3n` | `282962.0` | Passed | — |
 
 A dash means no L2 pass is recorded for this profile. Only the successful native phase of 269091.0 is reused. Its job failed on an earlier candidate.
 
@@ -332,7 +378,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [UI-TARS inputs and rotary embeddings](../support/evidence/ui-tars-input-rotary-20261230.json) · Swift and Jinja reproduced the 1,513 prompt IDs from 275432.0 and 275619.0. Both backends matched on six input fields. For the prompt and 74 projected decode positions, all 406,272 selected BF16 sine and cosine values matched offline. In FP32, 19,848 differed. All four archived replies decoded to the logged text. Each ended with EOS at token 75 and requested a click at (246, 113). No GUI action was executed. CUDA score parity remains unverified.
 
-[Llama 3.2 prompt comparison](../support/evidence/cuda-unit-311527.en.md) · The first prompt changed by one date token between 311348.0 and 311527.0. Within 311348.0, repeating position 38 changed 48 of 49 tensor digests with identical token and KV slots. Native prompt IDs remain unavailable.
+[Llama 3.2 prompt comparison](../support/evidence/cuda-unit-311527.en.md) · CUDA v2 accepts template equality within each recorded engine. The first prompt changed by one date token between 311348.0 and 311527.0. Within 311348.0, repeating position 38 changed 48 of 49 tensor digests with identical token and KV slots. Native prompt IDs remain unavailable.
 
 [PaliGemma and Keye-VL-1.5 offline checks](../support/evidence/vision-offline-checks-276321.json) · Both PaliGemma processors matched on 260 input IDs, token types, masks and 150,528 FP32 image values. The six archived tokens from 276173.0 and 276321.0 decoded to the expected cat box. All 854 Keye-VL-1.5 checkpoint tensors were finite. Neither check measured CUDA model state.
 
@@ -344,7 +390,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed for the repaired image configuration. Both runs archived the exact upstream test file and passed 25 input checks, including the model type alias fix. Only the Jittor run retained its step script. The full Swift source tree remains unverified against the pinned version. The [archive review](../support/evidence/mpo-image-audit-279267.json) verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Both decoded replies matched the assertions. At image step 28, token 100137 and EOS tied at 23.125. Both engines chose 100137 and stopped at step 38, when EOS led by 3.875. Training and performance do not apply to this inference check. No speed claim or change to pinned totals.
 
-[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly. [Load checks](../support/evidence/phi3-buffers-315743.json) 315743.0 and 315743.1 ran on the same RTX 4090. Neither process exposed named buffers at construction. All 32 rotary frequency tensors were still uninitialized. This check covers only the eager configuration before its first forward pass.
+[Mini-InternVL 4B Phi-3](../support/evidence/phi3-eager-v2-279445.en.md) · CUDA v2 accepts the eager configuration. Only the native phase of the failed job was reused. `269091.0` → `279445.0` · [315743.0 / 315743.1](../support/evidence/phi3-buffers-315743.json)
 
 <a id="ocr-aligner-review"></a>
 
@@ -372,13 +418,13 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [Full Aligner loss reconstruction](../support/evidence/align-loss-grid-317239.json) used the first 30 labels and the 146-label accumulation group. With FP32 division and rescaling, only one FP32 sum reproduces the native loss in 315641.0 (83.410469 before scaling). Rounding that sum to BF16 gives 83.5 and a loss of 0.571918. The loss in 317239.0 (0.575342) requires 84 under the same BF16 sum hypothesis. Final rounding alone cannot explain the gap. This calculation does not identify the executed kernel or change acceptance.
 
-[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.
+[GOT-OCR HF CUDA v2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) · The recorded Transformers 5.13.0 configuration passed the original 200-character assertion and L2. `279410.0` → `280049.0`
 
 [GOT-OCR input comparison](../support/evidence/got-ocr-inputs-275719.json) · Swift `ff512877` with Transformers 5.13.0 reproduced all 289 prompt IDs and identical 3,145,728 FP32 pixel values on both backends offline. The 4.56.2 slow processor reproduced the BF16 input of 275774.0. Between 275774.0 and 275834.0, 9,388 pixel values changed across the same 1,808 tiles that changed at the first vision block input. With identical pixels in 275834.0 and 279410.0, projection outputs differed at 476 elements, one outside tolerance. The repaired 280049.0 matched 279410.0 exactly at projection. No new CUDA pass.
 
 [OvisOCR2 inputs](../support/evidence/ovisocr2-template-inputs-20261230.json) · With Swift `ff512877`, both processors reproduced the 933 prompt IDs recorded in 280243.0 and 280810.0. All 4,952,064 FP32 image values matched between the offline runs. Both decoders reproduced the 480-character assertion from the saved IDs and first matched the template stop condition at token 226. The archived CUDA results remain specific to the repaired configuration.
 
-[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.
+[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed under CUDA v2 for the recorded configuration · `280243.0` → `280810.0`. All 24 language layer outputs and 226 logits arrays matched exactly.
 
 <a id="qwen-vl-replay"></a>
 
@@ -412,7 +458,7 @@ On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native bloc
 
 <a id="keye-video-scores"></a>
 
-[Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) passed the prefix assertion in 280731.0 and 280791.0. All 854 parameters and 39 buffers matched, but 2,469,520 scores exceeded tolerance. The first token difference was at step 60.
+[Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) · CUDA v2 accepts the original 200-character assertion for `test_keye_vl_1_5` on Transformers 4.52.4. PyTorch 280731.0 and Jittor 280791.0 each used two RTX 4090 GPUs. All 854 parameters, 39 buffers and four generation inputs matched. Both runs produced finite scores and Jittor recorded zero fallbacks. The test does not assert full replies or scores. The separate L2 check failed on 2,469,520 of 9,116,160 scores with shared inputs. Token 60 differed. Training, recovery and performance do not apply.
 
 <a id="merge-training"></a>
 
@@ -498,7 +544,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 236 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 278 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -745,7 +791,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/deploy/test_dataset.py::test_vllm` · [Reviewed evidence](../support/evidence/cuda-unit-306982.en.md)
 - `tests/test_align/test_template/test_llm.py::test_llama` · [Reviewed evidence](../support/evidence/cuda-unit-311527.en.md)
 - `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video` · [Reviewed evidence](../support/evidence/cuda-unit-312953.en.md)
-- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313798.en.md) · 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.
+- `tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313798.en.md) · CUDA v2 image caption accepted on the recorded profile. 306934.0 and 313798.0 matched all 318 characters. 316639.0 matched 72 language block returns in prefill. 316714.0 matched all prefill scores and 15 tokens. First decode scores differed. 317529.0 matched 15 layer 0 measurements in a separate profile.
 - `tests/test_align/test_template/test_vision.py::test_qwen_vl` · [Reviewed evidence](../support/evidence/cuda-unit-313979.en.md)
 - `tests/train/test_freeze.py::test_full_aligner` · [Reviewed evidence](../support/evidence/cuda-unit-314548.en.md)
 - `tests/train/test_freeze.py::test_lora_aligner` · [Reviewed evidence](../support/evidence/cuda-unit-314575.en.md)
@@ -753,6 +799,48 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_audio.py::test_qwen_audio` · [Reviewed evidence](../support/evidence/cuda-unit-318643.en.md)
 - `tests/deploy/test_dataset.py::test_lmdeploy` · [Reviewed evidence](../support/evidence/cuda-unit-318900.en.md)
 - `tests/test_align/test_template/test_audio.py::test_xcomposer2d5_ol` · [Reviewed evidence](../support/evidence/cuda-unit-318883.en.md)
+- `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · [Reviewed evidence](../support/evidence/a-r1-tool-profile-313336.en.md)
+- `tests/test_align/test_template/test_llm.py::test_gemma3` · [Reviewed evidence](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md)
+- `tests/test_align/test_template/test_llm.py::test_gpt_oss` · [Reviewed evidence](../support/evidence/a-gpt-oss-profile-313733.en.md)
+- `tests/test_align/test_template/test_llm.py::test_mimo` · [Reviewed evidence](../support/evidence/e-astra2-mimo-profile-20261218.en.en.md)
+- `tests/test_align/test_template/test_llm.py::test_chatglm4` · [Reviewed evidence](../support/evidence/e-astra2-chatglm4-profile-20261218.en.en.md)
+- `tests/test_align/test_template/test_vision.py::test_hunyuan_ocr` · [Reviewed evidence](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_ui_tars` · [Reviewed evidence](../support/evidence/f-astra3-ui-tars-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_deepseek_ocr` · [Reviewed evidence](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis2` · [Reviewed evidence](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_dots_ocr` · [Reviewed evidence](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_megrez_omni` · [Reviewed evidence](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_unlimited_ocr` · [Reviewed evidence](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_deepseek_janus` · [Reviewed evidence](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_deepseek_ocr_2` · [Reviewed evidence](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_gemma3_vision` · [Reviewed evidence](../support/evidence/f-astra3-gemma3-vision-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_gemma4` · [Reviewed evidence](../support/evidence/f-astra3-gemma4-vision-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_interns1` · [Reviewed evidence](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_llava` · [Reviewed evidence](../support/evidence/f-astra3-llava-next-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_llava_hf` · [Reviewed evidence](../support/evidence/f-astra3-llava-hf-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_llava_onevision1_5` · [Reviewed evidence](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_medgemma3_vision` · [Reviewed evidence](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv` · [Reviewed evidence](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis1_6_llama3` · [Reviewed evidence](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_paligemma` · [Reviewed evidence](../support/evidence/f-astra3-paligemma-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_phi3_vision` · [Reviewed evidence](../support/evidence/f-astra3-phi35-vision-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_phi4_vision` · [Reviewed evidence](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_sailvl2` · [Reviewed evidence](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_sensenova_si` · [Reviewed evidence](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_glm_ocr` · [Reviewed evidence](../support/evidence/f-astra3-glm-ocr-profile-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_paligemma2` · [Reviewed evidence](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_paddle_ocr_1_5` · [Reviewed evidence](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_gemma3n` · [Reviewed evidence](../support/evidence/f-astra3-gemma3n-profile-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_doc_owl2` · [Reviewed evidence](../support/evidence/f-astra3-docowl2-attention-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_keye_vl` · [Reviewed evidence](../support/evidence/f-astra3-keye-vl-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_keye_vl_1_5` · [Reviewed evidence](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_mplug_owl3` · [Reviewed evidence](../support/evidence/f-astra3-mplug-owl3-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_glyph` · [Reviewed evidence](../support/evidence/f-astra3-glyph-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen2_5_vl_batch_infer` · [Reviewed evidence](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_8b` · [Reviewed evidence](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen3_vl` · [Reviewed evidence](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md)
+- `tests/test_align/test_template/test_llm.py::test_telechat2` · [Reviewed evidence](../support/evidence/e-astra2-telechat2-profile-20261219.en.en.md)
+- `tests/test_align/test_template/test_llm.py::test_minicpm` · [Reviewed evidence](../support/evidence/e-astra3-minicpm4-profile-20261217.en.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -818,6 +906,10 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/train/test_ppo.py::test_rm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-319199.en.md)
 - `tests/train/test_cls.py::test_llm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-319537.en.md)
 - `tests/train/test_liger.py::test_sft` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-320155.en.md)
+- `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · CUDA L2 · [Reviewed paired evidence](../support/evidence/r1-tool-l2-317722.en.md) · `313335.0` → `317722.0` · [Jinja reply to supplied weather data · timing](../support/evidence/r1-tool-timing-322338.en.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/phi3-eager-v2-279445.en.md)
+- `tests/test_align/test_template/test_vision.py::test_got_ocr_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis_ocr2` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L3 · [Training and optimizer states](../support/evidence/cuda-unit-319199.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmo-image-l4-20261221.en.md)
@@ -924,7 +1016,7 @@ Native original reused; candidate original passes at251750.0 with170BF16 CUDA pa
 
 The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. [Evidence](../support/evidence/d-plain-full100-original-cuda-20261209.en.md)
 
-[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). An offline CPU control found that nested indexing left the Jittor parent tensor unchanged. The CUDA write remains unverified.
+[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) · CUDA v2 covers turn one from 299802.0 and the corrected image turn from 324833.0. Both answers matched native 295410.0. The original image answer failed the quality check. No pytest rerun or tensor-level claim.
 
 [Qwen2-VL pretraining](../support/evidence/pt-vision-pair-318038.json) · Step 318038.0 on one RTX 4090 compared the first vision block with and without input gradients at the frozen projection. The first difference was in LayerNorm, with 527,756 of 1,884,160 values differing by at most 1.431 × 10⁻⁶. The cached kernels use different reduction orders. Runtime dispatch remains unverified. No training update or acceptance credit.
 
@@ -1088,7 +1180,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 236, L2 139, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 278, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

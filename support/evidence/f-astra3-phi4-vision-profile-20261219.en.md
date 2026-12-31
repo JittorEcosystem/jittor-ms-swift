@@ -7,3 +7,7 @@ Native step 276767.0 and Jittor step 278044.0 passed the original ff512877 test 
 The complete image description and the audio transcript “今天天气真好呀” passed the original assertions. This profile supports multi-head attention and meta initialization and corrects device placement for internal nonzero index concatenation and scalar masked writes. The BF16 FlashAttention build includes the 96-wide kernel needed by 72-wide vision heads. Earlier device errors and the cold-cache timeout are preserved. The official test ran in 47.23 seconds with a warm cache.
 
 This functional check leaves pinned counts unchanged. Cross-backend numerical agreement and performance remain unverified.
+
+## CUDA v2 review
+
+Full image caption and audio transcription. Logged replies matched across backends. Count this profile once for the original test. Earlier records remain above. No model L2, training or performance credit. [Paired receipts and reply digests](vision-pairs-20261231.json)

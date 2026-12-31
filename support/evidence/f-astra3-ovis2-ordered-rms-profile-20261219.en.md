@@ -7,3 +7,7 @@ Native step 278141.0 and Jittor step 278701.0 passed the original ff512877 test 
 The profile uses CUDA 13 and math SDPA for vision. Only `JITTOR_OVIS2_ORDERED_RMS=1` enables the ordered reduction for 1024-channel AIMv2 BF16 CUDA inference. Model files, weights and assertions are unchanged. Step 278503.0 verified 5,120 means. In 278590.0, 33 of 34 checkpoints matched exactly, including all 24 vision blocks. In 278604.0, the token head projection matched exactly. Normalization differed in 2,259 entries and final tokens in 2,099 entries with a maximum absolute difference of about 1.91 × 10⁻⁵.
 
 This functional check leaves pinned counts unchanged. Cross-backend numerical agreement and performance remain unverified.
+
+## CUDA v2 review
+
+Native qh04 and candidate qh06 each used one RTX 4090. All 532 Swift files matched ff512877 before and after the runs. The test file also matched. The [candidate receipt](ovis2-received-278701.json) matches the native 14-file manifest, revision and model. Both used the same cat.png and math SDPA and passed the original 200-character prefix check. Count this profile once. The visual head differences above remain recorded. The [operator comparison](ovis2-head-319031.json) is separate. No model L2, training or performance credit.

@@ -24,3 +24,11 @@ SHA-256
 - receipt.json b840a9ef3a19892d89b78322555978c67bb6d58d4781b4e46d946e78a1455e6a
 - step 0dafc10061e998ed14993c255f8a356fcf8a263ab4d7630140ed8f2c212c5527
 - device 9f1d0f5327417c9a6b9348746fcc311361c9a0c8940bf626e02fd6688a1c57d6
+
+## CUDA v2 video test
+
+The pinned test checks the entire caption. Native 307014.0 on qh04 used vLLM 0.7.3. Candidate 312953.0 on qh08 used the 0.29.0 profile above. Each used one RTX 4090 and passed the original assertion. Count the scoped test once with the existing L1 record. Earlier failures remain above.
+
+[Load and comparison records](qwen25-video-324056.json) include load-only steps 324037.0 and 324056.0, each on one RTX 4090 on qh06. All 824 source tensors matched across 644 and 580 BF16 runtime parameters with tied embeddings. Fusing weights and biases in 32 vision MLPs accounts for the 64-entry difference. Scheduler limits were 256 versus one sequence and 8192 versus 3072 batched tokens. Both ran one request.
+
+Native vision stores frequencies. The candidate holds a rotation cache and input normalization buffers. Of 1,048,576 language rotation cache entries in the first 8192 rows, 103 differed, starting at zero-based row 459 with a maximum absolute difference of 0.00390625 across the sample. Prefill and decode compute rotations directly from positions in the [scoped kernel](https://github.com/JittorEcosystem/jittor-ms-swift/blob/53e3563efb7e3ca5e51c14f951eb2fb0f026916b/tools/astra3_q25/video_decoder/rotate.cu). Independent prefill captures matched all 151,936 finite first-step scores. Full scores for the remaining 63 steps were unavailable. No L2 credit. Training, recovery and performance are outside the test, so L3 and L4 do not apply.

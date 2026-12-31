@@ -22,3 +22,7 @@ Source ff5128777dd3dc5538f1a95fbcc29442c327d7d2
 - Native receipt SHA256 `0943be76b37790e005afcd438bfa88eace4774c070c86d60b1e4899466d37ca1`
 - Native worker evidence SHA256 `9e06b6670819feed5c89189bf8433563b93ae0e44a5a5e98cb5de1290128e0c3`
 - Native generation trace SHA256 `bd77df0de5880246f30c30f0eb942bd544cb8fc0b2aa9701cfc8460df9850b36`
+
+## CUDA v2 限定配置
+
+两端通过原英文全文断言。候选采用保持存储的张量别名处理序列化，保留 304622.0 失败。[双端回执](deepseek-vllm-pairs-318896.json)核实单卡设备、模型版本、同一原图和候选零回退。只计原用例一次，复用 L1。未计模型 L2、训练或性能。

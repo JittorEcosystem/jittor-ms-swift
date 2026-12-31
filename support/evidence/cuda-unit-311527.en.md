@@ -22,3 +22,7 @@ SHA-256
 - input-trace.jsonl c5160abc18d660bad21ba35e201349abf279c2834c596fe056b548bf33869843
 - response-trace.jsonl 09c2a47e9c6d13724fd30ef2b116fe101f1a77b5cb238a3a69a15732a1481fdb
 - prefix.jsonl b5d4e8defcad018e8502807b07f1272206a12c63586174b225352a16294339ec
+
+## CUDA v2 template consistency
+
+[Both runs](llama32-pair-311527.json) used one RTX 4090 each. Native 253777.0 used PyTorch 2.8 and vLLM 0.11 on qh04 with a sampled peak of 22,560 MiB. The historical file placed two imports and logger setup at module scope. Both relevant function ASTs matched the pin. Each independent JUnit passed the second-turn equality assertion within its own engine. Both templates on 311527.0 greeted the user and then acknowledged the absence of visual access for the text-only input. Count this profile once using existing L1. Native prompt and response traces are unavailable for cross-engine text comparison. The test requires no floating-point comparison, training or performance measurement. No model L2, L3 or L4 credit.

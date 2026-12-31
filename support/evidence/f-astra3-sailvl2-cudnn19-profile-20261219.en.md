@@ -7,3 +7,7 @@ Native step 278138.0 and Jittor step 278472.0 passed the original ff512877 test 
 The official SAIL-VL2-2B image, prompt and text assertion are unchanged. Both runs use BF16 and math SDPA. Jittor scales both query and key, uses FP32 reduction for matrix multiplication and loads an isolated cuDNN 9.19.0.56. Runtime mappings confirm all eight cuDNN libraries. Earlier traces retain the first mismatches at generated tokens 47 or 60.
 
 This functional check leaves pinned counts unchanged. Cross-backend numerical agreement and performance remain unverified.
+
+## CUDA v2 review
+
+Required passage present in the reply. Logged replies differed across backends. Count this profile once for the original test. Earlier records remain above. No model L2, training or performance credit. [Paired receipts and reply digests](vision-pairs-20261231.json)

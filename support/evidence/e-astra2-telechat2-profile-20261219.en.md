@@ -1,5 +1,11 @@
 # TeleChat2 repaired profile
 
+## Pinned template test
+
+[Native and candidate receipts](telechat2-native-324246.json) · 324246.0 (cscg-qh04) / 318125.0 (cscg-qh17). Each used one RTX 4090. Both passed the original Swift and Jinja response equality assertion with zero candidate fallbacks. With the documented loader repair, both backends used 21 prompt tokens and generated the same nine tokens for a Chinese greeting with both templates. The separate FP16 comparison of 318177.0 and 318178.0 exceeded tolerance. The ordered reduction variant also failed L2. The test checks text equality and has no training, recovery or performance requirement. Only template functionality is credited. Numerical and performance counts are unchanged.
+
+## Earlier records
+
 `tests/test_align/test_template/test_llm.py::test_telechat2` · `TeleAI/TeleChat2-7B-32K` · [758cf0c](https://github.com/JittorEcosystem/jittor-ms-swift/commit/758cf0cf48fe19f177bf03295c9059f5e5772c76)
 
 Native step 254126.0 used a repaired loader and moved test imports. The candidate retained the ff512877 test file, registered TeleChatLoader and forwarded model_kwargs using the base signature. Both template paths used the original system message and passed the reply equality assertion.

@@ -1,0 +1,253 @@
+{
+  "node": "tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl_video",
+  "source": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "revision": "53e3563efb7e3ca5e51c14f951eb2fb0f026916b",
+  "official": {
+    "307014.0": {
+      "host": "cscg-qh04",
+      "gpus": 1,
+      "output": 64,
+      "native": true,
+      "pytest": true,
+      "hashes": {
+        "step": "e5f2c4211dd885aa942b5ed20ee44a0cee6d2a3262833c5cd01fdc399e83f8b8",
+        "device": "35ca95352b9250c230641e2537afba34572808f2d7c39135607a15078a9510a4",
+        "generation-trace.jsonl": "e561708df7e9c3a01191e6bd3be58e9047bb14c5b24eed0e82b43db78fd40246",
+        "asset-verification.json": "f36932b2d42383b969db14c4bfa0160573ce89a6295500678a2501f02226e8cd",
+        "video.json": "9ad2b367fd877e3a7c0901381b47748502498d15d2d3e9cdc74f8872c83988f4",
+        "receipt.json": "2fab801443b083c3d1a047667751b5e5df0b483c6948d3bac9ebbe5a3de04007",
+        "junit.xml": "1b2cc6fa9e7de7637596557cc5d52b3960fe966d2696d060d387be2276028db4"
+      }
+    },
+    "312953.0": {
+      "host": "cscg-qh08",
+      "gpus": 1,
+      "output": 64,
+      "native": false,
+      "pytest": true,
+      "hashes": {
+        "step": "0dafc10061e998ed14993c255f8a356fcf8a263ab4d7630140ed8f2c212c5527",
+        "device": "9f1d0f5327417c9a6b9348746fcc311361c9a0c8940bf626e02fd6688a1c57d6",
+        "generation-trace.jsonl": "e4739eb4c9040bff40b3981c345a4e1a5f29321bc7bd5af92c31fef35ef6c7f9",
+        "asset-verification.json": "d2ade0b0a103a032ca4661e6d30dc957d0acb416562fe1fa28a6a4c48976b26e",
+        "video.json": "9ad2b367fd877e3a7c0901381b47748502498d15d2d3e9cdc74f8872c83988f4",
+        "weight-sha256.json": "10059388262ee74cb919c4470c64b40080f4e1d80e14afb29aa44ca630518682",
+        "receipt.json": "b840a9ef3a19892d89b78322555978c67bb6d58d4781b4e46d946e78a1455e6a",
+        "junit.xml": "a656ad845f327471456173caf1bc2ea08b339c2cf2af0267296ce59a91fbf6c6"
+      }
+    }
+  },
+  "load_only": [
+    {
+      "side": "native",
+      "step": "324037.0",
+      "host": "cscg-qh06",
+      "gpu_count": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "samples": 63,
+      "peak_mib": 7944,
+      "hashes": {
+        "device": "afbd19471b18cc40225b17c174abac76095d7c634e427a7d684ac37fb0c11eb5",
+        "guard": "e15c13d0189db89d3fe07e20d52644560d7101be7e2208eb42085da2f53a9243",
+        "cgroup": "94852cfb41a4348a3d8447fe746786f7fb0634612bd8909c84b09eb6caf1d1ae",
+        "step": "d624a4368085abed12e7eca67cc215e0ada16a2274c4669e09f36ba4a7c6ae69",
+        "raw.log": "c2749474003caef3384121013f6b01f3ba0212c184f5e5b598190e5e426371bf",
+        "memory.csv": "2d22864ea022f0eb10433b65c474417e523c5f0bfd1c9a0ac4f684928f9ad478",
+        "state.json": "7489ffe900abb554f7e0c6c5cf6f73f4646b2f602a7186fe8af1e096e15de044",
+        "exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "source_count": 824,
+      "source_digest": "3c0ff2c0a2fd57d2e55ab8fb900f3f06d6831cc54c0f7ed8852a516e71fe2aed",
+      "targets": 644,
+      "buffers": 2,
+      "tied": true,
+      "version": "0.7.3",
+      "fallback": null
+    },
+    {
+      "side": "candidate",
+      "step": "324056.0",
+      "host": "cscg-qh06",
+      "gpu_count": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "samples": 313,
+      "peak_mib": 8874,
+      "hashes": {
+        "device": "07c09517e8187725bda4a8377fd5fbf1940f23086dd71b65e406bde77f20acd2",
+        "guard": "e15c13d0189db89d3fe07e20d52644560d7101be7e2208eb42085da2f53a9243",
+        "cgroup": "b83a61695096a7f4794c19a0b58b8954488b9faf06e906fd6e64194a87622444",
+        "step": "5e304e16b51ad6e510ee09bad3211e5cdbff31d8149379f3508351da74ddef49",
+        "raw.log": "b9ba355dbaf471c3be7b0d597c676573cb0ac0cfabe2fb8fb89c5bf068144545",
+        "memory.csv": "fe4b5ce4af12a7c5546d9f527998da65301fce8634abd061d56e6d28e58cb1dd",
+        "state.json": "551d756b138e0b4316ca725e3ffbce0e297c65f57a6d54341e3cbbcdc4211c9c",
+        "exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "source_count": 824,
+      "source_digest": "3c0ff2c0a2fd57d2e55ab8fb900f3f06d6831cc54c0f7ed8852a516e71fe2aed",
+      "targets": 580,
+      "buffers": 4,
+      "tied": true,
+      "version": "0.29.0",
+      "fallback": 0
+    }
+  ],
+  "comparison": {
+    "steps": [
+      "309393.0",
+      "312450.0",
+      "312610.0",
+      "312840.0"
+    ],
+    "coverage": "prefill and layer 0 for decode calls 1-3; scores only at first token",
+    "matched": [
+      110,
+      45
+    ],
+    "first": {
+      "size": 151936,
+      "sha": "2116d141d70a6707a4f772b390216540963f0bd8f9fcf4e3d460dca0d2dbd45b",
+      "top": [
+        [
+          32,
+          27.875
+        ],
+        [
+          785,
+          27.125
+        ],
+        [
+          641,
+          25.0
+        ],
+        [
+          2082,
+          22.625
+        ],
+        [
+          1986,
+          22.25
+        ]
+      ],
+      "margin": 0.75
+    },
+    "all_scores": false
+  },
+  "buffers": [
+    {
+      "language_model.model.layers.0.self_attn.rotary_emb.cos_sin_cache": {
+        "device": "cuda:0",
+        "dtype": "torch.bfloat16",
+        "encoding": "fp32",
+        "finite": true,
+        "sample": "buffer-74521c9c2396a3bf877711ae22e1bb0422c974f636314d9a82111f4f35a5760d.npy",
+        "sample_sha": "74521c9c2396a3bf877711ae22e1bb0422c974f636314d9a82111f4f35a5760d",
+        "sha256": "cb49f22801ae1fe438512df534179ce0542497d1ae98125bd4a99deaf8a1713c",
+        "shape": [
+          512000,
+          128
+        ],
+        "stored": [
+          8192,
+          128
+        ]
+      },
+      "visual.rotary_pos_emb.inv_freq": {
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "encoding": "fp32",
+        "finite": true,
+        "sample": "buffer-e1462317b6623085109b74efa43ef59fe9ccce8ff383ce2b2bcabb6d0ba056f7.npy",
+        "sample_sha": "e1462317b6623085109b74efa43ef59fe9ccce8ff383ce2b2bcabb6d0ba056f7",
+        "sha256": "e1462317b6623085109b74efa43ef59fe9ccce8ff383ce2b2bcabb6d0ba056f7",
+        "shape": [
+          20
+        ],
+        "stored": [
+          20
+        ]
+      }
+    },
+    {
+      "input_norm.bias": {
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "encoding": "fp32",
+        "finite": true,
+        "sample": "buffer-a6a763af83ff68cb5e43d1a0cbd11531233388282dcb4961e917fd194138ef8f.npy",
+        "sample_sha": "a6a763af83ff68cb5e43d1a0cbd11531233388282dcb4961e917fd194138ef8f",
+        "sha256": "a6a763af83ff68cb5e43d1a0cbd11531233388282dcb4961e917fd194138ef8f",
+        "shape": [
+          3
+        ],
+        "stored": [
+          3
+        ]
+      },
+      "input_norm.weight": {
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "encoding": "fp32",
+        "finite": true,
+        "sample": "buffer-7aae83ed7ba276930427fda4463d4a53fb622f7ba3ce08553fe9ee8b5aa642a9.npy",
+        "sample_sha": "7aae83ed7ba276930427fda4463d4a53fb622f7ba3ce08553fe9ee8b5aa642a9",
+        "sha256": "7aae83ed7ba276930427fda4463d4a53fb622f7ba3ce08553fe9ee8b5aa642a9",
+        "shape": [
+          3
+        ],
+        "stored": [
+          3
+        ]
+      },
+      "language_model.model.layers.0.self_attn.rotary_emb.cos_sin_cache": {
+        "device": "cuda:0",
+        "dtype": "torch.bfloat16",
+        "encoding": "fp32",
+        "finite": true,
+        "sample": "buffer-59566e5482132e16d75f1927e0195e205c7626b1daa6161853fc67cffe2914ac.npy",
+        "sample_sha": "59566e5482132e16d75f1927e0195e205c7626b1daa6161853fc67cffe2914ac",
+        "sha256": "d235bdf4b5aea807b2768726a8ae84ca88c93824543cd72c293aff75d5188a08",
+        "shape": [
+          512000,
+          128
+        ],
+        "stored": [
+          8192,
+          128
+        ]
+      },
+      "visual.rotary_pos_emb.cos_sin_cache": {
+        "device": "cuda:0",
+        "dtype": "torch.bfloat16",
+        "encoding": "fp32",
+        "finite": true,
+        "sample": "buffer-bbcca457acc74af8f3ea924787bee3da2765b90f50d90402e76f8a0db51f4443.npy",
+        "sample_sha": "bbcca457acc74af8f3ea924787bee3da2765b90f50d90402e76f8a0db51f4443",
+        "sha256": "bbcca457acc74af8f3ea924787bee3da2765b90f50d90402e76f8a0db51f4443",
+        "shape": [
+          8192,
+          40
+        ],
+        "stored": [
+          8192,
+          40
+        ]
+      }
+    }
+  ],
+  "scheduler": {
+    "max_num_batched_tokens": [
+      8192,
+      3072
+    ],
+    "max_num_seqs": [
+      256,
+      1
+    ]
+  },
+  "language_cache": {
+    "rows": 8192,
+    "unequal": 103,
+    "first_row": 459,
+    "max_abs": 0.00390625
+  }
+}

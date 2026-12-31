@@ -9,3 +9,7 @@ The native run used the existing pytest import overlay. A pytest plugin supplied
 The old candidate 251371.1 satisfied template equality but emitted 127 spaces after each first token. In 277058.0, changing only the keys visible to a single decoding query restored the native prefix [108386, 6313, 104139] from [108386, 220, 220]. In 277138.0, startup deployment overwrote the staged file and the digest check stopped execution. Step 277208.0 replaced the FlashAttention compatibility resource in the deployment source of tree d6523308 and verified the loaded digest.
 
 This configuration has separate functional and generation evidence. Baseline counts remain unchanged. Full-vocabulary logits and performance were not evaluated.
+
+## CUDA v2 review
+
+Native 249391.0 on qh04 and candidate 277208.0 on qh11 used one RTX 4090 each. Both templates returned the same 48 characters on the image follow-up across both backends. The offline frequency difference remains recorded. [Log and JUnit digests](vision-template-pairs-1231.json) support one acceptance for the scoped test. Prior failures remain recorded. No model L2, training or performance credit.
