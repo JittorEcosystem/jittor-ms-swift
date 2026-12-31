@@ -301,7 +301,8 @@
         "tests/test_align/test_template/test_llm.py::test_mimo",
         "tests/test_align/test_template/test_llm.py::test_chatglm4",
         "tests/test_align/test_template/test_llm.py::test_llama",
-        "tests/test_align/test_template/test_llm.py::test_telechat2"
+        "tests/test_align/test_template/test_llm.py::test_telechat2",
+        "tests/test_align/test_template/test_llm.py::test_minicpm"
       ]
     },
     "F": {

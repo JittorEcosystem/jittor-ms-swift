@@ -713,7 +713,6 @@ def repaired_templates(lock):
     rows = []
     for model, stem in [
             ('DeepSeek-R1-Distill', 'e-astra3-deepseek-r1-profile-20261217'),
-            ('MiniCPM4', 'e-astra3-minicpm4-profile-20261217'),
             ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
@@ -1318,6 +1317,22 @@ def accepted_unit_totals(lock):
             and native['sha256']['original-junit.xml'] == 'c349627879cd1020d4a4da0c8a7ca644d204d2e9b608fd0dd23a6e3345985ac6'
             and candidate['sha256']['junit.xml'] == '129668aefabece6fa326c0cc44b6fe0ffbf072405f3b854ab441d8964e8efc92'):
         raise ValueError('Check telechat2 template acceptance')
+    pair = json.loads((ROOT / 'support/evidence/minicpm-native-324267.json').read_text())
+    native, candidate = pair['runs']
+    profile = json.loads((ROOT / 'support/evidence/e-astra3-minicpm4-profile-20261217.json').read_text())
+    control = profile['paired_native_functional']
+    if not (pair['nodeid'] == source + '::test_minicpm' and pair['nodeid'] in data['groups']['E']['cuda']
+            and profile['baseline_accepted'] is False and profile['node_id'] == pair['nodeid']
+            and control['template_sha256'] == profile['template_sha256'] == pair['template_sha256']
+            and control['original_assertions'] == 'passed' and control['allocated_gpu_count'] == 1
+            and profile['jittor']['fallback_before'] == profile['jittor']['fallback_after'] == 0
+            and profile['jittor']['sha256']['junit.xml'] == candidate['sha256']['junit.xml']
+            and pair['model_files'] == profile['verified_files'] == 13
+            and pair['source_sha256'] == digest and native['step'] == '324267.0' and candidate['step'] == '274291.1'
+            and candidate['fallback'] == 0 and all(r['gpu_count'] == 1 and r['calls'] == 4 for r in pair['runs'])
+            and native['sha256']['original-junit.xml'] == '7d5519df5eba55af7892ed0115fc59641014c241906948a74416f4de6d9fea5d'
+            and candidate['sha256']['junit.xml'] == '05b45fad207698d04ec90724bfde453c46fa56174e37dcdbe59647b24cb55678'):
+        raise ValueError('Check minicpm template acceptance')
     code = json.loads((ROOT / 'support/evidence/codegeex4-312409.json').read_text())
     a, b = code['runs']
     if not (code['nodeid'] == source + '::test_codegeex4' and code['nodeid'] in data['groups']['E']['cuda']
@@ -1574,6 +1589,9 @@ def unit_lines(registry,lock,english):
                if english else '[图像评分记录](../support/evidence/valley-image-318087.json) 复用原生 312834.0。317952.0 采集首轮回复后因缺视觉内核失败。'
                '318087.0 复用首轮回复，加载 96 和 128 维 BF16 模板，仅运行图像请求。每步各用一张 RTX 4090。'
                '1,187 项状态和两轮回复均相同。按 FP64 诊断口径，两轮分别有 313,284 / 1,213,432 和 522,078 / 1,061,753 个分数超差。分步结果不计 L2 通过。'), '']
+    lines += ['### MiniCPM4-0.5B', '',
+              ('[MiniCPM4 repaired template](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) · 324267.0 (cscg-qh04) / 274291.1 (cscg-qh09). Both passed Swift and Jinja reply equality. The requests for clarification differed across backends. The unmodified template failed in 304618.0. No numerical or performance credit.'
+               if english else '[MiniCPM4 修复模板](../support/evidence/e-astra3-minicpm4-profile-20261217.md) · 324267.0 (cscg-qh04) / 274291.1 (cscg-qh09)。双端各自通过 Swift 与 Jinja 回复相等断言。两端请求补充信息的措辞不同。未修复模板 304618.0 失败。未计数值和性能通过。'), '']
     lines += ['<a id="telechat2-318125"></a>', '', '### TeleChat2-7B-32K', '',
               ('[Pinned pytest receipts](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) · 324246.0 (cscg-qh04) / 318125.0 (cscg-qh17). Both backends returned the same greeting with Swift and Jinja. Both independent score comparisons exceeded tolerance.'
                if english else '[固定源码 pytest 回执](../support/evidence/e-astra2-telechat2-profile-20261219.md) · 324246.0 (cscg-qh04) / 318125.0 (cscg-qh17)。两端 Swift 和 Jinja 均回复相同问候。两次独立数值对照仍未通过。'), '',
@@ -1884,13 +1902,6 @@ def unit_lines(registry,lock,english):
             result = f'{passed} · `{native}` → `{candidate}`'
 
         functional = passed
-        if stem == 'e-astra3-minicpm4-profile-20261217':
-            data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
-            control = data['paired_native_functional']
-            if (control['template_sha256'] != data['template_sha256']
-                    or control['original_assertions'] != 'passed' or control['allocated_gpu_count'] != 1):
-                raise ValueError('Review MiniCPM4 native control')
-            functional += f" · PyTorch `{control['step']}`"
         lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {functional} | {result} |')
     lines += ['', ('A dash means no L2 pass is recorded for this profile. Only the successful native phase of 269091.0 is reused. Its job failed on an earlier candidate.'
                    if english else '破折号表示此配置未登记 L2 通过。269091.0 仅复用成功的原生阶段，旧候选失败导致该作业整体失败。')]
@@ -2219,6 +2230,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/f-astra3-qwen3-vl-profile-20261218.md',
             'support/evidence/e-astra2-chatglm4-profile-20261218.md',
             'support/evidence/e-astra2-telechat2-profile-20261219.md',
+            'support/evidence/e-astra3-minicpm4-profile-20261217.md',
             'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
             'support/evidence/g-astra2-qwen2-5-vl-20261218.md',
