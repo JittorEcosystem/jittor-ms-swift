@@ -18,13 +18,19 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 310 | 202 | 108 | 236 | 139 | 10 | 33 |
+| 634 | 312 | 204 | 108 | 236 | 139 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
 [December 13 rerun status](validation-status-20261213.en.md)
+
+### LMDeploy · CUDA v2
+
+[Qwen2-VL](../support/evidence/g-astra2-qwen2-vl-20261218.en.md) · [Qwen2.5-VL](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md)
+
+Both tests passed for the documented configurations. The original assertions and independent comparisons passed. Neither test trains or restores state. Separate latency checks failed. Neither test requires performance, and no speedup is claimed.
 
 <a id="streaming-split-319156"></a>
 

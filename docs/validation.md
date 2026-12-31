@@ -18,13 +18,19 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 310 | 202 | 108 | 236 | 139 | 10 | 33 |
+| 634 | 312 | 204 | 108 | 236 | 139 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
 [12 月 13 日复测进度](validation-status-20261213.md)
+
+### LMDeploy · CUDA v2
+
+[Qwen2-VL](../support/evidence/g-astra2-qwen2-vl-20261218.md) · [Qwen2.5-VL](../support/evidence/g-astra2-qwen2-5-vl-20261218.md)
+
+两项均按记录的限定配置完成验收，原断言和独立原生对照均通过。两项均无训练或状态恢复要求。单独测速未通过，原例未要求性能，不宣称加速。
 
 <a id="streaming-split-319156"></a>
 

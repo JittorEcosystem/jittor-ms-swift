@@ -1006,6 +1006,17 @@ def unit_lines(registry,lock,english):
     batches=load_records()['batches']
     lines=accepted_unit_lines(lock, total, english)
     vl_suffix = '.en' if english else ''
+    lines += [
+        '### LMDeploy · CUDA v2',
+        '',
+        f'[Qwen2-VL](../support/evidence/g-astra2-qwen2-vl-20261218{vl_suffix}.md) · '
+        f'[Qwen2.5-VL](../support/evidence/g-astra2-qwen2-5-vl-20261218{vl_suffix}.md)',
+        '',
+        ('Both tests passed for the documented configurations. The original assertions and independent comparisons passed. '
+         'Neither test trains or restores state. Separate latency checks failed. Neither test requires performance, and no speedup is claimed.'
+         if english else '两项均按记录的限定配置完成验收，原断言和独立原生对照均通过。两项均无训练或状态恢复要求。单独测速未通过，原例未要求性能，不宣称加速。'),
+        '',
+    ]
     lines += ['<a id="streaming-split-319156"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_sft.py::test_llm_streaming', '',
               ('[Three CUDA steps and timing data](../support/evidence/streaming-split-319156.json) each used one RTX 4090 on qh04. Native 313664.0 passed. Candidate 319065.0 completed 16 updates across 64 microbatches using 128-row FP32 cross-entropy tiles and releasing saved tensors after a single backward pass. The pytest run then failed because oneDNN was missing during the CPU LoRA merge. '
                'After merging the saved adapter offline with oneDNN 3.9.1, 319156.0 ran only the final inference call in 236 seconds, peaking at 15,150 MiB with zero fallbacks. Both replies to the greeting were nonempty and differed. No complete candidate pytest pass is counted.'

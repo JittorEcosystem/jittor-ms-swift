@@ -133,7 +133,8 @@
         "tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking",
         "tests/test_align/test_template/test_vision.py::test_qwen2_5_omni",
         "tests/test_align/test_template/test_vision.py::test_internvl3_9b",
-        "tests/general/test_model.py::test_qwen2"
+        "tests/general/test_model.py::test_qwen2",
+        "tests/test_align/test_lmdeploy_vlm.py::test_qwen2_5_vl"
       ]
     },
     "C": {
@@ -357,7 +358,8 @@
         "tests/eval/test_eval.py::test_eval_native",
         "tests/app/test_app.py::test_lora",
         "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
-        "tests/test_align/test_template/test_agent.py::test_llama3"
+        "tests/test_align/test_template/test_agent.py::test_llama3",
+        "tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl"
       ]
     }
   }

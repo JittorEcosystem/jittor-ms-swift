@@ -1,5 +1,9 @@
 # Qwen2-VL image question answering with LMDeploy · CUDA L1/L2
 
+## CUDA acceptance v2 · official test scope
+
+Accepted for the documented configurations. L1 retains the original pytest assertion that both routes return identical replies. L2 uses the independent native comparisons and four-warp route captures below. Both entry points produced the same reply digest. Each stage retains its own template and runtime versions. The later captures were separate from pytest. L3 does not apply to inference without training or state restoration. The test sets no speed requirement, and we claim no speedup or memory savings. L4 is therefore outside the acceptance criteria. The separate timing check below still failed. Default autotuning remains unverified.
+
 `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` · MS-Swift 4.5.2 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255`
 
 `Qwen/Qwen2-VL-2B-Instruct` · ModelScope `210a052ed448fdc2886cde305b80c9c8b8cbfcd0` · `cat.png` SHA-256 `c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da`

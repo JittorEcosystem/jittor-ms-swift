@@ -1,5 +1,9 @@
 # Qwen2-VL 的 LMDeploy 图像问答 · CUDA L1/L2
 
+## CUDA 验收 v2 · 官方单测范围
+
+限定配置完成验收。L1 沿用原 pytest 中两路回复相等的断言。L2 沿用下文独立原生对照和四个 warp 的逐路结果，两个入口的回复摘要相同。分阶段保留各自的模板和运行版本，未将后续采集记作同一进程的 pytest。原例不训练或恢复状态，L3 不适用。原例没有速度要求，本记录不宣称加速或节省显存，L4 不作为该节点的验收条件。下文独立测速仍未通过，默认自动调优不在验收范围内。
+
 `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` · MS-Swift 4.5.2 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255`
 
 `Qwen/Qwen2-VL-2B-Instruct` · ModelScope `210a052ed448fdc2886cde305b80c9c8b8cbfcd0` · `cat.png` SHA-256 `c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da`
