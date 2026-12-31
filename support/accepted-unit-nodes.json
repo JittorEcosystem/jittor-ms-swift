@@ -299,7 +299,8 @@
         "tests/test_align/test_template/test_llm.py::test_gpt_oss",
         "tests/test_align/test_template/test_llm.py::test_codegeex4",
         "tests/test_align/test_template/test_llm.py::test_mimo",
-        "tests/test_align/test_template/test_llm.py::test_chatglm4"
+        "tests/test_align/test_template/test_llm.py::test_chatglm4",
+        "tests/test_align/test_template/test_llm.py::test_llama"
       ]
     },
     "F": {

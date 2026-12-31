@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 371 | 263 | 108 | 276 | 143 | 10 | 33 |
+| 634 | 372 | 264 | 108 | 276 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -372,7 +372,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [UI-TARS inputs and rotary embeddings](../support/evidence/ui-tars-input-rotary-20261230.json) · Swift and Jinja reproduced the 1,513 prompt IDs from 275432.0 and 275619.0. Both backends matched on six input fields. For the prompt and 74 projected decode positions, all 406,272 selected BF16 sine and cosine values matched offline. In FP32, 19,848 differed. All four archived replies decoded to the logged text. Each ended with EOS at token 75 and requested a click at (246, 113). No GUI action was executed. CUDA score parity remains unverified.
 
-[Llama 3.2 prompt comparison](../support/evidence/cuda-unit-311527.en.md) · The first prompt changed by one date token between 311348.0 and 311527.0. Within 311348.0, repeating position 38 changed 48 of 49 tensor digests with identical token and KV slots. Native prompt IDs remain unavailable.
+[Llama 3.2 prompt comparison](../support/evidence/cuda-unit-311527.en.md) · CUDA v2 accepts template equality within each recorded engine. The first prompt changed by one date token between 311348.0 and 311527.0. Within 311348.0, repeating position 38 changed 48 of 49 tensor digests with identical token and KV slots. Native prompt IDs remain unavailable.
 
 [PaliGemma and Keye-VL-1.5 offline checks](../support/evidence/vision-offline-checks-276321.json) · Both PaliGemma processors matched on 260 input IDs, token types, masks and 150,528 FP32 image values. The six archived tokens from 276173.0 and 276321.0 decoded to the expected cat box. All 854 Keye-VL-1.5 checkpoint tensors were finite. Neither check measured CUDA model state.
 
