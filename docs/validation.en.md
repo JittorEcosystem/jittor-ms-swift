@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 318 | 210 | 108 | 236 | 139 | 10 | 33 |
+| 634 | 319 | 211 | 108 | 236 | 139 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -103,6 +103,10 @@ The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 
 <a id="valley-image-318087"></a>
 
 ### Valley-Eagle-7B
+
+[Earlier configuration](../support/evidence/f-astra3-valley-image-profile-20261219.en.md) · 277521.0 / 277776.0
+
+[Original CUDA runs](../support/evidence/prefix-scores-312319.json) · `tests/test_align/test_template/test_vision.py::test_valley` passed under v2 for the adapted configuration. Independent PyTorch 312834.0 on qh08 and Jittor 312909.0 on qh15 each passed pytest on one RTX 4090. Both greeted the user and identified the kitten. All 1,187 state entries, inputs and 15 generated IDs matched. All 2,275,185 scores per side were finite. Candidate fallbacks were zero. The helper returns text without a score assertion. The additional score check still failed. No training, recovery or performance target applies.
 
 [Image scoring records](../support/evidence/valley-image-318087.json) reuse native 312834.0. Step 317952.0 captured the first reply before the vision kernel failed. Step 318087.0 reused that reply and ran only the image request with BF16 head templates 96 and 128. Each step used one RTX 4090. All 1,187 state entries and both replies matched. The FP64 diagnostic guard flagged 313,284 of 1,213,432 scores and 522,078 of 1,061,753 scores. The two steps do not constitute a full L2 pass.
 
@@ -304,7 +308,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.en.md) | `test_yi_vl` | `277438.0` | Passed | — |
 | [mPLUG-Owl3-7B-241101](../support/evidence/f-astra3-mplug-owl3-profile-20261219.en.md) | `test_mplug_owl3` | `277572.0` | Passed | — |
 | [medgemma-4b-it](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.en.md) | `test_medgemma3_vision` | `277723.0` | Passed | — |
-| [Valley-Eagle-7B](../support/evidence/f-astra3-valley-image-profile-20261219.en.md) | `test_valley` | `277776.0` | Passed | — |
 | [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.en.md) | `test_glyph` | `277890.0` | Passed | — |
 | [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.en.md) | `test_keye_vl` | `277911.0` | Passed | — |
 | [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.en.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | Passed | — |

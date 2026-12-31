@@ -743,7 +743,6 @@ def repaired_templates(lock):
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
             ('mPLUG-Owl3-7B-241101', 'f-astra3-mplug-owl3-profile-20261219'),
             ('medgemma-4b-it', 'f-astra3-medgemma3-vision-profile-20261219'),
-            ('Valley-Eagle-7B', 'f-astra3-valley-image-profile-20261219'),
             ('Glyph', 'f-astra3-glyph-profile-20261219'),
             ('Keye-VL-8B-Preview', 'f-astra3-keye-vl-profile-20261219'),
             ('Qwen2.5-VL-7B-Instruct', 'f-astra3-qwen25-vl-batch-profile-20261219'),
@@ -910,6 +909,17 @@ def verify_qwen3_pinned(lock, inventory):
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_qwen3_pinned(lock, data)
+    node = 'tests/test_align/test_template/test_vision.py::test_valley'
+    previous = json.loads((ROOT / 'support/evidence/f-astra3-valley-image-profile-20261219.json').read_text())
+    pairs = json.loads((ROOT / 'support/evidence/prefix-scores-312319.json').read_text())['pairs']
+    valley, = [pair for pair in pairs if pair['node'] == node]
+    if not (node in data['groups']['F']['cuda'] and previous['node_id'] == node
+            and previous['upstream_commit'] == lock['commit']
+            and valley['native']['step'] == '312834.0' and valley['candidate']['step'] == '312909.0'
+            and valley['native']['gpus'] == valley['candidate']['gpus'] == 1
+            and [r['matched_prefix_steps'] for r in valley['requests']] == [8, 7]
+            and all(r['same_generated_tokens'] for r in valley['requests'])):
+        raise ValueError('Review Valley image CUDA v2 receipts')
     if data['upstream_commit'] != lock['commit'] or set(data['collected']) != set(data['groups']):
         raise ValueError('Complete unit inventory differs from its upstream revision or groups')
     sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
@@ -1096,6 +1106,17 @@ def unit_lines(registry,lock,english):
                '两端配置不同。Swift 路径的输入词元和图像区间一致，前 12 个生成词元相同，第 13 个不同，因此只比较到第 13 步。'
                '按上方 FP64 公式，超差分数为 1,210,165 / 1,975,168，首步即有 118,577 项超差。管线路径两端输入分别为 285 和 280 个词元，未纳入比较。跨框架 L2 仍未通过。'), '']
     lines += ['<a id="valley-image-318087"></a>', '', '### Valley-Eagle-7B', '',
+              (f'[Earlier configuration](../support/evidence/f-astra3-valley-image-profile-20261219{vl_suffix}.md) · 277521.0 / 277776.0'
+               if english else f'[历史配置](../support/evidence/f-astra3-valley-image-profile-20261219{vl_suffix}.md) · 277521.0 / 277776.0'), '',
+              ('[Original CUDA runs](../support/evidence/prefix-scores-312319.json) · `tests/test_align/test_template/test_vision.py::test_valley` passed under v2 for the adapted configuration. '
+               'Independent PyTorch 312834.0 on qh08 and Jittor 312909.0 on qh15 each passed pytest on one RTX 4090. '
+               'Both greeted the user and identified the kitten. All 1,187 state entries, inputs and 15 generated IDs matched. '
+               'All 2,275,185 scores per side were finite. Candidate fallbacks were zero. The helper returns text without a score assertion. '
+               'The additional score check still failed. No training, recovery or performance target applies.'
+               if english else '[原例 CUDA 记录](../support/evidence/prefix-scores-312319.json) · `tests/test_align/test_template/test_vision.py::test_valley` 按 v2 验收修复配置。'
+               '独立原生 312834.0 在 qh08、候选 312909.0 在 qh15 各用一张 RTX 4090 通过 pytest。两端均完成问候并识别出小猫。'
+               '1,187 项状态、输入及 15 个生成词元相同，每端 2,275,185 个分数全部有限，候选回退为零。原函数返回文本，没有分数断言。'
+               '额外分数对照仍未通过。训练、恢复和性能均不适用。'), '',
               ('[Image scoring records](../support/evidence/valley-image-318087.json) reuse native 312834.0. Step 317952.0 captured the first reply before the vision kernel failed. '
                'Step 318087.0 reused that reply and ran only the image request with BF16 head templates 96 and 128. Each step used one RTX 4090. '
                'All 1,187 state entries and both replies matched. The FP64 diagnostic guard flagged 313,284 of 1,213,432 scores and 522,078 of 1,061,753 scores. '

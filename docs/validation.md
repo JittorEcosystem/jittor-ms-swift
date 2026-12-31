@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 318 | 210 | 108 | 236 | 139 | 10 | 33 |
+| 634 | 319 | 211 | 108 | 236 | 139 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -103,6 +103,10 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 <a id="valley-image-318087"></a>
 
 ### Valley-Eagle-7B
+
+[历史配置](../support/evidence/f-astra3-valley-image-profile-20261219.md) · 277521.0 / 277776.0
+
+[原例 CUDA 记录](../support/evidence/prefix-scores-312319.json) · `tests/test_align/test_template/test_vision.py::test_valley` 按 v2 验收修复配置。独立原生 312834.0 在 qh08、候选 312909.0 在 qh15 各用一张 RTX 4090 通过 pytest。两端均完成问候并识别出小猫。1,187 项状态、输入及 15 个生成词元相同，每端 2,275,185 个分数全部有限，候选回退为零。原函数返回文本，没有分数断言。额外分数对照仍未通过。训练、恢复和性能均不适用。
 
 [图像评分记录](../support/evidence/valley-image-318087.json) 复用原生 312834.0。317952.0 采集首轮回复后因缺视觉内核失败。318087.0 复用首轮回复，加载 96 和 128 维 BF16 模板，仅运行图像请求。每步各用一张 RTX 4090。1,187 项状态和两轮回复均相同。按 FP64 诊断口径，两轮分别有 313,284 / 1,213,432 和 522,078 / 1,061,753 个分数超差。分步结果不计 L2 通过。
 
@@ -304,7 +308,6 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.md) | `test_yi_vl` | `277438.0` | 通过 | — |
 | [mPLUG-Owl3-7B-241101](../support/evidence/f-astra3-mplug-owl3-profile-20261219.md) | `test_mplug_owl3` | `277572.0` | 通过 | — |
 | [medgemma-4b-it](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.md) | `test_medgemma3_vision` | `277723.0` | 通过 | — |
-| [Valley-Eagle-7B](../support/evidence/f-astra3-valley-image-profile-20261219.md) | `test_valley` | `277776.0` | 通过 | — |
 | [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.md) | `test_glyph` | `277890.0` | 通过 | — |
 | [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.md) | `test_keye_vl` | `277911.0` | 通过 | — |
 | [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | 通过 | — |
