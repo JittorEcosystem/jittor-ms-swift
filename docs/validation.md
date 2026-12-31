@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 358 | 250 | 108 | 264 | 143 | 10 | 33 |
+| 634 | 362 | 254 | 108 | 268 | 143 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -134,6 +134,10 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 
 | 用例 | 原生 | Jittor | 原例核查 | 跨端回复相同 |
 |---|---|---|---|---|
+| [test_glm_ocr](../support/evidence/f-astra3-glm-ocr-profile-20261220.md) | 281890.0 (qh06) | 282807.0 (qh04) | 424 字符全文 · Transformers 5.1.0 | 是 |
+| [test_paligemma2](../support/evidence/f-astra3-paligemma2-profile-20261220.md) | 281911.0 (qh06) | 281915.0 (qh06) | 275 字符全文 · Transformers 4.47.1 | 是 |
+| [test_paddle_ocr_1_5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.md) | 281891.0 (qh11) | 282659.0 (qh04) | 453 字符全文 · Transformers 5.0.0 | 是 |
+| [test_gemma3n](../support/evidence/f-astra3-gemma3n-profile-20261220.md) | 282507.0 (qh04) | 282962.0 (qh04) | 带只读钩子的 200 字符前缀。无钩子 282934.0 失败 · Transformers 4.56.1 | 否 |
 | [test_deepseek_ocr_2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.md) | 276101.0 (qh04) | 276486.0 (qh04) | OCR 全文 415 字符 | 是 |
 | [test_gemma3_vision](../support/evidence/f-astra3-gemma3-vision-profile-20261218.md) | 276152.0 (qh04) | 276281.0 (qh06) | 两模板前 80 字符与原文一致 | 否 |
 | [test_gemma4](../support/evidence/f-astra3-gemma4-vision-profile-20261218.md) | 276674.0 (qh06) | 277336.0 (qh04) | 打印幼猫描述，无相等断言 | 否 |
@@ -346,10 +350,6 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 | [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.md) | `test_doc_owl2` | `278567.0` | 通过 | — |
 | [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.md) | `test_internvl2_5_mpo` | `278951.0` | 通过 | 通过 · `306550.0` → `319947.0` · [仅复用原生阶段 · 固定归约顺序的 softmax](../support/evidence/mpo-video-l2-319947.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md) | `test_internvl2_5_mpo` | `279267.0` | 通过 | 通过 · `274612.0` → `279267.0` |
-| [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.md) | `test_paligemma2` | `281915.0` | 通过 | — |
-| [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.md) | `test_paddle_ocr_1_5` | `282659.0` | 通过 | — |
-| [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.md) | `test_glm_ocr` | `282807.0` | 通过 | — |
-| [gemma-3n-E2B-it](../support/evidence/f-astra3-gemma3n-profile-20261220.md) | `test_gemma3n` | `282962.0` | 通过 | — |
 
 破折号表示此配置未登记 L2 通过。269091.0 仅复用成功的原生阶段，旧候选失败导致该作业整体失败。
 
@@ -533,7 +533,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 264 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 268 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -816,6 +816,10 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_vision.py::test_phi4_vision` · [复核证据](../support/evidence/f-astra3-phi4-vision-profile-20261219.md)
 - `tests/test_align/test_template/test_vision.py::test_sailvl2` · [复核证据](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.md)
 - `tests/test_align/test_template/test_vision.py::test_sensenova_si` · [复核证据](../support/evidence/f-astra3-sensenova-si-profile-20261218.md)
+- `tests/test_align/test_template/test_vision.py::test_glm_ocr` · [复核证据](../support/evidence/f-astra3-glm-ocr-profile-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_paligemma2` · [复核证据](../support/evidence/f-astra3-paligemma2-profile-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_paddle_ocr_1_5` · [复核证据](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_gemma3n` · [复核证据](../support/evidence/f-astra3-gemma3n-profile-20261220.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.md)
@@ -1155,7 +1159,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 264, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 268, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

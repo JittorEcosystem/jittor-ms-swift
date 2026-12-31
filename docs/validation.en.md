@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 358 | 250 | 108 | 264 | 143 | 10 | 33 |
+| 634 | 362 | 254 | 108 | 268 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -134,6 +134,10 @@ Each step used one RTX 4090. Reply comparisons cover the logged Swift messages. 
 
 | Test | Native | Jittor | Original check | Same replies across backends |
 |---|---|---|---|---|
+| [test_glm_ocr](../support/evidence/f-astra3-glm-ocr-profile-20261220.en.md) | 281890.0 (qh06) | 282807.0 (qh04) | 424 characters, full reply · Transformers 5.1.0 | Yes |
+| [test_paligemma2](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | 281911.0 (qh06) | 281915.0 (qh06) | 275 characters, full reply · Transformers 4.47.1 | Yes |
+| [test_paddle_ocr_1_5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md) | 281891.0 (qh11) | 282659.0 (qh04) | 453 characters, full reply · Transformers 5.0.0 | Yes |
+| [test_gemma3n](../support/evidence/f-astra3-gemma3n-profile-20261220.en.md) | 282507.0 (qh04) | 282962.0 (qh04) | 200-character prefix with read-only hooks. 282934.0 failed without hooks · Transformers 4.56.1 | No |
 | [test_deepseek_ocr_2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.en.md) | 276101.0 (qh04) | 276486.0 (qh04) | All 415 OCR characters | Yes |
 | [test_gemma3_vision](../support/evidence/f-astra3-gemma3-vision-profile-20261218.en.md) | 276152.0 (qh04) | 276281.0 (qh06) | Both templates matched the required 80-character prefix | No |
 | [test_gemma4](../support/evidence/f-astra3-gemma4-vision-profile-20261218.en.md) | 276674.0 (qh06) | 277336.0 (qh04) | Printed kitten description without an equality assertion | No |
@@ -346,10 +350,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.en.md) | `test_doc_owl2` | `278567.0` | Passed | — |
 | [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.en.md) | `test_internvl2_5_mpo` | `278951.0` | Passed | Passed · `306550.0` → `319947.0` · [Native phase only · ordered softmax](../support/evidence/mpo-video-l2-319947.en.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) | `test_internvl2_5_mpo` | `279267.0` | Passed | Passed · `274612.0` → `279267.0` |
-| [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | `test_paligemma2` | `281915.0` | Passed | — |
-| [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md) | `test_paddle_ocr_1_5` | `282659.0` | Passed | — |
-| [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.en.md) | `test_glm_ocr` | `282807.0` | Passed | — |
-| [gemma-3n-E2B-it](../support/evidence/f-astra3-gemma3n-profile-20261220.en.md) | `test_gemma3n` | `282962.0` | Passed | — |
 
 A dash means no L2 pass is recorded for this profile. Only the successful native phase of 269091.0 is reused. Its job failed on an earlier candidate.
 
@@ -533,7 +533,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 264 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 268 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -816,6 +816,10 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_phi4_vision` · [Reviewed evidence](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_sailvl2` · [Reviewed evidence](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_sensenova_si` · [Reviewed evidence](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_glm_ocr` · [Reviewed evidence](../support/evidence/f-astra3-glm-ocr-profile-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_paligemma2` · [Reviewed evidence](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_paddle_ocr_1_5` · [Reviewed evidence](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_gemma3n` · [Reviewed evidence](../support/evidence/f-astra3-gemma3n-profile-20261220.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1155,7 +1159,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 264, L2 143, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 268, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

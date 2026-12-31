@@ -729,10 +729,6 @@ def repaired_templates(lock):
             ('DocOwl2', 'f-astra3-docowl2-attention-profile-20261219'),
             ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
-            ('paligemma2-3b-ft-docci-448', 'f-astra3-paligemma2-profile-20261220'),
-            ('PaddleOCR-VL-1.5', 'f-astra3-paddleocr-vl15-profile-20261220'),
-            ('GLM-OCR', 'f-astra3-glm-ocr-profile-20261220'),
-            ('gemma-3n-E2B-it', 'f-astra3-gemma3n-profile-20261220'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
@@ -813,6 +809,34 @@ def repaired_l2_steps(lock):
             raise ValueError('Review paired numerical evidence: ' + stem)
         steps[stem] = (native['step'], step)
     return steps
+
+
+def versioned_vision_pairs():
+    return json.loads((ROOT / 'support/evidence/vision-version-pairs-20261231.json').read_text())
+
+
+def verify_versioned_vision(lock, inventory):
+    digest = hashlib.sha256((ROOT / 'upstream/snapshot/tests/test_align/test_template/test_vision.py').read_bytes()).hexdigest()
+    for node, item in versioned_vision_pairs().items():
+        evidence = json.loads((ROOT / item['file']).read_text())
+        n, j = evidence['native'], evidence['jittor']
+        a, b = item['runs']
+        if not (node == evidence['node_id'] == item['node'] and node in inventory['groups']['F']['cuda']
+                and item['source'] == n['test_sha256'] == j['test_sha256'] == digest
+                and evidence['upstream_commit'] == lock['commit'] and item['model'] == evidence['model']
+                and n['manifest_sha256'] == j['manifest_sha256'] and n['media'] == j['media']
+                and n['model_revision'] == j['model_revision'] and a['version'] == b['version']
+                and j['fallback_before'] == j['fallback_after'] == 0
+                and all(run['step'] == row['step'] and run['host'] == row['host']
+                        and run['allocated_gpu_count'] == row['gpus'] == 1 and run['transformers'] == row['version']
+                        and run['hashes']['receipt.json'] == row['receipt'] and run['hashes']['junit.xml'] == row['junit']
+                        and run['hashes']['raw.log'] == row['raw'] for run, row in [(n, a), (j, b)])):
+            raise ValueError('Check vision version profile ' + node)
+        if node.endswith('::test_gemma3n'):
+            if b['step'] != '282962.0' or item['characters'] != 200 or a['reply'] == b['reply']:
+                raise ValueError('Check Gemma3n instrumented prefix')
+        elif a['reply'] != item['asserted'] or b['reply'] != item['asserted']:
+            raise ValueError('Check full vision reply ' + node)
 
 
 def vision_pairs():
@@ -1154,6 +1178,7 @@ def accepted_unit_totals(lock):
             and all(r['allocated_gpu_count'] == 1
                     and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
         raise ValueError('Check Janus-Pro-7B full text assertion')
+    verify_versioned_vision(lock, data)
     verify_vision_pairs(lock, data)
     image = json.loads((ROOT / 'support/evidence/qwen25-image-313798.json').read_text())
     path = 'tests/test_align/test_vllm_vlm.py'
@@ -1471,6 +1496,18 @@ def unit_lines(registry,lock,english):
                if english else '每个 Step 使用一张 RTX 4090。跨端对照范围为 Swift 日志中的回复。仅按原例验收，未计模型 L2、训练或性能。'), '',
               ('| Test | Native | Jittor | Original check | Same replies across backends |' if english else
                '| 用例 | 原生 | Jittor | 原例核查 | 跨端回复相同 |'), '|---|---|---|---|---|']
+    for node, pair in versioned_vision_pairs().items():
+        link = '../' + pair['file'].removesuffix('.json') + ('.en.md' if english else '.md')
+        a, b = pair['runs']
+        steps = [r['step'] + ' (' + r['host'].removeprefix('cscg-') + ')' for r in (a, b)]
+        if node.endswith('::test_gemma3n'):
+            check = ('200-character prefix with read-only hooks. 282934.0 failed without hooks' if english
+                     else '带只读钩子的 200 字符前缀。无钩子 282934.0 失败')
+            same = 'No' if english else '否'
+        else:
+            check = str(pair['characters']) + (' characters, full reply' if english else ' 字符全文')
+            same = 'Yes' if english else '是'
+        lines.append(f"| [{node.split('::')[-1]}]({link}) | {steps[0]} | {steps[1]} | {check} · Transformers {a['version']} | {same} |")
     for node, pair in vision_pairs().items():
         suffix = '.en.md' if english else '.md'
         link = '../' + pair['file'].removesuffix('.json') + suffix
@@ -2042,6 +2079,7 @@ def unit_lines(registry,lock,english):
         lines += [f'<a id="host-{name}"></a>', '',
                   f"[`{row['nodeid']}`](../{evidence}) · {row.get('step', row.get('run'))} · {label}", '']
     paired_pages = {r['file'].removesuffix('.json') + '.md' for r in vision_pairs().values()}
+    paired_pages.update(r['file'].removesuffix('.json') + '.md' for r in versioned_vision_pairs().values())
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
         if english and (evidence.startswith('support/evidence/cuda-unit-') or evidence in paired_pages):
