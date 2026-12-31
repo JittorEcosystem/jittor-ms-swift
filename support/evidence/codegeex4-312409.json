@@ -1,0 +1,51 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_codegeex4",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "scope": "Repaired template runs only. No score, general coding quality or speed claim.",
+  "runs": [
+    {
+      "step": "312408.0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "backend": "native",
+      "fallback": null,
+      "tokens": [
+        12,
+        32,
+        9,
+        128
+      ],
+      "sha256": {
+        "receipt.json": "592cff6a9e1db44453a4dc50db1f4bddc877513e59c9274c79bd380d9766ce8e",
+        "state.json": "936b7c228282152b27b14a6dde085de7e9679650d0f1e62a55b22f07f8f57448",
+        "source-check": "96090b796573071d7ba8670239bf338bdcf0c3f01fe89e9ebd33d16c76bdebbd",
+        "junit.xml": "121fda4668e8dcf65471fcfc1e9d4bf46587a093d089ef6d9cc0f5755d257858",
+        "raw.log": "84538bea6490bd73ac37039fa9d0f7e8b01bf1cb476c0cb54932c4c901de7d85",
+        "step-full.txt": "f217f92f607b47860d89ac5614d699fb937acfa13d7fdd1958b9684a64087830"
+      }
+    },
+    {
+      "step": "312409.0",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "backend": "jittor",
+      "fallback": 0,
+      "tokens": [
+        12,
+        26,
+        9,
+        128
+      ],
+      "sha256": {
+        "receipt.json": "edf7d3e075cd7e9f87dd70a70988ae9c36157bb7ae4446f308c26559abc08ace",
+        "state.json": "c5040beeda962691d2a8db034525519bafd2114a39831f4bc45b0e7ae213e8f4",
+        "source-check": "96090b796573071d7ba8670239bf338bdcf0c3f01fe89e9ebd33d16c76bdebbd",
+        "junit.xml": "1b51c7da07093641781a958a80cb1af9595a022638dd87dc8fcd8926bee37316",
+        "raw.log": "ee6489e1c58d311f1a27c55ac9e1afe0761503f4b91cb48a8988f773c1b0d2d6",
+        "step-full.txt": "489b7c048a9785668114d6dd3ad6ba0ad12ee93196645faf620f48e63fb239c2"
+      }
+    }
+  ]
+}

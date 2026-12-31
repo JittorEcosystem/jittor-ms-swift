@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 327 | 219 | 108 | 239 | 142 | 10 | 33 |
+| 634 | 328 | 220 | 108 | 239 | 142 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -73,6 +73,8 @@ The two archived Swift steps reproduced 173,279 and 177,709 scores outside toler
 <a id="prefix-scores-312319"></a>
 
 ### Scores at matching prefixes
+
+[CodeGeeX4 template results](../support/evidence/e-astra2-codegeex4-profile-20261218.en.md) cover the two original template flows only. Both Jinja responses reached the token limit.
 
 [Eight archived requests](../support/evidence/prefix-scores-312319.json) cover 311 generation steps with matching inputs. Each of the six jobs used one RTX 4090. All eight requests showed differences beyond the diagnostic threshold at the first token. Only the eighth token of the second CodeGeeX4 request had a different top prediction. Comparison stopped there for that request. These results do not establish L2 parity.
 
@@ -285,7 +287,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) | `test_minicpm` | `274291.1` | Passed · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed | — |
-| [CodeGeeX4](../support/evidence/e-astra2-codegeex4-profile-20261218.en.md) | `test_codegeex4` | `275342.0` | Passed | — |
 | [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.en.md) | `test_mimo` | `275377.0` | Passed | — |
 | [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) | `test_telechat2` | `279415.0` | Passed | — |
 | [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.en.md) | `test_chatglm4` | `275416.0` | Passed | — |

@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 327 | 219 | 108 | 239 | 142 | 10 | 33 |
+| 634 | 328 | 220 | 108 | 239 | 142 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -73,6 +73,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 <a id="prefix-scores-312319"></a>
 
 ### 同一输入前缀下的分数对照
+
+[CodeGeeX4 模板验收](../support/evidence/e-astra2-codegeex4-profile-20261218.md) 仅覆盖两种模板的原始流程。两端 Jinja 回复均达到生成上限。
 
 [八轮归档请求](../support/evidence/prefix-scores-312319.json) 共覆盖 311 个输入前缀一致的生成步骤。每个作业使用一张 RTX 4090。八轮在生成首个词元时均有分数超出诊断阈值。仅 CodeGeeX4 第二轮的第 8 个词元出现最高分预测分歧，该轮对照止于此处。三项均未通过 L2。
 
@@ -285,7 +287,6 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 | [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.md) | `test_minicpm` | `274291.1` | 通过 · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.md) | `test_internlm3` | `274404.0` | 通过 | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) | `test_internlm` | `274437.0` | 通过 | — |
-| [CodeGeeX4](../support/evidence/e-astra2-codegeex4-profile-20261218.md) | `test_codegeex4` | `275342.0` | 通过 | — |
 | [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.md) | `test_mimo` | `275377.0` | 通过 | — |
 | [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.md) | `test_telechat2` | `279415.0` | 通过 | — |
 | [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.md) | `test_chatglm4` | `275416.0` | 通过 | — |

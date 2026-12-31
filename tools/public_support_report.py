@@ -716,7 +716,6 @@ def repaired_templates(lock):
             ('MiniCPM4', 'e-astra3-minicpm4-profile-20261217'),
             ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
-            ('CodeGeeX4', 'e-astra2-codegeex4-profile-20261218'),
             ('MiMo-7B-RL-0530', 'e-astra2-mimo-profile-20261218'),
             ('TeleChat2-7B-32K', 'e-astra2-telechat2-profile-20261219'),
             ('ChatGLM4', 'e-astra2-chatglm4-profile-20261218'),
@@ -966,6 +965,13 @@ def accepted_unit_totals(lock):
     verify_r1_tool(lock, data)
     source = 'tests/test_align/test_template/test_llm.py'
     digest = hashlib.sha256((ROOT / 'upstream/snapshot' / source).read_bytes()).hexdigest()
+    code = json.loads((ROOT / 'support/evidence/codegeex4-312409.json').read_text())
+    a, b = code['runs']
+    if not (code['nodeid'] == source + '::test_codegeex4' and code['nodeid'] in data['groups']['E']['cuda']
+            and code['source_sha256'] == digest and a['step'] == '312408.0' and b['step'] == '312409.0'
+            and a['backend'] == 'native' and b['backend'] == 'jittor' and b['fallback'] == 0
+            and all(r['gpu_count'] == 1 and len(r['tokens']) == 4 for r in (a, b))):
+        raise ValueError('Check CodeGeeX4 template receipts')
     for name, stem, native_step, candidate_step in [
             ('test_gemma3', 'f-astra3-gemma3-llm-profile-20261219', '247822.0', '278070.0'),
             ('test_gpt_oss', 'a-gpt-oss-profile-313733', '313435.0', '313733.0')]:
@@ -1136,6 +1142,8 @@ def unit_lines(registry,lock,english):
                if english else '[三次候选补测](../support/evidence/janus-variants-322076.json) 的两个词元均与原生一致。CUDA 13（318715.0）、关闭 BF16 低精度归约（320939.0）和标准 FlashAttention 入口（322076.0）分别有 2,592、2,641、780 项分数超差。原候选的超差数量仍最少（41 项），均未通过 L2。'), '']
     lines += ['<a id="prefix-scores-312319"></a>', '',
               '### ' + ('Scores at matching prefixes' if english else '同一输入前缀下的分数对照'), '',
+              ('[CodeGeeX4 template results](../support/evidence/e-astra2-codegeex4-profile-20261218.en.md) cover the two original template flows only. Both Jinja responses reached the token limit.'
+               if english else '[CodeGeeX4 模板验收](../support/evidence/e-astra2-codegeex4-profile-20261218.md) 仅覆盖两种模板的原始流程。两端 Jinja 回复均达到生成上限。'), '',
               ('[Eight archived requests](../support/evidence/prefix-scores-312319.json) cover 311 generation steps with matching inputs. '
                'Each of the six jobs used one RTX 4090. All eight requests showed differences beyond the diagnostic threshold at the first token. '
                'Only the eighth token of the second CodeGeeX4 request had a different top prediction. Comparison stopped there for that request. '
