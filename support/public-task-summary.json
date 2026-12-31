@@ -885,6 +885,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_llm.py::test_minicpm",
         "evidence": "support/evidence/e-astra3-minicpm4-profile-20261217.md"
+      },
+      {
+        "nodeid": "tests/deploy/test_dataset.py::test_vllm_origin",
+        "evidence": "support/evidence/cuda-unit-324807.md"
       }
     ],
     "additional_cuda_l2": [
