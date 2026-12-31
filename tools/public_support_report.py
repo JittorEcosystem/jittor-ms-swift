@@ -548,7 +548,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{prefix_label}]({validation}#prefix-scores-312319)'
     mx_label = 'GPT-OSS · score differences and offline compilation' if english else 'GPT-OSS · 分数差异与离线编译'
     cuda_cell += f'<br>[{mx_label}]({validation}#gpt-oss-check-313733)'
-    qvl_lm = 'Qwen-VL · LMDeploy score differences' if english else 'Qwen-VL · LMDeploy 分数差异'
+    qvl_lm = 'Qwen-VL · LMDeploy caption equality and score differences' if english else 'Qwen-VL · LMDeploy 图像描述相等及分数差异'
     cuda_cell += f'<br>[{qvl_lm}]({validation}#qvl-lmdeploy-311553)'
     valley_label = 'Valley image · matching replies, scores differ' if english else 'Valley 图像 · 回复一致，分数仍有差异'
     cuda_cell += f'<br>[{valley_label}]({validation}#valley-image-318087)'
@@ -1241,6 +1241,21 @@ def accepted_unit_totals(lock):
                 and review['same_text'] == (name == 'deepseek_vl_v2')
                 and all(result[side][f] in page for side in ('native', 'candidate') for f in ('junit.xml', 'receipt.json'))):
             raise ValueError('Check DeepSeek vLLM pair ' + node)
+    qvl = json.loads((ROOT / 'support/evidence/qvl-numbered-324222.json').read_text())
+    qvl_source = ROOT / 'upstream/snapshot/tests/test_align/test_lmdeploy_vlm.py'
+    nr, jr, extra = qvl['runs']
+    if not (qvl['nodeid'] == 'tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl'
+            and qvl['nodeid'] in data['groups']['G']['cuda'] and qvl['upstream_commit'] == lock['commit']
+            and qvl['source_sha256'] == hashlib.sha256(qvl_source.read_bytes()).hexdigest()
+            and [r['step'] for r in qvl['runs']] == ['311553.0', '311520.0', '324222.0']
+            and [r['input_lengths'] for r in qvl['runs']] == [[285, 285], [280, 285], [285]]
+            and all(r['gpu_count'] == 1 for r in qvl['runs']) and qvl['candidate_fallback'] == 0
+            and nr['sha256']['junit.xml'] == '4d4265bf68a8074282e8d1a28d1ddd812a6a857db3ecdd91640d789e45081dba'
+            and jr['sha256']['junit.xml'] == '8fc14d1ce5c62fab6f3e1082728b41002c5deed2328fbf208e6cda2031f04cff'
+            and extra['role'] == 'numbered pipeline only' and 'junit.xml' not in extra['sha256']
+            and extra['reply_sha256'] == jr['reply_sha256'] and qvl['candidate_pipeline_scores_equal_archived_swift']
+            and not qvl['numerical_credit'] and not qvl['performance_credit']):
+        raise ValueError('Check Qwen-VL LMDeploy template receipts')
     templates = json.loads((ROOT / 'support/evidence/vision-template-pairs-1231.json').read_text())
     test_path = 'tests/test_align/test_template/test_vision.py'
     source = hashlib.sha256((ROOT / 'upstream/snapshot' / test_path).read_bytes()).hexdigest()
@@ -1517,6 +1532,16 @@ def unit_lines(registry,lock,english):
                '460 项模型状态和 128 个生成词元均与原生 313435.0 一致。按原 FP32 口径，25,739,264 个分数中超差项降至 9,268,067。'
                'FP64 复核仍有 9,265,725 项超差。最大绝对差增至 5.13427734375，出现在第 80 步。L2 仍未通过。'), '']
     lines += ['<a id="qvl-lmdeploy-311553"></a>', '', '### Qwen-VL-Chat · LMDeploy', '',
+              ('[CUDA v2 receipts](../support/evidence/qvl-numbered-324222.json) cover the original assertion that the pipeline and Swift captions match within each backend. '
+               'Native 311553.0 and candidate 311520.0 passed pytest on qh10. Both identified a grey and white kitten. Only the native reply mentioned blue eyes. '
+               'After an import failure in 324214.0, candidate 324222.0 on qh04 reused the original cache and ran only the pipeline with the picture number restored. '
+               'Its 285 input tokens, 14 generated tokens and finite scores matched the archived Swift path. Each step used one RTX 4090. Candidate fallback count was zero. '
+               'This adds no pytest run or cross-backend numerical credit. The test requires no training, recovery or performance measurement.'
+               if english else '[CUDA v2 回执](../support/evidence/qvl-numbered-324222.json) 按原例验收各端管线与 Swift 图像描述相等。'
+               '原生 311553.0 和候选 311520.0 均在 qh10 通过原始 pytest。两端均识别出灰白小猫，原生另提到蓝眼睛。'
+               '324214.0 导入失败后，候选 324222.0 在 qh04 复用原缓存，仅补测恢复图片编号的管线。'
+               '285 个输入词元、14 个生成词元和全部有限分数均与已存 Swift 路径一致。各步使用单张 RTX 4090，候选零回退。'
+               '补测不新增 pytest 次数或跨端数值通过记录。原例无训练、恢复或性能要求。'), '',
               ('[Archived scores](../support/evidence/qvl-lmdeploy-311553.json) for `test_lmdeploy_vlm.py::test_qwen_vl` come from native 311553.0 and candidate 311520.0, each on one RTX 4090. '
                'The configurations differed. Swift input IDs and image ranges matched. The first 12 generated tokens agreed. Token 13 differed, so the comparison stops at that step. '
                'The FP64 check above flagged 1,210,165 / 1,975,168 scores, including 118,577 at step 1. The pipeline inputs had 285 and 280 tokens and were excluded. Cross-backend L2 remains open.'
