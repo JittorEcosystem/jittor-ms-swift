@@ -617,7 +617,7 @@ def support(registry,titles,lock,english):
     ds_label = 'DeepSeek-VL image request L2' if english else 'DeepSeek-VL 图像请求 L2'
     omni_label = 'Omni component and reduction checks' if english else 'Omni 组件与求和对照'
     cuda_cell += f'<br>[{omni_label}]({validation}#omni-text-component)'
-    realworld_label = 'RealWorldQA per-item agreement' if english else 'RealWorldQA 十题逐题核对'
+    realworld_label = 'RealWorldQA pytest and per-item results' if english else 'RealWorldQA 原例与十题逐项核对'
     cuda_cell += f'<br>[{realworld_label}]({validation}#realworldqa-ten)'
     cuda_cell += f'<br>[{ds_label}]({validation}#deepseek-vl-response)'
     extra = 'GOT-OCR HF L1 and 12 vision layers' if english else 'GOT-OCR HF 补充 L1 与 12 层视觉对照'
@@ -2172,6 +2172,8 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="realworldqa-ten"></a>', '',
               ('[RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Native step 284026.0 matched all ten predictions and scores from 280202.0. Numerical CUDA L2 remains open.'
                if english else '[RealWorldQA 质量复测](../support/evidence/g-astra2-realworldqa-20261220.md) 在 280202.0 单张 RTX 4090 上完成。候选端在评分前收到 10 份响应，答对 7 题，与原生总分一致。旧作业 254758.0 的 0 分记录保留，原生 284026.0 与候选 280202.0 的十题预测和判分逐项相同，数值 CUDA L2 仍待验证。')]
+    lines += ['', ('[Official pytest 324847.0](../support/evidence/realworldqa-pytest-324847.json) passed on one RTX 4090 with the same adapted Swift profile and a 1,200-second loopback timeout. All ten responses arrived before scoring. Predictions and scores matched native 284026.0 item by item (7/10). The parent and server at shutdown each recorded zero fallbacks. A semaphore cleanup warning followed shutdown. This supplements the existing functional result.'
+                   if english else '[官方 pytest 324847.0](../support/evidence/realworldqa-pytest-324847.json) 沿用上述 Swift 适配配置，回环请求超时为 1200 秒，在单张 RTX 4090 上通过。评分前收到全部十条回复，预测和判分与原生 284026.0 逐题相同，答对七题。父进程和服务关闭时的回退计数均为零。关闭后出现信号量清理警告。仅补充已有功能证据。')]
     lines += ['', ('[ChatGLM4 layer 0](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · Ordered reduction in 293074.0 and CUDA rsqrtf in 293095.0 matched all 741,888 first-layer QKV values with fused bias. Segmented attention and layer output matched bit for bit in 293453.0 and 293490.0. Full L2 remains open.'
                    if english else '[ChatGLM4 首层](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · 293074.0 调整归约顺序，293095.0 使用 CUDA rsqrtf，配合融合偏置后首层 741,888 个 QKV 值逐位一致。293453.0 与 293490.0 分段回放的注意力和首层输出逐位一致。完整 L2 仍未通过。')]
     lines += ['', '<a id="omni-text-component"></a>', '',

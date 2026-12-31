@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 376 | 268 | 108 | 278 | 143 | 10 | 33 |
+| 634 | 376 | 268 | 108 | 279 | 143 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -511,6 +511,8 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [RealWorldQA 质量复测](../support/evidence/g-astra2-realworldqa-20261220.md) 在 280202.0 单张 RTX 4090 上完成。候选端在评分前收到 10 份响应，答对 7 题，与原生总分一致。旧作业 254758.0 的 0 分记录保留，原生 284026.0 与候选 280202.0 的十题预测和判分逐项相同，数值 CUDA L2 仍待验证。
 
+[官方 pytest 324847.0](../support/evidence/realworldqa-pytest-324847.json) 沿用上述 Swift 适配配置，回环请求超时为 1200 秒，在单张 RTX 4090 上通过。评分前收到全部十条回复，预测和判分与原生 284026.0 逐题相同，答对七题。父进程和服务关闭时的回退计数均为零。关闭后出现信号量清理警告。仅补充已有功能证据。
+
 [ChatGLM4 首层](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · 293074.0 调整归约顺序，293095.0 使用 CUDA rsqrtf，配合融合偏置后首层 741,888 个 QKV 值逐位一致。293453.0 与 293490.0 分段回放的注意力和首层输出逐位一致。完整 L2 仍未通过。
 
 <a id="omni-text-component"></a>
@@ -544,7 +546,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 278 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 279 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -841,6 +843,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_vision.py::test_qwen3_vl` · [复核证据](../support/evidence/f-astra3-qwen3-vl-profile-20261218.md)
 - `tests/test_align/test_template/test_llm.py::test_telechat2` · [复核证据](../support/evidence/e-astra2-telechat2-profile-20261219.md)
 - `tests/test_align/test_template/test_llm.py::test_minicpm` · [复核证据](../support/evidence/e-astra3-minicpm4-profile-20261217.md)
+- `tests/deploy/test_dataset.py::test_vllm_origin` · [复核证据](../support/evidence/cuda-unit-324807.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.md)
@@ -1180,7 +1183,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 278, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 279, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

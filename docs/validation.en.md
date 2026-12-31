@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 376 | 268 | 108 | 278 | 143 | 10 | 33 |
+| 634 | 376 | 268 | 108 | 279 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -511,6 +511,8 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 [RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Native step 284026.0 matched all ten predictions and scores from 280202.0. Numerical CUDA L2 remains open.
 
+[Official pytest 324847.0](../support/evidence/realworldqa-pytest-324847.json) passed on one RTX 4090 with the same adapted Swift profile and a 1,200-second loopback timeout. All ten responses arrived before scoring. Predictions and scores matched native 284026.0 item by item (7/10). The parent and server at shutdown each recorded zero fallbacks. A semaphore cleanup warning followed shutdown. This supplements the existing functional result.
+
 [ChatGLM4 layer 0](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · Ordered reduction in 293074.0 and CUDA rsqrtf in 293095.0 matched all 741,888 first-layer QKV values with fused bias. Segmented attention and layer output matched bit for bit in 293453.0 and 293490.0. Full L2 remains open.
 
 <a id="omni-text-component"></a>
@@ -544,7 +546,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 278 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 279 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -841,6 +843,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_qwen3_vl` · [Reviewed evidence](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md)
 - `tests/test_align/test_template/test_llm.py::test_telechat2` · [Reviewed evidence](../support/evidence/e-astra2-telechat2-profile-20261219.en.en.md)
 - `tests/test_align/test_template/test_llm.py::test_minicpm` · [Reviewed evidence](../support/evidence/e-astra3-minicpm4-profile-20261217.en.en.md)
+- `tests/deploy/test_dataset.py::test_vllm_origin` · [Reviewed evidence](../support/evidence/cuda-unit-324807.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1180,7 +1183,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 278, L2 143, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 279, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
