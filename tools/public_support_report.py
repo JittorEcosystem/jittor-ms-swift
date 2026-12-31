@@ -2123,6 +2123,15 @@ def unit_lines(registry,lock,english):
                '[316578.0](../support/evidence/align-cast-316578.json) 确认磁盘投影权重为 BF16，加载器赋值前后均为 FP32。'
                'BF16 投影已逐位一致。在内存中对齐 131 个视觉参数的精度后，首个视觉块的输出仍有差异，'
                '损失为 1.808219，未更新参数。[317239.0](../support/evidence/align-frequency-317239.json) 在全量对齐层首批前向前重新初始化三个全零旋转频率缓冲区，148 个 FP32 值均与原生一致。10 个输入字段相同，未更新参数。损失降至 0.575342，原生为 0.571305，首个视觉块输出仍不同。两项单卡对照均保留在 L1。')]
+    lines += ['', ('[Vision training failures](../support/evidence/freeze-vit-325009.json) · Neither Jittor run with one data worker completed the first step. '
+                   'Single-GPU LoRA 324811.0 and dual-GPU full training 325009.0 crashed during checkpoint RNG capture while another thread prepared position IDs. '
+                   'With serial loading, LoRA exhausted memory on one GPU (324862.0). On two GPUs the rotary concatenation tried to write a cuda:1 value into a cuda:0 destination (324976.0). '
+                   'Before full training, all 385 trainable tensor names and element counts matched PyTorch. Both language frequency buffers matched FP32 zeros. '
+                   'None of the 20 visual frequencies fell in (0, 1]. The traces do not establish the cause of the crashes.'
+                   if english else '[视觉主干训练失败记录](../support/evidence/freeze-vit-325009.json) · Jittor 使用一个数据加载线程时，单卡 LoRA 324811.0 和双卡全量训练 325009.0 均未完成第一步。'
+                   '两次崩溃时主线程都在为梯度检查点保存随机数状态，另一线程正在准备位置索引。'
+                   '串行加载时，单卡 LoRA 324862.0 显存不足，双卡 LoRA 324976.0 在拼接旋转频率时尝试将 cuda:1 的值写入 cuda:0。'
+                   '全量训练前的 385 个可训练张量名称和元素数均与 PyTorch 一致。语言侧两个频率缓冲区的摘要均匹配 FP32 全零数组，视觉侧 20 个频率均不在 (0, 1] 内。现有调用栈无法确定崩溃原因。')]
     lines += ['', ('[Full Aligner label counts](../support/evidence/align-label-counts-315641.json) were reconstructed offline with the training template for all 38 examples. '
                    'The first four issued microbatches shared two of eight examples. They contained 146 supervised tokens on native (315641.0) and 1,280 on Jittor (315713.0). '
                    'Only the first microbatch ran forward, with 30 and 449 supervised tokens respectively. Its label hashes matched the reconstruction on both sides. '

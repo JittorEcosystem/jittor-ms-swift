@@ -1,0 +1,165 @@
+{
+  "source_sha256": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "reference_steps": [
+    "324801.0",
+    "324945.0"
+  ],
+  "model": "Qwen/Qwen2-VL-7B-Instruct",
+  "revision": "ddf2be4",
+  "jittor": "2.0.2",
+  "transformers": "5.13.0",
+  "gpu": "RTX 4090",
+  "runs": {
+    "324811.0": {
+      "node": "tests/train/test_freeze.py::test_lora_vit",
+      "host": "cscg-qh04",
+      "gpu_count": 1,
+      "elapsed_seconds": 998,
+      "slurm_exit": "1:0",
+      "data_workers": 1,
+      "first_failure": "segfault",
+      "fallback_before": 0,
+      "fallback_after": null,
+      "sampled_peak_MiB": [
+        16696
+      ],
+      "sha256": {
+        "raw.log": "d8bc99587302e0ad802b80fc3bf584def6031c7b9e41c082b2941e3f00853301",
+        "receipt.json": "a1fb8ab5288e235c3cc3d87a169f420e8289395d925aa4730ca1b3d539c11701",
+        "memory.csv": "4a1d457b9eebea407e4a3c581e5eca339f5faf86600739878cffbbf6651321eb"
+      }
+    },
+    "324862.0": {
+      "node": "tests/train/test_freeze.py::test_lora_vit",
+      "host": "cscg-qh06",
+      "gpu_count": 1,
+      "elapsed_seconds": 1501,
+      "slurm_exit": "1:0",
+      "data_workers": 0,
+      "first_failure": "oom",
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "sampled_peak_MiB": [
+        24080
+      ],
+      "sha256": {
+        "raw.log": "3c07de5ac2342f7d74c1511e4c61dc46564110c5a3817b02cafda099a386b46f",
+        "receipt.json": "b546b5ecf6b816a5f844d22cedb0066c426f740eef6e97c95f71d24c2e7d45f2",
+        "memory.csv": "81901889e66e2d33c3d756f84cff1b54e014c1f7895ec1e7814a9dec729e5d30",
+        "junit.xml": "f45a4aede304cdb5c608577ca3c135e3f3d969c23e221a3f5e57b6982a5b676d"
+      }
+    },
+    "324976.0": {
+      "node": "tests/train/test_freeze.py::test_lora_vit",
+      "host": "cscg-qh04",
+      "gpu_count": 2,
+      "elapsed_seconds": 1057,
+      "slurm_exit": "1:0",
+      "data_workers": 0,
+      "first_failure": "concat",
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "sampled_peak_MiB": [
+        8266,
+        9194
+      ],
+      "sha256": {
+        "raw.log": "ca83901582146cd37117e979674e7388a2aa26148a4807f32ccbc1356cf9bd5c",
+        "receipt.json": "6ed0fa552ea05d3c7537b781a77f77cdefecb14d9bca73d212f4d996b443fd30",
+        "memory.csv": "2de95c0c4d1532e8935a15409ce504c3829f2b071e5ae2b29b23ebf43fd46791",
+        "junit.xml": "895691cd90ba2eb4986c8ad9fe2e94fb4571f4bfba0e4f07f05a1921af52b6fb"
+      }
+    },
+    "325009.0": {
+      "node": "tests/train/test_freeze.py::test_full_vit",
+      "host": "cscg-qh04",
+      "gpu_count": 2,
+      "elapsed_seconds": 876,
+      "slurm_exit": "1:0",
+      "data_workers": 1,
+      "first_failure": "segfault",
+      "fallback_before": 0,
+      "fallback_after": null,
+      "sampled_peak_MiB": [
+        8018,
+        9174
+      ],
+      "sha256": {
+        "raw.log": "77ef3a134e82a2c04bdb8bab090f3c89324de6b2d8bed43a81cc70f1e90012a2",
+        "receipt.json": "cd21e9ec753775403af0480472416f6d928496811ecd9db02a065539ef4faa61",
+        "memory.csv": "510994393087bd56a1775be196fbbbb015baa7eb9223f5ee2dd019d9627b6069"
+      }
+    }
+  },
+  "accepted": false,
+  "scope": "Unmodified test source. Single GPU visibility restricted to allocation. Serial data loading set workers to zero. No training completion, recovery, quality or speed credit.",
+  "lora_check": "Rank 8 target patterns from the native LoRA run applied to the native full vision dimensions predict 256 trainable factors totaling 5242880 parameters. All three candidate receipts match by name and element count. The printed 156 input IDs and labels (13 supervised positions) agree. Full batch equality was not measured.",
+  "two_gpu_map": {
+    "model.visual": 0,
+    "model.language_model.embed_tokens": 0,
+    "model.language_model.layers.0": 0,
+    "model.language_model.layers.1": 0,
+    "model.language_model.layers.2": 0,
+    "model.language_model.layers.3": 0,
+    "model.language_model.layers.4": 0,
+    "model.language_model.layers.5": 0,
+    "model.language_model.layers.6": 0,
+    "model.language_model.layers.7": 0,
+    "model.language_model.layers.8": 0,
+    "model.language_model.layers.9": 0,
+    "model.language_model.layers.10": 0,
+    "model.language_model.layers.11": 1,
+    "model.language_model.layers.12": 1,
+    "model.language_model.layers.13": 1,
+    "model.language_model.layers.14": 1,
+    "model.language_model.layers.15": 1,
+    "model.language_model.layers.16": 1,
+    "model.language_model.layers.17": 1,
+    "model.language_model.layers.18": 1,
+    "model.language_model.layers.19": 1,
+    "model.language_model.layers.20": 1,
+    "model.language_model.layers.21": 1,
+    "model.language_model.layers.22": 1,
+    "model.language_model.layers.23": 1,
+    "model.language_model.layers.24": 1,
+    "model.language_model.layers.25": 1,
+    "model.language_model.layers.26": 1,
+    "model.language_model.layers.27": 1,
+    "model.language_model.norm": 1,
+    "model.language_model.rotary_emb": 1,
+    "lm_head": 1
+  },
+  "stack": "Qwen2VLRotaryEmbedding.forward concatenated the same freqs tensor twice. The first slice [0:64] of the scratch destination on cuda:0 rejected the value on cuda:1. The active placement at allocation was not traced.",
+  "full_before_training": {
+    "step": "325009.0",
+    "trainable_names_and_counts_equal_to": "324945.0",
+    "trainable_tensors": 385,
+    "trainable_elements": 631183360,
+    "rotary": {
+      "model.visual.rotary_pos_emb.inv_freq": {
+        "device": "cuda:0",
+        "count": 20,
+        "valid": 0,
+        "sha256": "b23b236ca1181c94c25e9225163a74b067974ae9f873facd4c838d43ffe13a59",
+        "matches_fp32_zeros": false
+      },
+      "model.language_model.rotary_emb.inv_freq": {
+        "device": "cuda:1",
+        "count": 64,
+        "valid": 0,
+        "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+        "matches_fp32_zeros": true
+      },
+      "model.language_model.rotary_emb.original_inv_freq": {
+        "device": "cuda:1",
+        "count": 64,
+        "valid": 0,
+        "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+        "matches_fp32_zeros": true
+      }
+    },
+    "valid_definition": "Number of FP32 values in (0, 1]. Only digests and counts were saved. This check does not establish a cause of the forward failure."
+  },
+  "thread_stacks": "324811.0 and 325009.0 both reported the current thread at autograd/checkpoint.py:19 in _rng_snapshot (jt.sync_all). A separate loader thread was inside get_rope_index. Its top frames were where and get_vision_position_ids respectively. Neither trace proves a race. Final fallback counts were unavailable after both crashes.",
+  "oom": "324862.0 failed at gradient.sync requesting 4 MiB with 1 MiB free."
+}
