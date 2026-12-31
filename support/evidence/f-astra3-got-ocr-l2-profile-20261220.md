@@ -11,3 +11,9 @@
 `Transformers 5.13.0, CUDA 13, BF16, JITTOR_GOT_OCR_WELFORD=1, JITTOR_GOT_OCR_SOFTMAX=1, JITTOR_FLASH_ATTN_JITTOR=1, JITTOR_FLASH_ATTN_DIRECT_PACKED=0`
 
 [ff512877](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py) · [bcc7828ff](https://github.com/King-Wood-Shen/jittor/commit/bcc7828ff8401036f6acbc7f6ff5e09319bf7c5f) · [JSON](f-astra3-got-ocr-l2-profile-20261220.json) · [L1](f-astra3-got-ocr-profile-20261218.md)
+
+## CUDA v2 验收复核
+
+两端原 pytest 各在 qh04 使用一张 RTX 4090。原始日志中的数据集路径指向同一份独立 Swift 副本，归档复核时该副本的 532 个 Swift 文件和测试文件均与 ff512877 一致。289 个输入 ID、128 个生成 ID 及 217 字回复一致。原例只断言前 200 字符。
+
+[归档复核](ocr-archive.json)确认每端 74,150,400 个数值均有限且一致，其中包括 19,438,080 个分数。[加载对照](ocr-load-315536.json) 315536.0 和 315536.1 在 qh04 同一张 RTX 4090 上核对了 471 个参数和 2 个缓冲区，候选回退为零。仅上述配置计入 L1 和 L2，保留 275719.0 插值失败和 275834.0 投影差异。原例不涉及训练和恢复，无性能要求或性能声明，L3、L4 不适用。

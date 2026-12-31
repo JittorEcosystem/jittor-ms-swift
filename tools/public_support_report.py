@@ -755,7 +755,6 @@ def repaired_templates(lock):
             ('Ovis1.6-Llama3.2-3B', 'f-astra3-ovis16-siglip-profile-20261219'),
             ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
-            ('GOT-OCR HF', 'f-astra3-got-ocr-l2-profile-20261220'),
             ('OvisOCR2', 'f-astra3-ovisocr2-l2-profile-20261220'),
             ('paligemma2-3b-ft-docci-448', 'f-astra3-paligemma2-profile-20261220'),
             ('PaddleOCR-VL-1.5', 'f-astra3-paddleocr-vl15-profile-20261220'),
@@ -808,7 +807,6 @@ def repaired_l2_steps(lock):
             continue
         if stem not in {
             'f-astra3-internvl25-mpo-image-profile-20261219',
-            'f-astra3-got-ocr-l2-profile-20261220',
             'f-astra3-ovisocr2-l2-profile-20261220',
         }:
             continue
@@ -843,6 +841,31 @@ def repaired_l2_steps(lock):
             raise ValueError('Review paired numerical evidence: ' + stem)
         steps[stem] = (native['step'], step)
     return steps
+
+
+def verify_got_image(lock, inventory):
+    node = 'tests/test_align/test_template/test_vision.py::test_got_ocr_hf'
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'f-astra3-got-ocr-l2-profile-20261220.json').read_text())
+    archive = json.loads((evidence / 'ocr-archive.json').read_text())[node]
+    states = json.loads((evidence / 'ocr-load-315536.json').read_text())
+    state, = [row for row in states if row['node'] == node]
+    pair, native, jt = data['comparison'], data['native'], data['jittor']
+    source = ROOT / 'upstream/snapshot' / node.partition('::')[0]
+    if not (node in inventory['groups']['F']['cuda'] and data['node_id'] == node
+            and hashlib.sha256(source.read_bytes()).hexdigest() == 'dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0'
+            and data['upstream_commit'] == state['upstream'] == lock['commit']
+            and [native['step'], jt['step']] == archive['steps'] == ['279410.0', '280049.0']
+            and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+            and jt['fallback_before'] == jt['fallback_after'] == state['candidate_fallback'] == 0
+            and native['assets'] == jt['assets'] and len(jt['assets']) == 8
+            and data['full_model_L2_pass'] is True and pair['pass'] is True and not pair['errors']
+            and pair['atol'] == pair['rtol'] == 0.01 and pair['hashes_equal'] == pair['count'] == archive['arrays'] == 145
+            and archive['finite_equal'] == 74150400 and archive['logits'] == 19438080
+            and archive == state['prior'] and state['parameter']['count'] == 471 and state['buffer']['count'] == 2
+            and [r['step'] for r in state['runs']] == ['315536.0', '315536.1']
+            and all(r['exit'] == '0:0' and r['gpu'] == '1 × RTX 4090' for r in state['runs'])):
+        raise ValueError('Review GOT-OCR HF CUDA evidence')
 
 
 def verify_phi3_eager(lock, inventory):
@@ -938,6 +961,7 @@ def verify_qwen3_pinned(lock, inventory):
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_qwen3_pinned(lock, data)
+    verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
     verify_r1_tool(lock, data)
     source = 'tests/test_align/test_template/test_llm.py'
@@ -1584,8 +1608,10 @@ def unit_lines(registry,lock,english):
                    '按 FP32 先求均值再缩放，只有一个 FP32 总和能复现原生 315641.0 的损失，缩放前约为 83.410469。'
                    '仅将总和舍入到 BF16 得到 83.5，对应损失 0.571918。同一假设下，317239.0 的损失 0.575342 对应总和 84。'
                    '仅靠最后一次舍入无法解释差异。该计算未确定实际调用的内核，验收等级不变。')]
-    lines += ['', ('[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.'
-                   if english else '[GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。')]
+    lines += ['', ('[GOT-OCR HF CUDA v2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) · '
+                   'The recorded Transformers 5.13.0 configuration passed the original 200-character assertion and L2. '
+                   if english else '[GOT-OCR HF CUDA v2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) · '
+                   '记录的 Transformers 5.13.0 配置通过前 200 字符原断言及 L2。') + '`279410.0` → `280049.0`']
     lines += ['', ('[GOT-OCR input comparison](../support/evidence/got-ocr-inputs-275719.json) · Swift `ff512877` with Transformers 5.13.0 reproduced all 289 prompt IDs and identical 3,145,728 FP32 pixel values on both backends offline. '
                    'The 4.56.2 slow processor reproduced the BF16 input of 275774.0. Between 275774.0 and 275834.0, 9,388 pixel values changed across the same 1,808 tiles that changed at the first vision block input. '
                    'With identical pixels in 275834.0 and 279410.0, projection outputs differed at 476 elements, one outside tolerance. The repaired 280049.0 matched 279410.0 exactly at projection. No new CUDA pass.'
