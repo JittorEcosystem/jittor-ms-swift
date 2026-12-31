@@ -10,6 +10,8 @@ Jittor 2.0.2 · Transformers 5.13.0 · Qwen/Qwen2-VL-7B-Instruct `ddf2be4`
 
 [训练日志复核](align-first-sample.json)显示，两端使用 Transformers 5.13.0，打印样本的 156 个输入 ID 和标签一致。日志不足以确认整批相同。原生与 Jittor 的首步损失分别为 2.416 和 7.394，词元准确率分别为 50.68% 和 4.063%，训练汇总损失分别为 1.297 和 7.619。数值对齐尚未通过。
 
+[两个旋转位置编码模块的 CPU 对照](align-meta-317239.json)使用训练日志所列的 Jittor 源码版本。在 meta 上下文中，Transformers 用于识别设备的空张量报告 CPU，两个模块在 `post_init()` 时就被标记为已初始化。原生 PyTorch 此时推迟初始化。训练日志未记录这些标记，尚不能据此判定五步损失差异的成因。
+
 SHA-256
 
 - raw.log `e6dd3f8fe0346e116a6c4233534230c3df4bb07ade78383f8342ad2155e6f897`

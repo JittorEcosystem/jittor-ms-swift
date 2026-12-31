@@ -1,0 +1,43 @@
+{
+  "scope": "CPU only. Two Qwen2-VL rotary modules under the BF16 get_init_context. No model forward, parameter updates or acceptance change.",
+  "transformers": "5.13.0",
+  "jittor": "2.0.2",
+  "torch": "2.11.0+cu130",
+  "jittor_source": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+  "probe": "torch.tensor([]).device inside get_init_context, before and after post_init()",
+  "native": {
+    "device": "meta",
+    "module_flags_before": [
+      null,
+      null
+    ],
+    "module_flags_after": [
+      null,
+      null
+    ]
+  },
+  "candidate": {
+    "device": "cpu",
+    "module_flags_before": [
+      null,
+      null
+    ],
+    "module_flags_after": [
+      true,
+      true
+    ],
+    "meta_context_depth": 1,
+    "placement_backend": 0,
+    "explicit_meta_marker": false,
+    "fallback_count": 0
+  },
+  "mechanism": "In compat/torch/installers/tensor/method_api.py, _device returns CPU for placement_backend 0 before consulting the active meta stack. Transformers init_weights therefore runs inside post_init.",
+  "historical_control": "The three native CPU buffers after missing-key initialization match all 148 FP32 values from 315641.0 and the restored values in align-frequency-317239.json. Step 317239.0 recorded zero-filled buffers before restoration. It ran one forward without updates. Neither training step recorded the device probe.",
+  "sha256": {
+    "method_api.py": "41feaaa2317e3b1c09977c159a13d6f259d8b6f9e35d97558aa2d74302d6a42c",
+    "modeling_utils.py": "b440b5e30a7b9cd58beeaafa32d0d8da3aef6a6f88fe7f9999bb1065f722a9dc",
+    "meta_native.log": "80b0e46c4071f6e0853cc23426387af825a2ee9863dc690e0ceb4baad665d002",
+    "meta_placement.log": "9ddecccda747f91b6254c0f7dc8803df6aaf96d3967011c1abbb15452436ccfb",
+    "native_rotary.log": "edc7379d994eae6fd666dd3949675a747bbe4ab5209e05455a72f891002638d3"
+  }
+}

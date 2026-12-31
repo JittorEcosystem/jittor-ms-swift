@@ -10,6 +10,8 @@ The upstream test and assertions were unchanged. The run used local copies of th
 
 [Archived training logs](align-first-sample.json) show the same 156 input IDs and labels for the printed example under Transformers 5.13.0. The logs do not establish identical batches. First-step loss was 2.416 on PyTorch and 7.392 on Jittor. Token accuracy was 50.68% and 4.063%, respectively. The reported training losses were 1.297 and 7.611. Numerical parity remains unverified.
 
+A [CPU probe of the two rotary modules](align-meta-317239.json) used the same Jittor source revision listed in the training log. In the meta context, the empty tensor used by Transformers reported CPU. Both modules were marked initialized during `post_init()`. Native PyTorch deferred initialization. The training log did not record these flags. This probe does not establish the cause of the five-step loss difference.
+
 SHA-256
 
 - raw.log `8cce8527f43d532a2f88b6bb968ae26160ecb1b3f02ad5d9952e2f44cb9166c7`
