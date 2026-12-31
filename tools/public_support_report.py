@@ -1165,6 +1165,19 @@ def accepted_unit_totals(lock):
             and len(image['files']) == 12 and image['caption_chars'] == 318
             and image['prompt'] == 26 and image['generated'] == 64):
         raise ValueError('Check Qwen2.5-VL image caption receipts')
+    paired = json.loads((ROOT / 'support/evidence/deepseek-vllm-pairs-318896.json').read_text())
+    for name, control, step in [('deepseek_vl_v2', '318896.0', '304709.0'), ('deepseek_ocr', '318831.0', '300951.0')]:
+        node = 'tests/test_align/test_vllm_vlm.py::test_' + name
+        result = paired[node]
+        profile, review = result['profile'], result['review']
+        page = (ROOT / ('support/evidence/cuda-unit-' + step[:-2] + '.md')).read_text()
+        if not (profile['node'] == review['node'] == node and node in data['groups']['G']['cuda']
+                and profile['step'] == review['compared'] == step and review['step'] == control
+                and profile['source_sha256'] == hashlib.sha256((ROOT / 'upstream/snapshot' / node.split('::')[0]).read_bytes()).hexdigest()
+                and result['gpus_per_step'] == 1 and result['fallback'] == 0 and not review['numerical_credit']
+                and review['same_text'] == (name == 'deepseek_vl_v2')
+                and all(result[side][f] in page for side in ('native', 'candidate') for f in ('junit.xml', 'receipt.json'))):
+            raise ValueError('Check DeepSeek vLLM pair ' + node)
     verify_ovis_ocr2(lock, data)
     verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
@@ -1664,15 +1677,15 @@ def unit_lines(registry,lock,english):
                '两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。'
                'DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。'), '']
     lines += [('[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · '
-               'Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. Token scores remain unverified.'
+               'Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. The caption test is accepted under v2. Token scores remain unverified.'
                if english else '[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.md) · '
-               '原生 318896.0 与 Jittor 304709.0 各用一张 RTX 4090 通过原全文断言，逐词元分数仍待验证。'), '']
+               '原生 318896.0 与 Jittor 304709.0 各用一张 RTX 4090 通过原全文断言，按 v2 验收图片描述。逐词元分数仍待验证。'), '']
     lines += [('[DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · '
                'Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. '
-               'The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.'
+               'The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. Only the print test counts under v2.'
                if english else '[DeepSeek-OCR 对照](../support/evidence/cuda-unit-300951.md) · '
                '原生 318831.0 与 Jittor 300951.0 各在单张 RTX 4090 上通过。原例只打印回复。'
-               '原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，保留 L1。'), '']
+               '原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，按 v2 仅验收打印用例。'), '']
     lines += [('[dots.ocr and Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · Both offline loads matched all 643 and 713 parameter tensors in the respective archives. Each model had a one-ULP difference in one rotary frequency. Historical CUDA outputs first differed at tokens 1 and 4, respectively. The cause remains open.'
                if english else '[dots.ocr 与 Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · 离线加载后，两端分别与归档中的 643 和 713 个参数张量全部一致。每个模型各有一项旋转频率相差 1 ULP。历史 CUDA 输出分别从第 1 和第 4 个词元开始分叉，原因尚未确定。'), '']
     lines += [('[Ovis2 visual head](../support/evidence/ovis2-head-319031.json) · In 319031.0, a separate normalization kernel on one RTX 4090 matched all 2,621,240 values in 40 saved rows using device rsqrtf. The FP64 inverse square root variant differed at 11 values. The full softmax remains open.'

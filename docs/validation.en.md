@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 356 | 248 | 108 | 264 | 143 | 10 | 33 |
+| 634 | 358 | 250 | 108 | 264 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -311,9 +311,9 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [Device and loading review](../support/evidence/vision-template-devices-20261230.json) · All 68 Steps used one RTX 4090 each. Across 65 Steps, 11,552 memory samples matched the assigned devices and recorded peaks. Three Steps reported runtime peaks only. Both backends reported newly initialized rotary frequencies in all 32 DocOwl2 layers and vision position IDs in DeepSeek-OCR and Unlimited-OCR. These warnings do not establish the loaded values. Both DotsOCR logs warned about sliding window support in SDPA.
 
-[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. Token scores remain unverified.
+[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.en.md) · Native step 318896.0 and Jittor step 304709.0 passed the full response assertion on one RTX 4090 each. The caption test is accepted under v2. Token scores remain unverified.
 
-[DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. The result remains L1.
+[DeepSeek-OCR comparison](../support/evidence/cuda-unit-300951.en.md) · Native step 318831.0 and Jittor step 300951.0 each passed on one RTX 4090. The test prints the reply. The first difference between the native IDs and the re-encoded Jittor reply appeared at token 21. Only the print test counts under v2.
 
 [dots.ocr and Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · Both offline loads matched all 643 and 713 parameter tensors in the respective archives. Each model had a one-ULP difference in one rotary frequency. Historical CUDA outputs first differed at tokens 1 and 4, respectively. The cause remains open.
 

@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 356 | 248 | 108 | 264 | 143 | 10 | 33 |
+| 634 | 358 | 250 | 108 | 264 | 143 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -311,9 +311,9 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 
 [设备和加载记录复核](../support/evidence/vision-template-devices-20261230.json) · 68 个 Step 各用一张 RTX 4090。65 个 Step 的 11,552 条显存采样与分配设备及记录峰值一致，另 3 个 Step 仅核对运行时峰值。两端日志均提示 DocOwl2 全部 32 层的旋转频率、DeepSeek-OCR 和 Unlimited-OCR 的视觉位置 ID 由加载器初始化，仍需核对加载后的值。DotsOCR 两端均提示 SDPA 对滑动窗口的支持受限。
 
-[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.md) · 原生 318896.0 与 Jittor 304709.0 各用一张 RTX 4090 通过原全文断言，逐词元分数仍待验证。
+[DeepSeek-VL2 Tiny](../support/evidence/cuda-unit-304709.md) · 原生 318896.0 与 Jittor 304709.0 各用一张 RTX 4090 通过原全文断言，按 v2 验收图片描述。逐词元分数仍待验证。
 
-[DeepSeek-OCR 对照](../support/evidence/cuda-unit-300951.md) · 原生 318831.0 与 Jittor 300951.0 各在单张 RTX 4090 上通过。原例只打印回复。原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，保留 L1。
+[DeepSeek-OCR 对照](../support/evidence/cuda-unit-300951.md) · 原生 318831.0 与 Jittor 300951.0 各在单张 RTX 4090 上通过。原例只打印回复。原生 ID 与 Jittor 回复重编码的首处差异在第 21 个词元，按 v2 仅验收打印用例。
 
 [dots.ocr 与 Qwen3-VL-4B](../support/evidence/vision-offline-weights-20261230.json) · 离线加载后，两端分别与归档中的 643 和 713 个参数张量全部一致。每个模型各有一项旋转频率相差 1 ULP。历史 CUDA 输出分别从第 1 和第 4 个词元开始分叉，原因尚未确定。
 
