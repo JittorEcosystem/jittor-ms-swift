@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 330 | 222 | 108 | 240 | 143 | 10 | 33 |
+| 634 | 331 | 223 | 108 | 241 | 143 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -131,6 +131,8 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 ### ChatGLM4
 
 [工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。
+
+[固定版模板验收](../support/evidence/e-astra2-chatglm4-profile-20261218.md) · 324054.0 (cscg-qh10) / 317820.0 (cscg-qh04)。双端均通过原断言。两端均请求图片描述，第二轮措辞存在差异。
 
 [BF16 模板补测](../support/evidence/chatglm4-317820.json) 在单张 RTX 4090 上通过原断言。317820.0 保留旋转缓存和 TorchScript 适配，使用 1024 线程、共享归约模式 2 并关闭延迟执行。Swift 与 Jinja 的 56 组分数逐值相同。与原生 317621.0 比较，第二轮第 32 个词元不同，共同前缀下 14,548,992 个分数中有 7,278,364 个超差。固定版和 L2 通过数不变。
 
@@ -290,7 +292,6 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.md) | `test_internlm3` | `274404.0` | 通过 | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) | `test_internlm` | `274437.0` | 通过 | — |
 | [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.md) | `test_telechat2` | `279415.0` | 通过 | — |
-| [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.md) | `test_chatglm4` | `275416.0` | 通过 | — |
 | [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) | `test_hunyuan_ocr` | `275444.0` | 通过 | — |
 | [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.md) | `test_ui_tars` | `275619.0` | 通过 | — |
 | [dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.md) | `test_dots_ocr` | `275802.0` | 通过 | — |
@@ -513,7 +514,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 240 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 241 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -772,6 +773,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_llm.py::test_gemma3` · [复核证据](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md)
 - `tests/test_align/test_template/test_llm.py::test_gpt_oss` · [复核证据](../support/evidence/a-gpt-oss-profile-313733.md)
 - `tests/test_align/test_template/test_llm.py::test_mimo` · [复核证据](../support/evidence/e-astra2-mimo-profile-20261218.md)
+- `tests/test_align/test_template/test_llm.py::test_chatglm4` · [复核证据](../support/evidence/e-astra2-chatglm4-profile-20261218.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.md)
@@ -1111,7 +1113,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 240, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 241, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

@@ -733,6 +733,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_llm.py::test_mimo",
         "evidence": "support/evidence/e-astra2-mimo-profile-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_chatglm4",
+        "evidence": "support/evidence/e-astra2-chatglm4-profile-20261218.md"
       }
     ],
     "additional_cuda_l2": [

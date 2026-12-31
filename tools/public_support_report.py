@@ -717,7 +717,6 @@ def repaired_templates(lock):
             ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
             ('TeleChat2-7B-32K', 'e-astra2-telechat2-profile-20261219'),
-            ('ChatGLM4', 'e-astra2-chatglm4-profile-20261218'),
             ('HunyuanOCR', 'f-astra3-hunyuanocr-profile-20261218'),
             ('UI-TARS-2B-SFT', 'f-astra3-ui-tars-profile-20261218'),
             ('dots.ocr', 'f-astra3-dots-ocr-profile-20261218'),
@@ -1002,6 +1001,13 @@ def accepted_unit_totals(lock):
             and candidate['fallback'] == 0 and all(r['gpu_count'] == 1 and len(r['generated']) == 4
                                                    and len(r['sha256']['original-junit.xml']) == 64 for r in pair['runs'])):
         raise ValueError('Check mimo template acceptance')
+    pair = json.loads((ROOT / 'support/evidence/chatglm4-native-324054.json').read_text())
+    native, candidate = pair['runs']
+    if not (pair['nodeid'] == source + '::test_chatglm4' and pair['nodeid'] in data['groups']['E']['cuda']
+            and pair['source_sha256'] == digest and native['step'] == '324054.0' and candidate['step'] == '317820.0'
+            and candidate['fallback'] == 0 and all(r['gpu_count'] == 1 and len(r['generated']) == 4
+                                                   and len(r['sha256']['original-junit.xml']) == 64 for r in pair['runs'])):
+        raise ValueError('Check chatglm4 template acceptance')
     code = json.loads((ROOT / 'support/evidence/codegeex4-312409.json').read_text())
     a, b = code['runs']
     if not (code['nodeid'] == source + '::test_codegeex4' and code['nodeid'] in data['groups']['E']['cuda']
@@ -1270,6 +1276,8 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="chatglm4-317620"></a>', '', '### ChatGLM4', '',
               ('[Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.'
                if english else '[工具调用与模板对照](../support/evidence/chatglm4-317620.json) 每步各用一张 RTX 4090。原生 317551.0、317540.0 因空缓存失败，改用模型自行创建的元组缓存后，317620.0、317621.0 完成评分。工具调用候选 317550.0 两轮消息和 70 个词元一致，10,608,640 个分数中 6,166,719 个超差。模板候选 317539.0 未通过原断言，Swift 与 Jinja 在第二轮第 32 个词元分歧。两项均未通过 L2。'), '']
+    lines += [('[Pinned template test](../support/evidence/e-astra2-chatglm4-profile-20261218.en.md) · 324054.0 (cscg-qh10) / 317820.0 (cscg-qh04). Both passed the original assertion. Both requested an image description with different wording.'
+               if english else '[固定版模板验收](../support/evidence/e-astra2-chatglm4-profile-20261218.md) · 324054.0 (cscg-qh10) / 317820.0 (cscg-qh04)。双端均通过原断言。两端均请求图片描述，第二轮措辞存在差异。'), '']
     lines += [('The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the original assertion on one RTX 4090 in step 317820.0. '
                'With CUDA threads set to 1024, shared reduction mode 2 and lazy execution disabled, Swift and Jinja matched all 56 score vectors. '
                'The rotary cache and TorchScript adaptations remained in place. Against 317621.0, token 32 of turn two differed and 7,278,364 of 14,548,992 scores over shared prefixes exceeded the comparison limits. '
@@ -1802,6 +1810,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/f-astra3-gemma3-llm-profile-20261219.md',
             'support/evidence/a-gpt-oss-profile-313733.md',
             'support/evidence/e-astra2-mimo-profile-20261218.md',
+            'support/evidence/e-astra2-chatglm4-profile-20261218.md',
             'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
             'support/evidence/g-astra2-qwen2-5-vl-20261218.md',

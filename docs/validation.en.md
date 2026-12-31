@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 330 | 222 | 108 | 240 | 143 | 10 | 33 |
+| 634 | 331 | 223 | 108 | 241 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -131,6 +131,8 @@ CUDA v2 acceptance covers the identity assertion in the final message only. Gene
 ### ChatGLM4
 
 [Two-turn agent and template comparisons](../support/evidence/chatglm4-317620.json) each used one RTX 4090 per step. Native steps 317620.0 and 317621.0 used model-managed KV tuples after empty caches broke 317551.0 and 317540.0. Agent candidate 317550.0 matched all 70 tokens and both messages, but 6,166,719 of 10,608,640 scores exceeded tolerance. Template candidate 317539.0 failed the original assertion. Swift and Jinja diverged at token 32 of turn two. Neither case passed L2.
+
+[Pinned template test](../support/evidence/e-astra2-chatglm4-profile-20261218.en.md) · 324054.0 (cscg-qh10) / 317820.0 (cscg-qh04). Both passed the original assertion. Both requested an image description with different wording.
 
 The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the original assertion on one RTX 4090 in step 317820.0. With CUDA threads set to 1024, shared reduction mode 2 and lazy execution disabled, Swift and Jinja matched all 56 score vectors. The rotary cache and TorchScript adaptations remained in place. Against 317621.0, token 32 of turn two differed and 7,278,364 of 14,548,992 scores over shared prefixes exceeded the comparison limits. This adds no unmodified baseline or L2 credit.
 
@@ -290,7 +292,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed | — |
 | [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) | `test_telechat2` | `279415.0` | Passed | — |
-| [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.en.md) | `test_chatglm4` | `275416.0` | Passed | — |
 | [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) | `test_hunyuan_ocr` | `275444.0` | Passed | — |
 | [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.en.md) | `test_ui_tars` | `275619.0` | Passed | — |
 | [dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md) | `test_dots_ocr` | `275802.0` | Passed | — |
@@ -513,7 +514,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 240 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 241 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -772,6 +773,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_llm.py::test_gemma3` · [Reviewed evidence](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md)
 - `tests/test_align/test_template/test_llm.py::test_gpt_oss` · [Reviewed evidence](../support/evidence/a-gpt-oss-profile-313733.en.md)
 - `tests/test_align/test_template/test_llm.py::test_mimo` · [Reviewed evidence](../support/evidence/e-astra2-mimo-profile-20261218.en.en.md)
+- `tests/test_align/test_template/test_llm.py::test_chatglm4` · [Reviewed evidence](../support/evidence/e-astra2-chatglm4-profile-20261218.en.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1111,7 +1113,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 240, L2 143, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 241, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
