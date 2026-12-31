@@ -362,7 +362,10 @@
         "tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl",
         "tests/test_align/test_vllm_vlm.py::test_minicpmv_2_5",
         "tests/test_align/test_vllm_vlm.py::test_keye_vl",
-        "tests/test_align/test_vllm_vlm.py::test_minicpmv_2_6"
+        "tests/test_align/test_vllm_vlm.py::test_minicpmv_2_6",
+        "tests/test_align/test_vllm_vlm.py::test_qwen2_audio",
+        "tests/test_align/test_vllm_vlm.py::test_kimi_vl",
+        "tests/test_align/test_vllm_vlm.py::test_glm4_1v"
       ]
     }
   }

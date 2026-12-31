@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 315 | 207 | 108 | 236 | 139 | 10 | 33 |
+| 634 | 318 | 210 | 108 | 236 | 139 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -211,7 +211,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### Qwen2-Audio
 
-[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.en.md) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. L2 and pinned acceptance remain open.
+[`test_qwen2_audio`](../support/evidence/cuda-unit-315681.en.md) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. Numerical L2 failed. The scoped response passed under v2.
 
 [Matched V1 comparison](../support/evidence/audio-v1-319426.json) · Native 319426.0 matched all 17 candidate tokens. Of 2,652,544 scores, 1,283,823 exceeded tolerance.
 
@@ -221,13 +221,13 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### Kimi-VL-A3B-Instruct
 
-[`test_kimi_vl`](../support/evidence/cuda-unit-319377.en.md) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. Pinned acceptance remains open.
+[`test_kimi_vl`](../support/evidence/cuda-unit-319377.en.md) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. The scoped response passed under v2.
 
 <a id="offload-320740"></a>
 
 ### GLM-4.1V · vLLM
 
-[`test_glm4_1v`](../support/evidence/cuda-unit-320740.en.md) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. Pinned acceptance remains open.
+[`test_glm4_1v`](../support/evidence/cuda-unit-320740.en.md) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. The scoped response passed under v2.
 
 [Four candidate configurations](../support/evidence/glm41-variants-321033.json) · All four matched native 320776.0 for 63 tokens, then chose 13 instead of 323. Both scores were within tolerance at step 64, but all four exceeded tolerance at 45,869 common positions in step 1 alone. Baseline 320777.0 had the fewest errors across 64 steps. L2 remains open.
 

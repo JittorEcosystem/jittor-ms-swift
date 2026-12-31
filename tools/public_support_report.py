@@ -1214,20 +1214,20 @@ def unit_lines(registry,lock,english):
                if english else '[SDPA 分数复核](../support/evidence/omni-runtime-320500.json) · 候选 320500.0 与原生 319431.0 在第 13 步首次分歧。候选的词元 11 和 323 并列最高，最终选中 11。前 13 步共 1,976,832 个分数，超差数从旧候选 319002.0 的 1,012,863 增至 1,053,611。L2 未通过。'), '']
     offload_link_315681 = f'../support/evidence/cuda-unit-315681{vl_suffix}.md'
     lines += ['<a id="offload-315681"></a>', '', '### Qwen2-Audio', '',
-              (f'[`test_qwen2_audio`]({offload_link_315681}) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. L2 and pinned acceptance remain open.'
-               if english else f'[`test_qwen2_audio`]({offload_link_315681}) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，独立对照 316111.0 和 316112.0 的 17 个词元一致，分数有差异，未计入 L2 或固定版验收。'), '']
+              (f'[`test_qwen2_audio`]({offload_link_315681}) passed with runtime fixes in 315541.0 and 315681.0, each on one RTX 4090. In 316111.0 and 316112.0 all 17 tokens through EOS matched, but scores differed. Numerical L2 failed. The scoped response passed under v2.'
+               if english else f'[`test_qwen2_audio`]({offload_link_315681}) 修复配置功能通过。315541.0 和 315681.0 各用一张 RTX 4090，独立对照 316111.0 和 316112.0 的 17 个词元一致，分数有差异，数值 L2 未通过。按 v2 验收限定配置的原例回复。'), '']
     lines += [('[Matched V1 comparison](../support/evidence/audio-v1-319426.json) · Native 319426.0 matched all 17 candidate tokens. Of 2,652,544 scores, 1,283,823 exceeded tolerance.'
                if english else '[统一 V1 配置的对照](../support/evidence/audio-v1-319426.json) · 原生 319426.0 与候选的 17 个词元一致，2,652,544 个分数中有 1,283,823 个超差。'), '']
     lines += [('[Candidate 320473.0](../support/evidence/audio-runtime-320473.json) matched all 17 tokens against the same reference. The count outside tolerance fell to 986,040, but maximum absolute error rose to 0.5. L2 remains open.'
                if english else '[候选 320473.0](../support/evidence/audio-runtime-320473.json) 与同一原生参考的 17 个词元一致。超差项降至 986,040，最大绝对误差升至 0.5，L2 仍未通过。'), '']
     offload_link_319377 = f'../support/evidence/cuda-unit-319377{vl_suffix}.md'
     lines += ['<a id="offload-319377"></a>', '', '### Kimi-VL-A3B-Instruct', '',
-              (f'[`test_kimi_vl`]({offload_link_319377}) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. Pinned acceptance remains open.'
-               if english else f'[`test_kimi_vl`]({offload_link_319377}) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，未计入固定版验收。'), '']
+              (f'[`test_kimi_vl`]({offload_link_319377}) passed with runtime fixes in 315247.0 and 319377.0, each on one RTX 4090. Native 319395.0 and candidate 319392.0 first differed at token 50. With expanded KV, native 319416.0 matched all 64 candidate tokens. L2 failed. The scoped response passed under v2.'
+               if english else f'[`test_kimi_vl`]({offload_link_319377}) 修复配置功能通过。315247.0 和 319377.0 各用一张 RTX 4090，原生 319395.0 与候选 319392.0 在第 50 个词元首次分歧。原生 319416.0 同样展开键值后，64 个词元均与候选一致，L2 未通过，按 v2 验收限定配置的原例回复。'), '']
     glm41_link = f'../support/evidence/cuda-unit-320740{vl_suffix}.md'
     lines += ['<a id="offload-320740"></a>', '', '### GLM-4.1V · vLLM', '',
-              (f'[`test_glm4_1v`]({glm41_link}) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. Pinned acceptance remains open.'
-               if english else f'[`test_glm4_1v`]({glm41_link}) 修复配置 314868.0 与 320740.0 各用一张 RTX 4090 通过，完整回复及两个位置网格一致。统一 V1 后端的逐词元 L2 未通过，首次选词分歧在第 64 步。固定版仍未验收。'), '']
+              (f'[`test_glm4_1v`]({glm41_link}) passed in adapted steps 314868.0 and 320740.0 on one RTX 4090 each. Both replies and both position grids matched. The matched V1 comparison failed token-level L2, with the first different choice at step 64. The scoped response passed under v2.'
+               if english else f'[`test_glm4_1v`]({glm41_link}) 修复配置 314868.0 与 320740.0 各用一张 RTX 4090 通过，完整回复及两个位置网格一致。统一 V1 后端的逐词元 L2 未通过，首次选词分歧在第 64 步。按 v2 验收限定配置的原例回复。'), '']
     lines += [('[Four candidate configurations](../support/evidence/glm41-variants-321033.json) · All four matched native 320776.0 for 63 tokens, then chose 13 instead of 323. Both scores were within tolerance at step 64, but all four exceeded tolerance at 45,869 common positions in step 1 alone. Baseline 320777.0 had the fewest errors across 64 steps. L2 remains open.'
                if english else '[四组候选分数对照](../support/evidence/glm41-variants-321033.json) · 四组候选的前 63 个词元均与原生 320776.0 一致，第 64 步均选中 13，原生选中 323。该步这两个词元的分数均在容差内，但仅首步就有 45,869 个位置在四组中均超差。64 步合计，基线 320777.0 超差最少。L2 未通过。'), '']
     vl_link = f'../support/evidence/cuda-unit-314030{vl_suffix}.md'

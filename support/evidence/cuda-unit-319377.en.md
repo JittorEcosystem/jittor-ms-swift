@@ -1,5 +1,13 @@
 # Kimi-VL-A3B-Instruct
 
+## CUDA v2 · scoped acceptance
+
+Native 315247.0 and candidate 319377.0 passed the single-GPU test. The test prints a description. Both pytest replies describe a blue-eyed kitten with light and dark fur, with different wording about coat color. With expanded KV on both sides, the independent native capture matched the candidate reply and all 64 IDs. Scope is limited to expanded KV.
+
+Independent captures 319416.0 and 319392.0 each contained 10,485,760 valid scores, all finite. The candidate pytest used fail-on-fallback and reported zero parent fallbacks on exit. The separate candidate capture recorded zero fallbacks at every step. [Devices and digests](v2-infer-output-320777.json)
+
+Acceptance covers the official response in the documented configuration. The test does not return scores or require training, restoration or performance targets. Additional score comparisons still fail at the original tolerances. No numerical L2, L3 or L4 credit is added. Earlier stage results follow.
+
 `tests/test_align/test_vllm_vlm.py::test_kimi_vl`
 
 315247.0 (cscg-qh10, 15008 MiB) · 319377.0 (cscg-qh06, 15524 MiB)

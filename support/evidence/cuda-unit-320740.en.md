@@ -1,5 +1,13 @@
 # GLM-4.1V · vLLM
 
+## CUDA v2 · scoped acceptance
+
+Native 314868.0 and candidate 320740.0 passed the single-GPU test. The test prints a description. Both pytest outputs matched at the 64-token cap and described a blue-eyed kitten with dark stripes. The output includes a thinking tag. A longer final answer was not verified. In the separate matched V1 capture, the first 63 choices matched and the last differed, native 323 versus candidate 13.
+
+Independent captures 320776.0 and 320777.0 each contained 9,699,328 valid scores, all finite. The candidate pytest used fail-on-fallback and reported zero parent fallbacks on exit. The separate candidate capture recorded zero fallbacks at every step. [Devices and digests](v2-infer-output-320777.json)
+
+Acceptance covers the official response in the documented configuration. The test does not return scores or require training, restoration or performance targets. Additional score comparisons still fail at the original tolerances. No numerical L2, L3 or L4 credit is added. Earlier stage results follow.
+
 `tests/test_align/test_vllm_vlm.py::test_glm4_1v`
 
 Native step 314868.0 on qh04 and candidate step 320740.0 on qh13 each used one RTX 4090. The upstream test prints its reply without a text assertion. Each JUnit file contains one passing test. A separate check found identical replies with 741 prompt tokens and 64 generated tokens.
