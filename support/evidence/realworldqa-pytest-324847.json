@@ -1,0 +1,69 @@
+{
+  "node": "tests/eval/test_eval.py::test_eval_mllm",
+  "test_sha256": "c2ba0a428b88d19e48dd53a10f3bd5c48d51f5f6ad4ab375918bcf16e661677c",
+  "reference": "g-astra2-realworldqa-20261220.json",
+  "reference_sha256": "52440ea96db15345c27e804e85e1c8f9508c37497ddf80c0ec446a11d72d92a0",
+  "native_step": "284026.0",
+  "candidate_step": "324847.0",
+  "node_name": "cscg-qh04",
+  "gpu_count": 1,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "options": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "eval_dataset": [
+      "realWorldQA"
+    ],
+    "infer_backend": "transformers",
+    "eval_backend": "VLMEvalKit",
+    "eval_limit": 10,
+    "eval_generation_config": {
+      "max_new_tokens": 128,
+      "temperature": 0.1
+    }
+  },
+  "loopback_timeout_seconds": 1200,
+  "pytest_seconds": 1057.552,
+  "pytest_passed": 1,
+  "http_200_before_score": 10,
+  "correct": 7,
+  "prompt_tokens": 18228,
+  "generated_tokens": 84,
+  "workbooks": {
+    "Qwen2_5-VL-3B-Instruct_RealWorldQA.xlsx": {
+      "native_sha256": "7e5fb10e96d195513532d25fd91f8f6a33f7dae4507b4739d76a189830c7cedf",
+      "candidate_sha256": "11fcffd9996d8e1357af81c1fd83de5b419321c5516af3a815913d07164c94d8",
+      "matching_xml_sha256": {
+        "xl/worksheets/sheet1.xml": "0c01b65735e8a28ae06bb3f581891ecb2ed464fc10e6f9c6830e189f6b81700b",
+        "xl/sharedStrings.xml": "437f6a1a8d08df7f1a16f074c60b28f35d610a78007934f06e40729d54922695"
+      }
+    },
+    "Qwen2_5-VL-3B-Instruct_RealWorldQA_openai_result.xlsx": {
+      "native_sha256": "533d73b1cabf1a8db62dee7ac8e4c2810259a1a70e16de8bc429a9398771697e",
+      "candidate_sha256": "4472a04d1e521f6184f2fee591dd15f774e3bdf6d7bbd910266d015606af5812",
+      "matching_xml_sha256": {
+        "xl/worksheets/sheet1.xml": "a8851cbd9818acdd066ddf33fb200e3d9f329a152cff517726c76ce366730670",
+        "xl/sharedStrings.xml": "75788d40f871f2a653e07b0fbfe866112cf8c563176aa609984851d48e8ace55"
+      }
+    }
+  },
+  "parent_fallback": 0,
+  "service_shutdown_fallback": 0,
+  "scope": "Official pytest with the private Swift evaluation profile and loopback client timeout. No claim of numerical CUDA L2 or performance.",
+  "artifacts_sha256": {
+    "Qwen2_5-VL-3B-Instruct_RealWorldQA.xlsx": "11fcffd9996d8e1357af81c1fd83de5b419321c5516af3a815913d07164c94d8",
+    "Qwen2_5-VL-3B-Instruct_RealWorldQA_acc.csv": "42baf450ab15d6decd4f5cda92ed4c4538d1abb4ececb7af88f87510732731c5",
+    "Qwen2_5-VL-3B-Instruct_RealWorldQA_openai_result.xlsx": "4472a04d1e521f6184f2fee591dd15f774e3bdf6d7bbd910266d015606af5812",
+    "cgroup.txt": "2f87c82dfc7b2bb8e7ce7d4dbc92dfb9a50c89ebfb00fd8d5bee18099a7be0af",
+    "config.json": "93d8c68cb727435f663c3775ae147b1557430cf848c97efe6b0d30978e85108e",
+    "eval_result.jsonl": "35bd3ffef7a885baa8b0d0c589f31c964e66e587e78da370e782df7cdf996031",
+    "files.txt": "5608b70f149ab98f429de5849e76e3a70e6b6452d309232900bbf62f5c47500e",
+    "gate.json": "21917148d543ed8aa0cf29e022f022feac115ba6e54d9ee5f6a8c9b7c4821699",
+    "gpu.csv": "61720ced5f38123564bfdbdb1fb46879934a74af3386e36c52b1e60c970b9938",
+    "official.xml": "8b01718239e7bbe867566d0614acefb9dbbfc6c8f523e4dcac58d077361a2ac9",
+    "parent.json": "a4751ed81b74a4381e9540be495265e050dec0636f4b3ae7870af3a4bb1751b9",
+    "placement.txt": "23c362d0858583b68c776ef5d721cb193411887ee958237bedf28e1e2c813b19",
+    "quality.log": "5f530e13e395901cab28eb5f36ff914347309a8b23c74536b1b6d83e5cef5b78",
+    "shutdown.json": "f1bf6ae76b3864272b42e776366ff842d89029cf3c2e7223030636ced9e9a4ba",
+    "usage.csv": "d123080e826afeb285cb5215a00d9c4a9e80bd6f0d2d894d8875066422d6fafb"
+  }
+}
