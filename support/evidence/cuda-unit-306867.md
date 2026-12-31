@@ -8,6 +8,10 @@
 
 只登记接口功能。两种请求都输出 28622，而 123 × 234 的正确值是 28782。原例未断言答案或 logprobs 数值。可选 DeepGEMM 导入时报告缺少 libtorch.so。服务完成关闭，父进程记录子进程退出码为 -15。未确认默认编译模式、数值对齐、性能或整项验收。
 
+作业日志记录了运行时归档校验通过。归档中的工作进程每次进入 `execute_model` 都检查 `backend_fallback` 为 `error` 且回退计数为零，检查失败会抛出异常。参数报告只写一次，未采集工作进程退出时的回退计数。
+
+复核[两端记录](deploy-logprobs-274132.json)对应的 274132.0 和 306867.0 原始日志。两端普通与流式各打印 21 个位置，包含结束符。全部 84 个位置均有 5 个不同候选，对数概率有限、非正且按非升序排列。所选词元、UTF-8 字节及对数概率均与首项一致。此检查仅覆盖响应格式和内部一致性，两端分数仍有差异。
+
 Qwen/Qwen2-7B-Instruct · 39693e977abe9d530648468641ad032a02ba93f7
 
 SHA-256
@@ -20,3 +24,5 @@ SHA-256
 - step 2fcbbff217acfa52f8feae986dfa7f242104978f433dcac0acea3e3e96acd851
 - devices.csv ee7d870e7e6d7279f869b670a74d2bbcd9f9290b7ca12526a17cc64757382cff
 - archive-status.txt 4926cb603e86783b3b1457ee2ddf52f54594142ed0e391940355a6ae86934970
+- overlay-89.tar.zst `8fc209d83e97ceb737a507f22554a22297527248a43f0c30bc017149ed495eef`
+- overlay/vllm/v1/worker/gpu_worker.py `f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545`

@@ -8,6 +8,10 @@ This result covers only the private Jittor 2.0.2 and vLLM 0.29.0 eager configura
 
 This is an API functionality result only. Both requests returned 28622 for 123 × 234. The correct answer is 28782. The test checks neither the answer nor logprob values. Optional DeepGEMM import warned about missing libtorch.so. The server logged shutdown completion and the parent recorded child exit code -15. Default compilation, numerical alignment, performance and full acceptance remain unverified.
 
+The launch log records a successful overlay checksum check. In the archived worker, every call to `execute_model` checks that `backend_fallback` is `error` and the counter is zero before running the model. A failed check raises an exception. The worker writes its parameter report once. No counter was captured at worker exit.
+
+The [paired logs](deploy-logprobs-274132.json) cover 274132.0 and 306867.0. Each backend printed 21 positions per mode, including the end token. At all 84 positions the five distinct candidates had finite, nonpositive log probabilities in nonincreasing order. The selected token, UTF-8 bytes and log probability matched the first entry. This checks the response format and internal consistency. The scores differ between backends.
+
 Qwen/Qwen2-7B-Instruct · 39693e977abe9d530648468641ad032a02ba93f7
 
 SHA-256
@@ -20,3 +24,5 @@ SHA-256
 - step 2fcbbff217acfa52f8feae986dfa7f242104978f433dcac0acea3e3e96acd851
 - devices.csv ee7d870e7e6d7279f869b670a74d2bbcd9f9290b7ca12526a17cc64757382cff
 - archive-status.txt 4926cb603e86783b3b1457ee2ddf52f54594142ed0e391940355a6ae86934970
+- overlay-89.tar.zst `8fc209d83e97ceb737a507f22554a22297527248a43f0c30bc017149ed495eef`
+- overlay/vllm/v1/worker/gpu_worker.py `f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545`

@@ -8,6 +8,10 @@
 
 只登记接口功能。两种请求都输出 28622，而 123 × 234 的正确值是 28782。原例未断言答案或 logprobs 数值。服务收到关闭请求后强制停止引擎，日志中有 EngineDeadError 和信号量清理告警。未确认默认编译模式、数值对齐、性能或整项验收。
 
+作业日志记录了运行时归档校验通过。归档中的工作进程每次进入 `execute_model` 都检查 `backend_fallback` 为 `error` 且回退计数为零，检查失败会抛出异常。参数报告只写一次，未采集工作进程退出时的回退计数。
+
+274249.0 和 306856.0 的两次 HTTP 响应和答案输出均早于关闭触发，强制终止引擎后才出现引擎错误。客户端请求每个位置的前五候选概率，但未打印该字段，无法从日志确认其内容。
+
 Qwen/Qwen2-7B-Instruct · 39693e977abe9d530648468641ad032a02ba93f7
 
 SHA-256
@@ -20,3 +24,5 @@ SHA-256
 - step ca24b1bcb0a66393420c8703b1a808c048ee66c96447d725e91e805a00995a93
 - devices.csv 5b75e280b6eedb4bf1727ce9b12f9751a6d65fc87044a92f9a94fcbee5c2916e
 - archive-status.txt 617089d969652bffac151c9c7a5494e2acd2929ee91aded462e876116ba61d65
+- overlay-89.tar.zst `8fc209d83e97ceb737a507f22554a22297527248a43f0c30bc017149ed495eef`
+- overlay/vllm/v1/worker/gpu_worker.py `f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545`

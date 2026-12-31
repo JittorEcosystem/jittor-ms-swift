@@ -8,6 +8,10 @@ This result covers only the private Jittor 2.0.2 and vLLM 0.29.0 eager configura
 
 This is an API functionality result only. Both requests returned 28622 for 123 × 234. The correct answer is 28782. The test checks neither the answer nor logprob values. The server forcibly stopped the engine during shutdown. Logs include EngineDeadError and a semaphore cleanup warning. Default compilation, numerical alignment, performance and full acceptance remain unverified.
 
+The launch log records a successful overlay checksum check. In the archived worker, every call to `execute_model` checks that `backend_fallback` is `error` and the counter is zero before running the model. A failed check raises an exception. The worker writes its parameter report once. No counter was captured at worker exit.
+
+In both 274249.0 and 306856.0 the two HTTP responses and printed answers preceded the shutdown trigger. The engine error followed forced termination. The client requested five log probabilities per position but did not print them, so their contents remain unverified.
+
 Qwen/Qwen2-7B-Instruct · 39693e977abe9d530648468641ad032a02ba93f7
 
 SHA-256
@@ -20,3 +24,5 @@ SHA-256
 - step ca24b1bcb0a66393420c8703b1a808c048ee66c96447d725e91e805a00995a93
 - devices.csv 5b75e280b6eedb4bf1727ce9b12f9751a6d65fc87044a92f9a94fcbee5c2916e
 - archive-status.txt 617089d969652bffac151c9c7a5494e2acd2929ee91aded462e876116ba61d65
+- overlay-89.tar.zst `8fc209d83e97ceb737a507f22554a22297527248a43f0c30bc017149ed495eef`
+- overlay/vllm/v1/worker/gpu_worker.py `f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545`
