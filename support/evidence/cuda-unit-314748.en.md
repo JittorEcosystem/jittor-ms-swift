@@ -1,5 +1,11 @@
 # MiniCPM-V 2.6
 
+## CUDA v2 · scoped image description
+
+Native 321231.0 and candidate 314748.0 each passed the original single-GPU pytest assertion. Independent native 321265.0 and candidate 321264.0 returned the same full description of a blue-eyed kitten. Both passed a second check of the official `response` expression. All 64 generated IDs matched and all 9,706,624 scores per side were finite. The candidate pytest used fail-on-fallback and recorded zero parent fallbacks at exit. The independent candidate trace recorded zero fallbacks at every step. [Devices and digests](v2-image-text-321265.json)
+
+Acceptance covers the text output in the listed configurations. The official entry point returns no scores and requires no training, restoration or performance target. The additional score comparison still fails at its original tolerances. No numerical L2, L3 or L4 credit is added. Default configurations remain outside scope. Earlier stage results follow.
+
 `tests/test_align/test_vllm_vlm.py::test_minicpmv_2_6`
 
 Candidate 314748.0 passed the original assertion on one RTX 4090 on cscg-qh04 with a sampled peak of 14836 MiB. The parent reported zero fallbacks at exit. Worker checks cover startup only. Native 314338.0 failed the original text assertion. This adapted candidate result does not establish a paired, L2 or pinned pass.

@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 312 | 204 | 108 | 236 | 139 | 10 | 33 |
+| 634 | 315 | 207 | 108 | 236 | 139 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -152,7 +152,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### MiniCPM-V 2.5
 
-[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.en.md) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. The two native runs differed beyond tolerance at 3,291 positions. Of 1,157,251 positions where they agreed exactly, the candidate exceeded tolerance at 7. L2 failed. No pinned credit.
+[`test_minicpmv_2_5`](../support/evidence/cuda-unit-314602.en.md) passed with runtime fixes in 314545.0 and 314602.0, each on one RTX 4090. In 316273.0 and 316274.0 all 64 tokens matched, but scores differed. [Native 317251.0](../support/evidence/minicpmv25-scores-317251.json) matched the V1 runner, Triton attention and synchronous scheduling of 316274.0. All 64 tokens still matched. Scores beyond tolerance fell from 6,919 to 3,409 of 8,208,384. The two native runs differed beyond tolerance at 3,291 positions. Of 1,157,251 positions where they agreed exactly, the candidate exceeded tolerance at 7. L2 failed. The scoped text test is accepted under v2.
 
 [MiniCPM-V 2.5 score comparison](../support/evidence/minicpmv25-variants-320386.json) · With 317251.0 as the reference, vision SDPA (318967.0) had 4,961 scores outside tolerance and FP32 vision GELU (319739.0) had 3,574. The CUDA 13 run (320386.0) reproduced every baseline score. All four candidates exceeded tolerance at the same 61 positions, including 3 where all four also exceeded tolerance against 316273.0. L2 remains open.
 
@@ -160,7 +160,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### Keye-VL-8B-Preview
 
-[`test_keye_vl`](../support/evidence/cuda-unit-314744.en.md) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The baseline remains unverified.
+[`test_keye_vl`](../support/evidence/cuda-unit-314744.en.md) passed on one RTX 4090 in adapted candidate step 314744.0. Native 314626.0 failed the text assertion. [Native 316921.0](../support/evidence/cuda-unit-316921.json) passed the unchanged first-200-character assertion on one RTX 4090 with the V1 runner, Triton attention and synchronous scheduling. Peak usage was 14880 MiB. Both adapted functional checks passed. [Score captures 317108.0 and 317109.0](../support/evidence/keye-scores-317108.json) matched on all 64 generated tokens. Differences exceeded tolerance from the first step, affecting 4,002,253 of 9,723,904 scores with a maximum absolute error of 0.75. L2 failed. The scoped text test is accepted under v2.
 
 [Vision attention and position embeddings](../support/evidence/keye-vision-319017.json) · Each follow-up used one RTX 4090. In 318992.0 all 9,723,904 scores matched candidate 317109.0. Restoring BF16 position embeddings in 319017.0 also changed FlashAttention dispatch. Across the first 30 steps, 686,838 scores returned within tolerance of native 317108.0 and 750,905 moved outside it. At step 30 token 279 overtook 803 without a tie. L2 failed.
 
@@ -185,7 +185,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 ### MiniCPM-V 2.6
 
-[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.en.md) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Native step 321231.0 passed with MATH vision attention on one RTX 4090. All 64 tokens matched, but 1,362,741 scores exceeded tolerance. Baseline acceptance remains open.
+[`test_minicpmv_2_6`](../support/evidence/cuda-unit-314748.en.md) passed on one RTX 4090 in adapted candidate step 314748.0. Native steps 314338.0 and 316492.0 failed the text assertion. Native step 321231.0 passed with MATH vision attention on one RTX 4090. All 64 tokens matched, but 1,362,741 scores exceeded tolerance. The scoped text test is accepted under v2.
 
 <a id="offload-315396"></a>
 

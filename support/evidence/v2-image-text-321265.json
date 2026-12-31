@@ -1,0 +1,101 @@
+{
+  "source_sha256": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "results": {
+    "tests/test_align/test_vllm_vlm.py::test_minicpmv_2_5": {
+      "assertion": "response",
+      "steps": [
+        {
+          "step": "314545.0",
+          "host": "cscg-qh06",
+          "gpu_count": 1,
+          "junit_sha256": "6169869767d50bd22035d41cb90347219364951a6962f21ffc70936fbd675713"
+        },
+        {
+          "step": "314602.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "junit_sha256": "50a8d05420b0b0552d01bbed44b0f652d2e34901354a4ad0ea1a979fcc622035"
+        },
+        {
+          "step": "317251.0",
+          "host": "cscg-qh06",
+          "gpu_count": 1,
+          "finite": 8208384,
+          "trace_sha256": "d73e59414129f26c4401bc1d018cfd77126f86d6ceb99bc4a403bb334e583758"
+        },
+        {
+          "step": "316274.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "finite": 8208384,
+          "trace_sha256": "2507bfa4749ce3d98f384c92880b9c6a094c6f1e0098e0cb7b8e6c1e386ade97"
+        }
+      ],
+      "reply_sha256": "fe408e9cf845794f9b0b54a1b4876218fec057dafb28a0b19bc883aed80b43c3"
+    },
+    "tests/test_align/test_vllm_vlm.py::test_keye_vl": {
+      "assertion": "response[:200]",
+      "steps": [
+        {
+          "step": "316921.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "junit_sha256": "b952de24420144a0c3dd3c386a569eacb95f875e51ca72b7fad453b664fd78e4"
+        },
+        {
+          "step": "314744.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "junit_sha256": "d88b9f40bcf9fab387efe298348193be48b0173ab586d7b8fdc8edbbbb101acc"
+        },
+        {
+          "step": "317108.0",
+          "host": "cscg-qh06",
+          "gpu_count": 1,
+          "finite": 9723904,
+          "trace_sha256": "0925375b90023ea30832940eee3f241b393cfc3224f45c05d2457b75feaa80af"
+        },
+        {
+          "step": "317109.0",
+          "host": "cscg-qh15",
+          "gpu_count": 1,
+          "finite": 9723904,
+          "trace_sha256": "4ad6708c885d4f8c2908f5cbfc6ecf3b143b24597c96d5cca7fe7d3610067d09"
+        }
+      ],
+      "reply_sha256": "0ab1a9792d504f062aad51c21841cc39d25becbf35e6a86dc10a043ec166a22a"
+    },
+    "tests/test_align/test_vllm_vlm.py::test_minicpmv_2_6": {
+      "assertion": "response",
+      "steps": [
+        {
+          "step": "321231.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "junit_sha256": "22a71558b2e60b5b5a1596b3251e68d0c6dc7b50fc719149d6c6e2c1b2ed8aa0"
+        },
+        {
+          "step": "314748.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "junit_sha256": "0732a14a700a16b5a1ac8f8e5df36ef9a8bcb564c7ae9e58bd53c5472bdad14e"
+        },
+        {
+          "step": "321265.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "finite": 9706624,
+          "trace_sha256": "d8273ccc30ab8d8a229222b6b19c571555625727010335cca8086c6b9f14f823"
+        },
+        {
+          "step": "321264.0",
+          "host": "cscg-qh04",
+          "gpu_count": 1,
+          "finite": 9706624,
+          "trace_sha256": "3cd4a341ba973f3432c5b398a02db73de4116ccc02c1269569a93c64fd6f34b1"
+        }
+      ],
+      "reply_sha256": "543c05d012dd340699ede3fec3d2d4b0899bad629f157bfda7f89f8593f4df21"
+    }
+  }
+}
