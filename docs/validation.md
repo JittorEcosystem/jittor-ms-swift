@@ -10370,6 +10370,62 @@ timeout -k 10s 14m "$P" -B -u "$LOCAL_WRAPPER/full58/run.py"
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
+<a id="execution-compat6-freeze-lora-vit-native-20270101"></a>
+
+### 独立 PyTorch · compat6-freeze-lora-vit-native-20270101
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · 1 × NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_freeze.py::test_lora_vit`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_freeze.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -B -u "$M/run.py"
+```
+
+原任务启动脚本：`compat6 native ViT training wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：324801.0 在 qh04 使用 Qwen2-VL-7B-Instruct（ddf2be4）和 Transformers 5.13.0 完成 5 步训练，训练 38 条，验证 2 条。单卡保护将原例请求的 0,1 限制为设备 0。仅视觉主干启用 LoRA，采样显存峰值为 18752 MiB。仅登记原生对照，未计入 Jittor 验收。 SHA-256 (adapter) ef873146911d009ef23fae4fd52b91a450dcd00adeab15938c59ed20328c3e1c.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-compat6-freeze-full-vit-native-20270101"></a>
+
+### 独立 PyTorch · compat6-freeze-full-vit-native-20270101
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · 2 × NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_freeze.py::test_full_vit`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_freeze.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$P" -B -u "$M/run.py"
+```
+
+原任务启动脚本：`compat6 native ViT training wrapper`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+阶段边界：324945.0 在 qh04 使用 Qwen2-VL-7B-Instruct（ddf2be4）和 Transformers 5.13.0 完成 5 步训练，训练 38 条，验证 2 条。单进程双卡自动映射，仅训练视觉主干的 631,183,360 个参数。两卡采样显存峰值分别为 12444 和 11312 MiB。已核四个模型分片及优化器、调度器摘要。反向传播时出现 AccumulateGrad 流不一致警告。仅登记原生对照，未计入 Jittor 验收。 SHA-256 (trainer_state.json) f3b38c9699660b81e18ecaebf38895c9ea6f9aa5feefee33765218c409444985.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
 <a id="execution-performance-companions"></a>
 
 ### 配套性能测量（非官方 pytest）

@@ -6906,6 +6906,92 @@
         }
       ],
       "public_summary_anchor": "execution-astra2-hf-dpo-native-321082"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "1 × NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "compat6-freeze-lora-vit-native-20270101",
+      "nodes": [
+        "tests/train/test_freeze.py::test_lora_vit"
+      ],
+      "command": "\"$P\" -B -u \"$M/run.py\"",
+      "launcher": "compat6 native ViT training wrapper",
+      "command_status": "Private wrapper, original pytest node, Slurm 0:0.",
+      "level_note": {
+        "zh": "324801.0 在 qh04 使用 Qwen2-VL-7B-Instruct（ddf2be4）和 Transformers 5.13.0 完成 5 步训练，训练 38 条，验证 2 条。单卡保护将原例请求的 0,1 限制为设备 0。仅视觉主干启用 LoRA，采样显存峰值为 18752 MiB。仅登记原生对照，未计入 Jittor 验收。 SHA-256 (adapter) ef873146911d009ef23fae4fd52b91a450dcd00adeab15938c59ed20328c3e1c.",
+        "en": "324801.0 on qh04 completed five steps with Qwen2-VL-7B-Instruct (ddf2be4) and Transformers 5.13.0 on 38 training and two validation examples. The allocation guard kept device 0 visible when the test requested 0,1. Only the vision backbone used LoRA. Peak sampled memory was 18752 MiB. Native control only. Jittor acceptance remains open. SHA-256 (adapter) ef873146911d009ef23fae4fd52b91a450dcd00adeab15938c59ed20328c3e1c."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_freeze.py::test_lora_vit",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-compat6-freeze-lora-vit-native-20270101"
+    },
+    {
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "2 × NVIDIA GeForce RTX 4090",
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "compat6-freeze-full-vit-native-20270101",
+      "nodes": [
+        "tests/train/test_freeze.py::test_full_vit"
+      ],
+      "command": "\"$P\" -B -u \"$M/run.py\"",
+      "launcher": "compat6 native ViT training wrapper",
+      "command_status": "Private wrapper, original pytest node, Slurm 0:0.",
+      "level_note": {
+        "zh": "324945.0 在 qh04 使用 Qwen2-VL-7B-Instruct（ddf2be4）和 Transformers 5.13.0 完成 5 步训练，训练 38 条，验证 2 条。单进程双卡自动映射，仅训练视觉主干的 631,183,360 个参数。两卡采样显存峰值分别为 12444 和 11312 MiB。已核四个模型分片及优化器、调度器摘要。反向传播时出现 AccumulateGrad 流不一致警告。仅登记原生对照，未计入 Jittor 验收。 SHA-256 (trainer_state.json) f3b38c9699660b81e18ecaebf38895c9ea6f9aa5feefee33765218c409444985.",
+        "en": "324945.0 on qh04 completed five steps with Qwen2-VL-7B-Instruct (ddf2be4) and Transformers 5.13.0 on 38 training and two validation examples. One process used automatic placement across two GPUs. Only the 631,183,360 vision backbone parameters were trainable. Per-device sampled memory peaked at 12444 and 11312 MiB. The run recorded hashes of four model shards and the optimizer and scheduler files. Backward emitted an AccumulateGrad stream mismatch warning. Native control only. Jittor acceptance remains open. SHA-256 (trainer_state.json) f3b38c9699660b81e18ecaebf38895c9ea6f9aa5feefee33765218c409444985."
+      },
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_freeze.py::test_full_vit",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "public_summary_anchor": "execution-compat6-freeze-full-vit-native-20270101"
     }
   ],
   "performance": [

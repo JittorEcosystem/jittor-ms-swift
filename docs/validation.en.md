@@ -10370,6 +10370,62 @@ Run boundary: 321082.0 · qh09 · 1 × RTX 4090 · Qwen2.5-3B-Instruct · Transf
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
+<a id="execution-compat6-freeze-lora-vit-native-20270101"></a>
+
+### Independent PyTorch · compat6-freeze-lora-vit-native-20270101
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · 1 × NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_freeze.py::test_lora_vit`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_freeze.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -B -u "$M/run.py"
+```
+
+Original task launcher: `compat6 native ViT training wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 324801.0 on qh04 completed five steps with Qwen2-VL-7B-Instruct (ddf2be4) and Transformers 5.13.0 on 38 training and two validation examples. The allocation guard kept device 0 visible when the test requested 0,1. Only the vision backbone used LoRA. Peak sampled memory was 18752 MiB. Native control only. Jittor acceptance remains open. SHA-256 (adapter) ef873146911d009ef23fae4fd52b91a450dcd00adeab15938c59ed20328c3e1c.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-compat6-freeze-full-vit-native-20270101"></a>
+
+### Independent PyTorch · compat6-freeze-full-vit-native-20270101
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · 2 × NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_freeze.py::test_full_vit`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_freeze.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$P" -B -u "$M/run.py"
+```
+
+Original task launcher: `compat6 native ViT training wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: Private wrapper, original pytest node, Slurm 0:0..
+
+Run boundary: 324945.0 on qh04 completed five steps with Qwen2-VL-7B-Instruct (ddf2be4) and Transformers 5.13.0 on 38 training and two validation examples. One process used automatic placement across two GPUs. Only the 631,183,360 vision backbone parameters were trainable. Per-device sampled memory peaked at 12444 and 11312 MiB. The run recorded hashes of four model shards and the optimizer and scheduler files. Backward emitted an AccumulateGrad stream mismatch warning. Native control only. Jittor acceptance remains open. SHA-256 (trainer_state.json) f3b38c9699660b81e18ecaebf38895c9ea6f9aa5feefee33765218c409444985.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
 <a id="execution-performance-companions"></a>
 
 ### Companion performance measurements (not official pytest)
