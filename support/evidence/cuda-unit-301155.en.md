@@ -47,3 +47,9 @@ The first difference moved to the first LayerNorm of block 0, with 1,551 unequal
 [Reduction probe 317127.0 and vision pass 317167.0](paddle-layernorm-317167.json) ran on qh06 and qh04 respectively, each with one RTX 4090. Both retained the BF16 interpolation profile from 316452.0. Of 36 reduction orders, only mode 1 matched the first LayerNorm output from native step 316285.0 bit for bit.
 
 In the vision pass, all 3,359,232 first LayerNorm values and 10,077,696 QKV projection values matched. Among 196 observation points, the first mismatch occurred at the attention output of block 0. All 27 block outputs and the final vision features differed. The backend recorded zero fallbacks. These probes generated no text, did not rerun the official test and receive no full acceptance credit.
+
+## Separate operator checks for the first vision block
+
+The [rotation and attention records](paddle-attention-318892.json) cover 3,359,232 elements per tensor. V from the last 1,152 columns of each saved candidate projection row in 317167.0 matched V from native 317406.0 and candidate 317404.0 byte for byte. The rotated Q and K digests from standalone step 317548.0 also matched the native inputs.
+
+Attention replay used saved native Q, K and V. Step 318721.0 failed with 403 differing outputs. In 318892.0 the sm80 and sm89 builds ran on the same RTX 4090 and both matched every native output. With the earlier candidate inputs from 317404.0, both still differed at 5,382 positions. Rotation and attention remain unverified together in a single candidate forward pass. Full acceptance is unchanged.

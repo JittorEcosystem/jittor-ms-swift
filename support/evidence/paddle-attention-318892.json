@@ -1,0 +1,55 @@
+{
+  "steps": [
+    "317167.0",
+    "317548.0",
+    "317406.0",
+    "317404.0",
+    "318892.0"
+  ],
+  "packed_candidate_sha": "a536dbea1e1c41e95d1415e9afb11de575ca0d2e5545934c596242ebc7909225",
+  "qkv_sha": [
+    "169129fd5db41a55ab9e800ca43fcff475d42c7461b7d3c4acba4afb8c2a5692",
+    "f65e500315a789ad8cb8a325d17d104721df5bde54012fd71d3b7aaf3cee9396",
+    "9c98e0ceb9c3836324a472c69dd337d468fee2c0cc27bbf52c37ae3f7237e582"
+  ],
+  "attention_sha": "2116149232601e12aab7ded9351d8c11e08254c1814ef949165ca7f6aec8a81c",
+  "items_per_tensor": 3359232,
+  "prior_candidate_mismatches": 5382,
+  "scope": "First block only. Hashes of independently observed buffers, no chained CUDA execution or full-model acceptance.",
+  "nodeid": "tests/test_align/test_vllm_vlm.py::test_paddleocr_vl",
+  "official_rerun": false,
+  "numerical_credit": false,
+  "text_generation": false,
+  "source_npy_sha256": "c30c3349abe73e201e18969e97d5eae1d84fd01df9a8beed7d90f8740a1e9822",
+  "method": "In each of 2916 rows of the packed candidate projection, extract the last 1152 of 3456 elements as V. Compare with V in both saved attention inputs. Match Q and K from the standalone rotation report to native Q and K. Tensor digests use little-endian FP32 bytes with BF16 values expanded exactly.",
+  "rotation": {
+    "step": "317548.0",
+    "gpu": "1 x RTX 4090",
+    "host": "qh17",
+    "report_sha256": "cf99c87d9676bfc86f08881feb706cd83fbc5ae4997190d2cd77b96b7f5a6333"
+  },
+  "attention_replays": [
+    {
+      "step": "318721.0",
+      "host": "qh04",
+      "gpu": "1 x RTX 4090",
+      "exit_code": "1:0",
+      "native_input_mismatches": 403,
+      "prior_candidate_input_mismatches": 5724,
+      "report_sha256": "c76e26d8ada9ed936c784f747d8ef184cbf6f55598b08a4e80cf519a85073f6b"
+    },
+    {
+      "step": "318892.0",
+      "host": "qh13",
+      "gpu": "1 x RTX 4090",
+      "exit_code": "0:0",
+      "build_targets": [
+        "sm80",
+        "sm89"
+      ],
+      "native_input_mismatches": 0,
+      "prior_candidate_input_mismatches": 5382,
+      "report_sha256": "2b55f4096311c575212d4d998010d8a3e41737cae9b1385835d5afd4d10bf484"
+    }
+  ]
+}
