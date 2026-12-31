@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 340 | 232 | 108 | 249 | 143 | 10 | 33 |
+| 634 | 355 | 247 | 108 | 264 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -127,6 +127,30 @@ CUDA v2 acceptance covers the identity assertion in the final message only. Gene
 [Ordered FP16 RMSNorm](../support/evidence/telechat2-ordered-318836.json) also failed L2. Candidate 318836.0 reused native scores from 318177.0. Both templates produced the same tokens and replies as the reference. Each had 688,025 of 1,179,648 scores outside tolerance, up 9,782 from 318178.0. The maximum absolute error was 0.0361328125. All scores were finite despite a cast overflow warning.
 
 [Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md) · 276893.0 and 277131.0 matched the 99-character image and audio assertion. A separate score check timed out.
+
+### CUDA vision tests by configuration
+
+Each step used one RTX 4090. Reply comparisons cover the logged Swift messages. Only the original test counts. No model L2, training or performance credit.
+
+| Test | Native | Jittor | Original check | Same replies across backends |
+|---|---|---|---|---|
+| [test_deepseek_ocr_2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.en.md) | 276101.0 (qh04) | 276486.0 (qh04) | All 415 OCR characters | Yes |
+| [test_gemma3_vision](../support/evidence/f-astra3-gemma3-vision-profile-20261218.en.md) | 276152.0 (qh04) | 276281.0 (qh06) | Both templates matched the required 80-character prefix | No |
+| [test_gemma4](../support/evidence/f-astra3-gemma4-vision-profile-20261218.en.md) | 276674.0 (qh06) | 277336.0 (qh04) | Printed kitten description without an equality assertion | No |
+| [test_interns1](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.en.md) | 276181.0 (qh04) | 276401.0 (qh04) | Both templates ran. The assertion compared the default reply with the HF reply prefixed by `<think>` | Yes |
+| [test_llava](../support/evidence/f-astra3-llava-next-profile-20261218.en.md) | 276932.0 (qh06) | 277314.0 (qh04) | Image follow-up described a kitten without an equality assertion | Yes |
+| [test_llava_hf](../support/evidence/f-astra3-llava-hf-profile-20261218.en.md) | 276791.0 (qh06) | 277165.0 (qh06) | Matching 26-character template replies | Yes |
+| [test_llava_onevision1_5](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.en.md) | 276302.0 (qh04) | 276722.0 (qh06) | Matching 605-character template replies | Yes |
+| [test_medgemma3_vision](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.en.md) | 276373.0 (qh04) | 277723.0 (qh06) | Matching 557-character template replies | Yes |
+| [test_minicpmv](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.en.md) | 276115.0 (qh04) | 276631.0 (qh06) | Matched the required 100-character prefix | No |
+| [test_ovis1_6_llama3](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.en.md) | 278205.0 (qh15) | 278902.0 (qh06) | Full 70-character default reply plus a Jinja run | Yes |
+| [test_paligemma](../support/evidence/f-astra3-paligemma-profile-20261218.en.md) | 276173.0 (qh04) | 276321.0 (qh04) | Exact cat label and four location tokens | Yes |
+| [test_phi3_vision](../support/evidence/f-astra3-phi35-vision-profile-20261218.en.md) | 276141.0 (qh04) | 276841.0 (qh06) | Both templates described a kitten without an equality assertion | No |
+| [test_phi4_vision](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md) | 276767.0 (qh09) | 278044.0 (qh06) | Full image caption and audio transcription | Yes |
+| [test_sailvl2](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md) | 278138.0 (qh04) | 278472.0 (qh09) | Required passage present in the reply | No |
+| [test_sensenova_si](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md) | 276959.0 (qh06) | 277333.0 (qh04) | Matching seven-character template replies | Yes |
+
+### Other CUDA checks
 
 [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) · 275348.0 / 275444.0. Both templates returned the same 266 characters on both backends. Only the scoped text assertion counts.
 
@@ -312,29 +336,14 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) | `test_telechat2` | `279415.0` | Passed | — |
 | [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.en.md) | `test_deepseek_janus_pro_gene` | `275928.0` | Passed | — |
 | [Qwen3-VL-4B-Instruct](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md) | `test_qwen3_vl` | `276128.0` | Passed | — |
-| [gemma-3-4b-it](../support/evidence/f-astra3-gemma3-vision-profile-20261218.en.md) | `test_gemma3_vision` | `276281.0` | Passed | — |
-| [paligemma-3b-mix-224](../support/evidence/f-astra3-paligemma-profile-20261218.en.md) | `test_paligemma` | `276321.0` | Passed | — |
-| [Intern-S1-mini](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.en.md) | `test_interns1` | `276401.0` | Passed | — |
-| [DeepSeek-OCR-2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.en.md) | `test_deepseek_ocr_2` | `276486.0` | Passed | — |
-| [MiniCPM-V-4](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.en.md) | `test_minicpmv` | `276631.0` | Passed | — |
-| [LLaVA-OneVision-1.5-4B-Instruct](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.en.md) | `test_llava_onevision1_5` | `276722.0` | Passed | — |
-| [Phi-3.5-vision-instruct](../support/evidence/f-astra3-phi35-vision-profile-20261218.en.md) | `test_phi3_vision` | `276841.0` | Passed | — |
 | [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md) | `test_internvl3_8b` | `277208.0` | Passed | — |
-| [llava-v1.6-mistral-7b-hf](../support/evidence/f-astra3-llava-hf-profile-20261218.en.md) | `test_llava_hf` | `277165.0` | Passed | — |
-| [SenseNova-SI-1.1-InternVL3-8B](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md) | `test_sensenova_si` | `277333.0` | Passed | — |
-| [llava-v1.6-mistral-7b](../support/evidence/f-astra3-llava-next-profile-20261218.en.md) | `test_llava` | `277314.0` | Passed | — |
-| [gemma-4-E2B-it](../support/evidence/f-astra3-gemma4-vision-profile-20261218.en.md) | `test_gemma4` | `277336.0` | Passed | — |
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.en.md) | `test_yi_vl` | `277438.0` | Passed | — |
 | [mPLUG-Owl3-7B-241101](../support/evidence/f-astra3-mplug-owl3-profile-20261219.en.md) | `test_mplug_owl3` | `277572.0` | Passed | — |
-| [medgemma-4b-it](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.en.md) | `test_medgemma3_vision` | `277723.0` | Passed | — |
 | [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.en.md) | `test_glyph` | `277890.0` | Passed | — |
 | [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.en.md) | `test_keye_vl` | `277911.0` | Passed | — |
 | [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.en.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | Passed | — |
-| [Phi-4-multimodal-instruct](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md) | `test_phi4_vision` | `278044.0` | Passed | — |
 | [Keye-VL-1_5-8B](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.en.md) | `test_keye_vl_1_5` | `278096.0` | Passed | — |
-| [SAIL-VL2-2B](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md) | `test_sailvl2` | `278472.0` | Passed | — |
 | [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.en.md) | `test_doc_owl2` | `278567.0` | Passed | — |
-| [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.en.md) | `test_ovis1_6_llama3` | `278902.0` | Passed | — |
 | [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.en.md) | `test_internvl2_5_mpo` | `278951.0` | Passed | Passed · `306550.0` → `319947.0` · [Native phase only · ordered softmax](../support/evidence/mpo-video-l2-319947.en.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) | `test_internvl2_5_mpo` | `279267.0` | Passed | Passed · `274612.0` → `279267.0` |
 | [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | `test_paligemma2` | `281915.0` | Passed | — |
@@ -524,7 +533,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 249 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 264 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -792,6 +801,21 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_megrez_omni` · [Reviewed evidence](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_unlimited_ocr` · [Reviewed evidence](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_janus` · [Reviewed evidence](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_deepseek_ocr_2` · [Reviewed evidence](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_gemma3_vision` · [Reviewed evidence](../support/evidence/f-astra3-gemma3-vision-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_gemma4` · [Reviewed evidence](../support/evidence/f-astra3-gemma4-vision-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_interns1` · [Reviewed evidence](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_llava` · [Reviewed evidence](../support/evidence/f-astra3-llava-next-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_llava_hf` · [Reviewed evidence](../support/evidence/f-astra3-llava-hf-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_llava_onevision1_5` · [Reviewed evidence](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_medgemma3_vision` · [Reviewed evidence](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv` · [Reviewed evidence](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis1_6_llama3` · [Reviewed evidence](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_paligemma` · [Reviewed evidence](../support/evidence/f-astra3-paligemma-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_phi3_vision` · [Reviewed evidence](../support/evidence/f-astra3-phi35-vision-profile-20261218.en.md)
+- `tests/test_align/test_template/test_vision.py::test_phi4_vision` · [Reviewed evidence](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_sailvl2` · [Reviewed evidence](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_sensenova_si` · [Reviewed evidence](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1131,7 +1155,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 249, L2 143, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 264, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

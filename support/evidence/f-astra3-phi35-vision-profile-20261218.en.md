@@ -7,3 +7,7 @@ Native step 276141.0 and Jittor step 276841.0 passed the original ff512877 test 
 The official test runs a text turn and an image follow-up with each of the default and Jinja templates, for four generations. It has no response equality assertion. The processor passes PIL images to torchvision. The original resize path accessed shape and padding accessed ndim. Step 276587.0 reproduced the padding failure. Pillow resize and constant padding passed the separate CUDA regression on 276688.0. The final run reused 64- and 96-wide FlashAttention kernels. Earlier failures and compilation timeouts are recorded.
 
 This functional check leaves pinned counts unchanged. Cross-backend numerical agreement and performance remain unverified.
+
+## CUDA v2 review
+
+Both templates described a kitten without an equality assertion. Logged replies differed across backends. Count this profile once for the original test. Earlier records remain above. No model L2, training or performance credit. [Paired receipts and reply digests](vision-pairs-20261231.json)

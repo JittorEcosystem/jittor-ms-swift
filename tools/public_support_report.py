@@ -719,29 +719,14 @@ def repaired_templates(lock):
             ('TeleChat2-7B-32K', 'e-astra2-telechat2-profile-20261219'),
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
             ('Qwen3-VL-4B-Instruct', 'f-astra3-qwen3-vl-profile-20261218'),
-            ('gemma-3-4b-it', 'f-astra3-gemma3-vision-profile-20261218'),
-            ('paligemma-3b-mix-224', 'f-astra3-paligemma-profile-20261218'),
-            ('Intern-S1-mini', 'f-astra3-intern-s1-mini-profile-20261218'),
-            ('DeepSeek-OCR-2', 'f-astra3-deepseek-ocr-2-profile-20261218'),
-            ('MiniCPM-V-4', 'f-astra3-minicpm-v-4-profile-20261218'),
-            ('LLaVA-OneVision-1.5-4B-Instruct', 'f-astra3-llava-onevision-15-profile-20261218'),
-            ('Phi-3.5-vision-instruct', 'f-astra3-phi35-vision-profile-20261218'),
             ('InternVL3-8B', 'b-astra2-internvl3-8b-profile-20261218'),
-            ('llava-v1.6-mistral-7b-hf', 'f-astra3-llava-hf-profile-20261218'),
-            ('SenseNova-SI-1.1-InternVL3-8B', 'f-astra3-sensenova-si-profile-20261218'),
-            ('llava-v1.6-mistral-7b', 'f-astra3-llava-next-profile-20261218'),
-            ('gemma-4-E2B-it', 'f-astra3-gemma4-vision-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
             ('mPLUG-Owl3-7B-241101', 'f-astra3-mplug-owl3-profile-20261219'),
-            ('medgemma-4b-it', 'f-astra3-medgemma3-vision-profile-20261219'),
             ('Glyph', 'f-astra3-glyph-profile-20261219'),
             ('Keye-VL-8B-Preview', 'f-astra3-keye-vl-profile-20261219'),
             ('Qwen2.5-VL-7B-Instruct', 'f-astra3-qwen25-vl-batch-profile-20261219'),
-            ('Phi-4-multimodal-instruct', 'f-astra3-phi4-vision-profile-20261219'),
             ('Keye-VL-1_5-8B', 'f-astra3-keye-vl-15-image-profile-20261219'),
-            ('SAIL-VL2-2B', 'f-astra3-sailvl2-cudnn19-profile-20261219'),
             ('DocOwl2', 'f-astra3-docowl2-attention-profile-20261219'),
-            ('Ovis1.6-Llama3.2-3B', 'f-astra3-ovis16-siglip-profile-20261219'),
             ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
             ('paligemma2-3b-ft-docci-448', 'f-astra3-paligemma2-profile-20261220'),
@@ -828,6 +813,41 @@ def repaired_l2_steps(lock):
             raise ValueError('Review paired numerical evidence: ' + stem)
         steps[stem] = (native['step'], step)
     return steps
+
+
+def vision_pairs():
+    return json.loads((ROOT / 'support/evidence/vision-pairs-20261231.json').read_text())
+
+
+def verify_vision_pairs(lock, inventory):
+    path = 'tests/test_align/test_template/test_vision.py'
+    digest = hashlib.sha256((ROOT / 'upstream/snapshot' / path).read_bytes()).hexdigest()
+    pairs = vision_pairs()
+    for node, pair in pairs.items():
+        evidence = json.loads((ROOT / pair['file']).read_text())
+        a, b = pair['runs']
+        n, j = evidence['native'], evidence['jittor']
+        if not (node.startswith(path + '::test_') and node in inventory['groups']['F']['cuda']
+                and node == evidence['node_id'] == pair['node'] and pair['model'] == evidence['model']
+                and pair['pin'] == evidence['upstream_commit'] == pair['candidate_commit'] == lock['commit']
+                and pair['official_sha256'] == j['official_json_sha256']
+                and pair['source'] == n['test_sha256'] == j['test_sha256'] == digest
+                and j['fallback_before'] == j['fallback_after'] == 0
+                and a['asset_sha'] == b['asset_sha'] == n['manifest_sha256']
+                and a['files'] == b['files'] == n['files_verified']
+                and a['revision'] == b['revision'] == n['model_revision']
+                and a['media'] == b['media'] == [item[1] for item in n['media']]
+                and n['media'] == j['media'] and a['media']
+                and pair['text_equal'] == (a['replies'] == b['replies'])
+                and all(r['step'] == run['step'] and r['host'] == run['host']
+                        and r['gpu_count'] == run['allocated_gpu_count'] == 1
+                        and len(r['replies']) == len(r['chars']) and min(r['chars']) > 0
+                        and all(len(h) == 64 for h in r['replies']) for r, run in [(a, n), (b, j)])):
+            raise ValueError('Check CUDA vision profile ' + node)
+        for field, filename, name in [('raw', 'raw.log', 'raw_log'), ('junit', 'junit.xml', 'junit_xml'),
+                                      ('receipt', 'receipt.json', 'receipt'), ('received', 'received.json', 'received')]:
+            if a[field] != n['hashes'][filename] or b[field] != j[name + '_sha256']:
+                raise ValueError('Check archived ' + field + ' for ' + node)
 
 
 def verify_ovis_ocr2(lock, inventory):
@@ -1134,6 +1154,7 @@ def accepted_unit_totals(lock):
             and all(r['allocated_gpu_count'] == 1
                     and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
         raise ValueError('Check Janus-Pro-7B full text assertion')
+    verify_vision_pairs(lock, data)
     verify_ovis_ocr2(lock, data)
     verify_got_image(lock, data)
     verify_phi3_eager(lock, data)
@@ -1421,6 +1442,20 @@ def unit_lines(registry,lock,english):
                '日志有类型转换溢出警告，全部分数均为有限值。'), '']
     lines += [('[Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md) · 276893.0 and 277131.0 matched the 99-character image and audio assertion. A separate score check timed out.'
                if english else '[Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.md) · 276893.0 和 277131.0 均通过图像与音频联合输入的 99 字全文断言。独立分数对照超时。'), '']
+    lines += [('### CUDA vision tests by configuration' if english else '### 按配置验收的 CUDA 视觉单测'), '',
+              ('Each step used one RTX 4090. Reply comparisons cover the logged Swift messages. '
+               'Only the original test counts. No model L2, training or performance credit.'
+               if english else '每个 Step 使用一张 RTX 4090。跨端对照范围为 Swift 日志中的回复。仅按原例验收，未计模型 L2、训练或性能。'), '',
+              ('| Test | Native | Jittor | Original check | Same replies across backends |' if english else
+               '| 用例 | 原生 | Jittor | 原例核查 | 跨端回复相同 |'), '|---|---|---|---|---|']
+    for node, pair in vision_pairs().items():
+        suffix = '.en.md' if english else '.md'
+        link = '../' + pair['file'].removesuffix('.json') + suffix
+        runs = [r['step'] + ' (' + r['host'].removeprefix('cscg-') + ')' for r in pair['runs']]
+        same = ('Yes' if english else '是') if pair['text_equal'] else ('No' if english else '否')
+        check = pair['en' if english else 'zh']
+        lines.append(f"| [{node.split('::')[-1]}]({link}) | {runs[0]} | {runs[1]} | {check} | {same} |")
+    lines += ['', '### Other CUDA checks' if english else '### 其他 CUDA 复核', '']
     lines += [('[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) · 275348.0 / 275444.0. '
                'Both templates returned the same 266 characters on both backends. Only the scoped text assertion counts.'
                if english else '[HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) · 275348.0 / 275444.0。'
@@ -1983,9 +2018,10 @@ def unit_lines(registry,lock,english):
                      else '主机 L1 两端均通过，尚未逐条比对输出。')
         lines += [f'<a id="host-{name}"></a>', '',
                   f"[`{row['nodeid']}`](../{evidence}) · {row.get('step', row.get('run'))} · {label}", '']
+    paired_pages = {r['file'].removesuffix('.json') + '.md' for r in vision_pairs().values()}
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
-        if english and evidence.startswith('support/evidence/cuda-unit-'):
+        if english and (evidence.startswith('support/evidence/cuda-unit-') or evidence in paired_pages):
             evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence in {
             'support/evidence/f-astra3-gemma3-llm-profile-20261219.md',

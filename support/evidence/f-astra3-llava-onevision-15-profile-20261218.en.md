@@ -7,3 +7,7 @@ Native step 276302.0 and Jittor step 276722.0 passed the original ff512877 test 
 The official test uses demo.jpeg and requires identical full responses from the default and Jinja templates. Assigning a [1, D] class token to a [D] row in the vision encoder failed in isolation on 276436.0. Handling the leading singleton dimension during assignment passed the CUDA regression on 276446.0. Earlier failures and compilation timeouts are recorded. Step 276722.0 reused the extension cache, completed both generations and passed the original assertion.
 
 This functional check leaves pinned counts unchanged. Cross-backend numerical agreement and performance remain unverified.
+
+## CUDA v2 review
+
+Matching 605-character template replies. Logged replies matched across backends. Count this profile once for the original test. Earlier records remain above. No model L2, training or performance credit. [Paired receipts and reply digests](vision-pairs-20261231.json)

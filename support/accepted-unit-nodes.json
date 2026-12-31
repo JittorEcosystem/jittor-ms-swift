@@ -344,7 +344,22 @@
         "tests/test_align/test_template/test_vision.py::test_dots_ocr",
         "tests/test_align/test_template/test_vision.py::test_megrez_omni",
         "tests/test_align/test_template/test_vision.py::test_unlimited_ocr",
-        "tests/test_align/test_template/test_vision.py::test_deepseek_janus"
+        "tests/test_align/test_template/test_vision.py::test_deepseek_janus",
+        "tests/test_align/test_template/test_vision.py::test_deepseek_ocr_2",
+        "tests/test_align/test_template/test_vision.py::test_gemma3_vision",
+        "tests/test_align/test_template/test_vision.py::test_gemma4",
+        "tests/test_align/test_template/test_vision.py::test_interns1",
+        "tests/test_align/test_template/test_vision.py::test_llava",
+        "tests/test_align/test_template/test_vision.py::test_llava_hf",
+        "tests/test_align/test_template/test_vision.py::test_llava_onevision1_5",
+        "tests/test_align/test_template/test_vision.py::test_medgemma3_vision",
+        "tests/test_align/test_template/test_vision.py::test_minicpmv",
+        "tests/test_align/test_template/test_vision.py::test_ovis1_6_llama3",
+        "tests/test_align/test_template/test_vision.py::test_paligemma",
+        "tests/test_align/test_template/test_vision.py::test_phi3_vision",
+        "tests/test_align/test_template/test_vision.py::test_phi4_vision",
+        "tests/test_align/test_template/test_vision.py::test_sailvl2",
+        "tests/test_align/test_template/test_vision.py::test_sensenova_si"
       ]
     },
     "G": {

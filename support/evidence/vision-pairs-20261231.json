@@ -1,0 +1,898 @@
+{
+  "tests/test_align/test_template/test_vision.py::test_deepseek_ocr_2": {
+    "node": "tests/test_align/test_template/test_vision.py::test_deepseek_ocr_2",
+    "file": "support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.json",
+    "model": "deepseek-ai/DeepSeek-OCR-2",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276101.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "c41b4b6c090d914f2a8e009b70c5664f9c7645d08fe32416978256acca1ddc7e",
+        "files": 17,
+        "revision": "d9362d8032017d261ef40fd7b18cd70db16cdbe7",
+        "media": [
+          "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+        ],
+        "chars": [
+          415
+        ],
+        "replies": [
+          "44fe0fbf59015322d147b9b27999db5bd430078af2c3d231ec018ca54c8256f0"
+        ],
+        "raw": "b8edd3aba98e1d3fbeb9222293a885aa044d6ceb5b52225b2c80dfef5eb32a8e",
+        "junit": "87e1b850fc42159a4744cf765a158c069ae5210d00ac2b854f419d3d6add0f67",
+        "received": "7dfad9f143fcb8bb3f763dd8d312abf8c47bd1db9ca8ee583756e2dbb8f7ad6b",
+        "receipt": "ff14e5e61e7abe4a7c693ec77a4e17bd34fc48ca42ed3e730762f54e6bc518ab"
+      },
+      {
+        "step": "276486.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "c41b4b6c090d914f2a8e009b70c5664f9c7645d08fe32416978256acca1ddc7e",
+        "files": 17,
+        "revision": "d9362d8032017d261ef40fd7b18cd70db16cdbe7",
+        "media": [
+          "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+        ],
+        "chars": [
+          415
+        ],
+        "replies": [
+          "44fe0fbf59015322d147b9b27999db5bd430078af2c3d231ec018ca54c8256f0"
+        ],
+        "raw": "b61ecf9f5628a394d951f908ced44cf0221cd9a189e7a26df6cea55508bfcc2f",
+        "junit": "8a748e5e8ac05687098eeb7ec21d21fb72cd57539459bc94308a6253ff87fd26",
+        "received": "e07b8038a351a253013ea4f86bd1e40ee555a4c33b18d3d3fa74c2780ee8d827",
+        "receipt": "79f6039f0c1795e88b8865922ad8387565dc8093fe5d748c3f15fbf7944b961f"
+      }
+    ],
+    "text_equal": true,
+    "zh": "OCR 全文 415 字符",
+    "en": "All 415 OCR characters",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "d36583e08a74c72583d75410934f26dc3f09c4279df1d3cfc151930cd5d41577"
+  },
+  "tests/test_align/test_template/test_vision.py::test_gemma3_vision": {
+    "node": "tests/test_align/test_template/test_vision.py::test_gemma3_vision",
+    "file": "support/evidence/f-astra3-gemma3-vision-profile-20261218.json",
+    "model": "LLM-Research/gemma-3-4b-it",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276152.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "a7119fdcf81121ae114f4ab6783f9e6932e498e33707074866e77a97063fba4b",
+        "files": 16,
+        "revision": "338b898ce567db50811094e2d316198c2ef33f32",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          544,
+          544
+        ],
+        "replies": [
+          "e89c20232de8df8bf0c16ad741679f706b9591390d6e8cbe47fdf1b35dadaa47",
+          "e89c20232de8df8bf0c16ad741679f706b9591390d6e8cbe47fdf1b35dadaa47"
+        ],
+        "raw": "7ba7d1e82ace301b7efc70c067d548576b4eb6f0d5b39a9294753ce33d35f313",
+        "junit": "076222c6172f4a665a87833f04adca9cdabbb4eff4b9cd8a954aedf14408a191",
+        "received": "27bd8046ebdd31d669b3e6a5b9f1d6c99b604f6e12eef43ee673a5d2d23aa253",
+        "receipt": "53d883bda1ba3d2983ca646e8b17ba872a2706ce6f859b427fb055153ac65072"
+      },
+      {
+        "step": "276281.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "a7119fdcf81121ae114f4ab6783f9e6932e498e33707074866e77a97063fba4b",
+        "files": 16,
+        "revision": "338b898ce567db50811094e2d316198c2ef33f32",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          568,
+          571
+        ],
+        "replies": [
+          "b6139afaa64ad9e30c0caa57f9723389061e9ccfe316456833d0b747665864d8",
+          "c3fd6e2fe8509143c98eb0e9da8d232cb5d243c9489182c2d69493f80d45b120"
+        ],
+        "raw": "9c4937c9991002d6eaa2a30b88cc303de7a73cc4d72d530f5ebe2141108a9e1b",
+        "junit": "ad32a6f24b7a36d68750d05125a9cbe5ea73959b00cd9070e92981ead77a2e7f",
+        "received": "83c0d6b992110ee1d8399badd078529c8767b7ab25c504f299acd8e0ee9fd1a1",
+        "receipt": "042a7b4d940a66e9d3777bc5668bf3d32a62b56c89b811df069e3dc66ff5b471"
+      }
+    ],
+    "text_equal": false,
+    "zh": "两模板前 80 字符与原文一致",
+    "en": "Both templates matched the required 80-character prefix",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "1e7aa626f418051c6c77988cad254b194b6e14108b3961167717ab304622f0cb"
+  },
+  "tests/test_align/test_template/test_vision.py::test_gemma4": {
+    "node": "tests/test_align/test_template/test_vision.py::test_gemma4",
+    "file": "support/evidence/f-astra3-gemma4-vision-profile-20261218.json",
+    "model": "google/gemma-4-E2B-it",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276674.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "cd8c7e5037406cd0f7307cd91e107dcdf9ce557059658c1cbd0654f2d12b186e",
+        "files": 10,
+        "revision": "8d46078a6a7635da2771a051ca04d8df6d390454",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          533
+        ],
+        "replies": [
+          "1e18ef9ec3de83a51de4ff3f7215c4cae2ce3c4e4bbe342a74d1635045242c80"
+        ],
+        "raw": "39ea507dc0763d871ed254050390b4f48768082a8fb75308e1c298da0d4bb5c8",
+        "junit": "9d0121428200eba373c855df38339532d20e69dd12a85a42c0f6eef691b46b3c",
+        "received": "482a6025fd822243346f4386d209954ae311c9b3f2da7e2f9b35cb26ebddd917",
+        "receipt": "dcd39dac3ab74c234b6791053190cb5f6628e842bf1db5aef51053afd46a34f5"
+      },
+      {
+        "step": "277336.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "cd8c7e5037406cd0f7307cd91e107dcdf9ce557059658c1cbd0654f2d12b186e",
+        "files": 10,
+        "revision": "8d46078a6a7635da2771a051ca04d8df6d390454",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          549
+        ],
+        "replies": [
+          "89bf7c9da62102c4cc827a1ea7b245a44d668835c023574947b71d5662f20d5e"
+        ],
+        "raw": "2de3e8b66b5cc66fcd7a966b2998d760018271b49760fedb9fc3ae3166550c8e",
+        "junit": "461053f2f7024766f6e8e95b6b35bc02287c0164dee22998239ec2e085a22836",
+        "received": "26448b3cc6b698301c249ffdfd2f7f028fcbde715b76693d66efc48463fe09be",
+        "receipt": "dba749bb2e4a76694c0a93ee12d5f6ea55bfacf395068a46f763ec6c249b1fa8"
+      }
+    ],
+    "text_equal": false,
+    "zh": "打印幼猫描述，无相等断言",
+    "en": "Printed kitten description without an equality assertion",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "f6d483abf3f761cb7a55d03b97b81a2a4ef8b2323cc9f88f75b9f76216e9dbb5"
+  },
+  "tests/test_align/test_template/test_vision.py::test_interns1": {
+    "node": "tests/test_align/test_template/test_vision.py::test_interns1",
+    "file": "support/evidence/f-astra3-intern-s1-mini-profile-20261218.json",
+    "model": "Shanghai_AI_Laboratory/Intern-S1-mini",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276181.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "bad04d5a1f2b2a857c5fe3097210ee3c056dd29f78a2bce47fd70c9958f08061",
+        "files": 26,
+        "revision": "fc615e0cf3a7995214e60228805bd53aa14b0ec4",
+        "media": [
+          "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+          "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+          "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e"
+        ],
+        "chars": [
+          586,
+          586
+        ],
+        "replies": [
+          "1310ae223589d1b32832b4fb9b42a8d5ba5b6d5a462d2dcb791da29db9e5f100",
+          "1310ae223589d1b32832b4fb9b42a8d5ba5b6d5a462d2dcb791da29db9e5f100"
+        ],
+        "raw": "6efeb78d3f44082e6fb1656f605725c4fe57ffbc54185ff3fd13c48fa232db70",
+        "junit": "bde04cff9e6483b0d308da800b9b12af63e3d4ac2f50d25640570564afbf30ca",
+        "received": "910ef820d477a12f7aaba7fbd8ff1e43b8be910284567d0b62c94f5a782b7c99",
+        "receipt": "fc92012b2b5ff038441860b5362045aa8ffe6ce7b534bfb0c42f5bfe73f4bac0"
+      },
+      {
+        "step": "276401.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "bad04d5a1f2b2a857c5fe3097210ee3c056dd29f78a2bce47fd70c9958f08061",
+        "files": 26,
+        "revision": "fc615e0cf3a7995214e60228805bd53aa14b0ec4",
+        "media": [
+          "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+          "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+          "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e"
+        ],
+        "chars": [
+          586,
+          586
+        ],
+        "replies": [
+          "1310ae223589d1b32832b4fb9b42a8d5ba5b6d5a462d2dcb791da29db9e5f100",
+          "1310ae223589d1b32832b4fb9b42a8d5ba5b6d5a462d2dcb791da29db9e5f100"
+        ],
+        "raw": "bdc4fb8c95e886f1306b04e368e10b7b42695a923f6233fbea5a8f63e3753420",
+        "junit": "ddd12ccdb905a464adaae6928ef4fe1d05e696fd1c91b0073e479ed844cc1086",
+        "received": "116b602f393be3581044e4676a8bfda16239a2d0167347297c0cd4047eecfa04",
+        "receipt": "681dc4b31467c9e40b32518790a8aecfb681baaa2b0206a241e6c26557d03c70"
+      }
+    ],
+    "text_equal": true,
+    "zh": "运行两模板，原断言比较默认回复和加上 `<think>` 前缀的 HF 回复",
+    "en": "Both templates ran. The assertion compared the default reply with the HF reply prefixed by `<think>`",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "35cc3c7361abbb5ac7eaaf54c6b5bd4d32fdd0b16a7c9a4bf807628c7dd8ae13"
+  },
+  "tests/test_align/test_template/test_vision.py::test_llava": {
+    "node": "tests/test_align/test_template/test_vision.py::test_llava",
+    "file": "support/evidence/f-astra3-llava-next-profile-20261218.json",
+    "model": "AI-ModelScope/llava-v1.6-mistral-7b",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276932.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "e924a527a2203deeff34aed8b80e3586e7f74109bb9782323ed762ec595730ca",
+        "files": 16,
+        "revision": "6460a469b3125641c91a5bc0aaae5ba9fead1229",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          26
+        ],
+        "replies": [
+          "c95e99d4eaf89f676250f7d7e5f861cfa929b41525d7e8a3dbd476120f20473b"
+        ],
+        "raw": "50d367bafd5252ddf519a002761c70039b0214fba54aa26a87f2de0f4989f01c",
+        "junit": "a9323aa20d04c6070d3f536d01999089e78d1a7b974fa4697de7305a66f3afd1",
+        "received": "fd5f6e3016e21fc617efbcb6fccdb8ab72753b2d8fdf7455182468d0f2c35794",
+        "receipt": "af8a3d99dd0350fffc1f8803faa5ceed9d85c732a0fccdc933e566682634b2ab"
+      },
+      {
+        "step": "277314.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "e924a527a2203deeff34aed8b80e3586e7f74109bb9782323ed762ec595730ca",
+        "files": 16,
+        "revision": "6460a469b3125641c91a5bc0aaae5ba9fead1229",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          26
+        ],
+        "replies": [
+          "c95e99d4eaf89f676250f7d7e5f861cfa929b41525d7e8a3dbd476120f20473b"
+        ],
+        "raw": "39472aada29f56848453e97b48ad90e80de20dd0daff475a7923846968c48019",
+        "junit": "559419190b2c397ae3db1f08a75e2a0026153290343cce085239598cfc441584",
+        "received": "ae49ed236287c2eb2d55657eaf0122b544e59756433aa19e0f99d52aeef4b620",
+        "receipt": "caf770ed7b1164e1095148a57fb49831253b79713522b5c75194ec19f103ca66"
+      }
+    ],
+    "text_equal": true,
+    "zh": "完成带图追问并描述小猫，无相等断言",
+    "en": "Image follow-up described a kitten without an equality assertion",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "f7ffe454a22e346e385db477f16f755b9b20829a5bab713c0147122951d4c26c"
+  },
+  "tests/test_align/test_template/test_vision.py::test_llava_hf": {
+    "node": "tests/test_align/test_template/test_vision.py::test_llava_hf",
+    "file": "support/evidence/f-astra3-llava-hf-profile-20261218.json",
+    "model": "llava-hf/llava-v1.6-mistral-7b-hf",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276791.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "5aae27a7007ad7c9408fab07e566cba7470009c6d937881306f655c50ed710d0",
+        "files": 18,
+        "revision": "1305dde2c87d77e471069536f40106289a721cb7",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          26,
+          26
+        ],
+        "replies": [
+          "c95e99d4eaf89f676250f7d7e5f861cfa929b41525d7e8a3dbd476120f20473b",
+          "c95e99d4eaf89f676250f7d7e5f861cfa929b41525d7e8a3dbd476120f20473b"
+        ],
+        "raw": "501a8412cf10a1b8f2f8514587845fbc0e43466ee3b94a2abe5a67d61d14438b",
+        "junit": "3c469afe22f10d89ee79e459dbdb2cc5811483fed9b578fd807c156189923850",
+        "received": "49b7b534d2b4928cdcb169408a2e5711069139cad102af2cfee80221609e7adb",
+        "receipt": "6e38aed68438a987c259e467e65fa24c01b2be30181911e7ba6c882730891a62"
+      },
+      {
+        "step": "277165.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "5aae27a7007ad7c9408fab07e566cba7470009c6d937881306f655c50ed710d0",
+        "files": 18,
+        "revision": "1305dde2c87d77e471069536f40106289a721cb7",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          26,
+          26
+        ],
+        "replies": [
+          "c95e99d4eaf89f676250f7d7e5f861cfa929b41525d7e8a3dbd476120f20473b",
+          "c95e99d4eaf89f676250f7d7e5f861cfa929b41525d7e8a3dbd476120f20473b"
+        ],
+        "raw": "6b350035e7e4c731245e6c4c1cbbba375c3f77ac20c833212f462c3a32364b34",
+        "junit": "1aff449c0886af55b6a21a01441bb71a05a247e359492ab13694e9bbebe18adf",
+        "received": "96b129804cdf7929edbafe54f9b05931a8217eb614af3fb28863c6373673a004",
+        "receipt": "d9637571ed31a43b83e70242123924a453e4aeb0e9cdef34eb8b2b031cdf2815"
+      }
+    ],
+    "text_equal": true,
+    "zh": "两模板的 26 字符回复一致",
+    "en": "Matching 26-character template replies",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "c3395be1f194746fb1b138865576794bc8e0300a5c7b9eeeed0fbb4069f600b4"
+  },
+  "tests/test_align/test_template/test_vision.py::test_llava_onevision1_5": {
+    "node": "tests/test_align/test_template/test_vision.py::test_llava_onevision1_5",
+    "file": "support/evidence/f-astra3-llava-onevision-15-profile-20261218.json",
+    "model": "lmms-lab/LLaVA-OneVision-1.5-4B-Instruct",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276302.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "c25c15b7bcfa3bf082a158341fe8f431fa1d8c0a6c1a20f167da62df39e11213",
+        "files": 20,
+        "revision": "2092112ac28d5e449caa80f31b59658146d1d18c",
+        "media": [
+          "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2",
+          "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+        ],
+        "chars": [
+          605,
+          605
+        ],
+        "replies": [
+          "fbda2392840c598116cc8a12a13786c7d7c29ce4bc7eee993dbcda9d3add39a1",
+          "fbda2392840c598116cc8a12a13786c7d7c29ce4bc7eee993dbcda9d3add39a1"
+        ],
+        "raw": "0a43c5730ce1c96b54cd12e91522e1eace62d527beb0678db967049325e34c06",
+        "junit": "52fcedc610d84ae71f58d92e814576bee56c3d59d7ff06d7bbff89adff3d2e2b",
+        "received": "8afa45cb5263fa9d61973d82ece6349c945ac85269f7c6093c2822f688a48337",
+        "receipt": "2f2e0bc1d72e531314183e659d921a7044c4fc0e8cfa3b755aacb7b396af0274"
+      },
+      {
+        "step": "276722.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "c25c15b7bcfa3bf082a158341fe8f431fa1d8c0a6c1a20f167da62df39e11213",
+        "files": 20,
+        "revision": "2092112ac28d5e449caa80f31b59658146d1d18c",
+        "media": [
+          "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2",
+          "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+        ],
+        "chars": [
+          605,
+          605
+        ],
+        "replies": [
+          "fbda2392840c598116cc8a12a13786c7d7c29ce4bc7eee993dbcda9d3add39a1",
+          "fbda2392840c598116cc8a12a13786c7d7c29ce4bc7eee993dbcda9d3add39a1"
+        ],
+        "raw": "61ed4966fb63db22cc0f52c85b28f8aa4c3a64ecfbeb414a996ad966002cf8ae",
+        "junit": "5bdea62b88ac854da5e4eff0dee759eb861504468c4301ea8d61a304953b844c",
+        "received": "25f9695d3dae2d5124c02e30822f8e099af7f0b574e1aee130f910b3bc492848",
+        "receipt": "0030a28b8905489dce446e780f77e75fb8dc77569321916bcc224fe387bafbc5"
+      }
+    ],
+    "text_equal": true,
+    "zh": "两模板的 605 字符回复一致",
+    "en": "Matching 605-character template replies",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "993e28514670feb91bbd93e937c64fe442dcbf409cebbca5a07241d1d15d7197"
+  },
+  "tests/test_align/test_template/test_vision.py::test_medgemma3_vision": {
+    "node": "tests/test_align/test_template/test_vision.py::test_medgemma3_vision",
+    "file": "support/evidence/f-astra3-medgemma3-vision-profile-20261219.json",
+    "model": "google/medgemma-4b-it",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276373.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "5d12bb700ede37aa0318b3cc8e61f6776b97c5d6cf82a6a4b5ca445149dd62d2",
+        "files": 16,
+        "revision": "5d5c88b15e2a1abe68c4cdaf55ab000c8c26f3b2",
+        "media": [
+          "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2",
+          "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+        ],
+        "chars": [
+          557,
+          557
+        ],
+        "replies": [
+          "4c234ada345d64fe585d90b4801b46c4d73c8eedd48375c06c92a7dce4cdf57c",
+          "4c234ada345d64fe585d90b4801b46c4d73c8eedd48375c06c92a7dce4cdf57c"
+        ],
+        "raw": "42f13baddcb36b1b14b60949f90ccfad65460a7ceee89df9f86ea77d5bb11771",
+        "junit": "b98441d5bcd85c0d1a31980d17b34e4b5ae01671eeece453cbf273a2df9f3236",
+        "received": "9963ae6f164bc04f7c251ad3179442c858c492b53c862747ed901a34cddfec48",
+        "receipt": "59e839c7d5086d213fdc513628d0cb1989424d9b353f951e4806b8bcbac6ec4f"
+      },
+      {
+        "step": "277723.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "5d12bb700ede37aa0318b3cc8e61f6776b97c5d6cf82a6a4b5ca445149dd62d2",
+        "files": 16,
+        "revision": "5d5c88b15e2a1abe68c4cdaf55ab000c8c26f3b2",
+        "media": [
+          "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2",
+          "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+        ],
+        "chars": [
+          557,
+          557
+        ],
+        "replies": [
+          "4c234ada345d64fe585d90b4801b46c4d73c8eedd48375c06c92a7dce4cdf57c",
+          "4c234ada345d64fe585d90b4801b46c4d73c8eedd48375c06c92a7dce4cdf57c"
+        ],
+        "raw": "ffd5df71556843e6e5d4ab5fc80aa677be061c1b1066d3ad69807de2ea3bdb31",
+        "junit": "f13865247fc067771d0f9bd3e2f76b93b2fbdf445a274a0e01d4fb6adc8c51bf",
+        "received": "3b81752be580b4dcae75cf2cf617b812f61af1b3d960ddd6406ae868c8797d53",
+        "receipt": "8632f0954481ae0224127a2e96a20e2f8cf28ca054104991259aa4e01305da8f"
+      }
+    ],
+    "text_equal": true,
+    "zh": "两模板的 557 字符回复一致",
+    "en": "Matching 557-character template replies",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "6f896e6c9ae30bf344a3779f5892ff0c38ade4eee24627a00269b92009e8841a"
+  },
+  "tests/test_align/test_template/test_vision.py::test_minicpmv": {
+    "node": "tests/test_align/test_template/test_vision.py::test_minicpmv",
+    "file": "support/evidence/f-astra3-minicpm-v-4-profile-20261218.json",
+    "model": "OpenBMB/MiniCPM-V-4",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276115.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "b3c630edb5225fc5a0c9010d802796ae3cc19262a1a25eda13b3e5cc29fda5dd",
+        "files": 19,
+        "revision": "a444514d3e2a092aebf4dd448b9c6a708669a252",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          581
+        ],
+        "replies": [
+          "54a6a411238d1547812c4a48a7091fbb7286da59904fa056a7fb274a904c5627"
+        ],
+        "raw": "47f507e7e025c23ce46fb0b709dcb7e7edb81afd6a18b9a740dbb2bd8aa7f21a",
+        "junit": "c0aa4d98f27ddaa4f92a724a63d8722042a74209cbe81f6306a122a2155f847d",
+        "received": "6ef7488cdb10fc44109f7a34b2f92be0248bc83b41a49ee668f8e5e58519e5c5",
+        "receipt": "239308830ae31c8a00978ea8d421d91a0213981c90c8499b90a1772fe6486674"
+      },
+      {
+        "step": "276631.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "b3c630edb5225fc5a0c9010d802796ae3cc19262a1a25eda13b3e5cc29fda5dd",
+        "files": 19,
+        "revision": "a444514d3e2a092aebf4dd448b9c6a708669a252",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          563
+        ],
+        "replies": [
+          "76e7ce8d5f0c814bed2e086a563e47f4be4dcf57275abe2bf2f19ffdf2a34ad6"
+        ],
+        "raw": "e3275c9f7dd01940e1e7b8bd110f0983a6357c6b6126d96a103bf16d5efd60ce",
+        "junit": "36425a6a0bf4942701c2aea48952f728576d8297cd640a2fa4960815d7dba947",
+        "received": "b24342cafc7a15c43fc3c66d4a2ce1d93b9f531c8a794fff75c3aa0356e07c4a",
+        "receipt": "1095625e458797a424b3847acf8ca8f30b3bc87ab8d25a4f023f41df8d7fe8c6"
+      }
+    ],
+    "text_equal": false,
+    "zh": "前 100 字符与原文一致",
+    "en": "Matched the required 100-character prefix",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "b00a74d39d21cfa54295550541e949ec6af2a6f9e6d07ccd1eb1b68ab96f3380"
+  },
+  "tests/test_align/test_template/test_vision.py::test_ovis1_6_llama3": {
+    "node": "tests/test_align/test_template/test_vision.py::test_ovis1_6_llama3",
+    "file": "support/evidence/f-astra3-ovis16-siglip-profile-20261219.json",
+    "model": "AIDC-AI/Ovis1.6-Llama3.2-3B",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "278205.0",
+        "host": "cscg-qh15",
+        "gpu_count": 1,
+        "asset_sha": "5a948406519bf10e9ac5b7004805c564f3f378ca693d7a244b22e05bd477e7db",
+        "files": 11,
+        "revision": "b8d93d7468f47fd803eb26ec2c1bc2d7e5fba60e",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          70,
+          76
+        ],
+        "replies": [
+          "6faea67d504d6b6aac2a4bb67c8f8fc71a0a65b5288a763f04014c2a206627ed",
+          "690c435a54b3e0f38387166cd4ef4d96310b5c64713dc56f4866ee633d376a56"
+        ],
+        "raw": "7c3fd367b80273a0f19bc67a26b301cdb81479fc71b1e87a277c03a96a511e36",
+        "junit": "19d82639548ae405370e295b6eb9d9918cfd1ab615c5f627169941d6f3f6a835",
+        "received": "592cee07261a1261af91cbc7ffa6c188c5465254dd1dbd8182f14d5aab708a89",
+        "receipt": "5003fe3b5c441431bbc81e93831396e432d5c1bb9c7f3ff0d0a5b5e0e67572ac"
+      },
+      {
+        "step": "278902.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "5a948406519bf10e9ac5b7004805c564f3f378ca693d7a244b22e05bd477e7db",
+        "files": 11,
+        "revision": "b8d93d7468f47fd803eb26ec2c1bc2d7e5fba60e",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          70,
+          76
+        ],
+        "replies": [
+          "6faea67d504d6b6aac2a4bb67c8f8fc71a0a65b5288a763f04014c2a206627ed",
+          "690c435a54b3e0f38387166cd4ef4d96310b5c64713dc56f4866ee633d376a56"
+        ],
+        "raw": "cfac43e7b73b39043ab10706cf070bf08e162fc8438ea5d89fd1e0a07e5ad1a4",
+        "junit": "fd60a9098df3fdd7b65bcd374e2f170ce8924c2f8ff5c832a0adaa3092aab0c9",
+        "received": "9a0b8bd1d56f9145bc10feb4dab509aa07e3578de6e15b993d8f0feab6dfae99",
+        "receipt": "0a9b94f6a6877754b3ff406b80070d158150711c41f575a157b0022ea480d746"
+      }
+    ],
+    "text_equal": true,
+    "zh": "默认回复全文 70 字符，另运行 Jinja",
+    "en": "Full 70-character default reply plus a Jinja run",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "97fe9f34e58f82a59dac42bcd33e8f1c02525431a4c11a1d176f1d28a48655bc"
+  },
+  "tests/test_align/test_template/test_vision.py::test_paligemma": {
+    "node": "tests/test_align/test_template/test_vision.py::test_paligemma",
+    "file": "support/evidence/f-astra3-paligemma-profile-20261218.json",
+    "model": "AI-ModelScope/paligemma-3b-mix-224",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276173.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "cbc87f7c30767087b507ab888272a8077a8ab850e1d4b8ce5810d31d2c68fd1d",
+        "files": 15,
+        "revision": "879d6ae3373c95d0bc846eaba3c22fc1d6ceeb43",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          40
+        ],
+        "replies": [
+          "0d5b0eb7f323f2f33ce4cf1dfb98f1a5f1d8281147412a34b393eea7602cff3f"
+        ],
+        "raw": "9d2ea177f3dea21b288012a37be363e976c9c295c17a10994018e4de6a7cc0fa",
+        "junit": "51a4d2dd0ccdee77506d1facfcdb4ad4522380a0b375c14c37eb345e6d5101af",
+        "received": "d34c405e5bec51a6394925ddf699462a8bf74c2cd222ddf0ff640759953ea1c6",
+        "receipt": "a4ae863896b71c1ca24108e98ba8efaf913e08f161ed7ba837e624bc2d64b816"
+      },
+      {
+        "step": "276321.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "cbc87f7c30767087b507ab888272a8077a8ab850e1d4b8ce5810d31d2c68fd1d",
+        "files": 15,
+        "revision": "879d6ae3373c95d0bc846eaba3c22fc1d6ceeb43",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          40
+        ],
+        "replies": [
+          "0d5b0eb7f323f2f33ce4cf1dfb98f1a5f1d8281147412a34b393eea7602cff3f"
+        ],
+        "raw": "e86ff20e370eef19dfd1b4c2cc69c629b5c46470ac4c26492328675f8a348af3",
+        "junit": "5d3c313ddf6dd77262827e71fa933e3bc31f28c598fb946fd461c2c7b974308e",
+        "received": "176fe1472d47dacba8568b5a5b5c01b4456b6229b32953afe276d88ca4988a2b",
+        "receipt": "2382ef78485bac9c72c2efda43b1827c2fad819be8173b5b6b7dd44f6512ebb7"
+      }
+    ],
+    "text_equal": true,
+    "zh": "猫类别与四个位置标记全文一致",
+    "en": "Exact cat label and four location tokens",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "7ac715da140ea693fb9da85f9145cd4109d4ecdd02567ab25561e09440e63704"
+  },
+  "tests/test_align/test_template/test_vision.py::test_phi3_vision": {
+    "node": "tests/test_align/test_template/test_vision.py::test_phi3_vision",
+    "file": "support/evidence/f-astra3-phi35-vision-profile-20261218.json",
+    "model": "LLM-Research/Phi-3.5-vision-instruct",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276141.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "563ddeaf13c50dffb6e4292501d8a4879b5726d677f8ca05fdffcc114fce5808",
+        "files": 22,
+        "revision": "70e987c0eb10145191286f2a3acc94e0a70086db",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          10,
+          10
+        ],
+        "replies": [
+          "a42630aa483786cf47b0914ac56aa0e318afa0b2bf2ef0a3fc1acd156b3e8ed1",
+          "a42630aa483786cf47b0914ac56aa0e318afa0b2bf2ef0a3fc1acd156b3e8ed1"
+        ],
+        "raw": "a7dcf199cdeba8329e6c9104b6670548f69431d52ff22dfc19ce899555d012b7",
+        "junit": "f5b07663690050227f586fb0d8c6538d9f76d20fb643687eea4fc6cde32e038d",
+        "received": "d88742bdef7a53dc858756656682ea804b36588df80cf36b741c99393209a763",
+        "receipt": "45d3c8071845b0fccc11dee6adbd43bca63a67d7da8babdbf8ec4666b1b5dcef"
+      },
+      {
+        "step": "276841.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "563ddeaf13c50dffb6e4292501d8a4879b5726d677f8ca05fdffcc114fce5808",
+        "files": 22,
+        "revision": "70e987c0eb10145191286f2a3acc94e0a70086db",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          10,
+          10
+        ],
+        "replies": [
+          "a42630aa483786cf47b0914ac56aa0e318afa0b2bf2ef0a3fc1acd156b3e8ed1",
+          "0c10ba3580e81e6ce2206ca7c2ff62746a0749b9a3caca4aaf8545b58aa25c34"
+        ],
+        "raw": "17de2ada3d0744ff4ad698d982a079e8a721e4fa017608e43846da4fd88fe587",
+        "junit": "2101aeff1f951398e983de825f1fc82d4c3dd375bd70effc5b6f7df40eb8756f",
+        "received": "3610e70e53f1cea9417db1129c1ae965ca48fec96ce515eb81b6eb59b0704757",
+        "receipt": "dc1ac8a609dca58ca0ecd843cd0a66c28ed256df46cf2e8765a71925ec88fc25"
+      }
+    ],
+    "text_equal": false,
+    "zh": "两模板均完成幼猫问答，无相等断言",
+    "en": "Both templates described a kitten without an equality assertion",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "d368fc9a79ff89eb9243f2c7a47b97e3442e482fa5987f4ed5ff983b2b572f09"
+  },
+  "tests/test_align/test_template/test_vision.py::test_phi4_vision": {
+    "node": "tests/test_align/test_template/test_vision.py::test_phi4_vision",
+    "file": "support/evidence/f-astra3-phi4-vision-profile-20261219.json",
+    "model": "LLM-Research/Phi-4-multimodal-instruct",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276767.0",
+        "host": "cscg-qh09",
+        "gpu_count": 1,
+        "asset_sha": "54af87773fca8f19ab4887bede466ed37aba50476d30ab4ecd38bdacba715c3a",
+        "files": 56,
+        "revision": "40659037b8011dc9bf1b08ab449559a7b4e25768",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "cb86b70e0c77767a97c7a6faebf520cd0ac73b948540a497560d5b2fbef3744c"
+        ],
+        "chars": [
+          291,
+          7
+        ],
+        "replies": [
+          "0923e2388fc82a4431e9b007a24a5d89c54937ea8291f70412abdbb06a6ce2fd",
+          "b06e60851d0e577259abdaf71d5a02fa61df6ca55f0b329f990402c2e0d9e0bb"
+        ],
+        "raw": "33b3c39f381733b2f936c87391a0492cdc79fb7a6a3164a2595c6709997912d5",
+        "junit": "39267c02fcf189a58e4df71528ca6b20e630a1cfe2919c0aae9ee2bef3be2b9a",
+        "received": "c6273ba7c092a3029023598dcd0587c7ca08ae6ccaaa7b6abd4df055533f0f6f",
+        "receipt": "d080cbda519baf6ca1ae485b17f35005331b55e4ec523fe23a7ce13af1f5b2cc"
+      },
+      {
+        "step": "278044.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "54af87773fca8f19ab4887bede466ed37aba50476d30ab4ecd38bdacba715c3a",
+        "files": 56,
+        "revision": "40659037b8011dc9bf1b08ab449559a7b4e25768",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "cb86b70e0c77767a97c7a6faebf520cd0ac73b948540a497560d5b2fbef3744c"
+        ],
+        "chars": [
+          291,
+          7
+        ],
+        "replies": [
+          "0923e2388fc82a4431e9b007a24a5d89c54937ea8291f70412abdbb06a6ce2fd",
+          "b06e60851d0e577259abdaf71d5a02fa61df6ca55f0b329f990402c2e0d9e0bb"
+        ],
+        "raw": "9bf55be89278cbab53bdbf1bfb2fb64326f729ac422a288a12cd8b2038ef3391",
+        "junit": "8de13500765ef40859df8b0961639ccfb46a8f70c0780b347e64b2a8928eab83",
+        "received": "902f9cf92ee3a25ecae4d77b16bc5f4cd01fd5f50826ed81b9dc5bad839ff239",
+        "receipt": "c50bfbb016d8a2c98d7a2f2482bf727770c9e554e28fa0e7ecd345b093e31166"
+      }
+    ],
+    "text_equal": true,
+    "zh": "图片描述和音频转写全文均通过",
+    "en": "Full image caption and audio transcription",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "5d68b1be9fd2f77b5fa9ac609955a432be3a78b309988f0416375056882f2cf5"
+  },
+  "tests/test_align/test_template/test_vision.py::test_sailvl2": {
+    "node": "tests/test_align/test_template/test_vision.py::test_sailvl2",
+    "file": "support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.json",
+    "model": "BytedanceDouyinContent/SAIL-VL2-2B",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "278138.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "bb8f41d146c7f093496750319b7cbe30dd9684ce059246f95e620db64afb3230",
+        "files": 23,
+        "revision": "3c8b3be75dd51ef77b55e5149e7dbdebd2bbe4c5",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          662
+        ],
+        "replies": [
+          "29cf155b541075c1f45fb452fe6307318feb06c490420f278724e3aa6e8d59cc"
+        ],
+        "raw": "0cc46b0c45971a12fda727e9efe4cebd23477bb4ed18b38e0ed70e0382b5d7c1",
+        "junit": "faab9e56d2c90c74d1ad5ac6aa62f1e6da4ddafd8e4b75f9b4b359531fd419d8",
+        "received": "dfe1bf88da92e0476aa820f0055595d06fdc4878f88326e902c03ee1cd8fd6a7",
+        "receipt": "8f6769ebfbc9b3b1a6f9955ff5008573819def32756111735bcad876578a355a"
+      },
+      {
+        "step": "278472.0",
+        "host": "cscg-qh09",
+        "gpu_count": 1,
+        "asset_sha": "bb8f41d146c7f093496750319b7cbe30dd9684ce059246f95e620db64afb3230",
+        "files": 23,
+        "revision": "3c8b3be75dd51ef77b55e5149e7dbdebd2bbe4c5",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          666
+        ],
+        "replies": [
+          "65f52e52748179606cb909fece76a125b50a79348049af99c657568d12b09e75"
+        ],
+        "raw": "30d4afc7c7ffeb249c820afd44724bbe10d31805a4a5387c0e43e3c3f52cc18c",
+        "junit": "24d45f32758d50e8f184bd94bbc7caf110ce140775c06b7fc304590c6a474cf9",
+        "received": "089925c8ad4ab5431d6bbe6340388e25314e8ac8bed69f4a279544d67a151edf",
+        "receipt": "452ec93e2616de689af27c63719947c6936f0535e489e5f77c79cbb956184efb"
+      }
+    ],
+    "text_equal": false,
+    "zh": "回复包含原例指定段落",
+    "en": "Required passage present in the reply",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "ce41b090ad3533c14f4501f70a24c445c6d5be3c9ead27b2f47b7ca5ef53f72e"
+  },
+  "tests/test_align/test_template/test_vision.py::test_sensenova_si": {
+    "node": "tests/test_align/test_template/test_vision.py::test_sensenova_si",
+    "file": "support/evidence/f-astra3-sensenova-si-profile-20261218.json",
+    "model": "SenseNova/SenseNova-SI-1.1-InternVL3-8B",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276959.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "59f1e078389be07442b862bc3662054f2db2c562fded67999bde6aa5124c9720",
+        "files": 27,
+        "revision": "1062f40b56a72a3307f570026cbacb8c74c0d97f",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          7,
+          7
+        ],
+        "replies": [
+          "635826beb6e0eb5c037706da5b36749ba126e83518464fa33ac94028e01e9e26",
+          "635826beb6e0eb5c037706da5b36749ba126e83518464fa33ac94028e01e9e26"
+        ],
+        "raw": "1a71c1d31654d8f6363fec5ae7358da9ce057d94ea17fb8d4d9fb1359ca6050c",
+        "junit": "48e6fda2020486a07264c730759af7ca6f8219fef69c917ebbac703741e941e8",
+        "received": "54d239000ca8d742e05a207a6281fb96be1d56397f65942ae76dd63ce0eb69d3",
+        "receipt": "306a7f935746dc83b1bac0b778b6ae97457c80bc51956dc7952368aca4b236b8"
+      },
+      {
+        "step": "277333.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "59f1e078389be07442b862bc3662054f2db2c562fded67999bde6aa5124c9720",
+        "files": 27,
+        "revision": "1062f40b56a72a3307f570026cbacb8c74c0d97f",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          7,
+          7
+        ],
+        "replies": [
+          "635826beb6e0eb5c037706da5b36749ba126e83518464fa33ac94028e01e9e26",
+          "635826beb6e0eb5c037706da5b36749ba126e83518464fa33ac94028e01e9e26"
+        ],
+        "raw": "489525e11e2fde50d98171f3901879b5107e3f537fb7d9730ced16605aabb885",
+        "junit": "557aa984488bdda01075e50c96c953c7972bef06e25b25601801b0bcb0ef3651",
+        "received": "4614b2b0fdefe998445471077d713477996dae29735f2e0085b0ccb529929d52",
+        "receipt": "146f22c1ebc7d1e477863df5eb933fe52b3bb5402f57bf838a17e5bb7a58a2f9"
+      }
+    ],
+    "text_equal": true,
+    "zh": "两模板的 7 字符回复一致",
+    "en": "Matching seven-character template replies",
+    "candidate_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_sha256": "477e205ccdc14d91f61f1a1a1e7847ab82fd905fb28a00e7449adae716a869fa"
+  }
+}

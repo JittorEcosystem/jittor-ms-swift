@@ -82,7 +82,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
     omni = 'tests/test_align/test_template/test_vision.py::test_megrez_omni'
     assert sum(r['nodeid'] == omni for r in supplemental) == 1
     assert all(r['nodeid'] != omni for r in registry['unit_tests']['additional_cuda_l2'])
-    l1 = 232 + len(new_nodes)
+    l1 = 247 + len(new_nodes)
     assert report.unit_totals(registry['unit_tests']) == {
         'cpu_host': 32, 'L1': l1, 'L2': 143, 'L3': 10, 'L4': 33}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
@@ -102,7 +102,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 340 | 232 | 108 | {l1} | 143 | 10 | 33 |' in summary
+        assert f'| 634 | 355 | 247 | 108 | {l1} | 143 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -125,6 +125,11 @@ def test_official_unit_counts_do_not_include_example_configurations():
                 row, = [line for line in first.splitlines() if line.startswith(f'[{label}](../support/evidence/f-astra3-')]
                 assert expected in row
                 assert ('click at' in row) == (label == 'UI-TARS')
+        assert len(report.vision_pairs()) == 15
+        for node, pair in report.vision_pairs().items():
+            assert sum(r['nodeid'] == node for r in supplemental) == 1
+            assert pair['en' if english else 'zh'] in first
+            assert pair['file'].removesuffix('.json') + ('.en.md' if english else '.md') in first
         assert len(report.repaired_l2_steps(lock)) == 2
         assert 'mpo-video-l2-319947' in first
         assert ('including 2 L2 passes' if english else '其中 L2 通过 2 项') in cuda_cell
@@ -146,9 +151,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '232/634' in cuda_cell
+        assert '247/634' in cuda_cell
         assert f'L1 {l1} · L2 143 · L3 10 · L4 33' in cuda_cell
-        assert '340/634' in cuda_cell
+        assert '355/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
