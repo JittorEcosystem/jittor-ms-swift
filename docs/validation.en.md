@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 373 | 265 | 108 | 276 | 143 | 10 | 33 |
+| 634 | 374 | 266 | 108 | 277 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -126,7 +126,9 @@ CUDA v2 acceptance covers the identity assertion in the final message only. Gene
 
 ### TeleChat2-7B-32K
 
-[Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. The FP16 loader adaptation disabled automatic graph replay during inference, without reading intermediate layers. Swift and Jinja matched all 21 input and 9 generated tokens with zero backend fallbacks. The replies matched observed run 279415.0. This does not establish that intermediate values are finite or that native scores match. Fixed-build and performance totals are unchanged.
+[Pinned pytest receipts](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) · 324246.0 (cscg-qh04) / 318125.0 (cscg-qh17). Both backends returned the same greeting with Swift and Jinja. Both independent score comparisons exceeded tolerance.
+
+Earlier candidate run [Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. The FP16 loader adaptation disabled automatic graph replay during inference, without reading intermediate layers. Swift and Jinja matched all 21 input and 9 generated tokens with zero backend fallbacks. The replies matched observed run 279415.0. This does not establish that intermediate values are finite or that native scores match. Fixed-build and performance totals are unchanged.
 
 [FP16 score comparison](../support/evidence/telechat2-l2-318178.json) failed L2. Native 318177.0 used FlashAttention 2.8.3.post2 instead of the earlier 2.8.4. Each step used one RTX 4090. All 303 parameters matched the converted checkpoint on both sides. Candidate 318178.0 logged a cast overflow warning, but all collected logits were finite. Both templates matched all nine generated tokens. In each template, 678,243 of 1,179,648 scores exceeded tolerance starting at the first token. The largest absolute difference was 0.03125.
 
@@ -353,7 +355,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) | `test_minicpm` | `274291.1` | Passed · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed | — |
-| [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) | `test_telechat2` | `279415.0` | Passed | — |
 | [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.en.md) | `test_deepseek_janus_pro_gene` | `275928.0` | Passed | — |
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.en.md) | `test_yi_vl` | `277438.0` | Passed | — |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) | `test_internvl2_5_mpo` | `279267.0` | Passed | Passed · `274612.0` → `279267.0` |
@@ -540,7 +541,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 276 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 277 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -835,6 +836,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_qwen2_5_vl_batch_infer` · [Reviewed evidence](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_8b` · [Reviewed evidence](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_qwen3_vl` · [Reviewed evidence](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md)
+- `tests/test_align/test_template/test_llm.py::test_telechat2` · [Reviewed evidence](../support/evidence/e-astra2-telechat2-profile-20261219.en.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1174,7 +1176,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 276, L2 143, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 277, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

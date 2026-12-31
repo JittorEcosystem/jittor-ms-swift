@@ -716,7 +716,6 @@ def repaired_templates(lock):
             ('MiniCPM4', 'e-astra3-minicpm4-profile-20261217'),
             ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
-            ('TeleChat2-7B-32K', 'e-astra2-telechat2-profile-20261219'),
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
@@ -1311,6 +1310,14 @@ def accepted_unit_totals(lock):
             and candidate['fallback'] == 0 and all(r['gpu_count'] == 1 and len(r['generated']) == 4
                                                    and len(r['sha256']['original-junit.xml']) == 64 for r in pair['runs'])):
         raise ValueError('Check chatglm4 template acceptance')
+    pair = json.loads((ROOT / 'support/evidence/telechat2-native-324246.json').read_text())
+    native, candidate = pair['runs']
+    if not (pair['nodeid'] == source + '::test_telechat2' and pair['nodeid'] in data['groups']['E']['cuda']
+            and pair['source_sha256'] == digest and native['step'] == '324246.0' and candidate['step'] == '318125.0'
+            and candidate['fallback'] == 0 and all(r['gpu_count'] == 1 and r['generated'] == [9, 9] for r in pair['runs'])
+            and native['sha256']['original-junit.xml'] == 'c349627879cd1020d4a4da0c8a7ca644d204d2e9b608fd0dd23a6e3345985ac6'
+            and candidate['sha256']['junit.xml'] == '129668aefabece6fa326c0cc44b6fe0ffbf072405f3b854ab441d8964e8efc92'):
+        raise ValueError('Check telechat2 template acceptance')
     code = json.loads((ROOT / 'support/evidence/codegeex4-312409.json').read_text())
     a, b = code['runs']
     if not (code['nodeid'] == source + '::test_codegeex4' and code['nodeid'] in data['groups']['E']['cuda']
@@ -1568,12 +1575,14 @@ def unit_lines(registry,lock,english):
                '318087.0 复用首轮回复，加载 96 和 128 维 BF16 模板，仅运行图像请求。每步各用一张 RTX 4090。'
                '1,187 项状态和两轮回复均相同。按 FP64 诊断口径，两轮分别有 313,284 / 1,213,432 和 522,078 / 1,061,753 个分数超差。分步结果不计 L2 通过。'), '']
     lines += ['<a id="telechat2-318125"></a>', '', '### TeleChat2-7B-32K', '',
-              ('[Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. '
+              ('[Pinned pytest receipts](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) · 324246.0 (cscg-qh04) / 318125.0 (cscg-qh17). Both backends returned the same greeting with Swift and Jinja. Both independent score comparisons exceeded tolerance.'
+               if english else '[固定源码 pytest 回执](../support/evidence/e-astra2-telechat2-profile-20261219.md) · 324246.0 (cscg-qh04) / 318125.0 (cscg-qh17)。两端 Swift 和 Jinja 均回复相同问候。两次独立数值对照仍未通过。'), '',
+              ('Earlier candidate run [Step 318125.0](../support/evidence/telechat2-318125.json) passed the original template assertion on one RTX 4090. '
                'The FP16 loader adaptation disabled automatic graph replay during inference, without reading intermediate layers. '
                'Swift and Jinja matched all 21 input and 9 generated tokens with zero backend fallbacks. '
                'The replies matched observed run 279415.0. This does not establish that intermediate values are finite or that native scores match. '
                'Fixed-build and performance totals are unchanged.'
-               if english else '[318125.0](../support/evidence/telechat2-318125.json) 在单张 RTX 4090 上通过原模板断言。'
+               if english else '此前的候选运行 [318125.0](../support/evidence/telechat2-318125.json) 在单张 RTX 4090 上通过原模板断言。'
                '沿用加载器修复和 FP16，仅在推理时关闭自动图回放，无逐层观测。'
                'Swift 与 Jinja 的 21 个输入词元、9 个生成词元逐项相同，后端回退为零。'
                '回复与带观测的 279415.0 一致。本次功能测试未检查中间值或原生分数。固定版和性能统计不变。'), '']
@@ -2209,6 +2218,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/b-astra2-internvl3-8b-profile-20261218.md',
             'support/evidence/f-astra3-qwen3-vl-profile-20261218.md',
             'support/evidence/e-astra2-chatglm4-profile-20261218.md',
+            'support/evidence/e-astra2-telechat2-profile-20261219.md',
             'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
             'support/evidence/g-astra2-qwen2-5-vl-20261218.md',
