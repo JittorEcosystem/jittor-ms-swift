@@ -7,3 +7,7 @@ Native step 276839.0 and Jittor step 277572.0 passed the original ff512877 test 
 Native used ff512877. Jittor used d625cda33 to handle an uninitialized forward hook table, the box area and PIL resize implementations in 4733c06b5, and CUDA SDPA. External einops rejected Jittor Var during tiling in 277453.0. An explicitly loaded [adapter](https://github.com/King-Wood-Shen/jittor/commit/4d776348493f1b5c1263430575d1fc4553d7c43a) registered the bundled backend. CUDA tiling and repetition checks passed. Both default and Jinja templates handled the greeting and cat image, passing the original reply equality assertion.
 
 This functional check leaves pinned counts unchanged. Cross-backend numerical agreement and performance remain unverified.
+
+## CUDA v2 scoped profile
+
+Candidate handles an absent hook table. Both templates matched on the 10-character reply. The test is pinned to ff512877. Native Swift used ff512877 and the candidate used d625cda3. Only `model/models/mplug.py` differed among the 532 recorded candidate files. [Paired checks](vision-loader-pairs-20261231.json) record file digests and receipts. Count the adapted configuration once. Earlier failures remain recorded. This result makes no claim for the unmodified loader, model L2, training or performance.

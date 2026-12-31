@@ -845,6 +845,22 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_gemma3n",
         "evidence": "support/evidence/f-astra3-gemma3n-profile-20261220.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_doc_owl2",
+        "evidence": "support/evidence/f-astra3-docowl2-attention-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_keye_vl",
+        "evidence": "support/evidence/f-astra3-keye-vl-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_keye_vl_1_5",
+        "evidence": "support/evidence/f-astra3-keye-vl-15-image-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_mplug_owl3",
+        "evidence": "support/evidence/f-astra3-mplug-owl3-profile-20261219.md"
       }
     ],
     "additional_cuda_l2": [

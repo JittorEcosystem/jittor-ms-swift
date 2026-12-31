@@ -1,0 +1,272 @@
+{
+  "tests/test_align/test_template/test_vision.py::test_doc_owl2": {
+    "node": "tests/test_align/test_template/test_vision.py::test_doc_owl2",
+    "file": "support/evidence/f-astra3-docowl2-attention-profile-20261219.json",
+    "model": "iic/DocOwl2",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "278338.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "adf39f9819336b40cc354a3fa4b1b3f462d31716782a924cc379b3426af8cd6f",
+        "files": 23,
+        "revision": "a2a02581f1caf8402198938a05164e25a0f4d8ae",
+        "media": [
+          "07097850fe5461295c3aec9f13836f659fec082bf82335d0934491da31bbc36a",
+          "67d255616f5e57ee64e07f1f25463c63fe4f97546ba3f5d8f120b24f37029042",
+          "053d27bef8ed0a8ba0d269812d7291ae992758e5dd735db3574883146ceb7ec0",
+          "b67271103a4a048985ef02e19a35ace9e158c2696fa74a2f124950d541b9db61",
+          "fdaa733e454b84de1d0f0de280fbe896fb0e674673825f61601b6fd5533ea3bd",
+          "9cd7f4a79226440c6d84ca368a4fb57a5cc25023e68534b57f2690073637f122"
+        ],
+        "chars": [
+          32,
+          450
+        ],
+        "replies": [
+          "2931e27bd6007c6a0aa6ee145bbdbd8f9a41851d5750899a61cc5dee7088b33e",
+          "92da105bcac684afc1e389b4ae2c3b00435741370286614c99cb1d41938e1bf4"
+        ],
+        "raw": "83b9fb3efbb696c9c98ee7b1388246424c437f7c1477b024f7e98ef57986f9e7",
+        "junit": "048087627d44c4960b6ae2f15c70093480164448774a83e4ae1adb75e997e5b2",
+        "received": "e9d1644d6bb52ed40acb9614e7d5bce48f4452263b9286a4d3958b7789f36b4b",
+        "receipt": "545e340452677fe97bfe8a2a6f8ff31155938bce0859bee2678f8401325d304f"
+      },
+      {
+        "step": "278567.0",
+        "host": "cscg-qh09",
+        "gpu_count": 1,
+        "asset_sha": "adf39f9819336b40cc354a3fa4b1b3f462d31716782a924cc379b3426af8cd6f",
+        "files": 23,
+        "revision": "a2a02581f1caf8402198938a05164e25a0f4d8ae",
+        "media": [
+          "07097850fe5461295c3aec9f13836f659fec082bf82335d0934491da31bbc36a",
+          "67d255616f5e57ee64e07f1f25463c63fe4f97546ba3f5d8f120b24f37029042",
+          "053d27bef8ed0a8ba0d269812d7291ae992758e5dd735db3574883146ceb7ec0",
+          "b67271103a4a048985ef02e19a35ace9e158c2696fa74a2f124950d541b9db61",
+          "fdaa733e454b84de1d0f0de280fbe896fb0e674673825f61601b6fd5533ea3bd",
+          "9cd7f4a79226440c6d84ca368a4fb57a5cc25023e68534b57f2690073637f122"
+        ],
+        "chars": [
+          32,
+          450
+        ],
+        "replies": [
+          "2931e27bd6007c6a0aa6ee145bbdbd8f9a41851d5750899a61cc5dee7088b33e",
+          "92da105bcac684afc1e389b4ae2c3b00435741370286614c99cb1d41938e1bf4"
+        ],
+        "raw": "66751c17ee194c941017e0ba28eba0ad02d6603fd5b0ff9531f24f3fe3b1b33a",
+        "junit": "3fbec8c01770d0b611b70cc318b201d0ba82dd22c406b47eac10f17be99d4723",
+        "received": "283a0465e111a87b3e7426f7793c78167c778d53de4354beadba4ad6f699c062",
+        "receipt": "470b375b402f7fc621aa7ad38468c463bf97ddb59f42b86beac413312cb47f67"
+      }
+    ],
+    "changed_file": "model/models/mplug.py",
+    "swift": "1b4c728ecb9b69f715ef6e85f57a1df307c2981a",
+    "pinned": "662804400dde63371d496519e165b99997da3babe2d3f1c7a2b1675e871bad69",
+    "applied": "6f66c569f8f94725fdae5bf08e8b4b0966355004960b1d0fb01ad14f10326e29",
+    "text_equal": true,
+    "official_sha256": "025ede95e6a3240e175f1ee33bc2fec6289c1445da1e5c07e2efd5fd8ab952f2",
+    "native_swift": "1b4c728ecb9b69f715ef6e85f57a1df307c2981a",
+    "zh": "先做文本问答，六页输入的 450 字符全文断言通过，视觉注意力按四个裁块分批",
+    "en": "Text-only turn followed by the full 450-character assertion on six pages with vision attention in groups of four crops"
+  },
+  "tests/test_align/test_template/test_vision.py::test_keye_vl": {
+    "node": "tests/test_align/test_template/test_vision.py::test_keye_vl",
+    "file": "support/evidence/f-astra3-keye-vl-profile-20261219.json",
+    "model": "Kwai-Keye/Keye-VL-8B-Preview",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "277854.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "ef4854d851b394274d212e3f9f3795e90e2432207987a7b217ef0f4f9cb53902",
+        "files": 29,
+        "revision": "ff5af2ad5bf07c273b54e6a38380b4dd9584ebb7",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+        ],
+        "chars": [
+          539,
+          539
+        ],
+        "replies": [
+          "96385a78a6ed2094b7a74106b8e13a5573f35a883f780d34789790ae39248feb",
+          "96385a78a6ed2094b7a74106b8e13a5573f35a883f780d34789790ae39248feb"
+        ],
+        "raw": "c811dab45bcb156c5415b089de0dca297524c16d14c34db30ae6f98d9bf8c84f",
+        "junit": "c7a60d8faa106980b725f1e04af2a546439c8b1d340c4c2d2eed7f006ae373be",
+        "received": "2a31773f111ff03c5da186bb22402836f40d504929c9ed689d36f0fcc15b8db8",
+        "receipt": "db5822d0830f7eeb710cacb4b9675e137ec90adc7d52116c9461cf1cbc17e989"
+      },
+      {
+        "step": "277911.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "ef4854d851b394274d212e3f9f3795e90e2432207987a7b217ef0f4f9cb53902",
+        "files": 29,
+        "revision": "ff5af2ad5bf07c273b54e6a38380b4dd9584ebb7",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+        ],
+        "chars": [
+          493,
+          493
+        ],
+        "replies": [
+          "6ceaeb99965c8157331079b2d1ffa3d4a0376d40b18c1d7ab635c527f9bff579",
+          "6ceaeb99965c8157331079b2d1ffa3d4a0376d40b18c1d7ab635c527f9bff579"
+        ],
+        "raw": "4a4b2f10599806abf39fe64ff867391d0fae6d91c6379611722a594f01e254c9",
+        "junit": "61d9552c88661e5ba7c0f8efe2ad84f7e56e0eb0f20bba3c637de9e9b1f512a1",
+        "received": "d5b47e8aecd9384cb51077ad3113978895a9e6e59eeb3d3a999516e5d1813e8c",
+        "receipt": "8c07551016e912b9a07bdca3a0a40b7b000a79a87ff70d22aa90aaaab6d9766d"
+      }
+    ],
+    "changed_file": "model/models/mllm.py",
+    "swift": "3453a0de4f97dc034dafd99cdd2b47f2ad6cf21d",
+    "pinned": "08626812ce5416320cdfbd1b338b5be4612c73ef7e4f24205e26a25310c63f38",
+    "applied": "9a4789f71c0466ecb11042508982945ba96079f8edb1fe5bbdea47340d0677c8",
+    "text_equal": false,
+    "official_sha256": "f26e6074ddd5543b4e8047a51e8703703a41c731631890873c9bd88713131754",
+    "native_swift": "3453a0de4f97dc034dafd99cdd2b47f2ad6cf21d",
+    "zh": "双图视觉 SDPA。两端分别通过默认模板与 Jinja 相等断言，均区分小猫和羊群，跨端措辞不同",
+    "en": "Two images with vision SDPA. Both backends matched Swift to Jinja and distinguished the kitten from the sheep with different wording"
+  },
+  "tests/test_align/test_template/test_vision.py::test_keye_vl_1_5": {
+    "node": "tests/test_align/test_template/test_vision.py::test_keye_vl_1_5",
+    "file": "support/evidence/f-astra3-keye-vl-15-image-profile-20261219.json",
+    "model": "Kwai-Keye/Keye-VL-1_5-8B",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276045.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "0fe2d46bccd3998743b54104864059020771420a44556bc0a4fbfd084458ae69",
+        "files": 36,
+        "revision": "47b889902ae777d2b968f97eae845880a8fc4428",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          636
+        ],
+        "replies": [
+          "f9f1d156733e9b1a588c03793aee9957939c80d9bc91b63b3214f72c8d161a6e"
+        ],
+        "raw": "cb2c9bb00b5e139530c46fcc30c2ad775e47598e84877c4067e24ac950d29922",
+        "junit": "6a1cb039d6147af33086b3a52c35d311e504238605fe24a19e6aab4b8b6ae77a",
+        "received": "8c0549b50c1e183024cd62126d12ed414d5c22156e62b414716e785346bca1de",
+        "receipt": "c4a374761b99c4887778c2998685f443667a46d43f7fc7fcdd76ee2d3b040490"
+      },
+      {
+        "step": "278096.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "0fe2d46bccd3998743b54104864059020771420a44556bc0a4fbfd084458ae69",
+        "files": 36,
+        "revision": "47b889902ae777d2b968f97eae845880a8fc4428",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          636
+        ],
+        "replies": [
+          "f9f1d156733e9b1a588c03793aee9957939c80d9bc91b63b3214f72c8d161a6e"
+        ],
+        "raw": "cab79a71d5b0977189c504ced5be34e4173996306e2007c8e1fd306062d2ce62",
+        "junit": "c0a8738557f6c0b39373e5f01d45716e248fdf21d82b5df78ffe21c66b698b95",
+        "received": "f870670a8d849d24af07057d53c05af1d16f30fa1b81a54db9e4500488cd744e",
+        "receipt": "718fc17cf55254c0887be011e9bcf391b3bf14f4dd181c9f06e4185e81b03305"
+      }
+    ],
+    "changed_file": "model/models/mllm.py",
+    "swift": "3453a0de4f97dc034dafd99cdd2b47f2ad6cf21d",
+    "pinned": "08626812ce5416320cdfbd1b338b5be4612c73ef7e4f24205e26a25310c63f38",
+    "applied": "9a4789f71c0466ecb11042508982945ba96079f8edb1fe5bbdea47340d0677c8",
+    "text_equal": true,
+    "official_sha256": "08bc6177c96e4b759a71f431f001e67aeab6721bedcaab3ad880a7aac29f1bb2",
+    "native_swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "zh": "候选使用视觉 SDPA，单图前 200 字符与原断言一致",
+    "en": "Candidate vision SDPA on one image. Both matched the required 200-character prefix"
+  },
+  "tests/test_align/test_template/test_vision.py::test_mplug_owl3": {
+    "node": "tests/test_align/test_template/test_vision.py::test_mplug_owl3",
+    "file": "support/evidence/f-astra3-mplug-owl3-profile-20261219.json",
+    "model": "iic/mPLUG-Owl3-7B-241101",
+    "pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runs": [
+      {
+        "step": "276839.0",
+        "host": "cscg-qh06",
+        "gpu_count": 1,
+        "asset_sha": "0e944333d8c44a1cc6539019c070e2554a5d963421abebbff6534f336ee5cc5f",
+        "files": 16,
+        "revision": "7f035e25e8c2af03198e9f70192d9eab3daf82a7",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          10,
+          10
+        ],
+        "replies": [
+          "f69b42dea51a4f0823fa195342d48e17afb1d0e083a4565856a64d52f5d1758c",
+          "f69b42dea51a4f0823fa195342d48e17afb1d0e083a4565856a64d52f5d1758c"
+        ],
+        "raw": "5354d22a086460a3a54705f858150766197dfa348984a234cbe6ac49c13232c8",
+        "junit": "75351696b27d47d206be858e53608386ad9e97735f2b45f875adefc2d23f71c1",
+        "received": "28d695b74e6f9f2193368dc471214fa1339d1790549fd1feeaa01bd298f903da",
+        "receipt": "10a4553544cd2b20377ab8e5c7dfc91af32d074dc6cf539568ad4f2f32089cb5"
+      },
+      {
+        "step": "277572.0",
+        "host": "cscg-qh04",
+        "gpu_count": 1,
+        "asset_sha": "0e944333d8c44a1cc6539019c070e2554a5d963421abebbff6534f336ee5cc5f",
+        "files": 16,
+        "revision": "7f035e25e8c2af03198e9f70192d9eab3daf82a7",
+        "media": [
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+          "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+        ],
+        "chars": [
+          10,
+          10
+        ],
+        "replies": [
+          "f69b42dea51a4f0823fa195342d48e17afb1d0e083a4565856a64d52f5d1758c",
+          "f69b42dea51a4f0823fa195342d48e17afb1d0e083a4565856a64d52f5d1758c"
+        ],
+        "raw": "fe96fff8210a59926e982c76f4776975cd23d194b0d837bc4f6aa321153dce5f",
+        "junit": "f7acfa9b32393897a713f6130c5f774e80843f29593e90464a9d8f4dd6399474",
+        "received": "af5ba4a5e7465107f9009923f7d83ce072e10598b9321cb43cfd28afb7387ede",
+        "receipt": "5ff7f8240d2437076d0fe9899a6dbb98ba8aff826894a3239d43fafa32fa21fa"
+      }
+    ],
+    "changed_file": "model/models/mplug.py",
+    "swift": "d625cda337423f97c569a2fe964f42344dd4a6ea",
+    "pinned": "662804400dde63371d496519e165b99997da3babe2d3f1c7a2b1675e871bad69",
+    "applied": "02a0e0e25bdc3fac861ba8c435d22cc1dd2c032185f93e5aac50eb1c572db254",
+    "text_equal": true,
+    "official_sha256": "3a479cb5f767e7566026268782c990dd40b8d8005a8224cc66a0f5d021792dff",
+    "native_swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "zh": "候选兼容未创建的钩子表，两模板的 10 字符回复一致",
+    "en": "Candidate handles an absent hook table. Both templates matched on the 10-character reply"
+  }
+}

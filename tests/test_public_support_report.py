@@ -85,7 +85,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
     omni = 'tests/test_align/test_template/test_vision.py::test_megrez_omni'
     assert sum(r['nodeid'] == omni for r in supplemental) == 1
     assert all(r['nodeid'] != omni for r in registry['unit_tests']['additional_cuda_l2'])
-    l1 = 251 + len(new_nodes)
+    l1 = 255 + len(new_nodes)
     assert report.unit_totals(registry['unit_tests']) == {
         'cpu_host': 32, 'L1': l1, 'L2': 143, 'L3': 10, 'L4': 33}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
@@ -105,7 +105,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 362 | 254 | 108 | {l1} | 143 | 10 | 33 |' in summary
+        assert f'| 634 | 366 | 258 | 108 | {l1} | 143 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -133,6 +133,10 @@ def test_official_unit_counts_do_not_include_example_configurations():
             assert sum(r['nodeid'] == node for r in supplemental) == 1
             assert pair['file'].removesuffix('.json') + ('.en.md' if english else '.md') in first
         assert ('282934.0 failed without hooks' if english else '无钩子 282934.0 失败') in first
+        assert len(report.loader_vision_pairs()) == 4
+        for node, pair in report.loader_vision_pairs().items():
+            assert sum(r['nodeid'] == node for r in supplemental) == 1
+            assert pair['en' if english else 'zh'] in first
         assert len(report.vision_pairs()) == 15
         for node, pair in report.vision_pairs().items():
             assert sum(r['nodeid'] == node for r in supplemental) == 1
@@ -159,9 +163,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '254/634' in cuda_cell
+        assert '258/634' in cuda_cell
         assert f'L1 {l1} · L2 143 · L3 10 · L4 33' in cuda_cell
-        assert '362/634' in cuda_cell
+        assert '366/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell

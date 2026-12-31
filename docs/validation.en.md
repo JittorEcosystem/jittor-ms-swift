@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 362 | 254 | 108 | 268 | 143 | 10 | 33 |
+| 634 | 366 | 258 | 108 | 272 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -153,6 +153,10 @@ Each step used one RTX 4090. Reply comparisons cover the logged Swift messages. 
 | [test_phi4_vision](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md) | 276767.0 (qh09) | 278044.0 (qh06) | Full image caption and audio transcription | Yes |
 | [test_sailvl2](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md) | 278138.0 (qh04) | 278472.0 (qh09) | Required passage present in the reply | No |
 | [test_sensenova_si](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md) | 276959.0 (qh06) | 277333.0 (qh04) | Matching seven-character template replies | Yes |
+| [test_doc_owl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.en.md) | 278338.0 (qh04) | 278567.0 (qh09) | Text-only turn followed by the full 450-character assertion on six pages with vision attention in groups of four crops | Yes |
+| [test_keye_vl](../support/evidence/f-astra3-keye-vl-profile-20261219.en.md) | 277854.0 (qh06) | 277911.0 (qh06) | Two images with vision SDPA. Both backends matched Swift to Jinja and distinguished the kitten from the sheep with different wording | No |
+| [test_keye_vl_1_5](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.en.md) | 276045.0 (qh06) | 278096.0 (qh04) | Candidate vision SDPA on one image. Both matched the required 200-character prefix | Yes |
+| [test_mplug_owl3](../support/evidence/f-astra3-mplug-owl3-profile-20261219.en.md) | 276839.0 (qh06) | 277572.0 (qh04) | Candidate handles an absent hook table. Both templates matched on the 10-character reply | Yes |
 
 ### Other CUDA checks
 
@@ -342,12 +346,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [Qwen3-VL-4B-Instruct](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md) | `test_qwen3_vl` | `276128.0` | Passed | — |
 | [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md) | `test_internvl3_8b` | `277208.0` | Passed | — |
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.en.md) | `test_yi_vl` | `277438.0` | Passed | — |
-| [mPLUG-Owl3-7B-241101](../support/evidence/f-astra3-mplug-owl3-profile-20261219.en.md) | `test_mplug_owl3` | `277572.0` | Passed | — |
 | [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.en.md) | `test_glyph` | `277890.0` | Passed | — |
-| [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.en.md) | `test_keye_vl` | `277911.0` | Passed | — |
 | [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.en.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | Passed | — |
-| [Keye-VL-1_5-8B](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.en.md) | `test_keye_vl_1_5` | `278096.0` | Passed | — |
-| [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.en.md) | `test_doc_owl2` | `278567.0` | Passed | — |
 | [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.en.md) | `test_internvl2_5_mpo` | `278951.0` | Passed | Passed · `306550.0` → `319947.0` · [Native phase only · ordered softmax](../support/evidence/mpo-video-l2-319947.en.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) | `test_internvl2_5_mpo` | `279267.0` | Passed | Passed · `274612.0` → `279267.0` |
 
@@ -533,7 +533,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 268 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 272 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -820,6 +820,10 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_paligemma2` · [Reviewed evidence](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md)
 - `tests/test_align/test_template/test_vision.py::test_paddle_ocr_1_5` · [Reviewed evidence](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md)
 - `tests/test_align/test_template/test_vision.py::test_gemma3n` · [Reviewed evidence](../support/evidence/f-astra3-gemma3n-profile-20261220.en.md)
+- `tests/test_align/test_template/test_vision.py::test_doc_owl2` · [Reviewed evidence](../support/evidence/f-astra3-docowl2-attention-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_keye_vl` · [Reviewed evidence](../support/evidence/f-astra3-keye-vl-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_keye_vl_1_5` · [Reviewed evidence](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_mplug_owl3` · [Reviewed evidence](../support/evidence/f-astra3-mplug-owl3-profile-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1159,7 +1163,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 268, L2 143, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 272, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

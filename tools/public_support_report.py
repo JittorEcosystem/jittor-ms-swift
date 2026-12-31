@@ -721,12 +721,8 @@ def repaired_templates(lock):
             ('Qwen3-VL-4B-Instruct', 'f-astra3-qwen3-vl-profile-20261218'),
             ('InternVL3-8B', 'b-astra2-internvl3-8b-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
-            ('mPLUG-Owl3-7B-241101', 'f-astra3-mplug-owl3-profile-20261219'),
             ('Glyph', 'f-astra3-glyph-profile-20261219'),
-            ('Keye-VL-8B-Preview', 'f-astra3-keye-vl-profile-20261219'),
             ('Qwen2.5-VL-7B-Instruct', 'f-astra3-qwen25-vl-batch-profile-20261219'),
-            ('Keye-VL-1_5-8B', 'f-astra3-keye-vl-15-image-profile-20261219'),
-            ('DocOwl2', 'f-astra3-docowl2-attention-profile-20261219'),
             ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
     ]:
@@ -809,6 +805,36 @@ def repaired_l2_steps(lock):
             raise ValueError('Review paired numerical evidence: ' + stem)
         steps[stem] = (native['step'], step)
     return steps
+
+
+def loader_vision_pairs():
+    return json.loads((ROOT / 'support/evidence/vision-loader-pairs-20261231.json').read_text())
+
+
+def verify_loader_vision(lock, inventory):
+    snapshot = ROOT / 'upstream/snapshot'
+    digest = hashlib.sha256((snapshot / 'tests/test_align/test_template/test_vision.py').read_bytes()).hexdigest()
+    for node, pair in loader_vision_pairs().items():
+        page = json.loads((ROOT / pair['file']).read_text())
+        n, j = page['native'], page['jittor']
+        a, b = pair['runs']
+        module = snapshot / 'source/swift' / pair['changed_file']
+        if not (node == page['node_id'] == pair['node'] and node in inventory['groups']['F']['cuda']
+                and page['upstream_commit'] == pair['pin'] == lock['commit']
+                and n['swift_commit'] == pair['native_swift'] and j['swift_commit'] == pair['swift']
+                and j['official_json_sha256'] == pair['official_sha256']
+                and module.name in ('mllm.py', 'mplug.py') and pair['applied'] != pair['pinned']
+                and hashlib.sha256(module.read_bytes()).hexdigest() == pair['pinned']
+                and pair['source'] == n['test_sha256'] == j['test_sha256'] == digest
+                and n['manifest_sha256'] == a['asset_sha'] == b['asset_sha'] and n['media'] == j['media']
+                and n['model_revision'] == a['revision'] == b['revision']
+                and j['fallback_before'] == j['fallback_after'] == 0
+                and a['raw'] == n['hashes']['raw.log'] and b['raw'] == j['raw_log_sha256']
+                and a['junit'] == n['hashes']['junit.xml'] and b['junit'] == j['junit_xml_sha256']
+                and pair['text_equal'] == (a['replies'] == b['replies'])
+                and all(r['step'] == t['step'] and r['host'] == t['host'] and r['allocated_gpu_count'] == t['gpu_count'] == 1
+                        for r, t in [(n, a), (j, b)])):
+            raise ValueError('Check adapted vision loader ' + node)
 
 
 def versioned_vision_pairs():
@@ -1178,6 +1204,7 @@ def accepted_unit_totals(lock):
             and all(r['allocated_gpu_count'] == 1
                     and r['test_sha256'] == hashlib.sha256(pinned.read_bytes()).hexdigest() for r in (native, candidate))):
         raise ValueError('Check Janus-Pro-7B full text assertion')
+    verify_loader_vision(lock, data)
     verify_versioned_vision(lock, data)
     verify_vision_pairs(lock, data)
     image = json.loads((ROOT / 'support/evidence/qwen25-image-313798.json').read_text())
@@ -1508,7 +1535,7 @@ def unit_lines(registry,lock,english):
             check = str(pair['characters']) + (' characters, full reply' if english else ' 字符全文')
             same = 'Yes' if english else '是'
         lines.append(f"| [{node.split('::')[-1]}]({link}) | {steps[0]} | {steps[1]} | {check} · Transformers {a['version']} | {same} |")
-    for node, pair in vision_pairs().items():
+    for node, pair in {**vision_pairs(), **loader_vision_pairs()}.items():
         suffix = '.en.md' if english else '.md'
         link = '../' + pair['file'].removesuffix('.json') + suffix
         runs = [r['step'] + ' (' + r['host'].removeprefix('cscg-') + ')' for r in pair['runs']]
@@ -2080,6 +2107,7 @@ def unit_lines(registry,lock,english):
                   f"[`{row['nodeid']}`](../{evidence}) · {row.get('step', row.get('run'))} · {label}", '']
     paired_pages = {r['file'].removesuffix('.json') + '.md' for r in vision_pairs().values()}
     paired_pages.update(r['file'].removesuffix('.json') + '.md' for r in versioned_vision_pairs().values())
+    paired_pages.update(r['file'].removesuffix('.json') + '.md' for r in loader_vision_pairs().values())
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
         if english and (evidence.startswith('support/evidence/cuda-unit-') or evidence in paired_pages):

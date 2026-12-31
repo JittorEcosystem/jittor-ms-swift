@@ -7,3 +7,7 @@ Native step 276045.0 and Jittor step 278096.0 passed the original ff512877 test 
 Native used ff512877. The Jittor profile reused the Keye loader fix with `KEYE_VISION_SDPA=1` to select vision SDPA after loading. It used immediate execution with optional FlashAttention disabled. Both runs passed the original 200-character check for the single-image Swift template. The complete 636-character replies matched exactly and their SHA-256 digests are recorded.
 
 This functional check leaves pinned counts unchanged. Cross-backend numerical agreement and performance remain unverified.
+
+## CUDA v2 scoped profile
+
+Candidate vision SDPA on one image. Both matched the required 200-character prefix. The test is pinned to ff512877. Native Swift used ff512877 and the candidate used 3453a0de. Only `model/models/mllm.py` differed among the 532 recorded candidate files. [Paired checks](vision-loader-pairs-20261231.json) record file digests and receipts. Count the adapted configuration once. Earlier failures remain recorded. This result makes no claim for the unmodified loader, model L2, training or performance.

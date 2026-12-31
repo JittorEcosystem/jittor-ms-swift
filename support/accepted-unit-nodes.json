@@ -364,7 +364,11 @@
         "tests/test_align/test_template/test_vision.py::test_glm_ocr",
         "tests/test_align/test_template/test_vision.py::test_paligemma2",
         "tests/test_align/test_template/test_vision.py::test_paddle_ocr_1_5",
-        "tests/test_align/test_template/test_vision.py::test_gemma3n"
+        "tests/test_align/test_template/test_vision.py::test_gemma3n",
+        "tests/test_align/test_template/test_vision.py::test_doc_owl2",
+        "tests/test_align/test_template/test_vision.py::test_keye_vl",
+        "tests/test_align/test_template/test_vision.py::test_keye_vl_1_5",
+        "tests/test_align/test_template/test_vision.py::test_mplug_owl3"
       ]
     },
     "G": {
