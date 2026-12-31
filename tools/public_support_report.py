@@ -713,7 +713,6 @@ def repaired_templates(lock):
     rows = []
     for model, stem in [
             ('DeepSeek-R1-Distill', 'e-astra3-deepseek-r1-profile-20261217'),
-            ('DeepSeek-R1-Distill-Qwen-7B (test_tool.py)', 'a-r1-tool-profile-313336'),
             ('GPT-OSS-20B MXFP4', 'a-gpt-oss-profile-313733'),
             ('MiniCPM4', 'e-astra3-minicpm4-profile-20261217'),
             ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
@@ -810,35 +809,6 @@ def repaired_l2_steps(lock):
                 raise ValueError('Review video score evidence: ' + stem)
             steps[stem] = (native['step'], jt['step'])
             continue
-        if stem == 'a-r1-tool-profile-313336':
-            evidence = ROOT / 'support/evidence'
-            old = json.loads((evidence / (stem + '.json')).read_text())
-            data = json.loads((evidence / 'r1-tool-l2-317722.json').read_text())
-            pin = json.loads((ROOT / 'compatibility.json').read_text())
-            native, jt, pair = data['native'], data['jittor'], data['comparison']
-            identity = ('node_id', 'upstream_commit', 'test_sha256', 'profile', 'model', 'revision', 'transformers')
-            ok = (all(data[k] == old[k] for k in identity)
-                  and data['node_id'] == pair['node'] == 'tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill'
-                  and data['upstream_commit'] == lock['commit']
-                  and data['sha256']['adapter.py'] == old['sha256']['adapter.py']
-                  and data['framework_source_commit'] == pin['framework_source_commit']
-                  and data['baseline_accepted'] is False and data['full_model_L2_pass'] is True
-                  and native == old['native'] and native['step'] == pair['native'] == '313335.0'
-                  and step == old['jittor']['step'] == '313336.0'
-                  and jt['step'] == pair['candidate'] == '317722.0'
-                  and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
-                  and native['exit'] == jt['exit'] == '0:0'
-                  and jt['flash']['hits'] == 1064 and jt['fallback'] == 0
-                  and data['finite'] is True and data['prompt_tokens'] == 105
-                  and all(pair[k] is True for k in ('complete', 'same_inputs', 'same_tokens', 'same_text'))
-                  and pair['state_entries'] == 340 and pair['state_diff'] == []
-                  and pair['matched_prefix'] == 38 and pair['compared'] == 5778432
-                  and pair['over'] == pair['max_abs'] == 0
-                  and pair['native_sha'] == pair['candidate_sha'] == native['score_sha256'])
-            if not ok:
-                raise ValueError('Review paired numerical evidence: ' + stem)
-            steps[stem] = (native['step'], jt['step'])
-            continue
         if stem not in {
             'f-astra3-internvl25-mpo-image-profile-20261219',
             'f-astra3-mini-internvl4b-phi3-profile-20261220',
@@ -886,6 +856,44 @@ def repaired_l2_steps(lock):
     return steps
 
 
+def verify_r1_tool(lock, inventory):
+    stem = 'a-r1-tool-profile-313336'
+    step = '313336.0'
+    evidence = ROOT / 'support/evidence'
+    old = json.loads((evidence / (stem + '.json')).read_text())
+    data = json.loads((evidence / 'r1-tool-l2-317722.json').read_text())
+    pin = json.loads((ROOT / 'compatibility.json').read_text())
+    native, jt, pair = data['native'], data['jittor'], data['comparison']
+    identity = ('node_id', 'upstream_commit', 'test_sha256', 'profile', 'model', 'revision', 'transformers')
+    ok = (all(data[k] == old[k] for k in identity)
+          and data['node_id'] == pair['node'] == 'tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill'
+          and data['upstream_commit'] == lock['commit']
+          and data['sha256']['adapter.py'] == old['sha256']['adapter.py']
+          and data['framework_source_commit'] == pin['framework_source_commit']
+          and data['baseline_accepted'] is False and data['full_model_L2_pass'] is True
+          and native == old['native'] and native['step'] == pair['native'] == '313335.0'
+          and step == old['jittor']['step'] == '313336.0'
+          and jt['step'] == pair['candidate'] == '317722.0'
+          and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+          and native['exit'] == jt['exit'] == '0:0'
+          and jt['flash']['hits'] == 1064 and jt['fallback'] == 0
+          and data['finite'] is True and data['prompt_tokens'] == 105
+          and all(pair[k] is True for k in ('complete', 'same_inputs', 'same_tokens', 'same_text'))
+          and pair['state_entries'] == 340 and pair['state_diff'] == []
+          and pair['matched_prefix'] == 38 and pair['compared'] == 5778432
+          and pair['over'] == pair['max_abs'] == 0
+          and pair['native_sha'] == pair['candidate_sha'] == native['score_sha256'])
+    if not ok:
+        raise ValueError('Review paired numerical evidence: ' + stem)
+    run = old['jittor']
+    source = ROOT / 'upstream/snapshot' / data['node_id'].partition('::')[0]
+    if not (data['node_id'] in inventory['groups']['B']['cuda']
+            and hashlib.sha256(source.read_bytes()).hexdigest() == data['test_sha256']
+            and old['baseline_accepted'] is False and run['allocated_gpu_count'] == 1
+            and run['exit'] == '0:0' and run['fallback_before'] == run['fallback_after'] == 0):
+        raise ValueError('Review R1 tool pytest evidence')
+
+
 def verify_qwen3_pinned(lock, inventory):
     node = 'tests/test_align/test_template/test_llm.py::test_qwen3'
     source = ROOT / 'upstream/snapshot' / node.partition('::')[0]
@@ -909,6 +917,7 @@ def verify_qwen3_pinned(lock, inventory):
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_qwen3_pinned(lock, data)
+    verify_r1_tool(lock, data)
     node = 'tests/test_align/test_template/test_vision.py::test_valley'
     previous = json.loads((ROOT / 'support/evidence/f-astra3-valley-image-profile-20261219.json').read_text())
     pairs = json.loads((ROOT / 'support/evidence/prefix-scores-312319.json').read_text())['pairs']
@@ -1363,10 +1372,6 @@ def unit_lines(registry,lock,english):
         if stem == 'f-astra3-internvl25-mpo-video-profile-20261219':
             label = 'Native phase only · ordered softmax' if english else '仅复用原生阶段 · 固定归约顺序的 softmax'
             result += f' · [{label}](../support/evidence/mpo-video-l2-319947{suffix}.md)'
-        if stem == 'a-r1-tool-profile-313336':
-            result += f' · [FlashAttention](../support/evidence/r1-tool-l2-317722{suffix}.md)'
-            label = 'Adapted timing' if english else '修复配置计时'
-            result += f' · [{label}](../support/evidence/r1-tool-timing-322338{suffix}.md)'
         functional = passed
         if stem == 'e-astra3-minicpm4-profile-20261217':
             data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
@@ -1681,6 +1686,7 @@ def unit_lines(registry,lock,english):
         if english and evidence.startswith('support/evidence/cuda-unit-'):
             evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence in {
+            'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
             'support/evidence/g-astra2-qwen2-5-vl-20261218.md',
             'support/evidence/g-astra2-internvl2-20261218.md',
@@ -1833,6 +1839,10 @@ def unit_lines(registry,lock,english):
             evidence = evidence[:-3] + '.en.md'
         lines.append('- `' + record['nodeid'] + '` · CUDA L2 · ['
                      + ('Reviewed paired evidence' if english else '双侧复核证据') + '](../' + evidence + ')')
+        if record['nodeid'] == 'tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill':
+            suffix = '.en' if english else ''
+            label = 'Jinja reply to supplied weather data · timing' if english else 'Jinja 已给天气结果的回复 · 计时'
+            lines[-1] += f' · `313335.0` → `317722.0` · [{label}](../support/evidence/r1-tool-timing-322338{suffix}.md)'
         if record['nodeid'] == 'tests/test_align/test_template/test_llm.py::test_qwen3':
             suffix = '.en' if english else ''
             lines[-1] += (' · `257281.0` → `317143.0`'

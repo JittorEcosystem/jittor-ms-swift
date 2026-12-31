@@ -717,6 +717,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_audio.py::test_xcomposer2d5_ol",
         "evidence": "support/evidence/cuda-unit-318883.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill",
+        "evidence": "support/evidence/a-r1-tool-profile-313336.md"
       }
     ],
     "additional_cuda_l2": [
@@ -979,6 +983,10 @@
       {
         "nodeid": "tests/train/test_liger.py::test_sft",
         "evidence": "support/evidence/cuda-unit-320155.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill",
+        "evidence": "support/evidence/r1-tool-l2-317722.md"
       }
     ],
     "additional_cuda_l4": [

@@ -51,9 +51,13 @@ def test_official_unit_counts_do_not_include_example_configurations():
     qwen2 = 'tests/general/test_model.py::test_qwen2'
     assert qwen2 not in {r['nodeid'] for r in supplemental}
     assert sum(r['nodeid'] == qwen2 for r in registry['unit_tests']['additional_cuda_l2']) == 1
-    l1 = 219 + len(new_nodes)
+    r1_tool = 'tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill'
+    for level in ('additional_cuda_l1', 'additional_cuda_l2'):
+        assert sum(r['nodeid'] == r1_tool for r in registry['unit_tests'][level]) == 1
+    assert 'a-r1-tool-profile-313336' not in report.repaired_l2_steps(lock)
+    l1 = 220 + len(new_nodes)
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': l1, 'L2': 139, 'L3': 10, 'L4': 33}
+        'cpu_host': 32, 'L1': l1, 'L2': 140, 'L3': 10, 'L4': 33}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -67,11 +71,11 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
         assert f'| NVIDIA / CUDA | {l1}' in first
-        assert f'L1 {l1}, L2 139, L3 10, L4 33' in first
+        assert f'L1 {l1}, L2 140, L3 10, L4 33' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 319 | 211 | 108 | {l1} | 139 | 10 | 33 |' in summary
+        assert f'| 634 | 320 | 212 | 108 | {l1} | 140 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -88,9 +92,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'test_deepseek_v4_flash_thinking' in first
         assert 'test_preserve_thinking' in first
         assert '303483.0' in first and 'host-unit-303483' in first
-        assert len(report.repaired_l2_steps(lock)) == 6
+        assert len(report.repaired_l2_steps(lock)) == 5
         assert 'mpo-video-l2-319947' in first
-        assert ('including 6 L2 passes' if english else '其中 L2 通过 6 项') in cuda_cell
+        assert ('including 5 L2 passes' if english else '其中 L2 通过 5 项') in cuda_cell
         assert 'cuda-unit-313154' in first
         assert 'cuda-unit-317143' in first
         assert all(model != 'Qwen3-4B' for model, *_ in report.repaired_templates(lock))
@@ -109,9 +113,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '211/634' in cuda_cell
-        assert f'L1 {l1} · L2 139 · L3 10 · L4 33' in cuda_cell
-        assert '319/634' in cuda_cell
+        assert '212/634' in cuda_cell
+        assert f'L1 {l1} · L2 140 · L3 10 · L4 33' in cuda_cell
+        assert '320/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
