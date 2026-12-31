@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 325 | 217 | 108 | 239 | 140 | 10 | 33 |
+| 634 | 326 | 218 | 108 | 239 | 141 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -324,7 +324,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.en.md) | `test_ovis1_6_llama3` | `278902.0` | Passed | — |
 | [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.en.md) | `test_internvl2_5_mpo` | `278951.0` | Passed | Passed · `306550.0` → `319947.0` · [Native phase only · ordered softmax](../support/evidence/mpo-video-l2-319947.en.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) | `test_internvl2_5_mpo` | `279267.0` | Passed | Passed · `274612.0` → `279267.0` |
-| [Mini-InternVL-Chat-4B-V1-5](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) | `test_internvl2_phi3` | `279445.0` | Passed | Passed · `269091.0` → `279445.0` |
 | [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) | `test_got_ocr_hf` | `280049.0` | Passed | Passed · `279410.0` → `280049.0` |
 | [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) | `test_ovis_ocr2` | `280810.0` | Passed | Passed · `280243.0` → `280810.0` |
 | [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | `test_paligemma2` | `281915.0` | Passed | — |
@@ -360,7 +359,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed for the repaired image configuration. Both runs archived the exact upstream test file and passed 25 input checks, including the model type alias fix. Only the Jittor run retained its step script. The full Swift source tree remains unverified against the pinned version. The [archive review](../support/evidence/mpo-image-audit-279267.json) verified both original assertions, 637 parameters and 362 arrays per backend. All values in the arrays were finite and matched byte for byte, including 10,162,158 logits over 67 steps. Both decoded replies matched the assertions. At image step 28, token 100137 and EOS tied at 23.125. Both engines chose 100137 and stopped at step 38, when EOS led by 3.875. Training and performance do not apply to this inference check. No speed claim or change to pinned totals.
 
-[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly. [Load checks](../support/evidence/phi3-buffers-315743.json) 315743.0 and 315743.1 ran on the same RTX 4090. Neither process exposed named buffers at construction. All 32 rotary frequency tensors were still uninitialized. This check covers only the eager configuration before its first forward pass.
+[Mini-InternVL 4B Phi-3](../support/evidence/phi3-eager-v2-279445.en.md) · CUDA v2 accepts the eager configuration. Only the native phase of the failed job was reused. `269091.0` → `279445.0` · [315743.0 / 315743.1](../support/evidence/phi3-buffers-315743.json)
 
 <a id="ocr-aligner-review"></a>
 
@@ -838,6 +837,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/train/test_cls.py::test_llm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-319537.en.md)
 - `tests/train/test_liger.py::test_sft` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-320155.en.md)
 - `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · CUDA L2 · [Reviewed paired evidence](../support/evidence/r1-tool-l2-317722.en.md) · `313335.0` → `317722.0` · [Jinja reply to supplied weather data · timing](../support/evidence/r1-tool-timing-322338.en.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/phi3-eager-v2-279445.en.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L3 · [Training and optimizer states](../support/evidence/cuda-unit-319199.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmo-image-l4-20261221.en.md)
@@ -1108,7 +1108,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 239, L2 140, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 239, L2 141, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

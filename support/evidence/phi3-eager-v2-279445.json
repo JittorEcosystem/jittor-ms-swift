@@ -1,0 +1,64 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "archived_swift_and_test_files": 533,
+  "path_to_git_blob_map_sha256": "d532f1d033f44999b5292434514f837bbf40c2295eeb9d0de2c0258f164e25f4",
+  "native_official": "253541.0",
+  "input_and_output_id_sha256": {
+    "253541.0": "dcc3f16890b17112ce05bc493a37a4d77aea1d0b0b9b8354fcd59cdfda66106e",
+    "269091.0": "dcc3f16890b17112ce05bc493a37a4d77aea1d0b0b9b8354fcd59cdfda66106e",
+    "279445.0": "dcc3f16890b17112ce05bc493a37a4d77aea1d0b0b9b8354fcd59cdfda66106e",
+    "279549.0": "dcc3f16890b17112ce05bc493a37a4d77aea1d0b0b9b8354fcd59cdfda66106e"
+  },
+  "prompt_lengths": [
+    6,
+    1320,
+    6,
+    1319
+  ],
+  "generated": [
+    21,
+    104,
+    21,
+    128
+  ],
+  "runs": {
+    "279445.0": {
+      "log": "cf21f430db980a35655f9269ae2d98999ebc078a758db281d008264c7f1bae38",
+      "xml": "08ea4d80f33bb3a33557c3a7fa494c22a0106df242d03a357e622f384a717af6",
+      "responses": [
+        "274516fc0e3453b121feef88a0ed0b1469516aaa25c11375a3fe38f7027ff3d6",
+        "17eac2dde586751b9c9a9e23bde25f5f53023c0b621084a44866422946f1fe84",
+        "274516fc0e3453b121feef88a0ed0b1469516aaa25c11375a3fe38f7027ff3d6",
+        "79fee5368c5d7eccfe3b672540f03a0be5c6d3098fb586220e3c182a4cf543f3"
+      ],
+      "lengths": [
+        14,
+        63,
+        14,
+        76
+      ],
+      "script": "54bac32fc531bfca3c5b87ad7df36e07ac7f64ee932f3db1bbb5dceea6355d12"
+    },
+    "279549.0": {
+      "log": "5d7c3340a1d1c762b0f6a3212f5c78058456f1822cff20bcd37307289994459d",
+      "xml": "daf184d2cf988bf56a805d16b99a2328fdd3a2105552c74785aec08c9818e76f",
+      "responses": [
+        "274516fc0e3453b121feef88a0ed0b1469516aaa25c11375a3fe38f7027ff3d6",
+        "17eac2dde586751b9c9a9e23bde25f5f53023c0b621084a44866422946f1fe84",
+        "274516fc0e3453b121feef88a0ed0b1469516aaa25c11375a3fe38f7027ff3d6",
+        "79fee5368c5d7eccfe3b672540f03a0be5c6d3098fb586220e3c182a4cf543f3"
+      ],
+      "lengths": [
+        14,
+        63,
+        14,
+        76
+      ],
+      "script": "cdd5a30d779187454e299bf41c4be857b82734b29d3eaaee9a9f60a605600a26"
+    }
+  },
+  "finite_equal_scores": 8773480,
+  "native_phase_only": "269091.0",
+  "profile_sha256": "60a4e61d5946ec8d5d2092f639b9fdc16ac7656cfe493a5fa8282acdc0f5b92c"
+}

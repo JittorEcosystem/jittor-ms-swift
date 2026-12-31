@@ -755,7 +755,6 @@ def repaired_templates(lock):
             ('Ovis1.6-Llama3.2-3B', 'f-astra3-ovis16-siglip-profile-20261219'),
             ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
-            ('Mini-InternVL-Chat-4B-V1-5', 'f-astra3-mini-internvl4b-phi3-profile-20261220'),
             ('GOT-OCR HF', 'f-astra3-got-ocr-l2-profile-20261220'),
             ('OvisOCR2', 'f-astra3-ovisocr2-l2-profile-20261220'),
             ('paligemma2-3b-ft-docci-448', 'f-astra3-paligemma2-profile-20261220'),
@@ -809,21 +808,13 @@ def repaired_l2_steps(lock):
             continue
         if stem not in {
             'f-astra3-internvl25-mpo-image-profile-20261219',
-            'f-astra3-mini-internvl4b-phi3-profile-20261220',
             'f-astra3-got-ocr-l2-profile-20261220',
             'f-astra3-ovisocr2-l2-profile-20261220',
         }:
             continue
         data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         native, comparison = data['native'], data.get('comparison')
-        if stem.startswith('f-astra3-mini-internvl4b-'):
-            # Only the successful native phase of 269091.0 is reused.
-            ok = (native['native_pytest_exit'] == native['native_control_exit'] == 0
-                  and comparison['weight_digest_match'] is True
-                  and comparison['prefixes_and_generated_ids_exact'] is True
-                  and comparison['exact_fp32_score_arrays'] == 274
-                  and data['control']['fallback_before'] == data['control']['fallback_after'] == 0)
-        elif stem.startswith('f-astra3-internvl25-mpo-image-'):
+        if stem.startswith('f-astra3-internvl25-mpo-image-'):
             audit = json.loads((ROOT / 'support/evidence/mpo-image-audit-279267.json').read_text())
             source = audit['source_review']
             ok = (audit['nodeid'] == data['node_id'] and audit['source_sha256'] == data['source_sha256']
@@ -852,6 +843,38 @@ def repaired_l2_steps(lock):
             raise ValueError('Review paired numerical evidence: ' + stem)
         steps[stem] = (native['step'], step)
     return steps
+
+
+def verify_phi3_eager(lock, inventory):
+    node = 'tests/test_align/test_template/test_vision.py::test_internvl2_phi3'
+    evidence = ROOT / 'support/evidence'
+    path = evidence / 'f-astra3-mini-internvl4b-phi3-profile-20261220.json'
+    profile = json.loads(path.read_text())
+    state = json.loads((evidence / 'phi3-buffers-315743.json').read_text())
+    audit = json.loads((evidence / 'phi3-eager-v2-279445.json').read_text())
+    source = ROOT / 'upstream/snapshot' / node.partition('::')[0]
+    native, jt, control = (profile[k] for k in ('native', 'jittor', 'control'))
+    pair = profile['comparison']
+    ids = audit['input_and_output_id_sha256']
+    if not (node in inventory['groups']['B']['cuda'] and profile['node_id'] == state['node'] == audit['node'] == node
+            and profile['upstream_commit'] == audit['upstream_commit'] == lock['commit']
+            and profile['source_sha256'] == hashlib.sha256(source.read_bytes()).hexdigest()
+            and audit['archived_swift_and_test_files'] == 533
+            and audit['profile_sha256'] == state['prior_sha256'] == hashlib.sha256(path.read_bytes()).hexdigest()
+            and native['step'] == audit['native_phase_only'] == '269091.0' and native['job_state'] == 'FAILED'
+            and native['native_pytest_exit'] == native['native_control_exit'] == 0
+            and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == control['allocated_gpu_count'] == 1
+            and [audit['native_official'], jt['step'], control['step']] == ['253541.0', '279445.0', '279549.0']
+            and set(ids) == {'253541.0', '269091.0', '279445.0', '279549.0'} and len(set(ids.values())) == 1
+            and all(r['fallback_before'] == r['fallback_after'] == 0
+                    and audit['runs'][r['step']]['xml'] == r['hashes']['numeric.xml']
+                    and audit['runs'][r['step']]['log'] == r['hashes']['raw.log'] for r in (jt, control))
+            and state['candidate_fallbacks'] == state['buffers'] == 0 and state['unmaterialized_at_load'] == 32
+            and pair['parameters'] == state['parameters'] == 541 and pair['elements'] == state['values'] == 4146855936
+            and pair['weight_digest_match'] is True and pair['prefixes_and_generated_ids_exact'] is True
+            and pair['exact_fp32_score_arrays'] == 274 and audit['generated'] == [21, 104, 21, 128]
+            and audit['finite_equal_scores'] == state['prior']['scores'] == 274 * 32020):
+        raise ValueError('Review Phi-3 eager CUDA evidence')
 
 
 def verify_r1_tool(lock, inventory):
@@ -915,6 +938,7 @@ def verify_qwen3_pinned(lock, inventory):
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_qwen3_pinned(lock, data)
+    verify_phi3_eager(lock, data)
     verify_r1_tool(lock, data)
     source = 'tests/test_align/test_template/test_llm.py'
     digest = hashlib.sha256((ROOT / 'upstream/snapshot' / source).read_bytes()).hexdigest()
@@ -1439,8 +1463,10 @@ def unit_lines(registry,lock,english):
                '两段回复独立解码后均符合原断言。图片第 28 步词元 100137 与结束符同为 23.125 分，两端均选 100137。'
                '第 38 步结束符领先 3.875 分，两端均停止。'
                '本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。')]
-    lines += ['', ('[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly. [Load checks](../support/evidence/phi3-buffers-315743.json) 315743.0 and 315743.1 ran on the same RTX 4090. Neither process exposed named buffers at construction. All 32 rotary frequency tensors were still uninitialized. This check covers only the eager configuration before its first forward pass.'
-                   if english else '[Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。[加载对照](../support/evidence/phi3-buffers-315743.json) 315743.0 和 315743.1 在同一张 RTX 4090 上完成。两端构造时均无具名缓冲区，32 层旋转频率均尚未初始化。此项检查仅覆盖 eager 配置首次前向前的状态。')]
+    lines += ['', (f'[Mini-InternVL 4B Phi-3](../support/evidence/phi3-eager-v2-279445{vl_suffix}.md) · '
+                   + ('CUDA v2 accepts the eager configuration. Only the native phase of the failed job was reused. '
+                      if english else 'CUDA v2 验收 eager 配置，仅复用失败作业中成功的原生阶段。')
+                   + '`269091.0` → `279445.0` · [315743.0 / 315743.1](../support/evidence/phi3-buffers-315743.json)')]
     lines += ['', '<a id="ocr-aligner-review"></a>', '',
               ('[Archived OCR arrays](../support/evidence/ocr-archive.json) contain 74,150,400 GOT-OCR and '
                '79,049,728 OvisOCR2 values per backend. All were finite and byte-identical. '
