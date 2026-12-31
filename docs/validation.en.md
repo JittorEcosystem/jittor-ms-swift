@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 375 | 267 | 108 | 278 | 143 | 10 | 33 |
+| 634 | 376 | 268 | 108 | 278 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -1016,7 +1016,7 @@ Native original reused; candidate original passes at251750.0 with170BF16 CUDA pa
 
 The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. [Evidence](../support/evidence/d-plain-full100-original-cuda-20261209.en.md)
 
-[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). An offline CPU control found that nested indexing left the Jittor parent tensor unchanged. The CUDA write remains unverified.
+[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) · CUDA v2 covers turn one from 299802.0 and the corrected image turn from 324833.0. Both answers matched native 295410.0. The original image answer failed the quality check. No pytest rerun or tensor-level claim.
 
 [Qwen2-VL pretraining](../support/evidence/pt-vision-pair-318038.json) · Step 318038.0 on one RTX 4090 compared the first vision block with and without input gradients at the frozen projection. The first difference was in LayerNorm, with 527,756 of 1,884,160 values differing by at most 1.431 × 10⁻⁶. The cached kernels use different reduction orders. Runtime dispatch remains unverified. No training update or acceptance credit.
 

@@ -1,5 +1,15 @@
 # Qwen-VL-Chat · Jittor CUDA L1
 
+## 限定配置的第二轮验收
+
+[第二轮记录](qwen-vl-turn2-324833.json)与[两轮原始对照](qwen-vl-turns-295410.json)共同覆盖固定用例。复用 299802.0 的首轮回复，第二轮用原图和官方 `_infer_model`，303 个输入 ID 与独立原生 295410.0 相同。使用种子 42、最多 128 个词元、温度 0 和重复惩罚 1。324833.0 在 qh04 使用一张 RTX 4090，853 个参数张量均在 CUDA，回退计数为零，退出码为 0:0。
+
+仅在第二轮首次前向中，对形状为 1 × 303 × 4096 的张量使用[个人分支的整数标量索引语义](https://github.com/King-Wood-Shen/jittor/commit/1c1f04aecf0af4e713014da949a9e482b84afc2a)，命中一次后恢复。回复正确描述了灰色条纹、大眼睛和粉色耳鼻的小猫插画，35 个生成 ID 和全文与原生相同。视觉特征摘要与 313979.0 不同，无法单独归因于索引。
+
+CUDA v2 仅验收上述分段配置的公开推理流程和回答质量。保留旧失败，未重跑 pytest。原例无张量数值断言、训练、恢复或性能要求，不新增 L1 执行或 L2 至 L4 通过记录。
+
+## 历史结果
+
 [tests/test_align/test_template/test_vision.py::test_qwen_vl](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
 
 2026-12-24，299802.0 在 qh04 单张 RTX 4090 执行原始两轮 pytest。JUnit 记录 1 项通过，耗时 698.924 秒，无错误、失败或跳过。pytest 返回 0，853 个参数张量均为 Jittor Var，后端回退始终为 0。原始测试源前后摘要一致。

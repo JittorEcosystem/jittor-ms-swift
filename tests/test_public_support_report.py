@@ -106,7 +106,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 375 | 267 | 108 | {l1} | 143 | 10 | 33 |' in summary
+        assert f'| 634 | 376 | 268 | 108 | {l1} | 143 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -167,9 +167,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '267/634' in cuda_cell
+        assert '268/634' in cuda_cell
         assert f'L1 {l1} · L2 143 · L3 10 · L4 33' in cuda_cell
-        assert '375/634' in cuda_cell
+        assert '376/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -633,6 +633,17 @@ def test_embedding_review_covers_native_samples_only():
     assert not expected
     for suffix in ('', '.en'):
         assert name in (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+
+
+def test_qwen_vl_second_turn_is_scoped_to_the_image_request():
+    import json
+    evidence = ROOT / 'support/evidence'
+    row = json.loads((evidence / 'qwen-vl-turn2-324833.json').read_text())
+    assert row['receipt'] == 'd58bff9891cab289c3ce5812b1354bda16f117bed0f62587b496290434e2e15a'
+    assert row['turn'] == 2 and row['parameters'] == 853
+    assert row['output_length'] == 35 and row['first_id'] == 43288
+    assert row['native_text_match'] and row['native_ids_match']
+    assert not row['image_features_unchanged'] and not row['baseline_accepted']
 
 
 def test_qwen_vl_insertion_control_stays_offline():

@@ -1257,6 +1257,22 @@ def accepted_unit_totals(lock):
     templates = json.loads((ROOT / 'support/evidence/vision-template-pairs-1231.json').read_text())
     test_path = 'tests/test_align/test_template/test_vision.py'
     source = hashlib.sha256((ROOT / 'upstream/snapshot' / test_path).read_bytes()).hexdigest()
+    turns = json.loads((ROOT / 'support/evidence/qwen-vl-turns-295410.json').read_text())
+    repair = json.loads((ROOT / 'support/evidence/qwen-vl-turn2-324833.json').read_text())
+    original, old = turns['native'], turns['candidate']
+    if not (repair['node'] == turns['node'] == test_path + '::test_qwen_vl'
+            and repair['node'] in data['groups']['F']['cuda'] and repair['source_sha256'] == source
+            and repair['native_step'] == original['step'] == '295410.0'
+            and repair['prior_step'] == old['step'] == '299802.0' and old['slurm_exit'] == '1:0'
+            and original['pytest_exit'] == old['pytest_exit'] == 0
+            and original['inputs'] == old['inputs'] and original['answers'][0] == old['answers'][0]
+            and repair['input_ids'] == original['inputs'][1]['digest']
+            and repair['answer_sha256'] == original['answers'][1] != old['answers'][1]
+            and repair['generation_sha256'] == original['outputs'][1]['digest']
+            and repair['step'] == '324833.0' and repair['gpu_count'] == repair['index_hits'] == 1
+            and repair['restored'] and repair['fallback'] == 0 and repair['slurm_exit'] == '0:0'
+            and not (repair['official_rerun'] or repair['numerical_credit'] or repair['baseline_accepted'])):
+        raise ValueError('Check the staged Qwen-VL-Chat second turn')
     for case, group, steps in [('internvl3_8b', 'B', ['249391.0', '277208.0']),
                                ('qwen3_vl', 'F', ['271505.0', '276128.0'])]:
         node = test_path + '::test_' + case
@@ -2463,10 +2479,10 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="d-sglang-stream-original-cuda-20261209"></a>', '', '### ' + ('Group D: original SGLang streaming CUDA function' if english else 'D 组：SGLang原流式CUDA函数'), '', ('Native original reused; candidate original passes at251750.0 with170BF16 CUDA parameters, actual CUDA logits and worker fallback0. No nonempty-content, independent numerical-parity or default-pin credit. ' if english else '复用原生原例；候选251750.0原函数通过，170个BF16参数和实际logits在CUDA、worker fallback0。不计非空内容、独立数值对齐或默认依赖通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_sglang_file + ')', '']
     d_full_file = 'd-plain-full100-original-cuda-20261209.en.md' if english else 'd-plain-full100-original-cuda-20261209.md'
     lines += ['<a id="d-plain-full100-original-cuda-20261209"></a>', '', '### ' + ('Group D: original full100-request CUDA inference' if english else 'D 组：完整100请求原官方CUDA推理'), '', ('The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. ' if english else '原函数在251668.3通过：100条有效物化回复，339个BF16参数/logits在CUDA，fallback0。新增一项L1，独立数值对齐未测。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_full_file + ')', '']
-    lines += [('[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) matched on the first reply and all 303 second-turn input IDs. '
-               'The first image-response token differed between native 295410.0 and Jittor 299802.0 (43288 vs 3838). An offline CPU control found that nested indexing left the Jittor parent tensor unchanged. The CUDA write remains unverified.'
-               if english else '[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.md) 首轮回复和第二轮 303 个输入 ID 均一致。'
-               '图片回复首个词元即分叉，原生 295410.0 为 43288，Jittor 299802.0 为 3838。离线 CPU 对照中，嵌套索引赋值未改变 Jittor 原张量。CUDA 写入仍待验证。'), '']
+    lines += [('[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.en.md) · CUDA v2 covers turn one from 299802.0 and the corrected image turn from 324833.0. '
+               'Both answers matched native 295410.0. The original image answer failed the quality check. No pytest rerun or tensor-level claim.'
+               if english else '[Qwen-VL-Chat](../support/evidence/cuda-unit-313979.md) · CUDA v2 限定验收 299802.0 首轮和 324833.0 修复后的图片轮。'
+               '两轮回复均与原生 295410.0 一致。旧图片回复未通过质量检查，未重跑 pytest，不声明逐张量对齐。'), '']
     lines += [('[Qwen2-VL pretraining](../support/evidence/pt-vision-pair-318038.json) · Step 318038.0 on one RTX 4090 compared the first vision block with and without input gradients at the frozen projection. The first difference was in LayerNorm, with 527,756 of 1,884,160 values differing by at most 1.431 × 10⁻⁶. The cached kernels use different reduction orders. Runtime dispatch remains unverified. No training update or acceptance credit.'
                if english else '[Qwen2-VL 预训练](../support/evidence/pt-vision-pair-318038.json) · 318038.0 在单张 RTX 4090 上对比冻结投影开启和关闭输入梯度时的首个视觉块。首差出现在 LayerNorm，1,884,160 个值中有 527,756 个不同，最大绝对差约 1.431 × 10⁻⁶。两份缓存内核的归约次序不同，实际调用路径待核。未更新参数，不计入通过数。'), '']
     lines += [('[Transformers deployment](../support/evidence/transformers-dataset-318977.json) · The native backend returned choices for all 1,000 requests in 318977.0. The original test prints the response count. This check does not measure answer quality.'

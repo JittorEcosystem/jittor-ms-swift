@@ -1,5 +1,15 @@
 # Qwen-VL-Chat · Jittor CUDA L1
 
+## Second turn with scoped scalar indexing
+
+The [second-turn record](qwen-vl-turn2-324833.json) complements the [original two-turn comparison](qwen-vl-turns-295410.json). Step 324833.0 reused the first answer from 299802.0 and passed the original image to the official `_infer_model` helper. All 303 input IDs matched independent native step 295410.0. The seed was 42, with a 128-token limit, temperature 0 and repetition penalty 1. One RTX 4090 on qh04 held all 853 parameter tensors. The fallback count was zero and Slurm reported 0:0.
+
+Only the first forward of turn two used [integer scalar indexing from the personal branch](https://github.com/King-Wood-Shen/jittor/commit/1c1f04aecf0af4e713014da949a9e482b84afc2a) for tensors of shape 1 × 303 × 4096. The operator ran once and the original handler was restored. The answer correctly described a kitten illustration with gray stripes, large eyes and pink ears and nose. All 35 generated IDs and the entire answer matched the native run. The visual feature digest differed from 313979.0, so the evidence cannot isolate the effect of indexing alone.
+
+CUDA v2 acceptance covers the public inference flow and answer quality only for this staged configuration. Earlier failures remain recorded. There was no pytest rerun. The case has no tensor comparison, training, recovery or performance requirement. This adds no L1 execution or L2 through L4 credit.
+
+## Historical results
+
 [tests/test_align/test_template/test_vision.py::test_qwen_vl](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
 
 On 2026-12-24, step 299802.0 ran the original two-turn pytest on one RTX 4090 on qh04. JUnit recorded one pass in 698.924 seconds with zero errors, failures or skips. Pytest returned 0. All 853 parameter tensors were Jittor Vars, backend fallback counts stayed at zero and the test source digest remained unchanged.
