@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 376 | 268 | 108 | 279 | 143 | 10 | 33 |
+| 634 | 377 | 269 | 108 | 279 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -511,7 +511,7 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 [RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Native step 284026.0 matched all ten predictions and scores from 280202.0. Numerical CUDA L2 remains open.
 
-[Official pytest 324847.0](../support/evidence/realworldqa-pytest-324847.json) passed on one RTX 4090 with the same adapted Swift profile and a 1,200-second loopback timeout. All ten responses arrived before scoring. Predictions and scores matched native 284026.0 item by item (7/10). The parent and server at shutdown each recorded zero fallbacks. A semaphore cleanup warning followed shutdown. This supplements the existing functional result.
+[Official pytest 324847.0](../support/evidence/realworldqa-pytest-324847.json) passed on one RTX 4090 with the same adapted Swift profile and a 1,200-second loopback timeout. All ten responses arrived before scoring. Predictions and scores matched native 284026.0 item by item (7/10). The parent and server at shutdown each recorded zero fallbacks. A semaphore cleanup warning followed shutdown. Native pytest 250619.0 also scored 7/10. The original ten-item task is accepted with backend-specific imports and Qwen generation position handling. Training and performance do not apply. No tensor-level L2 claim.
 
 [ChatGLM4 layer 0](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · Ordered reduction in 293074.0 and CUDA rsqrtf in 293095.0 matched all 741,888 first-layer QKV values with fused bias. Segmented attention and layer output matched bit for bit in 293453.0 and 293490.0. Full L2 remains open.
 

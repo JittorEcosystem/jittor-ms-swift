@@ -106,7 +106,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 376 | 268 | 108 | {l1} | 143 | 10 | 33 |' in summary
+        assert f'| 634 | 377 | 269 | 108 | {l1} | 143 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -167,9 +167,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '268/634' in cuda_cell
+        assert '269/634' in cuda_cell
         assert f'L1 {l1} · L2 143 · L3 10 · L4 33' in cuda_cell
-        assert '376/634' in cuda_cell
+        assert '377/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -1549,3 +1549,18 @@ def test_mpo_video_pinned_pair_and_old_profile_stay_separate():
     for suffix in ('', '.en'):
         doc = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
         assert all(t in doc for t in ('mpo-video-324100.json', '324080.0', '324100.0', 'mpo-video-l2-319947'))
+
+
+def test_realworldqa_requires_server_shutdown_evidence(monkeypatch):
+    import json
+    import pytest
+    _, _, lock = report.inputs()
+    inventory = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    report.verify_realworldqa(lock, inventory)
+    path = ROOT / 'support/evidence/realworldqa-pytest-324847.json'
+    record = json.loads(path.read_text())
+    record['service_shutdown_fallback'] = 1
+    original = Path.read_text
+    monkeypatch.setattr(Path, 'read_text', lambda p: json.dumps(record) if p == path else original(p))
+    with pytest.raises(ValueError, match='RealWorldQA'):
+        report.verify_realworldqa(lock, inventory)

@@ -48,7 +48,7 @@
   },
   "parent_fallback": 0,
   "service_shutdown_fallback": 0,
-  "scope": "Official pytest with the private Swift evaluation profile and loopback client timeout. No claim of numerical CUDA L2 or performance.",
+  "scope": "Accepted for the original ten-item RealWorldQA evaluation with scoped Swift fixes and a 1200-second loopback timeout. Training, recovery and performance are not requested. No tensor-level L2 claim.",
   "artifacts_sha256": {
     "Qwen2_5-VL-3B-Instruct_RealWorldQA.xlsx": "11fcffd9996d8e1357af81c1fd83de5b419321c5516af3a815913d07164c94d8",
     "Qwen2_5-VL-3B-Instruct_RealWorldQA_acc.csv": "42baf450ab15d6decd4f5cda92ed4c4538d1abb4ececb7af88f87510732731c5",
@@ -65,5 +65,67 @@
     "quality.log": "5f530e13e395901cab28eb5f36ff914347309a8b23c74536b1b6d83e5cef5b78",
     "shutdown.json": "f1bf6ae76b3864272b42e776366ff842d89029cf3c2e7223030636ced9e9a4ba",
     "usage.csv": "d123080e826afeb285cb5215a00d9c4a9e80bd6f0d2d894d8875066422d6fafb"
-  }
+  },
+  "native_pytest": {
+    "step": "250619.0",
+    "gpu_count": 1,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "pytest_passed": 1,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "profile": "57fdec718a17bde54d86e45d34c0a0da0df27174"
+  },
+  "items": [
+    {
+      "index": 0,
+      "hit": 0,
+      "prediction_sha256": "584f1be10324c335528bc5b38fcdafcff535bc59d76763cc06cb2f919ab6818b"
+    },
+    {
+      "index": 1,
+      "hit": 1,
+      "prediction_sha256": "36ff6f9a5099bfd2fdd5c5550f610199bda4d8b02d50ca1848300d4d5bb9a7c5"
+    },
+    {
+      "index": 2,
+      "hit": 1,
+      "prediction_sha256": "47328b34835ff1b5c2e9e6c895f56eb9d9307396e699678c525563dd113ea1a3"
+    },
+    {
+      "index": 3,
+      "hit": 1,
+      "prediction_sha256": "1576fecde48140271bf2b313a4e18e5152bda7eccc364a53fb8c5f87ff4d8538"
+    },
+    {
+      "index": 4,
+      "hit": 1,
+      "prediction_sha256": "01fec6f6f9196951ee1780f78c46afaa3afff7bb7dce2933929e1ef74aad07fd"
+    },
+    {
+      "index": 5,
+      "hit": 1,
+      "prediction_sha256": "4f19f20c97bb5134f7243e1edd08abdb104e884e36bf174feafce013ebbc3a08"
+    },
+    {
+      "index": 6,
+      "hit": 1,
+      "prediction_sha256": "2cf2ea57c624e4b7559dbe870acc4079d75d9ad0643b32a4a55aee497aa8fd6d"
+    },
+    {
+      "index": 7,
+      "hit": 1,
+      "prediction_sha256": "001d119cfdfec4704aa9bde410961e17e9aaf250185dc8a517932a03b5506084"
+    },
+    {
+      "index": 8,
+      "hit": 0,
+      "prediction_sha256": "ead2b7dccaaf78fad2f83a83dc8476529822f5e9ba08fbeb8d65fb60bf4c9b55"
+    },
+    {
+      "index": 9,
+      "hit": 0,
+      "prediction_sha256": "479777f0d316f6c53ca15fd961d89556fa3fde070801474982aeadb103dc99dc"
+    }
+  ]
 }

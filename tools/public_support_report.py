@@ -1046,8 +1046,46 @@ def verify_qwen3_pinned(lock, inventory):
         raise ValueError('Review pinned Qwen3-4B evidence')
 
 
+def verify_realworldqa(lock, inventory):
+    evidence = ROOT / 'support/evidence'
+    run = json.loads((evidence / 'realworldqa-pytest-324847.json').read_text())
+    ref = (evidence / 'g-astra2-realworldqa-20261220.json').read_bytes()
+    baseline = json.loads(ref)
+    original = baseline['historical'][0]
+    native = baseline['native_item_check']
+    pytest_run = run['native_pytest']
+    source = ROOT / 'upstream/snapshot/tests/eval/test_eval.py'
+    expected = {'Qwen2_5-VL-3B-Instruct_RealWorldQA' + suffix for suffix in ('.xlsx', '_openai_result.xlsx')}
+    if not (run['node'] == baseline['node_id'] == 'tests/eval/test_eval.py::test_eval_mllm'
+            and run['node'] in inventory['groups']['G']['cuda']
+            and baseline['upstream_base'] == lock['commit']
+            and run['test_sha256'] == baseline['test_file_sha256'] == hashlib.sha256(source.read_bytes()).hexdigest()
+            and run['reference_sha256'] == hashlib.sha256(ref).hexdigest()
+            and pytest_run['step'] == original['step'] == '250619.0'
+            and pytest_run['errors'] == pytest_run['failures'] == pytest_run['skipped'] == 0
+            and pytest_run['pytest_passed'] == run['pytest_passed'] == 1
+            and run['native_step'] == native['step'] == '284026.0' and run['candidate_step'] == '324847.0'
+            and pytest_run['gpu'] == run['gpu'] == native['device'] == 'NVIDIA GeForce RTX 4090'
+            and pytest_run['gpu_count'] == run['gpu_count'] == native['allocated_gpus'] == 1
+            and run['options'] == native['options'] == baseline['quality']['options']
+            and run['loopback_timeout_seconds'] == 1200
+            and run['service_shutdown_fallback'] == run['parent_fallback'] == 0
+            and original['http_200_before_score'] == run['http_200_before_score'] == run['options']['eval_limit'] == 10
+            and native['matched_scores'] == native['matched_predictions'] == 10
+            and run['items'] == native['items']
+            and [item['index'] for item in run['items']] == list(range(10))
+            and sum(item['hit'] for item in run['items']) == run['correct']
+            and native['overall'] == original['overall'] == run['correct'] / 10 == 0.7
+            and set(run['workbooks']) == expected
+            and all(book['native_sha256'] == native['artifact_sha256'][name]
+                    and set(book['matching_xml_sha256']) == {'xl/worksheets/sheet1.xml', 'xl/sharedStrings.xml'}
+                    for name, book in run['workbooks'].items())):
+        raise ValueError('Check the ten-item RealWorldQA pytest and per-item evidence')
+
+
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    verify_realworldqa(lock, data)
     mpo = json.loads((ROOT / 'support/evidence/mpo-video-324100.json').read_text())
     video_source = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_video.py'
     if not (mpo['node'] == 'tests/test_align/test_template/test_video.py::test_internvl2_5_mpo'
@@ -2172,8 +2210,8 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="realworldqa-ten"></a>', '',
               ('[RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Native step 284026.0 matched all ten predictions and scores from 280202.0. Numerical CUDA L2 remains open.'
                if english else '[RealWorldQA 质量复测](../support/evidence/g-astra2-realworldqa-20261220.md) 在 280202.0 单张 RTX 4090 上完成。候选端在评分前收到 10 份响应，答对 7 题，与原生总分一致。旧作业 254758.0 的 0 分记录保留，原生 284026.0 与候选 280202.0 的十题预测和判分逐项相同，数值 CUDA L2 仍待验证。')]
-    lines += ['', ('[Official pytest 324847.0](../support/evidence/realworldqa-pytest-324847.json) passed on one RTX 4090 with the same adapted Swift profile and a 1,200-second loopback timeout. All ten responses arrived before scoring. Predictions and scores matched native 284026.0 item by item (7/10). The parent and server at shutdown each recorded zero fallbacks. A semaphore cleanup warning followed shutdown. This supplements the existing functional result.'
-                   if english else '[官方 pytest 324847.0](../support/evidence/realworldqa-pytest-324847.json) 沿用上述 Swift 适配配置，回环请求超时为 1200 秒，在单张 RTX 4090 上通过。评分前收到全部十条回复，预测和判分与原生 284026.0 逐题相同，答对七题。父进程和服务关闭时的回退计数均为零。关闭后出现信号量清理警告。仅补充已有功能证据。')]
+    lines += ['', ('[Official pytest 324847.0](../support/evidence/realworldqa-pytest-324847.json) passed on one RTX 4090 with the same adapted Swift profile and a 1,200-second loopback timeout. All ten responses arrived before scoring. Predictions and scores matched native 284026.0 item by item (7/10). The parent and server at shutdown each recorded zero fallbacks. A semaphore cleanup warning followed shutdown. Native pytest 250619.0 also scored 7/10. The original ten-item task is accepted with backend-specific imports and Qwen generation position handling. Training and performance do not apply. No tensor-level L2 claim.'
+                   if english else '[官方 pytest 324847.0](../support/evidence/realworldqa-pytest-324847.json) 沿用上述 Swift 适配配置，回环请求超时为 1200 秒，在单张 RTX 4090 上通过。评分前收到全部十条回复，预测和判分与原生 284026.0 逐题相同，答对七题。父进程和服务关闭时的回退计数均为零。关闭后出现信号量清理警告。原生 pytest 250619.0 同样答对七题。按后端加载依赖并由 Qwen 生成位置编码的配置通过原例十题验收。训练和性能不适用，未授予张量 L2。')]
     lines += ['', ('[ChatGLM4 layer 0](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · Ordered reduction in 293074.0 and CUDA rsqrtf in 293095.0 matched all 741,888 first-layer QKV values with fused bias. Segmented attention and layer output matched bit for bit in 293453.0 and 293490.0. Full L2 remains open.'
                    if english else '[ChatGLM4 首层](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · 293074.0 调整归约顺序，293095.0 使用 CUDA rsqrtf，配合融合偏置后首层 741,888 个 QKV 值逐位一致。293453.0 与 293490.0 分段回放的注意力和首层输出逐位一致。完整 L2 仍未通过。')]
     lines += ['', '<a id="omni-text-component"></a>', '',
