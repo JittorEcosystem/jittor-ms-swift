@@ -1,5 +1,13 @@
 # GLM-4V-9B
 
+## CUDA v2 · scoped task output
+
+Native 315125.0 and candidate 315396.0 passed the original pytest. The earlier preprocessing differences below are retained. Independent native 319512.0 and candidate 315929.0 ran the official inference helper with corrected inputs, without rerunning pytest. The test prints an image description. After the preprocessing fix, offline digests of 3,763,200 pixel values matched. Both backends used 512 KV blocks and described a fluffy kitten with black and white markings.
+
+[Four single-GPU records](v2-media-319512.json) distinguish the original JUnit results from the later captures. Preprocessing digests come from offline checks of the same entry points. Model, precision, request and engine budgets matched. All scores across 64 steps per backend were finite. Candidate fallback counts were zero throughout. The first token difference was at step 51. The test returns no scores. Acceptance covers the stated task output only. Additional numerical L2 still failed. Training, recovery and performance targets do not apply.
+
+## Earlier runs
+
 `tests/test_align/test_vllm_vlm.py::test_glm4v`
 
 315125.0 (cscg-qh04, 14918 MiB) · 315396.0 (cscg-qh04, 14020 MiB)

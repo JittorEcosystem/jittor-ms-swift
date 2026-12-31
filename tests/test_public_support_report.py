@@ -75,7 +75,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 321 | 213 | 108 | {l1} | 140 | 10 | 33 |' in summary
+        assert f'| 634 | 323 | 215 | 108 | {l1} | 140 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -113,9 +113,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '213/634' in cuda_cell
+        assert '215/634' in cuda_cell
         assert f'L1 {l1} · L2 140 · L3 10 · L4 33' in cuda_cell
-        assert '321/634' in cuda_cell
+        assert '323/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -1451,3 +1451,24 @@ def test_keye_video_prefix_preserves_score_failure():
         doc = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
         row = doc.split('id="keye-video-scores"', 1)[1].split('\n\n')[1]
         assert all(t in row for t in (failure, '280731.0', '280791.0', '2,469,520', '9,116,160'))
+
+
+def test_media_v2_distinguishes_pytest_from_helper_captures():
+    import hashlib
+    import json
+    evidence = ROOT / 'support/evidence'
+    record = json.loads((evidence / 'v2-media-319512.json').read_text())
+    inventory = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    source = 'tests/test_align/test_vllm_vlm.py'
+    assert hashlib.sha256((ROOT / 'upstream/snapshot' / source).read_bytes()).hexdigest() == record['source']
+    for name, group, first, size in [('test_glm4v', 'G', 51, 151552), ('test_qwen2_5_omni', 'B', 27, 152064)]:
+        node = source + '::' + name
+        assert inventory['groups'][group]['cuda'].count(node) == 1
+        case = record['cases'][node]
+        assert case['first_different_id_step'] == first
+        steps = case['pytest'] + case['separate_helper']
+        assert len({r['step'] for r in steps}) == 4 and all(r['gpus'] == 1 for r in steps)
+        assert all(len(r['junit_sha256']) == 64 for r in case['pytest'])
+        assert all(r['finite'] == 64 * size for r in case['separate_helper'])
+        assert case['separate_helper'][1]['fallback'] == 0
+        assert len(case['offline_preprocess_sha256']) == 64

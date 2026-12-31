@@ -1,0 +1,94 @@
+{
+  "source": "d4ec570b932924562b780308b126e366fad5340c9887d9cdfb49f0b85f72913f",
+  "scope": "CUDA v2 response review. Original pytest and later helper calls are separate. Score comparisons still fail.",
+  "cases": {
+    "tests/test_align/test_vllm_vlm.py::test_glm4v": {
+      "pytest": [
+        {
+          "step": "315125.0",
+          "node": "cscg-qh04",
+          "gpus": 1,
+          "junit_sha256": "4b4b6e8dcb2637580a2ecb5f791e79b9efc0e9a015ef18927c2df1754c321669"
+        },
+        {
+          "step": "315396.0",
+          "node": "cscg-qh04",
+          "gpus": 1,
+          "junit_sha256": "1826f1834fcb770fe20c8b8eea7846c04c5c3997cc5d53ca1df46285468dbcbb"
+        }
+      ],
+      "separate_helper": [
+        {
+          "step": "319512.0",
+          "node": "cscg-qh09",
+          "gpus": 1,
+          "trace_sha256": "4fa5bb6c5af0bb7d83dafba12cc3234776826794cf3f6a8f5af71e7b4851f891",
+          "reply_sha256": "c5d9742fe468464708200d1c5bfcecf1309595f04fef6ef9f62d79b600affcd6",
+          "finite": 9699328
+        },
+        {
+          "step": "315929.0",
+          "node": "cscg-qh17",
+          "gpus": 1,
+          "fallback": 0,
+          "trace_sha256": "0a53653d0cc66edc68eb740bb8656cbba36cc11aef328dce6665d356880a3813",
+          "reply_sha256": "2e924bc7346794d47de0262c985156e722e58efc44fe69ee2d1f80212225ded4",
+          "finite": 9699328
+        }
+      ],
+      "media_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+      "offline_preprocess_sha256": "6078f8d5e1ac508fec781f5caac3fb7b85382e4bb6c017c07f424c52a9b06c4c",
+      "first_different_id_step": 51,
+      "response_terms": [
+        "kitten",
+        "fluffy",
+        "white",
+        "black"
+      ]
+    },
+    "tests/test_align/test_vllm_vlm.py::test_qwen2_5_omni": {
+      "pytest": [
+        {
+          "step": "314248.0",
+          "node": "cscg-qh04",
+          "gpus": 1,
+          "junit_sha256": "74e2681cd2e24f0a1ad41157c9e5fca6aeae5bd135238c48f5b5f971f94b06d5"
+        },
+        {
+          "step": "315450.0",
+          "node": "cscg-qh04",
+          "gpus": 1,
+          "junit_sha256": "efb0379ad0e261e837db1b72d149863dd68aa3214bd2c8e58faacf5b301acbf3"
+        }
+      ],
+      "separate_helper": [
+        {
+          "step": "319431.0",
+          "node": "cscg-qh04",
+          "gpus": 1,
+          "trace_sha256": "f8e0e6734218197f0dc2e9147842be15636b5254ed296b81d25ba5475c3146fc",
+          "reply_sha256": "687d9640604ad41ed05b5a84ee0e4df3d132cd6062c43c483c5094367b49d649",
+          "finite": 9732096
+        },
+        {
+          "step": "316017.0",
+          "node": "cscg-qh10",
+          "gpus": 1,
+          "fallback": 0,
+          "trace_sha256": "f19c509e67a730335aea86f2a481a219410970df8a2cc789f76e5b46396f2caa",
+          "reply_sha256": "72faa83a6876a3f61ff70366431cf6a35771449d92bf062b5f4e5e65e8506deb",
+          "finite": 9732096
+        }
+      ],
+      "media_sha256": "fc6562a172eb9cb3c760a3c9992349c1faa2c793c112b7b9e50bd5cb17c2164d",
+      "offline_preprocess_sha256": "fe1e14f15df667d031601854f5a0da4f5dab9008054f2371077cc8b8632ad792",
+      "first_different_id_step": 27,
+      "response_terms": [
+        "child",
+        "bed",
+        "book",
+        "glasses"
+      ]
+    }
+  }
+}

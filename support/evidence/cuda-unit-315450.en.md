@@ -1,5 +1,13 @@
 # Qwen2.5-Omni
 
+## CUDA v2 · scoped task output
+
+Native 314248.0 and candidate 315450.0 passed the original pytest. The earlier preprocessing differences below are retained. Independent native 319431.0 and candidate 316017.0 ran the official inference helper with corrected inputs, without rerunning pytest. The official video test requires a nonempty response and does not run the commented audio request. The corrected offline FP32 digests for all 18 frames matched. Both replies describe a child wearing glasses and reading a book on a bed.
+
+[Four single-GPU records](v2-media-319512.json) distinguish the original JUnit results from the later captures. Preprocessing digests come from offline checks of the same entry points. Model, precision, request and engine budgets matched. All scores across 64 steps per backend were finite. Candidate fallback counts were zero throughout. The first token difference was at step 27. The test returns no scores. Acceptance covers the stated task output only. Additional numerical L2 still failed. Training, recovery and performance targets do not apply.
+
+## Earlier runs
+
 `tests/test_align/test_vllm_vlm.py::test_qwen2_5_omni`
 
 314248.0 (cscg-qh04, 15332 MiB) · 315450.0 (cscg-qh04, 16671 MiB)
