@@ -1,0 +1,169 @@
+{
+  "step": "323521.0",
+  "gpu_count": 1,
+  "seconds": "00:02:27",
+  "sampled_peak_mib": 15662,
+  "fallback": 0,
+  "same_physical_gpu_as_318738": false,
+  "comparisons": [
+    {
+      "template": "swift",
+      "a": "317411.0",
+      "b": "317410.0",
+      "first_different_token": 12,
+      "compared": 12,
+      "changed_vectors": 12,
+      "first_vector": 1
+    },
+    {
+      "template": "swift",
+      "a": "317411.0",
+      "b": "318314.0",
+      "first_different_token": 50,
+      "compared": 50,
+      "changed_vectors": 50,
+      "first_vector": 1
+    },
+    {
+      "template": "swift",
+      "a": "317411.0",
+      "b": "318738.0",
+      "first_different_token": null,
+      "compared": 128,
+      "changed_vectors": 0,
+      "first_vector": null
+    },
+    {
+      "template": "swift",
+      "a": "317411.0",
+      "b": "323521.0",
+      "first_different_token": null,
+      "compared": 128,
+      "changed_vectors": 0,
+      "first_vector": null
+    },
+    {
+      "template": "swift",
+      "a": "317410.0",
+      "b": "323521.0",
+      "first_different_token": 12,
+      "compared": 12,
+      "changed_vectors": 12,
+      "first_vector": 1
+    },
+    {
+      "template": "swift",
+      "a": "318738.0",
+      "b": "323521.0",
+      "first_different_token": null,
+      "compared": 128,
+      "changed_vectors": 0,
+      "first_vector": null
+    },
+    {
+      "template": "jinja",
+      "a": "317411.0",
+      "b": "317410.0",
+      "first_different_token": 12,
+      "compared": 12,
+      "changed_vectors": 12,
+      "first_vector": 1
+    },
+    {
+      "template": "jinja",
+      "a": "317411.0",
+      "b": "318314.0",
+      "first_different_token": 50,
+      "compared": 50,
+      "changed_vectors": 50,
+      "first_vector": 1
+    },
+    {
+      "template": "jinja",
+      "a": "317411.0",
+      "b": "318738.0",
+      "first_different_token": null,
+      "compared": 128,
+      "changed_vectors": 0,
+      "first_vector": null
+    },
+    {
+      "template": "jinja",
+      "a": "317411.0",
+      "b": "323521.0",
+      "first_different_token": null,
+      "compared": 128,
+      "changed_vectors": 0,
+      "first_vector": null
+    },
+    {
+      "template": "jinja",
+      "a": "317410.0",
+      "b": "323521.0",
+      "first_different_token": 12,
+      "compared": 12,
+      "changed_vectors": 12,
+      "first_vector": 1
+    },
+    {
+      "template": "jinja",
+      "a": "318738.0",
+      "b": "323521.0",
+      "first_different_token": null,
+      "compared": 128,
+      "changed_vectors": 0,
+      "first_vector": null
+    }
+  ],
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_mimo",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "model": "XiaomiMiMo/MiMo-7B-RL-0530",
+  "transformers": "4.56.2",
+  "packed_source_commit": "873ab3b9233c7f7f5d8477455c156e916116dd43",
+  "packed_files_sha256": {
+    "official_build.py": "bb8f67f65fa934427726347ed38250de9712d022905dc991cf295f9e5ea08295",
+    "official_codegen.py": "78aaa531614ce0d18dc881b063087766ea11c573e728c5decf4959faa31a2ba6"
+  },
+  "fixed_adapter_sha256": "a42e37edadc5736512ef00ffcbddff3ae2d9f0c8c74fbf7fe91343ed64d8a319",
+  "gpu": "RTX 4090",
+  "exit": "0:0",
+  "parameters_equal": 451,
+  "second_turn_passed": true,
+  "reference": "317411.0",
+  "scope": "CUDA 13 direct packed numerical comparison on the reused 168-token second turn only. No rerun of pytest, first turn or timing. No fixed-version acceptance credit.",
+  "configuration": "The packed generator and build identity come from the Guard fix in King-Wood-Shen/jittor. The adapter and other three loaded libraries match 322391.0. The official heuristic now handles square causal prefill. No kernel tracing or split count measurement.",
+  "caveats": "The historical native source has the import and logger movement described in mimo-cu13-318948.json. The optional vLLM integration was skipped during Transformers inference.",
+  "scores": [
+    {
+      "request": 1,
+      "total": 19415040,
+      "bad": 0,
+      "max_abs": 0,
+      "first": null
+    },
+    {
+      "request": 3,
+      "total": 19415040,
+      "bad": 0,
+      "max_abs": 0,
+      "first": null
+    }
+  ],
+  "libraries": {
+    "jittor_core.": "ed7a02d3175dbd04628e706c413427bdcceb1d517e733674c74ec4348276257f",
+    "jit_utils_core.": "32d92ac87465177ddfd43fd6bca8ea3b81d8a897456f671606aea161b8a699fe",
+    "flash_attn_2_cuda_jittor.": "4cab4e78b71d96e645a3b1c180eca5195703181556835e16d0987eb5afb7463a",
+    "flash_attn_2_cuda_jittor_packed.": "21113c9d4ce58359e676d35071326dc7d02874a02645a193e8201fbb08c863d9"
+  },
+  "test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "hashes": {
+    "full-trajectory-result.json": "774f7de340ec56aef279148b4d3fb1c6836d8c83c25c42109fdf15917879b7af",
+    "raw.log": "cc65b978687820f6a4e4c8149e9879788faaa67b496b43ee848cd7540c431844",
+    "gpu-monitor.csv": "6b873a600b5af1c4ee6c66ad19c4f008cc731781ae8c0bdfaf1b936fe81be19f",
+    "step-full.txt": "753865f73bf306199acb3295b5f26d943610c25476c7c1b0c2dfe9069311f3a7",
+    "cgroup.txt": "2cd1c8b979898787a0a4d0eb8d54b97f977275fe7a2118d22409d824230c3c09",
+    "loaded.json": "9916c7f3fd4dcb26b5ca66e6a0542205215ad9e1384e6ab961bcf20ea69617f8",
+    "reused-context.json": "be80aa23230d4c7d14f3c59ee43ff4336a0baf45549cf401ae4a2149fec35158"
+  }
+}

@@ -136,6 +136,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 [CUDA 13 direct packed adapter](../support/evidence/mimo-direct-322391.json) · Step 322391.0 on one RTX 4090 reused the 168-token second-turn prompt and native reference 317411.0. Both templates diverged at token 12. Each had 933,486 of 1,820,160 scores outside the BF16 tolerance through that step. The first step already had a maximum absolute difference of 0.5. The four loaded libraries matched 318738.0, but the physical GPUs differed. The earlier match applies only to the separate prefill and decode paths. No additional acceptance credit.
 
+[MiMo with square causal prefill](../support/evidence/mimo-packed-323521.json) · Step 323521.0 reused the Guard split-KV fix from King-Wood-Shen/jittor commit 873ab3b in the CUDA 13 direct packed path. On one RTX 4090, both templates matched native step 317411.0 for all 128 second-turn tokens and all 38,830,080 BF16 scores. The run recorded zero fallbacks and a sampled peak of 15,662 MiB. This result covers the second turn only. First-turn scores and timings from other configurations remain separate.
+
 <a id="offload-314602"></a>
 
 ### MiniCPM-V 2.5
