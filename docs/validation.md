@@ -18,11 +18,15 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 368 | 260 | 108 | 274 | 143 | 10 | 33 |
+| 634 | 369 | 261 | 108 | 274 | 143 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
+
+[此前固定 softmax 归约顺序的配置](../support/evidence/mpo-video-l2-319947.md) · 仅限 306550.0 原生阶段和 319947.0。
+
+[InternVL2.5 MPO 视频](../support/evidence/mpo-video-324100.json) · 在 Transformers 4.56.2 下，PyTorch 324080.0 和 Jittor 324100.0 各用一张 RTX 4090，均通过完整回答断言。两端都将旧模型名解析为 internvl_chat，保留原模板。此前固定 softmax 归约顺序的分数结果仍仅适用于原限定配置。
 
 [12 月 13 日复测进度](validation-status-20261213.md)
 
@@ -348,7 +352,6 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 | [Qwen3-VL-4B-Instruct](../support/evidence/f-astra3-qwen3-vl-profile-20261218.md) | `test_qwen3_vl` | `276128.0` | 通过 | — |
 | [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.md) | `test_internvl3_8b` | `277208.0` | 通过 | — |
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.md) | `test_yi_vl` | `277438.0` | 通过 | — |
-| [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.md) | `test_internvl2_5_mpo` | `278951.0` | 通过 | 通过 · `306550.0` → `319947.0` · [仅复用原生阶段 · 固定归约顺序的 softmax](../support/evidence/mpo-video-l2-319947.md) |
 | [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md) | `test_internvl2_5_mpo` | `279267.0` | 通过 | 通过 · `274612.0` → `279267.0` |
 
 破折号表示此配置未登记 L2 通过。269091.0 仅复用成功的原生阶段，旧候选失败导致该作业整体失败。

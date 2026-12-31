@@ -527,7 +527,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{snapshot_label}](validation-status-20261213{suffix}.md)'
     count = len(repaired_templates(lock))
     paired = len(repaired_l2_steps(lock))
-    profile_label = (f'CUDA with fixes · {count} functional passes, including {paired} L2 passes (separate)' if english
+    profile_label = (f'CUDA with fixes · {count} functional passes, including {paired} L2 pass{"" if paired == 1 else "es"} (separate)' if english
                      else f'CUDA 修复配置功能通过 {count} 项，其中 L2 通过 {paired} 项（单列）')
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
     review_label = 'OCR model state and array checks, aligner loss differences' if english else 'OCR 模型状态、数组复核与对齐层训练损失差异'
@@ -721,7 +721,6 @@ def repaired_templates(lock):
             ('Qwen3-VL-4B-Instruct', 'f-astra3-qwen3-vl-profile-20261218'),
             ('InternVL3-8B', 'b-astra2-internvl3-8b-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
-            ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
@@ -740,34 +739,40 @@ def repaired_templates(lock):
     return rows
 
 
+def verify_legacy_mpo_video(lock):
+    stem = 'f-astra3-internvl25-mpo-video-profile-20261219'
+    evidence = ROOT / 'support/evidence'
+    old = json.loads((evidence / (stem + '.json')).read_text())
+    step = old['jittor']['step']
+    if not (old['baseline_accepted'] is False and old['upstream_commit'] == lock['commit']
+            and old['jittor']['allocated_gpu_count'] == 1
+            and old['jittor']['fallback_before'] == old['jittor']['fallback_after'] == 0):
+        raise ValueError('Review the legacy MPO video profile')
+    data = json.loads((evidence / 'mpo-video-l2-319947.json').read_text())
+    native, jt, pair = data['native'], data['jittor'], data['comparison']
+    identity = ('test_sha256', 'framework_source_commit', 'media_sha256', 'generated_ids_sha256', 'transformers')
+    ok = (all(data[k] == old['jittor'][k] for k in identity)
+          and data['node_id'] == old['node_id'] and data['model'] == old['model']
+          and data['upstream_commit'] == lock['commit'] and data['baseline_accepted'] is False
+          and step == '278951.0' and native['step'] == '306550.0' and jt['step'] == '319947.0'
+          and native['step_exit'] == '1:0' and native['phase_complete'] is True
+          and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
+          and jt['step_exit'] == '0:0' and jt['original_assertion'] is True and jt['fallback'] == 0
+          and jt['prefill_calls'] == 24 and jt['decode_calls'] == 1680
+          and data['parameters_verified'] == 637 and data['assets_verified'] == 20
+          and all(pair[k] is True for k in ('same_response', 'same_tokens', 'finite'))
+          and pair['shape'] == [71, 151674] and pair['compared'] == 10768854
+          and pair['atol'] == pair['rtol'] == 0.01 and pair['over'] == pair['different'] == pair['max_abs'] == 0
+          and native['scores_sha256'] == jt['scores_sha256']
+          == '53c594164d98a16c4db379694dc19d1faf0567ee4b2d675bd30f9b0effb22df0')
+    if not ok:
+        raise ValueError('Review video score evidence: ' + stem)
+
+
 def repaired_l2_steps(lock):
     """Keep numerical evidence within the exact repaired profile that produced it."""
     steps = {}
     for _, _, step, stem in repaired_templates(lock):
-        if stem == 'f-astra3-internvl25-mpo-video-profile-20261219':
-            evidence = ROOT / 'support/evidence'
-            old = json.loads((evidence / (stem + '.json')).read_text())
-            data = json.loads((evidence / 'mpo-video-l2-319947.json').read_text())
-            native, jt, pair = data['native'], data['jittor'], data['comparison']
-            identity = ('test_sha256', 'framework_source_commit', 'media_sha256', 'generated_ids_sha256', 'transformers')
-            ok = (all(data[k] == old['jittor'][k] for k in identity)
-                  and data['node_id'] == old['node_id'] and data['model'] == old['model']
-                  and data['upstream_commit'] == lock['commit'] and data['baseline_accepted'] is False
-                  and step == '278951.0' and native['step'] == '306550.0' and jt['step'] == '319947.0'
-                  and native['step_exit'] == '1:0' and native['phase_complete'] is True
-                  and native['allocated_gpu_count'] == jt['allocated_gpu_count'] == 1
-                  and jt['step_exit'] == '0:0' and jt['original_assertion'] is True and jt['fallback'] == 0
-                  and jt['prefill_calls'] == 24 and jt['decode_calls'] == 1680
-                  and data['parameters_verified'] == 637 and data['assets_verified'] == 20
-                  and all(pair[k] is True for k in ('same_response', 'same_tokens', 'finite'))
-                  and pair['shape'] == [71, 151674] and pair['compared'] == 10768854
-                  and pair['atol'] == pair['rtol'] == 0.01 and pair['over'] == pair['different'] == pair['max_abs'] == 0
-                  and native['scores_sha256'] == jt['scores_sha256']
-                  == '53c594164d98a16c4db379694dc19d1faf0567ee4b2d675bd30f9b0effb22df0')
-            if not ok:
-                raise ValueError('Review video score evidence: ' + stem)
-            steps[stem] = (native['step'], jt['step'])
-            continue
         if stem not in {
             'f-astra3-internvl25-mpo-image-profile-20261219',
         }:
@@ -1047,6 +1052,16 @@ def verify_qwen3_pinned(lock, inventory):
 
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    mpo = json.loads((ROOT / 'support/evidence/mpo-video-324100.json').read_text())
+    video_source = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_video.py'
+    if not (mpo['node'] == 'tests/test_align/test_template/test_video.py::test_internvl2_5_mpo'
+            and mpo['node'] in data['groups']['F']['cuda'] and mpo['commit'] == lock['commit']
+            and mpo['source_sha256'] == hashlib.sha256(video_source.read_bytes()).hexdigest()
+            and mpo['steps'] == ['324080.0', '324100.0'] and mpo['fallback'] == [0, 0]
+            and mpo['weights']['all_values_match'] and mpo['weights']['parameters'] == 637
+            and mpo['transformers'] == '4.56.2' and mpo['gpu_count_per_step'] == 1):
+        raise ValueError('Check the pinned InternVL2.5 MPO video pair')
+    verify_legacy_mpo_video(lock)
     verify_qwen3_pinned(lock, data)
     evidence = ROOT / 'support/evidence'
     omni = json.loads((evidence / 'f-astra3-megrez-omni-profile-20261218.json').read_text())
@@ -1320,6 +1335,12 @@ def accepted_unit_lines(lock, levels, english):
         '',
         '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
         + '](../support/accepted-unit-nodes.json)',
+        '',
+        ('[Earlier ordered softmax profile](../support/evidence/mpo-video-l2-319947.en.md) · 306550.0 native phase and 319947.0 only.'
+         if english else '[此前固定 softmax 归约顺序的配置](../support/evidence/mpo-video-l2-319947.md) · 仅限 306550.0 原生阶段和 319947.0。'),
+        '',
+        ('[InternVL2.5 MPO video](../support/evidence/mpo-video-324100.json) · PyTorch 324080.0 and Jittor 324100.0 each passed the full response assertion on one RTX 4090 with Transformers 4.56.2. Both resolved the legacy model name to internvl_chat and kept the original template. The earlier ordered softmax score check remains specific to its configuration.'
+         if english else '[InternVL2.5 MPO 视频](../support/evidence/mpo-video-324100.json) · 在 Transformers 4.56.2 下，PyTorch 324080.0 和 Jittor 324100.0 各用一张 RTX 4090，均通过完整回答断言。两端都将旧模型名解析为 internvl_chat，保留原模板。此前固定 softmax 归约顺序的分数结果仍仅适用于原限定配置。'),
         '',
         ('[December 13 rerun status](validation-status-20261213.en.md)'
          if english else '[12 月 13 日复测进度](validation-status-20261213.md)'),
@@ -1787,9 +1808,6 @@ def unit_lines(registry,lock,english):
             native, candidate = paired_steps[stem]
             result = f'{passed} · `{native}` → `{candidate}`'
 
-        if stem == 'f-astra3-internvl25-mpo-video-profile-20261219':
-            label = 'Native phase only · ordered softmax' if english else '仅复用原生阶段 · 固定归约顺序的 softmax'
-            result += f' · [{label}](../support/evidence/mpo-video-l2-319947{suffix}.md)'
         functional = passed
         if stem == 'e-astra3-minicpm4-profile-20261217':
             data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())

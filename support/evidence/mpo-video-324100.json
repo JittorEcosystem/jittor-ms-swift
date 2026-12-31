@@ -1,0 +1,63 @@
+{
+  "node": "tests/test_align/test_template/test_video.py::test_internvl2_5_mpo",
+  "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "95ce44fb6829114965e3a8f5c15865bcc2726d5d65c2a50a206369b57d5d6067",
+  "torch": "2.11.0+cu130",
+  "jittor": "8f5eb88d2c51c84e08aeb154c9071403cadaa96b",
+  "transformers": "4.56.2",
+  "media_sha256": "fc6562a172eb9cb3c760a3c9992349c1faa2c793c112b7b9e50bd5cb17c2164d",
+  "weights": {
+    "parameters": 637,
+    "all_values_match": true,
+    "model_sha256": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488",
+    "checkpoint_sha256": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488"
+  },
+  "inputs": [
+    "2151",
+    "e58a9765d7fbc855c3de4db436b3b87264a9e07ee5721d14961372474b293d5b",
+    "c11d74541c63ead15e2cbeedff1535e9f37f847342141a88d3dd98dc0d870eba",
+    "7ef90b22e99cb8df34792c314a2264d7434e455bd845175417a9733fd729c523"
+  ],
+  "fallback": [
+    0,
+    0
+  ],
+  "assertion": "exact response",
+  "steps": [
+    "324080.0",
+    "324100.0"
+  ],
+  "elapsed": [
+    "00:01:21",
+    "00:17:55"
+  ],
+  "nodes": [
+    "cscg-qh04",
+    "cscg-qh06"
+  ],
+  "gpu_count_per_step": 1,
+  "gpu": "RTX 4090",
+  "hashes": {
+    "324080.0": {
+      "native.log": "a4c19ad72b11f978256eb46306adb8067245a33b49efefda8d52e17d33a24087",
+      "loaded-checkpoint-value-verification.json": "1c312ac146f67ce51a0115d2dec41d479ad0629e3fae6d3c2e677c794c7846bf",
+      "junit.xml": "57355fe8dd5cfe2f158eac4990245aee16a14aeac4836e43bea80bb2d6fbd790",
+      "receipt.json": "6c5b24b2f79b1c4dc987dd446765237f19c9933c5725fd7568f01da9dad551fa"
+    },
+    "324100.0": {
+      "loaded-checkpoint-value-verification.json": "1c312ac146f67ce51a0115d2dec41d479ad0629e3fae6d3c2e677c794c7846bf",
+      "junit.xml": "88909859e6301714f08644aabd19b6e303ba27d747eec63f03d9aa09896c036d",
+      "candidate.log": "be0cc12080307586478684f338bc1e394f4e2883c3db01485b6ff74d7d7cb0b9",
+      "receipt.json": "43b438355c1a0f665be99d5647af7ac04defd1df31cf9b7326fa8371ae9b385d"
+    }
+  },
+  "profile": "BF16, local files, original internvl2_5 template, legacy model name routed to internvl_chat in both processes",
+  "input_fields": [
+    "length",
+    "token_ids_json_sha256",
+    "mask_int64_sha256",
+    "pixels_float32_sha256"
+  ],
+  "scope": "CUDA v2 exact video response. No new score, training or performance credit.",
+  "prior_profile": "mpo-video-l2-319947.json"
+}

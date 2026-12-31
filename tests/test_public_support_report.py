@@ -105,7 +105,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 368 | 260 | 108 | {l1} | 143 | 10 | 33 |' in summary
+        assert f'| 634 | 369 | 261 | 108 | {l1} | 143 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -142,9 +142,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
             assert sum(r['nodeid'] == node for r in supplemental) == 1
             assert pair['en' if english else 'zh'] in first
             assert pair['file'].removesuffix('.json') + ('.en.md' if english else '.md') in first
-        assert len(report.repaired_l2_steps(lock)) == 2
+        assert len(report.repaired_l2_steps(lock)) == 1
         assert 'mpo-video-l2-319947' in first
-        assert ('including 2 L2 passes' if english else '其中 L2 通过 2 项') in cuda_cell
+        assert ('including 1 L2 pass' if english else '其中 L2 通过 1 项') in cuda_cell
         assert 'cuda-unit-313154' in first
         assert 'cuda-unit-317143' in first
         assert all(model != 'Qwen3-4B' for model, *_ in report.repaired_templates(lock))
@@ -163,9 +163,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '260/634' in cuda_cell
+        assert '261/634' in cuda_cell
         assert f'L1 {l1} · L2 143 · L3 10 · L4 33' in cuda_cell
-        assert '368/634' in cuda_cell
+        assert '369/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -1522,3 +1522,15 @@ def test_media_v2_distinguishes_pytest_from_helper_captures():
         assert all(r['finite'] == 64 * size for r in case['separate_helper'])
         assert case['separate_helper'][1]['fallback'] == 0
         assert len(case['offline_preprocess_sha256']) == 64
+
+
+def test_mpo_video_pinned_pair_and_old_profile_stay_separate():
+    import json
+    evidence = ROOT / 'support/evidence'
+    old = json.loads((evidence / 'mpo-video-l2-319947.json').read_text())
+    pair = json.loads((evidence / 'mpo-video-324100.json').read_text())
+    assert old['baseline_accepted'] is False and old['node_id'] == pair['node']
+    assert set(pair['hashes']) == {'324080.0', '324100.0'}
+    for suffix in ('', '.en'):
+        doc = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
+        assert all(t in doc for t in ('mpo-video-324100.json', '324080.0', '324100.0', 'mpo-video-l2-319947'))
