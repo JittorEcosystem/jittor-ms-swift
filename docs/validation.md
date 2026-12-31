@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 323 | 215 | 108 | 237 | 140 | 10 | 33 |
+| 634 | 325 | 217 | 108 | 239 | 140 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -51,6 +51,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 <a id="gemma3-306559"></a>
 
 ### Gemma 3 1B · test_llm.py::test_gemma3
+
+[模板验收](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md) · 247822.0 和 278070.0 各自通过 Swift 与 Jinja 的原始相等断言。下方跨后端分数检查未通过。
 
 [306559.0](../support/evidence/gemma3-turns-306559.json) 使用一张 RTX 4090，执行失败。两端各自使用 Swift 和 Jinja 时，输入词元和回复均一致。原生 PyTorch 首轮 16 步的最高分词元一致，但两个模板的 4,194,304 个分数中有 1,832,069 个超差。第二轮 128 步的原生分数数组全部一致。
 
@@ -87,6 +89,8 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 <a id="gpt-oss-check-313733"></a>
 
 ### GPT-OSS-20B · MXFP4
+
+CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质量。
 
 [原生 313435.0 与候选 313733.0](../support/evidence/a-gpt-oss-profile-313733.md) 的 128 个生成词元均相同。原 FP32 比较在 25,739,264 个分数中标出 9,916,611 项超差。按上方 FP64 公式复核，其中 2,978 项恰好位于容差边界，仍有 9,913,633 项超差。最大绝对差为 4.859375，出现在第 80 步。L2 仍未通过。
 
@@ -278,7 +282,6 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 | 模型与证据 | 官方用例 | CUDA Step | 功能验收 | 数值对照 L2（原生 → Jittor） |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md) | `test_deepseek_r1_distill` | `274291.0` | 通过 | — |
-| [GPT-OSS-20B MXFP4](../support/evidence/a-gpt-oss-profile-313733.md) | `test_gpt_oss` | `313733.0` | 通过 | 未通过 · 313435.0 → 313733.0 |
 | [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.md) | `test_minicpm` | `274291.1` | 通过 · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.md) | `test_internlm3` | `274404.0` | 通过 | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) | `test_internlm` | `274437.0` | 通过 | — |
@@ -313,7 +316,6 @@ FP64 诊断统计满足 `abs(候选 − 原生) > 0.01 + 0.01 × abs(原生)` �
 | [DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md) | `test_deepseek_ocr` | `277991.0` | 通过 | — |
 | [Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.md) | `test_unlimited_ocr` | `278000.0` | 通过 | — |
 | [Phi-4-multimodal-instruct](../support/evidence/f-astra3-phi4-vision-profile-20261219.md) | `test_phi4_vision` | `278044.0` | 通过 | — |
-| [gemma-3-1b-it](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md) | `test_gemma3` | `278070.0` | 通过 | — |
 | [Keye-VL-1_5-8B](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.md) | `test_keye_vl_1_5` | `278096.0` | 通过 | — |
 | [Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.md) | `test_deepseek_janus` | `278399.0` | 通过 | — |
 | [SAIL-VL2-2B](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.md) | `test_sailvl2` | `278472.0` | 通过 | — |
@@ -512,7 +514,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 237 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 239 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -768,6 +770,8 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/deploy/test_dataset.py::test_lmdeploy` · [复核证据](../support/evidence/cuda-unit-318900.md)
 - `tests/test_align/test_template/test_audio.py::test_xcomposer2d5_ol` · [复核证据](../support/evidence/cuda-unit-318883.md)
 - `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · [复核证据](../support/evidence/a-r1-tool-profile-313336.md)
+- `tests/test_align/test_template/test_llm.py::test_gemma3` · [复核证据](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md)
+- `tests/test_align/test_template/test_llm.py::test_gpt_oss` · [复核证据](../support/evidence/a-gpt-oss-profile-313733.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.md)
@@ -1104,7 +1108,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 237, L2 140, L3 10, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 239, L2 140, L3 10, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

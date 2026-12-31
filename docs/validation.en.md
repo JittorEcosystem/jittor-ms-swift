@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 323 | 215 | 108 | 237 | 140 | 10 | 33 |
+| 634 | 325 | 217 | 108 | 239 | 140 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -51,6 +51,8 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 <a id="gemma3-306559"></a>
 
 ### Gemma 3 1B · test_llm.py::test_gemma3
+
+[Template acceptance](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md) · 247822.0 and 278070.0 passed the original Swift versus Jinja assertion on each backend. The cross-backend score check below failed.
 
 [Step 306559.0](../support/evidence/gemma3-turns-306559.json) failed on one RTX 4090. Swift and Jinja received identical tokens and produced matching replies within each backend. On native PyTorch, 1,832,069 of 4,194,304 first-turn scores exceeded tolerance across templates despite identical top tokens at all 16 steps. All 128 second-turn score arrays matched across templates.
 
@@ -87,6 +89,8 @@ The FP64 diagnostic counts scores with `abs(candidate − native) > 0.01 + 0.01 
 <a id="gpt-oss-check-313733"></a>
 
 ### GPT-OSS-20B · MXFP4
+
+CUDA v2 acceptance covers the identity assertion in the final message only. General quantization quality remains unverified.
 
 [Native 313435.0 and candidate 313733.0](../support/evidence/a-gpt-oss-profile-313733.en.md) produced identical tokens across 128 steps. The original FP32 comparison flagged 9,916,611 of 25,739,264 scores. The FP64 check above placed 2,978 of them exactly at the tolerance boundary, leaving 9,913,633 above it. The largest difference was 4.859375 at step 80. L2 still failed.
 
@@ -278,7 +282,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md) | `test_deepseek_r1_distill` | `274291.0` | Passed | — |
-| [GPT-OSS-20B MXFP4](../support/evidence/a-gpt-oss-profile-313733.en.md) | `test_gpt_oss` | `313733.0` | Passed | Failed · 313435.0 → 313733.0 |
 | [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) | `test_minicpm` | `274291.1` | Passed · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed | — |
@@ -313,7 +316,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md) | `test_deepseek_ocr` | `277991.0` | Passed | — |
 | [Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.en.md) | `test_unlimited_ocr` | `278000.0` | Passed | — |
 | [Phi-4-multimodal-instruct](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md) | `test_phi4_vision` | `278044.0` | Passed | — |
-| [gemma-3-1b-it](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md) | `test_gemma3` | `278070.0` | Passed | — |
 | [Keye-VL-1_5-8B](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.en.md) | `test_keye_vl_1_5` | `278096.0` | Passed | — |
 | [Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.en.md) | `test_deepseek_janus` | `278399.0` | Passed | — |
 | [SAIL-VL2-2B](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md) | `test_sailvl2` | `278472.0` | Passed | — |
@@ -512,7 +514,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 237 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 239 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -768,6 +770,8 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/deploy/test_dataset.py::test_lmdeploy` · [Reviewed evidence](../support/evidence/cuda-unit-318900.en.md)
 - `tests/test_align/test_template/test_audio.py::test_xcomposer2d5_ol` · [Reviewed evidence](../support/evidence/cuda-unit-318883.en.md)
 - `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · [Reviewed evidence](../support/evidence/a-r1-tool-profile-313336.en.md)
+- `tests/test_align/test_template/test_llm.py::test_gemma3` · [Reviewed evidence](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md)
+- `tests/test_align/test_template/test_llm.py::test_gpt_oss` · [Reviewed evidence](../support/evidence/a-gpt-oss-profile-313733.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1104,7 +1108,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 237, L2 140, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 239, L2 140, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

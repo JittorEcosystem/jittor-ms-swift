@@ -721,6 +721,14 @@
       {
         "nodeid": "tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill",
         "evidence": "support/evidence/a-r1-tool-profile-313336.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_gemma3",
+        "evidence": "support/evidence/f-astra3-gemma3-llm-profile-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_gpt_oss",
+        "evidence": "support/evidence/a-gpt-oss-profile-313733.md"
       }
     ],
     "additional_cuda_l2": [

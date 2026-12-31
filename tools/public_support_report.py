@@ -713,7 +713,6 @@ def repaired_templates(lock):
     rows = []
     for model, stem in [
             ('DeepSeek-R1-Distill', 'e-astra3-deepseek-r1-profile-20261217'),
-            ('GPT-OSS-20B MXFP4', 'a-gpt-oss-profile-313733'),
             ('MiniCPM4', 'e-astra3-minicpm4-profile-20261217'),
             ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
@@ -748,7 +747,6 @@ def repaired_templates(lock):
             ('DeepSeek-OCR', 'f-astra3-deepseek-ocr-profile-20261219'),
             ('Unlimited-OCR', 'f-astra3-unlimited-ocr-profile-20261219'),
             ('Phi-4-multimodal-instruct', 'f-astra3-phi4-vision-profile-20261219'),
-            ('gemma-3-1b-it', 'f-astra3-gemma3-llm-profile-20261219'),
             ('Keye-VL-1_5-8B', 'f-astra3-keye-vl-15-image-profile-20261219'),
             ('Janus-Pro-7B', 'f-astra3-janus-pro-cu13-profile-20261219'),
             ('SAIL-VL2-2B', 'f-astra3-sailvl2-cudnn19-profile-20261219'),
@@ -918,6 +916,20 @@ def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_qwen3_pinned(lock, data)
     verify_r1_tool(lock, data)
+    source = 'tests/test_align/test_template/test_llm.py'
+    digest = hashlib.sha256((ROOT / 'upstream/snapshot' / source).read_bytes()).hexdigest()
+    for name, stem, native_step, candidate_step in [
+            ('test_gemma3', 'f-astra3-gemma3-llm-profile-20261219', '247822.0', '278070.0'),
+            ('test_gpt_oss', 'a-gpt-oss-profile-313733', '313435.0', '313733.0')]:
+        record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
+        native, candidate = record['native'], record['jittor']
+        if not (record['node_id'] == source + '::' + name and record['node_id'] in data['groups']['E']['cuda']
+                and record['upstream_commit'] == lock['commit'] and record['baseline_accepted'] is False
+                and native['step'] == native_step and candidate['step'] == candidate_step
+                and candidate['fallback_before'] == candidate['fallback_after'] == 0
+                and all(r['allocated_gpu_count'] == 1 and r.get('test_sha256', record.get('test_sha256')) == digest
+                        for r in (native, candidate))):
+            raise ValueError('Review CUDA template receipts: ' + stem)
     node = 'tests/test_align/test_template/test_vision.py::test_valley'
     previous = json.loads((ROOT / 'support/evidence/f-astra3-valley-image-profile-20261219.json').read_text())
     pairs = json.loads((ROOT / 'support/evidence/prefix-scores-312319.json').read_text())['pairs']
@@ -1059,6 +1071,8 @@ def unit_lines(registry,lock,english):
     janus_link = f'../support/evidence/f-astra3-janus-profile-20261218{vl_suffix}.md'
     gemma_turns = '../support/evidence/gemma3-turns-306559.json'
     lines += ['<a id="gemma3-306559"></a>', '', '### Gemma 3 1B · test_llm.py::test_gemma3', '',
+              ('[Template acceptance](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md) · 247822.0 and 278070.0 passed the original Swift versus Jinja assertion on each backend. The cross-backend score check below failed.'
+               if english else '[模板验收](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md) · 247822.0 和 278070.0 各自通过 Swift 与 Jinja 的原始相等断言。下方跨后端分数检查未通过。'), '',
               (f'[Step 306559.0]({gemma_turns}) failed on one RTX 4090. Swift and Jinja received identical tokens and produced matching replies within each backend. On native PyTorch, 1,832,069 of 4,194,304 first-turn scores exceeded tolerance across templates despite identical top tokens at all 16 steps. All 128 second-turn score arrays matched across templates.'
                if english else f'[306559.0]({gemma_turns}) 使用一张 RTX 4090，执行失败。两端各自使用 Swift 和 Jinja 时，输入词元和回复均一致。原生 PyTorch 首轮 16 步的最高分词元一致，但两个模板的 4,194,304 个分数中有 1,832,069 个超差。第二轮 128 步的原生分数数组全部一致。'), '',
               ('Across backends the second replies differed. The archived observer recorded 14,491,849 scores outside tolerance out of 28,311,552 over 108 steps with matching input prefixes. Candidate arrays were unavailable for a recount. The cause remains open. No acceptance credit.'
@@ -1090,6 +1104,8 @@ def unit_lines(registry,lock,english):
     lines += [('[CodeGeeX4 on CUDA 13](../support/evidence/codegeex4-318809.json) · Step 318809.0 reused native step 312408.0. All 284 state entries and three of four responses matched. The second response first diverged at token 26 instead of token 8. On the same 157 steps, the count above the diagnostic threshold rose from 5,317,579 to 5,416,233 of 23,793,664. L2 remains open.'
                if english else '[CodeGeeX4 的 CUDA 13 对照](../support/evidence/codegeex4-318809.json) · 318809.0 复用原生 312408.0。284 项模型状态和四次请求中的三次回复相同。第二次回复的首次分歧从第 8 个词元推迟到第 26 个。对照相同的 157 步，23,793,664 个分数中超出诊断阈值的数量从 5,317,579 增至 5,416,233。L2 仍未通过。'), '']
     lines += ['<a id="gpt-oss-check-313733"></a>', '', '### GPT-OSS-20B · MXFP4', '',
+              ('CUDA v2 acceptance covers the identity assertion in the final message only. General quantization quality remains unverified.'
+               if english else 'CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质量。'), '',
               ('[Native 313435.0 and candidate 313733.0](../support/evidence/a-gpt-oss-profile-313733.en.md) produced identical tokens across 128 steps. '
                'The original FP32 comparison flagged 9,916,611 of 25,739,264 scores. The FP64 check above placed 2,978 of them exactly at the tolerance boundary, leaving 9,913,633 above it. '
                'The largest difference was 4.859375 at step 80. L2 still failed.'
@@ -1367,8 +1383,6 @@ def unit_lines(registry,lock,english):
             native, candidate = paired_steps[stem]
             result = f'{passed} · `{native}` → `{candidate}`'
 
-        if stem == 'a-gpt-oss-profile-313733':
-            result = 'Failed · 313435.0 → 313733.0' if english else '未通过 · 313435.0 → 313733.0'
         if stem == 'f-astra3-internvl25-mpo-video-profile-20261219':
             label = 'Native phase only · ordered softmax' if english else '仅复用原生阶段 · 固定归约顺序的 softmax'
             result += f' · [{label}](../support/evidence/mpo-video-l2-319947{suffix}.md)'
@@ -1686,6 +1700,8 @@ def unit_lines(registry,lock,english):
         if english and evidence.startswith('support/evidence/cuda-unit-'):
             evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence in {
+            'support/evidence/f-astra3-gemma3-llm-profile-20261219.md',
+            'support/evidence/a-gpt-oss-profile-313733.md',
             'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
             'support/evidence/g-astra2-qwen2-5-vl-20261218.md',
