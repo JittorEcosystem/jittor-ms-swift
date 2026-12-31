@@ -716,7 +716,6 @@ def repaired_templates(lock):
             ('MiniCPM4', 'e-astra3-minicpm4-profile-20261217'),
             ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
-            ('MiMo-7B-RL-0530', 'e-astra2-mimo-profile-20261218'),
             ('TeleChat2-7B-32K', 'e-astra2-telechat2-profile-20261219'),
             ('ChatGLM4', 'e-astra2-chatglm4-profile-20261218'),
             ('HunyuanOCR', 'f-astra3-hunyuanocr-profile-20261218'),
@@ -996,6 +995,13 @@ def accepted_unit_totals(lock):
     verify_r1_tool(lock, data)
     source = 'tests/test_align/test_template/test_llm.py'
     digest = hashlib.sha256((ROOT / 'upstream/snapshot' / source).read_bytes()).hexdigest()
+    pair = json.loads((ROOT / 'support/evidence/mimo-native-324041.json').read_text())
+    native, candidate = pair['runs']
+    if not (pair['nodeid'] == source + '::test_mimo' and pair['nodeid'] in data['groups']['E']['cuda']
+            and pair['source_sha256'] == digest and native['step'] == '324041.0' and candidate['step'] == '317410.0'
+            and candidate['fallback'] == 0 and all(r['gpu_count'] == 1 and len(r['generated']) == 4
+                                                   and len(r['sha256']['original-junit.xml']) == 64 for r in pair['runs'])):
+        raise ValueError('Check mimo template acceptance')
     code = json.loads((ROOT / 'support/evidence/codegeex4-312409.json').read_text())
     a, b = code['runs']
     if not (code['nodeid'] == source + '::test_codegeex4' and code['nodeid'] in data['groups']['E']['cuda']
@@ -1276,6 +1282,8 @@ def unit_lines(registry,lock,english):
     lines += [('[Agent 318895.0](../support/evidence/chatglm4-agent-318895.json) used shared reduction on one RTX 4090. The first 18 generated tokens matched 317620.0. At token 19 the candidate chose realtime_aqi for Beijing instead of weather for both cities. Across 19 comparable steps, 1,579,578 of 2,879,488 scores exceeded tolerance. The second prompts differed. L2 failed.'
                if english else '[工具调用 318895.0](../support/evidence/chatglm4-agent-318895.json) 使用单张 RTX 4090 和共享归约。前 18 个生成词元与原生 317620.0 一致。第 19 个词元起发生分歧，原生调用 weather 查询两座城市，候选调用 realtime_aqi 只查北京。19 个可比步骤中，2,879,488 个分数有 1,579,578 个超差。第二轮输入不同，L2 未通过。'), '']
     lines += ['<a id="mimo-317410"></a>', '', '### MiMo-7B-RL-0530', '',
+              ('[Pinned template test](../support/evidence/e-astra2-mimo-profile-20261218.en.md) · 324041.0 (cscg-qh06) / 317410.0 (cscg-qh15). Both passed the original assertion. Both reached the 128-token cap while reasoning. Final answers were not evaluated.'
+               if english else '[固定版模板验收](../support/evidence/e-astra2-mimo-profile-20261218.md) · 324041.0 (cscg-qh06) / 317410.0 (cscg-qh15)。双端均通过原断言。两端均在思考段达到 128 词元上限，未验证最终回答。'), '',
               ('[Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.'
                if english else '[候选 317410.0 和原生评分 317411.0](../support/evidence/mimo-scores-317410.json) 各用一张 RTX 4090。固定版 BF16 候选通过 Swift 与 Jinja 回答一致的原断言，零回退。复用原生 253602.0。451 个参数一致。两种模板的首轮 128 步分数均逐值相同。第二轮各有 12 步前缀相同，其中 1,820,160 个分数有 979,685 个超差，第 12 个生成词元分歧。L2 未通过。'), '']
     lines += [('[Second-turn comparison](../support/evidence/mimo-split-318738.json) · Step 318738.0 used one RTX 4090, CUDA 13.0 and cuBLAS 13.1.0.3 with zero fallbacks. Both templates reused the verified conversation and all 168 input tokens. All 38,830,080 second-turn BF16 scores matched native step 317411.0 exactly. Including the first turn from 317410.0, all 77,660,160 scores matched across 512 steps. The turns used different candidate configurations, so the pinned L2 count is unchanged.'
@@ -1793,6 +1801,7 @@ def unit_lines(registry,lock,english):
         if english and evidence in {
             'support/evidence/f-astra3-gemma3-llm-profile-20261219.md',
             'support/evidence/a-gpt-oss-profile-313733.md',
+            'support/evidence/e-astra2-mimo-profile-20261218.md',
             'support/evidence/a-r1-tool-profile-313336.md',
             'support/evidence/a-lmdeploy-20261218.md',
             'support/evidence/g-astra2-qwen2-5-vl-20261218.md',

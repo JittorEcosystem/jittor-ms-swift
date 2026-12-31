@@ -294,7 +294,8 @@
         "tests/train/test_multilabel.py::test_reg_llm",
         "tests/test_align/test_template/test_llm.py::test_gemma3",
         "tests/test_align/test_template/test_llm.py::test_gpt_oss",
-        "tests/test_align/test_template/test_llm.py::test_codegeex4"
+        "tests/test_align/test_template/test_llm.py::test_codegeex4",
+        "tests/test_align/test_template/test_llm.py::test_mimo"
       ]
     },
     "F": {

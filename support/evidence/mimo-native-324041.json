@@ -1,0 +1,53 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_mimo",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "scope": "Original Swift and Jinja template equality assertion. No score or performance credit.",
+  "runs": [
+    {
+      "step": "324041.0",
+      "host": "cscg-qh06",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "fallback": null,
+      "generated": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sha256": {
+        "raw.log": "9aaf2c9066fc5bf43185e2c2a4ad0568720135cf602f801b8ff1ad1b895811a8",
+        "original-junit.xml": "6c940016c47b9043406de7a14c2634b5a6d8ae17ee667c716ed4cd077dd5cbb2",
+        "cgroup.txt": "b8a7130537a3f73c69d224b34c0e02d3357eefbc7946da3b1fe1bf5da1df0827",
+        "step-full.txt": "8eb520f2e2b83a6f25a6da738f157f9c215e1cb4b578101fac0775680536ad31",
+        "allocation.json": "850416805ec20d7cda88fa26ccba374b305a063c485122fb60f653cad9c02ab9",
+        "gpu.csv": "b48217fe8583c195eeba581f2f9a20c9ee37d0f95fddcdffa368fdeaba5be6d1",
+        "source-check": "97d40fb611d82202a4a85b6c18c661432dcc81c5dbe85fba6fb15a6603197072",
+        "device.json": "8bdb2c58ab9e6346ac839bb29ec846f51c8cf20d9789534361844bc1384df299"
+      }
+    },
+    {
+      "step": "317410.0",
+      "host": "cscg-qh15",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "fallback": 0,
+      "generated": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sha256": {
+        "raw.log": "b8ba5e2087063b3f1a9a545c2b9b26c98dc740fce0c211dc57e2efead6e9b373",
+        "original-junit.xml": "d81985e5fad3f81b6a19d0e1a67aa019beda0b584cd88a0945435eebd5bc2b55",
+        "cgroup.txt": "db05c8a4d99429521562435e7c8d45bba0ed0b677a86cf392410d71e78b1e75b",
+        "step-full.txt": "90b897eb79be0e7dae2ede8687d0b83ca5b9a8790715ddeceaa102a65395a444",
+        "allocation.json": "b161fdb8274c7a6071650653ff479660b12b190e2cac8a59db752d4d19b552cb",
+        "gpu.csv": "2e915bc71dd960bda2b4eccd073f457e4f5bdb4650706f0d578946b0767a41ff",
+        "source-check": "633e11abeee64ab4a4a5120dba82b45a8b235fe469e58518d957ed345e381591",
+        "full-trajectory-result.json": "c0e3232380932350a57d226d50f058bd90b38c7569c3671a2a23e3ad4736082f"
+      }
+    }
+  ]
+}

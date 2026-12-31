@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 329 | 221 | 108 | 239 | 143 | 10 | 33 |
+| 634 | 330 | 222 | 108 | 240 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -141,6 +141,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 <a id="mimo-317410"></a>
 
 ### MiMo-7B-RL-0530
+
+[Pinned template test](../support/evidence/e-astra2-mimo-profile-20261218.en.md) · 324041.0 (cscg-qh06) / 317410.0 (cscg-qh15). Both passed the original assertion. Both reached the 128-token cap while reasoning. Final answers were not evaluated.
 
 [Candidate 317410.0 and native scores 317411.0](../support/evidence/mimo-scores-317410.json) each used one RTX 4090. The pinned BF16 candidate passed the original Swift/Jinja assertion without fallback. Native pytest 253602.0 was reused. All 451 parameters matched. For each template the first 128 steps matched exactly. On the second prompt, 979,685 of 1,820,160 scores exceeded the bounds over 12 matching prefixes. Token 12 diverged. L2 failed.
 
@@ -287,7 +289,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) | `test_minicpm` | `274291.1` | Passed · PyTorch `304635.0` | — |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed | — |
-| [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.en.md) | `test_mimo` | `275377.0` | Passed | — |
 | [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.en.md) | `test_telechat2` | `279415.0` | Passed | — |
 | [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.en.md) | `test_chatglm4` | `275416.0` | Passed | — |
 | [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) | `test_hunyuan_ocr` | `275444.0` | Passed | — |
@@ -512,7 +513,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 239 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 240 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -770,6 +771,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_tool.py::test_deepseek_r1_distill` · [Reviewed evidence](../support/evidence/a-r1-tool-profile-313336.en.md)
 - `tests/test_align/test_template/test_llm.py::test_gemma3` · [Reviewed evidence](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md)
 - `tests/test_align/test_template/test_llm.py::test_gpt_oss` · [Reviewed evidence](../support/evidence/a-gpt-oss-profile-313733.en.md)
+- `tests/test_align/test_template/test_llm.py::test_mimo` · [Reviewed evidence](../support/evidence/e-astra2-mimo-profile-20261218.en.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1109,7 +1111,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 239, L2 143, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 240, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
