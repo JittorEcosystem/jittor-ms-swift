@@ -712,7 +712,6 @@ def repaired_templates(lock):
     seen = {node for group in inventory['groups'].values() for nodes in group.values() for node in nodes}
     rows = []
     for model, stem in [
-            ('DeepSeek-R1-Distill', 'e-astra3-deepseek-r1-profile-20261217'),
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
     ]:
@@ -1521,6 +1520,21 @@ def accepted_unit_totals(lock):
             and native['sha256']['original-junit.xml'] == '7d5519df5eba55af7892ed0115fc59641014c241906948a74416f4de6d9fea5d'
             and candidate['sha256']['junit.xml'] == '05b45fad207698d04ec90724bfde453c46fa56174e37dcdbe59647b24cb55678'):
         raise ValueError('Check minicpm template acceptance')
+    pair = json.loads((ROOT / 'support/evidence/deepseek-r1-distill-327121.json').read_text())
+    profile = json.loads((ROOT / 'support/evidence/e-astra3-deepseek-r1-profile-20261217.json').read_text())
+    if not (pair['node'] == profile['node_id'] == source + '::test_deepseek_r1_distill'
+            and pair['node'] in data['groups']['E']['cuda'] and profile['baseline_accepted'] is False
+            and pair['source'] == profile['source_sha256'] == digest and pair['template'] == profile['template_sha256']
+            and pair['model'] == profile['model'] == 'deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B'
+            and profile['jittor']['step'] == '274291.0' and pair['gpu'] == 1
+            and pair['native'] == '306558.0' and pair['native_job_state'] == 'FAILED'
+            and pair['candidate'] == '327121.0' and pair['matched_state'] == 340
+            and pair['steps'] == [27, 128, 27, 128] and pair['vocabulary'] == 151936
+            and pair['total'] == sum(pair['steps']) * pair['vocabulary']
+            and pair['atol'] == pair['rtol'] == 0.01 and pair['mismatches'] == pair['fallback'] == 0
+            and pair['finite'] and pair['inputs_equal'] and pair['response_equal']
+            and pair['native_phase_assertion'] and pair['candidate_phase_assertion']):
+        raise ValueError('Check DeepSeek-R1-Distill-Qwen-1.5B paired scores')
     pair = json.loads((ROOT / 'support/evidence/internlm-replies-327087.json').read_text())
     profile = json.loads((ROOT / 'support/evidence/e-astra2-internlm-chat7b-profile-20261217.json').read_text())
     native, candidate = pair['captures']
@@ -1809,6 +1823,9 @@ def unit_lines(registry,lock,english):
                if english else '[图像评分记录](../support/evidence/valley-image-318087.json) 复用原生 312834.0。317952.0 采集首轮回复后因缺视觉内核失败。'
                '318087.0 复用首轮回复，加载 96 和 128 维 BF16 模板，仅运行图像请求。每步各用一张 RTX 4090。'
                '1,187 项状态和两轮回复均相同。按 FP64 诊断口径，两轮分别有 313,284 / 1,213,432 和 522,078 / 1,061,753 个分数超差。分步结果不计 L2 通过。'), '']
+    lines += ['### DeepSeek-R1-Distill-Qwen-1.5B', '',
+              ('[Repaired template and scores](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md) · 274291.0 passed the template assertion. Step 327121.0 matched all 47,100,160 scores saved by the native phase of 306558.0. The prior candidate failed.'
+               if english else '[模板修复及数值对照](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md) · 274291.0 通过模板断言。327121.0 与 306558.0 原生阶段保存的 47,100,160 个分数完全一致。旧候选失败记录保留。'), '']
     lines += ['### InternLM-Chat-7B', '',
               ('[Default template](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) · Native 253519.0 and Jittor 274437.0 each completed both turns. Step 327087.0 captured the replies with legacy caches. This covers template behavior only.'
                if english else '[默认模板](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) · 原生 253519.0 与候选 274437.0 完成两轮对话，327087.0 使用传统缓存补采回复。仅验收修复配置下的模板功能。'), '']
@@ -2476,6 +2493,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/f-astra3-qwen3-vl-profile-20261218.md',
             'support/evidence/e-astra2-chatglm4-profile-20261218.md',
             'support/evidence/e-astra2-telechat2-profile-20261219.md',
+            'support/evidence/e-astra3-deepseek-r1-profile-20261217.md',
             'support/evidence/e-astra2-internlm-chat7b-profile-20261217.md',
             'support/evidence/e-astra2-internlm3-profile-20261217.md',
             'support/evidence/e-astra3-minicpm4-profile-20261217.md',

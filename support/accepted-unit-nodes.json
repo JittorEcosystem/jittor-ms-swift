@@ -311,7 +311,8 @@
         "tests/test_align/test_template/test_llm.py::test_minicpm",
         "tests/test_align/test_template/test_llm.py::test_internlm3",
         "tests/train/test_freeze.py::test_lora_aligner",
-        "tests/test_align/test_template/test_llm.py::test_internlm"
+        "tests/test_align/test_template/test_llm.py::test_internlm",
+        "tests/test_align/test_template/test_llm.py::test_deepseek_r1_distill"
       ]
     },
     "F": {

@@ -905,6 +905,10 @@
       {
         "nodeid": "tests/deploy/test_dataset.py::test_pt",
         "evidence": "support/evidence/cuda-unit-325739.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_deepseek_r1_distill",
+        "evidence": "support/evidence/e-astra3-deepseek-r1-profile-20261217.md"
       }
     ],
     "additional_cuda_l2": [
@@ -1191,6 +1195,10 @@
       {
         "nodeid": "tests/train/test_freeze.py::test_lora_aligner",
         "evidence": "support/evidence/cuda-unit-326553.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_deepseek_r1_distill",
+        "evidence": "support/evidence/e-astra3-deepseek-r1-profile-20261217.md"
       }
     ],
     "additional_cuda_l4": [
