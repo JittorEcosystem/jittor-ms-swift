@@ -66,7 +66,7 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 ### Qwen2.5-3B-Instruct · tests/megatron/test_rlhf.py::test_hf
 
-[CUDA evidence](../support/evidence/hf-dpo-327297.json) · [Native 321082.0](#execution-astra2-hf-dpo-native-321082) and candidate 327297.0 each passed the official HF DPO test on one RTX 4090 with 100 updates. The candidate recorded zero backend fallbacks. Inputs, labels, positions and step indices matched for all 1,598 microbatches. Maximum absolute differences were 0.0060131 for loss and 0.0024693 for final LoRA weights. L1 only. Native gradient and AdamW snapshots are missing for L2 and L3 comparisons.
+[CUDA evidence](../support/evidence/hf-dpo-327297.json) · [Native 321082.0](#execution-astra2-hf-dpo-native-321082) and candidate 327297.0 each passed the official HF DPO test on one RTX 4090 with 100 updates. The candidate recorded zero backend fallbacks. Inputs, labels, positions and step indices matched for all 1,598 microbatches. Maximum absolute differences were 0.0060131 for loss and 0.0024693 for final LoRA weights. L1 only. Native diagnostic 327742.0 matched initial LoRA weights across all 504 tensors. Gradient zero masks differed at 493 and 623 elements for updates one and two. AdamW states also differed. Native losses matched 321082.0 for the first 16 microbatches and diverged after the first update. The cause remains open.
 
 <a id="pt-split-303481"></a>
 

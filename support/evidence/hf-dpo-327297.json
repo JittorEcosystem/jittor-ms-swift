@@ -124,5 +124,129 @@
     "100-pre": "0a1f57726881755daa152986d550821fed20aca4d429be572d130b9e21c0c64e",
     "100-post": "00754e318a1d4ba91ab3edf1d53fd9031b0762e02bbd68c12a670473aa22e06e"
   },
-  "limits": "Native gradient and AdamW snapshots unavailable for paired comparison. No numerical, trajectory or resume claim."
+  "limits": "Gradients and optimizer states differ. The native diagnostic and historical native losses also diverge after update one. No attribution to a single backend, trajectory agreement or resume claim.",
+  "paired_diagnostic": {
+    "native_step_id": "327742.0",
+    "hardware": "1 x RTX 4090",
+    "scope": "First two optimizer updates only, captured by a callback. No additional pytest result.",
+    "matched_microbatches": 32,
+    "fields": [
+      "tensor_count",
+      "elements",
+      "unequal",
+      "zero_mask_mismatches",
+      "outside_tolerance",
+      "max_abs"
+    ],
+    "dtype": "float32",
+    "atol": 1e-05,
+    "rtol": 0.0001,
+    "reference": "native",
+    "comparison": {
+      "pre-1": {
+        "grad": [
+          504,
+          14966784,
+          8257532,
+          493,
+          2385985,
+          0.0036583695327863097
+        ],
+        "init": [
+          504,
+          14966784,
+          0,
+          0,
+          0,
+          0.0
+        ]
+      },
+      "post-1": {
+        "exp_avg": [
+          504,
+          14966784,
+          8257531,
+          493,
+          37114,
+          0.00036583705514203757
+        ],
+        "exp_avg_sq": [
+          504,
+          14966784,
+          8257533,
+          493,
+          0,
+          6.986192602198571e-06
+        ],
+        "param": [
+          504,
+          14966784,
+          9254955,
+          493,
+          192190,
+          0.00019999795767944306
+        ]
+      },
+      "pre-2": {
+        "grad": [
+          504,
+          14966784,
+          14966777,
+          623,
+          3331865,
+          0.005325701029505581
+        ]
+      },
+      "post-2": {
+        "exp_avg": [
+          504,
+          14966784,
+          14966777,
+          189,
+          94626,
+          0.0005303355283103883
+        ],
+        "exp_avg_sq": [
+          504,
+          14966784,
+          14966775,
+          189,
+          1,
+          1.028619590215385e-05
+        ],
+        "param": [
+          504,
+          14966784,
+          14695168,
+          0,
+          1257405,
+          0.00039969218778423965
+        ]
+      }
+    },
+    "native_loss_vs_321082": [
+      {
+        "update": 1,
+        "unequal": 0,
+        "max_abs": 0
+      },
+      {
+        "update": 2,
+        "unequal": 16,
+        "max_abs": 0.005132678896188736
+      }
+    ],
+    "sha256": {
+      "compare.json": "f36a312f0758b1b98f5f9f0641354444b178f3cee926e4b7f5066fe58bd51508",
+      "post-1-candidate.json": "21dd3b76e512020db1ab617c045c4d51c105b0dde1fce81d21f83d44778a6f15",
+      "post-1-native.json": "6dfcfc130e903fc6783ffa9ad26a57b148cb855f7e84f6177ca19d0a2256d1d3",
+      "post-2-candidate.json": "8f5e8c1a55a02f70d4788aca793115cbaa4cd43ef5db06f03c90f1da32134a75",
+      "post-2-native.json": "f23078c482c297ff062354ba7240fc01226dc8a59b6b5250f9baff483d552681",
+      "pre-1-candidate.json": "7f99568526ee120ad03650171347a61961e35bdadc16385a4de7cd887842f9ea",
+      "pre-1-native.json": "eec87f28fdca07cb5a01964892ca2dc35052ec7075c46ce10152013431c0fbbb",
+      "pre-2-candidate.json": "8c238d1f729a17e4eeb0600feb903976998be8df553241d5b8cfcfc6b4e1c5c4",
+      "pre-2-native.json": "b873c8eb1d3cfefaa49499e15ae6e039d61e1701b5fb065905a01253038f2326",
+      "receipt.json": "586a4c204f5c717c9632cd1a449d91d1c8b4feb30b6d2645b7574d94cf1a6922"
+    }
+  }
 }
