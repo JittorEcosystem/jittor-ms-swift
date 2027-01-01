@@ -538,6 +538,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     streaming_label = 'Qwen2 streaming SFT · separate stages, first loss differs' if english else 'Qwen2 流式训练 · 分阶段记录，首批损失有差异'
     cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
+    z2_native = 'ZeRO-2 GRPO · native 0.5B substitute' if english else 'ZeRO-2 GRPO · 原生 0.5B 替代'
+    cuda_cell += f'<br>[{z2_native}]({validation}#grpo-zero2-native-328131)'
     vl_native = 'Visual GRPO · modified native run only' if english else '多模态 GRPO · 仅原生修复配置'
     cuda_cell += f'<br>[{vl_native}]({validation}#grpo-vl-native-328120)'
     grpo_run = 'Minimal GRPO · adapters match, generations differ' if english else '最小 GRPO · 适配器一致，生成结果不同'
@@ -1747,6 +1749,9 @@ def unit_lines(registry,lock,english):
     lines += ['### Qwen2-0.5B-Instruct · tests/train/test_packing.py::test_llm', '',
               ('[CUDA substitution](../support/evidence/packing-327240.en.md) · Both backends completed 21 updates, LoRA merging and 11 inference samples. The 7B case remains open.'
                if english else '[CUDA 替代配置](../support/evidence/packing-327240.md) · 两端均完成 21 次更新、LoRA 合并及 11 条推理。7B 原例仍待验收。'), '']
+    lines += ['<a id="grpo-zero2-native-328131"></a>', '', '### Qwen2.5-0.5B-Instruct · tests/train/test_grpo.py::test_llm_zero2', '',
+              ('[Native substitute 328131.0](../support/evidence/grpo-zero2-native-328131.json) used two RTX 4090 GPUs and DeepSpeed 0.19.7. The original 1.5B run ran out of memory on rank 1 during backward after two steps on both attempts. With 0.5B, both ranks passed pytest after 50 steps on 100 NuminaMath-TIR samples. Nine of 11 logged gradient norms were nonzero. Both optimizer shards passed integrity checks. Each rank reloaded the checkpoint and answered 1 + 1 correctly. The original configuration and Jittor agreement remain unverified.'
+               if english else '[原生替代 328131.0](../support/evidence/grpo-zero2-native-328131.json) 使用两张 RTX 4090 和 DeepSpeed 0.19.7。原 1.5B 配置两次均在完成两步后于进程 1 反向传播时显存不足。0.5B 在 100 条 NuminaMath-TIR 样本上完成 50 步，两进程均通过 pytest。11 条日志中 9 条梯度范数非零，两个优化器分片均通过完整性校验。两进程重载检查点后均正确回答 1 + 1。原配置和 Jittor 对齐仍待验证。'), '']
     lines += ['<a id="grpo-vl-native-328120"></a>', '', '### Qwen2-VL-2B-Instruct · tests/train/test_grpo.py::test_mllm_pt', '',
               ('[Native 328120.0](../support/evidence/grpo-vl-native-328120.json) passed pytest on two RTX 4090 GPUs. The run preserved inference column filtering and used model-generated positions for cached decoding. Position length went from 517 to 1. All 100 steps ran and checkpoint inference returned an image description. All 21 logged rewards and gradient norms were zero. The model files at steps 50 and 100 were identical. The optimizer files differed. Learning and Jittor agreement remain unverified.'
                if english else '[原生 328120.0](../support/evidence/grpo-vl-native-328120.json) 在两张 RTX 4090 上通过 pytest。加载检查点时保留推理列过滤，缓存解码采用模型生成的位置索引，长度从 517 变为 1。完成 100 步，末检查点推理返回图像描述。21 次日志的奖励和梯度范数均为零，第 50 和第 100 步模型文件相同，优化器文件不同。尚未证实有效学习或与 Jittor 对齐。'), '']

@@ -1,0 +1,130 @@
+{
+  "node": "tests/train/test_grpo.py::test_llm_zero2",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "step": "328131.0",
+  "devices": "2 x RTX 4090",
+  "scope": "Native resource substitute only. Original model and candidate remain unverified.",
+  "original": "Qwen/Qwen2.5-1.5B-Instruct",
+  "erratum": "The raw substitution note cites the separate vLLM run 328024.0 in error. Rank 1 ran out of memory during backward on 328002.0 and 328082.0 after 2/50 steps.",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "backend": "PyTorch 2.11.0+cu130",
+  "transformers": "4.56.2",
+  "trl": "0.26.2",
+  "deepspeed": "0.19.7",
+  "stage": 2,
+  "tuner_type": "full",
+  "dataset": "AI-MO/NuminaMath-TIR#100",
+  "max_completion_length": 4096,
+  "num_generations": 2,
+  "reward_funcs": [
+    "accuracy",
+    "format"
+  ],
+  "steps": 50,
+  "pytest_passed_by_rank": [
+    1,
+    1
+  ],
+  "peak_bytes_by_rank": [
+    15387489280,
+    12954052096
+  ],
+  "same_logged_metrics_on_both_ranks": [
+    {
+      "step": 1,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "reward": 0.5,
+      "reward_std": 0.0
+    },
+    {
+      "step": 5,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "reward": 0.125,
+      "reward_std": 0.0
+    },
+    {
+      "step": 10,
+      "loss": -2.9802322387695314e-09,
+      "grad_norm": 1.6769049167633057,
+      "reward": 0.25,
+      "reward_std": 0.07071067690849304
+    },
+    {
+      "step": 15,
+      "loss": 0.00019872591365128757,
+      "grad_norm": 0.23373708128929138,
+      "reward": 0.25,
+      "reward_std": 0.21213203072547912
+    },
+    {
+      "step": 20,
+      "loss": 0.0004807321820408106,
+      "grad_norm": 0.10517618060112,
+      "reward": 0.25,
+      "reward_std": 0.07071067690849304
+    },
+    {
+      "step": 25,
+      "loss": 0.0010830871760845184,
+      "grad_norm": 1.7686792612075806,
+      "reward": 0.1,
+      "reward_std": 0.1414213538169861
+    },
+    {
+      "step": 30,
+      "loss": 0.0014170019887387753,
+      "grad_norm": 0.6914871335029602,
+      "reward": 0.45,
+      "reward_std": 0.07071067690849304
+    },
+    {
+      "step": 35,
+      "loss": 0.001799226924777031,
+      "grad_norm": 3.0567238330841064,
+      "reward": 0.2,
+      "reward_std": 0.2828427076339722
+    },
+    {
+      "step": 40,
+      "loss": 0.0021063148975372314,
+      "grad_norm": 0.19510067999362946,
+      "reward": 0.1,
+      "reward_std": 0.1414213538169861
+    },
+    {
+      "step": 45,
+      "loss": 0.0023263756185770033,
+      "grad_norm": 0.2513338327407837,
+      "reward": 0.0,
+      "reward_std": 0.0
+    },
+    {
+      "step": 50,
+      "loss": 0.001666477881371975,
+      "grad_norm": 0.23108896613121033,
+      "reward": 0.0,
+      "reward_std": 0.0
+    }
+  ],
+  "checkpoint_inference": "Both ranks returned 2 for 1+1. Inference column filtering was retained on reload.",
+  "checkpoint_sha256": {
+    "bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt": "eb91fde19901a9bdd1e8c18c28006fc3056dcb328d2f76eeef49ee805ea339e2",
+    "bf16_zero_pp_rank_1_mp_rank_00_optim_states.pt": "8391ceb8f1e5f9fccb40d64537c757d0a99fdce1951317fc3b6389e772541128",
+    "model.safetensors": "35d3c71e9569400a303f75c12fa30381b96ce474a750d716a23066f764923b5a",
+    "trainer_state.json": "d0b396ceda75e50d830315817a95878b684f6503b23f5382493be6578d5195c8"
+  },
+  "source_artifact_sha256": {
+    "0/answers.json": "4c0fb72c0eb10fd4046b78b6577c1fd55150a9b9c88c9b845ad2b176b1363d78",
+    "0/substitution.json": "d50b3772264707166cf1e9e154faa89bea60fc65368b343f23628d62d8234fad",
+    "0/trajectory.json": "6640ed713e923cfbd305dd795531d438aa9d6627efac7ea5d361a9bf55aee962",
+    "1/answers.json": "4c0fb72c0eb10fd4046b78b6577c1fd55150a9b9c88c9b845ad2b176b1363d78",
+    "1/substitution.json": "d50b3772264707166cf1e9e154faa89bea60fc65368b343f23628d62d8234fad",
+    "1/trajectory.json": "570e44fe4b19f991aaa76db4f7b153df573c4670429d68d3635e9817ef72bb41",
+    "junit-0.xml": "0c0e8db03c1882a24eba309c5c6709ef384a3867211fce41fc14e43bf16f143e",
+    "junit-1.xml": "aecac1535b3ebc73645be3533a27223c74943a3d5fdc5710789abf7697d52760",
+    "pre.log": "a9ff094d263b8e92ac88c9b0bb97aaf19d913b5e1203a4cdb7f0b922cd789e36",
+    "raw.log": "92f9011b63ba127c1d2d5842a60227b117eb96871eeceecb93081438d215f224"
+  }
+}
