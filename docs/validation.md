@@ -74,6 +74,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [两步对比](../support/evidence/grpo-minimal-327685.json) · 原生 246821.0 和候选 327685.0 各使用两张 RTX 4090，在不同兼容修复下通过 pytest。候选两个进程的后端回退均为零。保存的 336 个适配器张量逐项一致。两端两步的奖励、损失和梯度范数均为零，最终 672 个 AdamW 矩张量也全零。生成长度和同一推理请求的回答有差异，数值对齐及非零更新仍未验证。
 
+<a id="freeze-full-vit-328119"></a>
+
+### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_full_vit · 328119.0
+
+[五步对比](../support/evidence/freeze-full-vit-328119.json) · 两端各使用两张 RTX 4090，选中相同的 385 个视觉张量。候选 328119.0 采用串行加载和分组 L2 归约，pytest 通过，后端回退为零，保存了四个模型分片、优化器和调度器。原生 324945.0 与候选首步梯度范数分别为 136 和 62.14，验证词元准确率均为 0.5385，验证损失分别为 1.459 和 NaN。数值验收未通过。
+
 <a id="freeze-lora-vit-327884"></a>
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit · 327884.0

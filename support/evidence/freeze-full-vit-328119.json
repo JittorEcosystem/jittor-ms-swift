@@ -1,0 +1,103 @@
+{
+  "node": "tests/train/test_freeze.py::test_full_vit",
+  "test_sha256": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "model": "Qwen/Qwen2-VL-7B-Instruct",
+  "train_eval_counts": [
+    38,
+    2
+  ],
+  "trainable_vision_tensors": 385,
+  "trainable_parameters": 631183360,
+  "runs": [
+    {
+      "step": "324945.0",
+      "gpus": 2,
+      "backend": "native",
+      "version": "2.11.0+cu130",
+      "transformers": "5.13.0",
+      "pytest_exit": 0,
+      "checkpoint_sha256": {
+        "model-00001-of-00004.safetensors": "317678f13edfb9d822b6ba3874e93d1804379ac6a7aa63bb6b9c232556691250",
+        "model-00002-of-00004.safetensors": "bda68d3476306a62f953a93e9965e718aee3b4147e0da9bc33c014c6299b0665",
+        "model-00003-of-00004.safetensors": "eb22108de5fad3910b8c944dd82f8febb9bbec9c049f5075156f17c274578d81",
+        "model-00004-of-00004.safetensors": "4746ebf3976c84e120c9e88f9da44749684cdde22d867fc1c899105d24a392eb"
+      },
+      "logged": [
+        {
+          "global_step/max_steps": "1/5",
+          "loss": "2.416",
+          "grad_norm": "136",
+          "token_acc": "0.5068"
+        },
+        {
+          "global_step/max_steps": "5/5",
+          "loss": "1.015",
+          "grad_norm": "0",
+          "token_acc": "0.6974"
+        },
+        {
+          "global_step/max_steps": "5/5",
+          "eval_loss": "1.459",
+          "eval_token_acc": "0.5385"
+        },
+        {
+          "global_step/max_steps": "5/5",
+          "train_loss": "1.295"
+        }
+      ],
+      "raw_sha256": "6b4f475261bcaeba6eba947dc382060d9c21d040e16e1df8ce4cfa01c6294211",
+      "receipt_sha256": "bf1b76257bbaf97322df11fa6c41960fede81d004f8521551bf3bbfce08f3320"
+    },
+    {
+      "step": "328119.0",
+      "gpus": 2,
+      "backend": "jittor",
+      "version": "2.0.2",
+      "transformers": "5.13.0",
+      "pytest_exit": 0,
+      "checkpoint_sha256": {
+        "model-00001-of-00004.safetensors": "57c566fc889d84bdcf417ef4c55e9c40838008c91b557359305962d7327097c8",
+        "model-00002-of-00004.safetensors": "f278e86aacba76e805e1166d99ddcc0ac47e1ca83d3e157e1b009bade61ca235",
+        "model-00003-of-00004.safetensors": "50d60789ca411774c169cf35960d605ea9a134cc1982cf4a89ffa3ed55d901fb",
+        "model-00004-of-00004.safetensors": "0dd9d112412e0810614073894543fcfb293666850589710dfce9c1411f1ce239",
+        "trainer_state.json": "c6920e1d16d451a45e9d537e32e0fc4fea4c2fe37de6ad52f0d54181d094aae3",
+        "optimizer.pt": "f40415e0cf85603614e6a5a2ed093a6350b29e612781898da7509f352a6303d9",
+        "scheduler.pt": "c8cbe1029ce58a9aa5bbe8ef1efcb936afcb4894e7eb9e4a4fb9d3eb38c64123"
+      },
+      "logged": [
+        {
+          "global_step/max_steps": "1/5",
+          "loss": "2.417",
+          "grad_norm": "62.14",
+          "token_acc": "0.5137"
+        },
+        {
+          "global_step/max_steps": "5/5",
+          "loss": "1.015",
+          "grad_norm": "0",
+          "token_acc": "0.6974"
+        },
+        {
+          "global_step/max_steps": "5/5",
+          "eval_loss": "nan",
+          "eval_token_acc": "0.5385"
+        },
+        {
+          "global_step/max_steps": "5/5",
+          "train_loss": "1.296"
+        }
+      ],
+      "raw_sha256": "af42ac7286a633f33cf2bca04cc400f0563c6c199936306c9d02f5cffc36e9a9",
+      "receipt_sha256": "5a766d1a80503545c4dd9bf73aeb69b6fef6981698bb2f7aed4e3fe6e1931647",
+      "workers": 0,
+      "backend_fallbacks": 0,
+      "changes": [
+        "Serial loader with prefetch disabled",
+        "Cross-device concatenation and scalar placement",
+        "Bounded L2 gradient norm reduction above 64 MiB"
+      ],
+      "norm_revision": "King-Wood-Shen/jittor@0d76263fc5584a26fe3a0795ddb0dc931a47add6"
+    }
+  ],
+  "status": "Diagnostic only. Candidate evaluation loss is NaN. First logged gradient norms differ. Weight updates and numerical equivalence remain unverified."
+}
