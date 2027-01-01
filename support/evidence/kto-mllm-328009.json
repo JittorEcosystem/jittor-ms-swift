@@ -1,0 +1,129 @@
+{
+  "scope": "CUDA L1 execution with a candidate-side KL pairing adjustment. No full acceptance credit.",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node": "tests/train/test_kto.py::test_mllm",
+  "source_sha256": "02472c6fce42e641cf8fa9b0fc54c3e0752da6b86bc0440164637e2160827312",
+  "model": "Qwen/Qwen2-VL-7B-Instruct",
+  "dataset": "AI-ModelScope/ultrafeedback-binarized-preferences-cleaned-kto#100",
+  "hardware": "One RTX 4090 per run",
+  "candidate_model_files_verified": 14,
+  "native": {
+    "step": "250949.0",
+    "runtime": "PyTorch",
+    "pytest_passed": 1,
+    "junit_sha256": "7fb5fa0290139a1ac4b611f6077e20f81578a989231d1aa13548a947a490214c",
+    "retained": "Source digest, placement, oracle console, file inventory and JUnit. No paired gradient or optimizer tensors."
+  },
+  "candidate": {
+    "step": "328009.0",
+    "runtime": "Jittor",
+    "pytest_passed": 1,
+    "slurm": "COMPLETED",
+    "junit_sha256": "7770ddd3b8865d17c94c18aa8ced8d98f4e1acba89c486aff711d8d5fcb68ec0",
+    "fallback": 0,
+    "adjustments": [
+      "The single validation example cannot rotate to a different answer. A distinct training response supplies its KL counterpart.",
+      "Run the model version check in a joined thread, release training references before inference and use a row-wise FP32 logsumexp reduction.",
+      "Use a fixed CUDA reduction order with FP64 partial sums and an FP32 result. Recompute the backward pass over at most 128 sequence positions per block and synchronize KL outputs."
+    ],
+    "implementation_sha256": {
+      "flat.py": "ada2e2dcaccef6fc082cabcc5568782cc6fb4e061d8cf18411db5d7028b1dfe5",
+      "ordered.py": "2b4fa7b9ffacf22f72797bba28adf3f944cef130d2d6f6b77d4bae99f3615ebf",
+      "bounded.py": "24e17830bf7c197131bc45b67ee777aad54284035011c4bf746c1906bc4f49f5",
+      "compare.py": "2ca56303f597be1bc0d3328e9be6497183e9ce7105d76eceb44ae62f49059cb7",
+      "cat4.patch": "e5774e2e82131045306b4d94f0f094609e80b5f0c38b3200db188dc042a53eb1"
+    },
+    "execution_counts": {
+      "cast": 204,
+      "chunks": 255,
+      "kl": 106,
+      "backward_blocks": 255
+    },
+    "synthetic_check": {
+      "shape": [
+        2,
+        139,
+        4096
+      ],
+      "row_sums_matching_fp64_reference_after_fp32_cast": 278,
+      "exact_gradient_elements": 1138688
+    },
+    "swift_adapter_sha256": "10d952ac31345b008c9cc3748b2c8aef0a6919a66202ba403d01237872d1582d",
+    "split": [
+      99,
+      1
+    ],
+    "microbatch": 2,
+    "gradient_accumulation": 4,
+    "epochs": 1,
+    "updates": 13,
+    "loss": [
+      [
+        1,
+        0.5
+      ],
+      [
+        5,
+        0.5066550970077515
+      ],
+      [
+        10,
+        0.49800539016723633
+      ]
+    ],
+    "grad_norm": [
+      [
+        1,
+        2.2211802005767822
+      ],
+      [
+        5,
+        3.245063304901123
+      ],
+      [
+        10,
+        3.736381769180298
+      ]
+    ],
+    "eval_loss": [
+      [
+        5,
+        0.45481133460998535
+      ],
+      [
+        10,
+        0.44249212741851807
+      ],
+      [
+        13,
+        0.42833709716796875
+      ]
+    ],
+    "checkpoint_steps": [
+      5,
+      10,
+      13
+    ],
+    "state_files_verified_before_and_after_merge": 30,
+    "archive_files": 31,
+    "archive_bytes": 727254997,
+    "file_sha256": {
+      "checkpoint-5/adapter_model.safetensors": "c1917e463774b42d4f71cead93be31aacfade277a58c61707ef6c599c5abac24",
+      "checkpoint-5/optimizer.pt": "2d89d7569591ec5372949b101e85bd172d028c76e58eff2732b8d54c0f1b2213",
+      "checkpoint-5/trainer_state.json": "e0f954d9a828a023ab2e1ab09a6059fff29e6d27eb891bd3c53543de952275a9",
+      "checkpoint-10/adapter_model.safetensors": "66dd115aee3411c0a4a45dcf396dede71d7ffe4278ee675520b57925e2206fd0",
+      "checkpoint-10/optimizer.pt": "6d693430f77acb76cdec205c7b1bcb8ed76088a8c2a86f833655925f2ea6e25e",
+      "checkpoint-10/trainer_state.json": "1571c553fc3dd9b0767f86d25d13ab1bcfd580617dc7805e514a7120b4a0ac92",
+      "checkpoint-13/adapter_model.safetensors": "b1393970083b70f8543ee1dd75257975a4233c518d0a399e2a84fb2ed19a2c63",
+      "checkpoint-13/optimizer.pt": "5d90376d20811a3ae63d6eb1da57125462244d7f1f12883d65e00c5fc2ee2514",
+      "checkpoint-13/trainer_state.json": "f73bfa33b6322eab3638be77faff74a1247a2e0ba201196687109535596a855f"
+    },
+    "merged_lora": true,
+    "nonempty_inference_records": 1
+  },
+  "previous_attempt": "327674.0 ran out of GPU memory after four updates. 328009.0 used bounded backward recomputation.",
+  "limits": [
+    "Identical KL pairing across backends is unverified.",
+    "L2 numerical and L3 training-state parity remain open. No L4 performance claim."
+  ]
+}

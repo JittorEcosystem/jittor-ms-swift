@@ -86,6 +86,12 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [Training and resume](../support/evidence/dpo-mllm-327937.json) used one RTX 4090 per run. Native 311073.0 ran out of memory on reload and 311312.0 ran inference separately. Candidate 327662.0 used a fused backward and projected only the supervised suffix. After 327846.0 stopped at update 12, 327937.0 restored 392 optimizer states at update 10 and counted the remaining microbatches in groups of 4, 4 and 2. It saved checkpoint 13 and merged LoRA. Reload ran out of memory with zero fallbacks. Validation loss exceeded tolerance at steps 5, 10 and 13. Final candidate loss was 0.59109 versus native 0.64674. The original test remains open.
 
+<a id="kto-mllm-328009"></a>
+
+### Qwen2-VL-7B-Instruct · tests/train/test_kto.py::test_mllm
+
+[CUDA evidence](../support/evidence/kto-mllm-328009.json) · Native 250949.0 and candidate 328009.0 each passed pytest on one RTX 4090. The candidate paired the single validation example with a different training response for KL evaluation. It used fixed-order vocabulary sums and recomputed gradients in blocks of up to 128 sequence positions. It completed 13 updates, saved checkpoints at 5, 10 and 13, merged LoRA and produced one nonempty response with zero backend fallbacks. All 30 checkpoint files retained their hashes through the merge. L1 covers this adjusted run only. The native KL pair, gradients and optimizer states remain unverified for L2 and L3.
+
 <a id="hf-dpo-327297"></a>
 
 ### Qwen2.5-3B-Instruct · tests/megatron/test_rlhf.py::test_hf
