@@ -1,0 +1,364 @@
+{
+  "steps": [
+    "327566.0",
+    "327613.0"
+  ],
+  "gpus_per_step": 1,
+  "diagnostic_only": true,
+  "kv": {
+    "10-2": {
+      "native": {
+        "arrays": {
+          "q": [
+            [
+              1,
+              28,
+              128
+            ],
+            "c8cb9b27880f944d48ce216acf1a2c0727429de5c7057849d1b7ab64c3b44dc5"
+          ],
+          "k": [
+            [
+              36,
+              4,
+              128
+            ],
+            "2223eee3daae02eeb2b174d3601255ce3e6c5b0aebfd13d713f4b20a867187cb"
+          ],
+          "v": [
+            [
+              36,
+              4,
+              128
+            ],
+            "eaab0c744e172fd9794f13c5f89fa4677c108b7bcd9fb6fa48fab26784a28f21"
+          ],
+          "output": [
+            [
+              1,
+              28,
+              128
+            ],
+            "689ff019205a728ee7649d475adc27f227c739da16edd9a4a5ce2d04cfd15394"
+          ]
+        },
+        "options": {
+          "max_seqlen_q": "1",
+          "max_seqlen_k": "36",
+          "softmax_scale": "0.08838834764831845",
+          "window_size": "(-1, -1)",
+          "softcap": "0",
+          "seq_threshold_3D": "32",
+          "num_par_softmax_segments": "16"
+        },
+        "width": 16,
+        "length": 36
+      },
+      "candidate": {
+        "arrays": {
+          "q": [
+            [
+              1,
+              28,
+              128
+            ],
+            "c8cb9b27880f944d48ce216acf1a2c0727429de5c7057849d1b7ab64c3b44dc5"
+          ],
+          "k": [
+            [
+              36,
+              4,
+              128
+            ],
+            "2223eee3daae02eeb2b174d3601255ce3e6c5b0aebfd13d713f4b20a867187cb"
+          ],
+          "v": [
+            [
+              36,
+              4,
+              128
+            ],
+            "eaab0c744e172fd9794f13c5f89fa4677c108b7bcd9fb6fa48fab26784a28f21"
+          ],
+          "output": [
+            [
+              1,
+              28,
+              128
+            ],
+            "c7db478b5e52e78120d6cfd3a20374c45ee4ed60c2329e605f70122a771ab84a"
+          ]
+        },
+        "options": {
+          "max_seqlen_q": "1",
+          "max_seqlen_k": "36",
+          "softmax_scale": "0.08838834764831845",
+          "window_size": "(-1, -1)",
+          "softcap": "0",
+          "seq_threshold_3D": "32",
+          "num_par_softmax_segments": "16"
+        },
+        "width": 16,
+        "length": 36
+      },
+      "stats": {
+        "q": {
+          "max_abs": 0.0,
+          "changed": 0,
+          "over": 0
+        },
+        "k": {
+          "max_abs": 0.0,
+          "changed": 0,
+          "over": 0
+        },
+        "v": {
+          "max_abs": 0.0,
+          "changed": 0,
+          "over": 0
+        },
+        "output": {
+          "max_abs": 1.1920928955078125e-07,
+          "changed": 1,
+          "over": 0
+        }
+      }
+    },
+    "10-16": {
+      "native": {
+        "arrays": {
+          "q": [
+            [
+              1,
+              28,
+              128
+            ],
+            "e08edd3f1bc919a4f2276a060dabe567f2a3e510340fae8f30f4179480939878"
+          ],
+          "k": [
+            [
+              36,
+              4,
+              128
+            ],
+            "0d6f46f8a42984571f921038f168620e555265b9507eac56abadff34e25aab2d"
+          ],
+          "v": [
+            [
+              36,
+              4,
+              128
+            ],
+            "5b5cb802f4e82553dbe2b9a55ee1482d8b025aa88c2c9e53c5dbc26f1762aaa6"
+          ],
+          "output": [
+            [
+              1,
+              28,
+              128
+            ],
+            "82038a260098342030b47e2b663747b663b91a10edc8644fbdf48fac353d86e6"
+          ]
+        },
+        "options": {
+          "max_seqlen_q": "1",
+          "max_seqlen_k": "36",
+          "softmax_scale": "0.08838834764831845",
+          "window_size": "(-1, -1)",
+          "softcap": "0",
+          "seq_threshold_3D": "32",
+          "num_par_softmax_segments": "16"
+        },
+        "width": 16,
+        "length": 36
+      },
+      "candidate": {
+        "arrays": {
+          "q": [
+            [
+              1,
+              28,
+              128
+            ],
+            "e08edd3f1bc919a4f2276a060dabe567f2a3e510340fae8f30f4179480939878"
+          ],
+          "k": [
+            [
+              36,
+              4,
+              128
+            ],
+            "0d6f46f8a42984571f921038f168620e555265b9507eac56abadff34e25aab2d"
+          ],
+          "v": [
+            [
+              36,
+              4,
+              128
+            ],
+            "5b5cb802f4e82553dbe2b9a55ee1482d8b025aa88c2c9e53c5dbc26f1762aaa6"
+          ],
+          "output": [
+            [
+              1,
+              28,
+              128
+            ],
+            "f9597ad1baaf6ac5958224fe77500802c139525acc47d3327b0e4502ecd90189"
+          ]
+        },
+        "options": {
+          "max_seqlen_q": "1",
+          "max_seqlen_k": "36",
+          "softmax_scale": "0.08838834764831845",
+          "window_size": "(-1, -1)",
+          "softcap": "0",
+          "seq_threshold_3D": "32",
+          "num_par_softmax_segments": "16"
+        },
+        "width": 16,
+        "length": 36
+      },
+      "stats": {
+        "q": {
+          "max_abs": 0.0,
+          "changed": 0,
+          "over": 0
+        },
+        "k": {
+          "max_abs": 0.0,
+          "changed": 0,
+          "over": 0
+        },
+        "v": {
+          "max_abs": 0.0,
+          "changed": 0,
+          "over": 0
+        },
+        "output": {
+          "max_abs": 0.0001220703125,
+          "changed": 1,
+          "over": 0
+        }
+      }
+    },
+    "29-1": {
+      "native": {
+        "arrays": {
+          "q": [
+            [
+              1,
+              28,
+              128
+            ],
+            "1484e5690af31bebc5ff2a2ca25c66cbf1f8163dc4eef0ac54fc68e165f054bd"
+          ],
+          "k": [
+            [
+              33,
+              4,
+              128
+            ],
+            "9f6f2086d209bcd6cffd140688358dfaa29a2887fa93aad4604c1e7318ce926a"
+          ],
+          "v": [
+            [
+              33,
+              4,
+              128
+            ],
+            "aa1664cb113347a4b1ec1712d86fafb6b9c4c3bf53099aa5c76524e297772605"
+          ],
+          "output": [
+            [
+              1,
+              28,
+              128
+            ],
+            "fd28a14cde1dc4d865bab68b88c4660b9f310fec65d4f6992b381a9abb05e57f"
+          ]
+        },
+        "options": {
+          "max_seqlen_q": "1",
+          "max_seqlen_k": "33",
+          "softmax_scale": "0.08838834764831845",
+          "window_size": "(-1, -1)",
+          "softcap": "0",
+          "seq_threshold_3D": "32",
+          "num_par_softmax_segments": "16"
+        },
+        "width": 16,
+        "length": 33
+      },
+      "candidate": {
+        "arrays": {
+          "q": [
+            [
+              1,
+              28,
+              128
+            ],
+            "1484e5690af31bebc5ff2a2ca25c66cbf1f8163dc4eef0ac54fc68e165f054bd"
+          ],
+          "k": [
+            [
+              33,
+              4,
+              128
+            ],
+            "9f6f2086d209bcd6cffd140688358dfaa29a2887fa93aad4604c1e7318ce926a"
+          ],
+          "v": [
+            [
+              33,
+              4,
+              128
+            ],
+            "aa1664cb113347a4b1ec1712d86fafb6b9c4c3bf53099aa5c76524e297772605"
+          ],
+          "output": [
+            [
+              1,
+              28,
+              128
+            ],
+            "58d802b754b3ed3b1f2b1e506258b5422e1c45f88d542c89a66fdbd9cc06bbfe"
+          ]
+        },
+        "options": {
+          "max_seqlen_q": "1",
+          "max_seqlen_k": "33",
+          "softmax_scale": "0.08838834764831845",
+          "window_size": "(-1, -1)",
+          "softcap": "0",
+          "seq_threshold_3D": "32",
+          "num_par_softmax_segments": "16"
+        },
+        "width": 16,
+        "length": 33
+      },
+      "stats": {
+        "q": {
+          "max_abs": 0.0,
+          "changed": 0,
+          "over": 0
+        },
+        "k": {
+          "max_abs": 0.0,
+          "changed": 0,
+          "over": 0
+        },
+        "v": {
+          "max_abs": 0.0,
+          "changed": 0,
+          "over": 0
+        },
+        "output": {
+          "max_abs": 1.52587890625e-05,
+          "changed": 1,
+          "over": 0
+        }
+      }
+    }
+  }
+}
