@@ -1,0 +1,142 @@
+{
+  "node": "tests/train/test_grpo.py::test_llm_vllm_zero2",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "step": "328167.0",
+  "devices": "2 x RTX 4090",
+  "scope": "Native resource substitute only. Original model and candidate remain unverified.",
+  "original": "Qwen/Qwen2.5-1.5B-Instruct",
+  "reason": "328024.0 exhausted memory allocating the second AdamW moment on the first update.",
+  "vllm": "0.21.0",
+  "resources": {
+    "vllm_mode": "colocate",
+    "sleep_level": 1,
+    "offload_model": true,
+    "offload_optimizer": true,
+    "vllm_gpu_memory_utilization": 0.35,
+    "vllm_enforce_eager": true
+  },
+  "allocator_caveat": "torch.cuda.max_memory_allocated on rank 1 exceeded the reported device capacity. These framework counters cannot establish peak physical residency.",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "backend": "PyTorch 2.11.0+cu130",
+  "transformers": "4.56.2",
+  "trl": "0.26.2",
+  "deepspeed": "0.18.2",
+  "stage": 2,
+  "tuner_type": "full",
+  "dataset": "AI-MO/NuminaMath-TIR#100",
+  "max_completion_length": 4096,
+  "num_generations": 2,
+  "reward_funcs": [
+    "accuracy",
+    "format"
+  ],
+  "steps": 50,
+  "pytest_passed_by_rank": [
+    1,
+    1
+  ],
+  "torch_allocator_peak_bytes_by_rank": [
+    20920119296,
+    27120271360
+  ],
+  "same_logged_metrics_on_both_ranks": [
+    {
+      "step": 1,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "reward": 0.5,
+      "reward_std": 0.0
+    },
+    {
+      "step": 5,
+      "loss": 0.0,
+      "grad_norm": 2.0626261234283447,
+      "reward": 0.0625,
+      "reward_std": 0.0883883461356163
+    },
+    {
+      "step": 10,
+      "loss": 0.0001313396729528904,
+      "grad_norm": 1.9289555549621582,
+      "reward": 0.3,
+      "reward_std": 0.1414213538169861
+    },
+    {
+      "step": 15,
+      "loss": 0.0014672692865133285,
+      "grad_norm": 0.787452757358551,
+      "reward": 0.35,
+      "reward_std": 0.21213203072547912
+    },
+    {
+      "step": 20,
+      "loss": 0.001982257887721062,
+      "grad_norm": 3.4160568714141846,
+      "reward": 0.2,
+      "reward_std": 0.2828427076339722
+    },
+    {
+      "step": 25,
+      "loss": 0.0023025371134281158,
+      "grad_norm": 2.967534303665161,
+      "reward": 0.05,
+      "reward_std": 0.07071067690849304
+    },
+    {
+      "step": 30,
+      "loss": 0.002107936330139637,
+      "grad_norm": 0.3365393579006195,
+      "reward": 0.15,
+      "reward_std": 0.21213203072547912
+    },
+    {
+      "step": 35,
+      "loss": 0.0032535985112190245,
+      "grad_norm": 0.5104469060897827,
+      "reward": 0.3,
+      "reward_std": 0.2828427076339722
+    },
+    {
+      "step": 40,
+      "loss": 0.0030193587765097616,
+      "grad_norm": 0.39832526445388794,
+      "reward": 0.35,
+      "reward_std": 0.21213203072547912
+    },
+    {
+      "step": 45,
+      "loss": 0.0028687626123428344,
+      "grad_norm": 0.30777662992477417,
+      "reward": 0.0,
+      "reward_std": 0.0
+    },
+    {
+      "step": 50,
+      "loss": 0.002620893716812134,
+      "grad_norm": 0.2516230344772339,
+      "reward": 0.25,
+      "reward_std": 0.21213203072547912
+    }
+  ],
+  "checkpoint_inference": "Both ranks returned 2 for 1+1. Inference column filtering was retained on reload.",
+  "checkpoint_sha256": {
+    "bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt": "51629ee5c2e9ab8045bbcd5f3438346fdc2aef817164ca5bd7d91b7c9fcaae53",
+    "bf16_zero_pp_rank_1_mp_rank_00_optim_states.pt": "89207eaf5daaacb9c1d1b5f3fba065d66b6c4c84d5253407f75847583b18a764",
+    "model.safetensors": "f960db9cb73811f29c20fbfff1fc60715da977ca29f49b12816a2f1e807c8465",
+    "trainer_state.json": "650eca0e22e4d716f81e9264927ff75a0ed9ed0ea855bc0dabf37cf8e28e5e70"
+  },
+  "source_artifact_sha256": {
+    "0/answers.json": "a42e4db70e098201c0d49a7dc1c60919146347b2bcccd447309d1f551cb50e8a",
+    "0/resources.json": "850ccfc575a6acc2e6c090c5b71d92dc6788d8892038f8efbd778a7d266e71f9",
+    "0/substitution.json": "d50b3772264707166cf1e9e154faa89bea60fc65368b343f23628d62d8234fad",
+    "0/trajectory.json": "07e906894e3afd9cc7601e539597b6889f128e53570a27f0f71613b4c957c5e7",
+    "1/answers.json": "a42e4db70e098201c0d49a7dc1c60919146347b2bcccd447309d1f551cb50e8a",
+    "1/resources.json": "850ccfc575a6acc2e6c090c5b71d92dc6788d8892038f8efbd778a7d266e71f9",
+    "1/substitution.json": "d50b3772264707166cf1e9e154faa89bea60fc65368b343f23628d62d8234fad",
+    "1/trajectory.json": "f3d67bbaa09293bb9d12738f6672a47b9e9dbf24d5618115c6d7d687742f8e6a",
+    "junit-0.xml": "b6747f8257f9218add57eb16e1f36b1ec7bdf5ffb9d35f53128dfbd36236b2e7",
+    "junit-1.xml": "1c1ccea80041acd1eecefa6dca4b2347bd470a07581a4f1bbd7a24d117f48c5a",
+    "pre.log": "f784519160ae200fff1b50f87a1c5496be4ee7c7a14395ecd73b659ebc41e6a0",
+    "raw.log": "6c76c3e0b067083a1a9e2381a0e5ae7c33b2d8926a3d6d4f1f8d3bd2a1cd024c"
+  }
+}

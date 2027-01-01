@@ -62,6 +62,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [原生替代 328131.0](../support/evidence/grpo-zero2-native-328131.json) 使用两张 RTX 4090 和 DeepSpeed 0.19.7。原 1.5B 配置两次均在完成两步后于进程 1 反向传播时显存不足。0.5B 在 100 条 NuminaMath-TIR 样本上完成 50 步，两进程均通过 pytest。11 条日志中 9 条梯度范数非零，两个优化器分片均通过完整性校验。两进程重载检查点后均正确回答 1 + 1。原配置和 Jittor 对齐仍待验证。
 
+<a id="grpo-vzero-native-328167"></a>
+
+### Qwen2.5-0.5B-Instruct · tests/train/test_grpo.py::test_llm_vllm_zero2
+
+[原生替代 328167.0](../support/evidence/grpo-vzero-native-328167.json) 使用两张 RTX 4090 和 DeepSpeed 0.18.2。vLLM 0.21.0 同进程运行，使用即时执行、一级休眠及模型和优化器卸载。原 1.5B 配置在首次 AdamW 更新时显存不足。0.5B 在 100 条 NuminaMath-TIR 样本上完成 50 步，两进程均通过 pytest。11 条日志中 10 条梯度范数非零，两个优化器分片均通过完整性校验。两进程重载检查点后均正确回答 1 + 1。原配置和 Jittor 对齐仍待验证。
+
 <a id="grpo-vl-native-328120"></a>
 
 ### Qwen2-VL-2B-Instruct · tests/train/test_grpo.py::test_mllm_pt

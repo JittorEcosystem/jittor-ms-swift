@@ -62,6 +62,12 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [Native substitute 328131.0](../support/evidence/grpo-zero2-native-328131.json) used two RTX 4090 GPUs and DeepSpeed 0.19.7. The original 1.5B run ran out of memory on rank 1 during backward after two steps on both attempts. With 0.5B, both ranks passed pytest after 50 steps on 100 NuminaMath-TIR samples. Nine of 11 logged gradient norms were nonzero. Both optimizer shards passed integrity checks. Each rank reloaded the checkpoint and answered 1 + 1 correctly. The original configuration and Jittor agreement remain unverified.
 
+<a id="grpo-vzero-native-328167"></a>
+
+### Qwen2.5-0.5B-Instruct · tests/train/test_grpo.py::test_llm_vllm_zero2
+
+[Native substitute 328167.0](../support/evidence/grpo-vzero-native-328167.json) used two RTX 4090 GPUs with DeepSpeed 0.18.2 and colocated vLLM 0.21.0 in eager mode with sleep level 1 and model and optimizer offload. The original 1.5B run ran out of memory during the first AdamW update. With 0.5B, both ranks passed pytest after 50 steps on 100 NuminaMath-TIR samples. Ten of 11 logged gradient norms were nonzero. Both optimizer shards passed integrity checks. Each rank reloaded the checkpoint and answered 1 + 1 correctly. The original configuration and Jittor agreement remain unverified.
+
 <a id="grpo-vl-native-328120"></a>
 
 ### Qwen2-VL-2B-Instruct · tests/train/test_grpo.py::test_mllm_pt
