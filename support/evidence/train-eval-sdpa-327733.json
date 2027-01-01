@@ -1,0 +1,105 @@
+{
+  "steps": [
+    "327639.0",
+    "327639.1",
+    "327733.0",
+    "327733.1"
+  ],
+  "gpus_per_step": 1,
+  "diagnostic_only": true,
+  "mask": {
+    "mask_dtype": "torch.bfloat16",
+    "mask_sha": "dad7d6ee63dfefe84b2b81a3fc5d56ae5726dba47c76a0aafaeae9d35770ae73",
+    "mask_values": [
+      [
+        "-3.3895314e+38",
+        251401
+      ],
+      [
+        "0.0",
+        140599
+      ]
+    ]
+  },
+  "inputs_equal": true,
+  "candidate_fallback": 0,
+  "native_comparisons": [
+    {
+      "backend": "MATH",
+      "changed": 254054,
+      "max_abs": 0.001953125
+    },
+    {
+      "backend": "CUDNN_ATTENTION",
+      "changed": 11,
+      "max_abs": 0.00048828125
+    },
+    {
+      "backend": "EFFICIENT_ATTENTION",
+      "changed": 0,
+      "max_abs": 0.0
+    },
+    {
+      "backend": "FLASH_ATTENTION",
+      "error": "No available kernel. Aborting execution."
+    }
+  ],
+  "candidate_comparisons": [
+    {
+      "tag": "MATH",
+      "shape": [
+        5,
+        14,
+        280,
+        64
+      ],
+      "dtype": "torch.bfloat16",
+      "sha": "d9795026562c2ad1715e8761ea7946aa427e68dcea728a6592209da88015643a",
+      "max_abs": 0.001953125,
+      "changed": 254053,
+      "over": 0
+    },
+    {
+      "tag": "CUDNN_ATTENTION",
+      "shape": [
+        5,
+        14,
+        280,
+        64
+      ],
+      "dtype": "torch.bfloat16",
+      "sha": "d9795026562c2ad1715e8761ea7946aa427e68dcea728a6592209da88015643a",
+      "max_abs": 0.0,
+      "changed": 0,
+      "over": 0
+    },
+    {
+      "tag": "EFFICIENT_ATTENTION",
+      "shape": [
+        5,
+        14,
+        280,
+        64
+      ],
+      "dtype": "torch.bfloat16",
+      "sha": "d9795026562c2ad1715e8761ea7946aa427e68dcea728a6592209da88015643a",
+      "max_abs": 0.00048828125,
+      "changed": 11,
+      "over": 0
+    },
+    {
+      "tag": "sdpa_output",
+      "shape": [
+        5,
+        14,
+        280,
+        64
+      ],
+      "dtype": "torch.bfloat16",
+      "sha": "d9795026562c2ad1715e8761ea7946aa427e68dcea728a6592209da88015643a",
+      "max_abs": 0.00048828125,
+      "changed": 11,
+      "over": 0
+    }
+  ]
+}

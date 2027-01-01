@@ -1,0 +1,144 @@
+{
+  "steps": [
+    "316013.0",
+    "327707.0"
+  ],
+  "cards_each": 1,
+  "diagnostic_only": true,
+  "cap": 30,
+  "first_different_generated_position": 5,
+  "matched_prefix": 4,
+  "generated_lengths": [
+    30,
+    14
+  ],
+  "stop_id": 2,
+  "exit_code": 1,
+  "worker_fallback": 0,
+  "observations": {
+    "pixels": {
+      "native": {
+        "tag": "pixels",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2916,
+          3,
+          14,
+          14
+        ],
+        "sha": "bd51d2a5dd7710539c9e9dced0520be94c234a362b7e1d0b106c3418e707fc2a"
+      },
+      "candidate": {
+        "tag": "pixels",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          2916,
+          3,
+          14,
+          14
+        ],
+        "sha": "bd51d2a5dd7710539c9e9dced0520be94c234a362b7e1d0b106c3418e707fc2a"
+      }
+    },
+    "grid": {
+      "native": {
+        "tag": "grid",
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ],
+        "sha": "d5c2f5c46b26404f4e29391218d6237a7076aec3134f4b84bf715ea0879a23ea"
+      },
+      "candidate": {
+        "tag": "grid",
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ],
+        "sha": "d5c2f5c46b26404f4e29391218d6237a7076aec3134f4b84bf715ea0879a23ea"
+      }
+    },
+    "positions": {
+      "native": {
+        "tag": "positions",
+        "dtype": "torch.int64",
+        "shape": [
+          3,
+          743
+        ],
+        "sha": "81cf4d000f6ec5e46fda68535b32b67f2719cb888a8ea411bcd9f4b166b6f465"
+      },
+      "candidate": {
+        "tag": "positions",
+        "dtype": "torch.int64",
+        "shape": [
+          3,
+          743
+        ],
+        "sha": "81cf4d000f6ec5e46fda68535b32b67f2719cb888a8ea411bcd9f4b166b6f465"
+      }
+    },
+    "vision": {
+      "native": {
+        "tag": "vision",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          2916,
+          1152
+        ],
+        "sha": "9a18640ea7d20531b7f2b9da33cce6ea98cd8da3f4ad42f7460f385cacb0786f"
+      },
+      "candidate": {
+        "tag": "vision",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          2916,
+          1152
+        ],
+        "sha": "9a18640ea7d20531b7f2b9da33cce6ea98cd8da3f4ad42f7460f385cacb0786f"
+      }
+    },
+    "embeddings": {
+      "native": {
+        "tag": "embeddings",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          743,
+          1024
+        ],
+        "sha": "c82ac5bb8bff593a319abd5bdd2d6ae2a9c883047c95fd470d07ef02610903a6"
+      },
+      "candidate": {
+        "tag": "embeddings",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          743,
+          1024
+        ],
+        "sha": "c82ac5bb8bff593a319abd5bdd2d6ae2a9c883047c95fd470d07ef02610903a6"
+      }
+    },
+    "logits1": {
+      "native": {
+        "tag": "logits1",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          103424
+        ],
+        "sha": "555c395f5a918430bcb782eb8b57542af9b008d599edd3547dbe0b71ab7b4308"
+      },
+      "candidate": {
+        "tag": "logits1",
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          103424
+        ],
+        "sha": "5b5ad4cd7e8dd6a72088f9bbea4fd2dddc5019c1aea55506c7e4fd50e06b83c4"
+      }
+    }
+  }
+}

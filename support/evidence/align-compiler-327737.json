@@ -1,0 +1,18 @@
+{
+  "step": "327737.0",
+  "gpus": 1,
+  "diagnostic_only": true,
+  "reference": "327491.0",
+  "compiled_replay": {
+    "fast": {
+      "changed": 292,
+      "max_abs": 0.001953125,
+      "sha": "868e4605f3770551b708657d9e6070e1b734ad3fc1ddbe71b3f5ffba1b0b40d4"
+    },
+    "standard": {
+      "changed": 292,
+      "max_abs": 0.001953125,
+      "sha": "868e4605f3770551b708657d9e6070e1b734ad3fc1ddbe71b3f5ffba1b0b40d4"
+    }
+  }
+}
