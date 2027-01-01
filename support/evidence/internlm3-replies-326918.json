@@ -1,0 +1,78 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_internlm3",
+  "original_pytest": [
+    {
+      "step": "253709.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:02:52",
+      "devices": 1,
+      "peak_mib": 17310,
+      "junit": "6dcbc6e88cb0ee8b9d6ef4187f17ffadd832178cc5bb046b0ee40ec19f14630c"
+    },
+    {
+      "step": "274404.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:23:18",
+      "devices": 1,
+      "peak_mib": 19568,
+      "junit": "e2dc9a2cba21242034e4243d6912608fe815e890be08ab4cc83faf901a6b3ac4"
+    }
+  ],
+  "supplemental_step": "326918.0",
+  "host": "cscg-qh04",
+  "gpu_count": 1,
+  "device": "RTX 4090",
+  "elapsed": "00:08:12",
+  "captures": [
+    {
+      "role": "native",
+      "parameters": 8804241408,
+      "dtype": "torch.bfloat16",
+      "reply_chars": [
+        207,
+        165,
+        207,
+        165
+      ],
+      "fallback": null,
+      "sha256": {
+        "answers.json": "a172580124d32424ee52484275b1aa8d3dba493c2ba5392b1a0129f91b651951",
+        "runtime.json": "138b71d527ae6ad30d3e55a419b4f71668d6ec9bb0cb0dac9d62a3dd5c41d75e",
+        "placement.json": "b696688699880d20be65f0fa53c1aab080e57b63f78cba55b98a941725c0a473"
+      }
+    },
+    {
+      "role": "candidate",
+      "parameters": 8804241408,
+      "dtype": "torch.bfloat16",
+      "reply_chars": [
+        207,
+        142,
+        207,
+        142
+      ],
+      "fallback": 0,
+      "sha256": {
+        "answers.json": "6ef06c2b85b7fb157ed45f778f68cc8dd9748d156b0822376b1c66e3d5d20557",
+        "runtime.json": "a33449a9494368ce41b28c2fa44d8cd94d4aa8778f13db4aad3831b6cb1e736e",
+        "placement.json": "b696688699880d20be65f0fa53c1aab080e57b63f78cba55b98a941725c0a473"
+      }
+    }
+  ],
+  "manifest_sha256": "361a6d4ba592ba6ff29c38b31309eae35c8e12860c846f3c75d630d56bad178d",
+  "sha256": {
+    "cgroup": "d60859f50696f448cc7c7611dc441c50a6ea9b209b90999d1e571265f0595254",
+    "step": "001da666d1fc6cb636c9997f213b97391f7e82be49088753a84475d2448c3da7",
+    "device": "f1d663b973b1ac8722deaea83b5906428ee3ea90323ce67d22dcc547b1f59ccb",
+    "gpu.csv": "b5d50f2eeb81b36cc4727cecca9f542d1764635d613a00f4015dedff256ee245",
+    "accounting": "ca4ce81dc3a887e2c167c3e0dd367dbab16fb6d511c4f3506624bd3ec849423e",
+    "transferred": "c066d4dc0f550a83457c8ae2c13bd0c103b8cfdff5b146aaafdea6a4fd1d9ce5",
+    "staged": "579aa273b1138d6f6845bae22cf78fcb16d90d41d4f323c0ff7f8887e73d9836"
+  },
+  "scope": "ChatML without a default system prompt, Transformers 4.56.2 supplemental capture",
+  "swift_jinja_second_reply_equal": [
+    true,
+    true
+  ],
+  "cross_backend_second_reply_equal": false
+}

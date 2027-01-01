@@ -883,6 +883,10 @@
         "evidence": "support/evidence/e-astra2-telechat2-profile-20261219.md"
       },
       {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_internlm3",
+        "evidence": "support/evidence/e-astra2-internlm3-profile-20261217.md"
+      },
+      {
         "nodeid": "tests/test_align/test_template/test_llm.py::test_minicpm",
         "evidence": "support/evidence/e-astra3-minicpm4-profile-20261217.md"
       },

@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 383 | 275 | 108 | 281 | 145 | 10 | 33 |
+| 634 | 384 | 276 | 108 | 282 | 145 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -123,6 +123,10 @@ CUDA v2 acceptance covers the identity assertion in the final message only. Gene
 [Original CUDA runs](../support/evidence/prefix-scores-312319.json) · `tests/test_align/test_template/test_vision.py::test_valley` passed under v2 for the adapted configuration. Independent PyTorch 312834.0 on qh08 and Jittor 312909.0 on qh15 each passed pytest on one RTX 4090. Both greeted the user and identified the kitten. All 1,187 state entries, inputs and 15 generated IDs matched. All 2,275,185 scores per side were finite. Candidate fallbacks were zero. The helper returns text without a score assertion. The additional score check still failed. No training, recovery or performance target applies.
 
 [Image scoring records](../support/evidence/valley-image-318087.json) reuse native 312834.0. Step 317952.0 captured the first reply before the vision kernel failed. Step 318087.0 reused that reply and ran only the image request with BF16 head templates 96 and 128. Each step used one RTX 4090. All 1,187 state entries and both replies matched. The FP64 diagnostic guard flagged 313,284 of 1,213,432 scores and 522,078 of 1,061,753 scores. The two steps do not constitute a full L2 pass.
+
+### InternLM3-8B
+
+[ChatML template repair](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) · PyTorch 253709.0 and Jittor 274404.0 passed the Swift/Jinja comparison. In 326918.0 each backend requested a description of the missing image. Wording differed across backends. No numerical or performance claim.
 
 ### MiniCPM4-0.5B
 
@@ -358,7 +362,6 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |
 |---|---|---|---|---|
 | [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md) | `test_deepseek_r1_distill` | `274291.0` | Passed | — |
-| [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed | — |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed | — |
 | [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.en.md) | `test_deepseek_janus_pro_gene` | `275928.0` | Passed | — |
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.en.md) | `test_yi_vl` | `277438.0` | Passed | — |
@@ -553,7 +556,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 281 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 282 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -849,6 +852,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_internvl3_8b` · [Reviewed evidence](../support/evidence/b-astra2-internvl3-8b-profile-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_qwen3_vl` · [Reviewed evidence](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md)
 - `tests/test_align/test_template/test_llm.py::test_telechat2` · [Reviewed evidence](../support/evidence/e-astra2-telechat2-profile-20261219.en.en.md)
+- `tests/test_align/test_template/test_llm.py::test_internlm3` · [Reviewed evidence](../support/evidence/e-astra2-internlm3-profile-20261217.en.en.md)
 - `tests/test_align/test_template/test_llm.py::test_minicpm` · [Reviewed evidence](../support/evidence/e-astra3-minicpm4-profile-20261217.en.en.md)
 - `tests/deploy/test_dataset.py::test_vllm_origin` · [Reviewed evidence](../support/evidence/cuda-unit-324807.en.md)
 - `tests/test_align/test_padding_side.py::test_mllm` · [Reviewed evidence](../support/evidence/cuda-unit-325251.en.md)
@@ -1200,7 +1204,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 281, L2 145, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 282, L2 145, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
