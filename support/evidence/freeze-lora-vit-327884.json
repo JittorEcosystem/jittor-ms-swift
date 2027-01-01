@@ -227,5 +227,75 @@
     "pre-3.json": "83d553baa4c9279acea7e7e203f91557683e53a798d2a2e5063cd31e16c418e3",
     "pre-4.json": "8fb4d437b565d590018223210152aa112bd47dce92505b0a415de920bf3b9f15",
     "pre-5.json": "2900c080648f3b8333dda9eec84370a211b6ef028a8ee26638b35c11804470ee"
+  },
+  "offline_order_audit": {
+    "scope": "Offline reconstruction, no new CUDA execution. The original native worker did not persist its batch trace.",
+    "seed": 42,
+    "native_replay_reads": {
+      "parent_preview": 1,
+      "training_worker": 19,
+      "validation": 1
+    },
+    "native_replay_images_per_batch": [
+      2,
+      1,
+      2,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      1,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "previous_candidate_replay_images_per_batch": [
+      1,
+      0,
+      1,
+      1,
+      2,
+      0,
+      0,
+      1,
+      1,
+      2,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "previous_candidate_replay_to_recorded_matches": 21,
+    "native_replay_to_recorded_candidate_matches": 3,
+    "matched_sampler_batches": 19,
+    "matched_token_and_label_records": 40,
+    "matched_pixel_records": 20,
+    "matched_pixel_elements": 10602816,
+    "representations": [
+      "FP32",
+      "BF16 converted back to FP32"
+    ],
+    "sha256": {
+      "encode.rows": "84b736cb5d834431db3e79cbc32b0b54382fb4a49c9450dc65f281cbb0212e23",
+      "encodepin.rows": "84b736cb5d834431db3e79cbc32b0b54382fb4a49c9450dc65f281cbb0212e23",
+      "encode.py": "e1b3eb67d362bd2199be40d132f06e5a2497d36fe51cd5300ca037a9a75e4373",
+      "trace.py": "36a2873b28c5f61d0a4b748870e3fbc4b4dded18e5b8720c898e2978aa335474",
+      "evidence.txt": "3d21c527e3c0ccb36997be0ce53cc814d2d88639fead1c97c25e5bbc3f13d4a1",
+      "source.sha": "2541e7a22e2130fc532d26011e7b79f38b1c8a82f8ad8d6702512b97804846db",
+      "order.cc": "ce7739c595728e28555bf66dd393958d28a5e57a47d02c042f9598ded3e45f62"
+    }
   }
 }
