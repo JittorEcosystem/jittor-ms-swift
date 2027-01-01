@@ -1,0 +1,127 @@
+{
+  "step": "327785.0",
+  "gpus": 1,
+  "diagnostic_only": true,
+  "torch": "2.11.0+cu130",
+  "inputs_step": "327707.0",
+  "positions": 743,
+  "forced_prefix_length": 4,
+  "margin": "score[274] - score[2647]",
+  "results": {
+    "separate": [
+      {
+        "top": [
+          700,
+          1720,
+          93958
+        ],
+        "end": 8.6875,
+        "therefore": 1.3984375,
+        "margin": 0.796875,
+        "max_abs_candidate": 0.15625
+      },
+      {
+        "top": [
+          3618,
+          3003,
+          1997
+        ],
+        "end": 6.5625,
+        "therefore": 0.09912109375,
+        "margin": 7.640625,
+        "max_abs_candidate": 0.203125
+      },
+      {
+        "top": [
+          3003,
+          2286,
+          3618
+        ],
+        "end": 4.1875,
+        "therefore": -1.3203125,
+        "margin": 4.21875,
+        "max_abs_candidate": 0.15625
+      },
+      {
+        "top": [
+          357,
+          1441,
+          5606
+        ],
+        "end": 4.8125,
+        "therefore": 3.03125,
+        "margin": 2.671875,
+        "max_abs_candidate": 4.984375
+      },
+      {
+        "top": [
+          274,
+          409,
+          516
+        ],
+        "end": 4.875,
+        "therefore": -3.234375,
+        "margin": 8.0,
+        "max_abs_candidate": 5.4921875
+      }
+    ],
+    "packed": [
+      {
+        "top": [
+          700,
+          1720,
+          93958
+        ],
+        "end": 8.625,
+        "therefore": 1.4375,
+        "margin": 0.78125,
+        "max_abs_candidate": 0.173828125
+      },
+      {
+        "top": [
+          3618,
+          3003,
+          1997
+        ],
+        "end": 6.625,
+        "therefore": 0.171875,
+        "margin": 7.625,
+        "max_abs_candidate": 0.1875
+      },
+      {
+        "top": [
+          3003,
+          2286,
+          3618
+        ],
+        "end": 4.15625,
+        "therefore": -1.3671875,
+        "margin": 4.234375,
+        "max_abs_candidate": 0.1689453125
+      },
+      {
+        "top": [
+          357,
+          1441,
+          5606
+        ],
+        "end": 4.75,
+        "therefore": 3.09375,
+        "margin": 2.578125,
+        "max_abs_candidate": 4.96875
+      },
+      {
+        "top": [
+          274,
+          409,
+          516
+        ],
+        "end": 5.0,
+        "therefore": -3.234375,
+        "margin": 8.03125,
+        "max_abs_candidate": 5.49609375
+      }
+    ],
+    "candidate_margin": -0.9375
+  }
+}
