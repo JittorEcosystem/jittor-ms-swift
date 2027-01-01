@@ -1,0 +1,79 @@
+{
+  "initial_equal": true,
+  "buffers_equal": false,
+  "different_batches": [],
+  "atol": 0.01,
+  "rtol": 0.01,
+  "trace_sha256": [
+    "ee4e4b68956bab64ebd298063ca95c39c9a3cd6e0dffbeaae10452e5ea8d2546",
+    "01ba38384d7859b9e28507ccd6e2afb04d25175a79d92bd2442ba1086c69569b"
+  ],
+  "groups": {
+    "loss": {
+      "values": 21,
+      "missing": 0,
+      "over": 1,
+      "max_abs": 0.016004741191864014,
+      "zero_diff": 0,
+      "dtype_diff": 0
+    },
+    "gradient": {
+      "values": 846939136,
+      "missing": 0,
+      "over": 0,
+      "max_abs": 0.0096435546875,
+      "zero_diff": 443936,
+      "dtype_diff": 0
+    },
+    "parameter": {
+      "values": 222878720,
+      "missing": 0,
+      "over": 0,
+      "max_abs": 6.866455078125e-05,
+      "zero_diff": 0,
+      "dtype_diff": 0
+    },
+    "exp_avg": {
+      "values": 222878720,
+      "missing": 0,
+      "over": 0,
+      "max_abs": 0.000591278076171875,
+      "zero_diff": 53371,
+      "dtype_diff": 0
+    },
+    "exp_avg_sq": {
+      "values": 222878720,
+      "missing": 0,
+      "over": 0,
+      "max_abs": 4.317611455917358e-06,
+      "zero_diff": 53371,
+      "dtype_diff": 0
+    }
+  },
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "steps": [
+    "327102.0",
+    "327102.1"
+  ],
+  "device": "qh04, one RTX 4090 shared sequentially",
+  "candidate_fallback": 0,
+  "candidate_workers": 0,
+  "updates": 5,
+  "train_batches": 19,
+  "eval_batches": 2,
+  "first_over": "loss19",
+  "language_rotary_pair": {
+    "byte_exact": false,
+    "within_original_dtype_tolerance": true,
+    "different_values": 1,
+    "max_abs": 2.9103830456733704e-11,
+    "tolerance": {
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    },
+    "Native_SHA256": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+    "Candidate_SHA256": "237f29de846b16695ef069c176083c78546463c52700a6b1f24102ccc2ff93b2"
+  },
+  "reference": "a-operator-localization-20261212.json#qwen3/terminal_262390/generated_buffer_checks",
+  "full_acceptance": false
+}
