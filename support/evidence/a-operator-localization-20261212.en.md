@@ -224,3 +224,11 @@ Native step 292409.0 used cuDNN for the first microbatch and recorded the first 
 |---|---|---|---|
 | 292409.0 | cscg-qh04 · 7 | 00:00:17 | `5cd4d6d96eec9b0dfea423cc3c1ced01941e4ce44cf236906140a56bb70bcb89` |
 | 292448.0 | cscg-qh06 · 0 | 00:09:38 | `3fa96daf70792cfb9786b5489af7b27b62c05de04b8f4fe2c169fb4d27133ece` |
+
+## Twenty training updates with evaluation
+
+[Step 327085.0](train-eval-327085.json) used one RTX 4090 on qh10. The official `test_train_eval_loop` completed 20 updates with one pytest pass and zero fallbacks. The reference was native step 260806.0. The candidate installed a shape-specific CUDA implementation on 24 query projections at the first training step and called the original execution method for other shapes. The earlier version recursed at update two. This run recorded 48 calls for the selected shape.
+
+Both runs used BF16, 100 Chinese Alpaca examples and batches of five. Logged losses and gradient norms at updates 1, 5, 10, 15 and 20 met absolute and relative tolerances of 0.01 each. The first candidate update changed 351 of 386 tracked parameter tensors. All four checkpoint manifests list adapter, optimizer, scheduler and trainer state files. These records do not establish optimizer state parity.
+
+Predictions, reviews, reports and trainer states agreed within each run. Both evaluated the same ten questions and targets at each update. At updates 5, 10, 15 and 20, native scored 1, 2, 3 and 4 correct, and the candidate scored 0, 1, 3 and 2. Extracted answers matched for 20 pairs and full responses for five. The workflow completed. Quality differences remain open, with no additional full acceptance or performance claim.

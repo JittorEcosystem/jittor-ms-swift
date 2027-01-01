@@ -1,0 +1,128 @@
+{
+  "node": "tests/train/test_train_eval.py::test_train_eval_loop",
+  "native_step": "260806.0",
+  "candidate_step": "327085.0",
+  "candidate_host": "qh10",
+  "device": "1 x RTX 4090 per step",
+  "configuration": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "dataset": [
+      "AI-ModelScope/alpaca-gpt4-data-zh#100"
+    ],
+    "per_device_train_batch_size": 5,
+    "per_device_eval_batch_size": 5,
+    "seed": 42,
+    "data_seed": 42,
+    "num_train_epochs": 1,
+    "learning_rate": 0.0001,
+    "bf16": true,
+    "eval_dataset": [
+      "gsm8k"
+    ],
+    "eval_limit": 10,
+    "eval_steps": 5
+  },
+  "native": {
+    "1": {
+      "loss": 1.49669707,
+      "grad_norm": 5.97447348,
+      "learning_rate": 9.938e-05,
+      "token_acc": 0.64197531
+    },
+    "5": {
+      "loss": 1.67835844,
+      "grad_norm": 3.34370542,
+      "learning_rate": 8.536e-05,
+      "token_acc": 0.60310142
+    },
+    "10": {
+      "loss": 1.63739719,
+      "grad_norm": 3.12251997,
+      "learning_rate": 5e-05,
+      "token_acc": 0.58972928
+    },
+    "15": {
+      "loss": 1.63719959,
+      "grad_norm": 3.44274068,
+      "learning_rate": 1.464e-05,
+      "token_acc": 0.60313399
+    },
+    "20": {
+      "loss": 1.66596565,
+      "grad_norm": 4.62735987,
+      "learning_rate": 0.0,
+      "token_acc": 0.60946372
+    }
+  },
+  "candidate": {
+    "1": {
+      "loss": 1.4965142,
+      "grad_norm": 6.0113492,
+      "learning_rate": 9.938e-05,
+      "token_acc": 0.64373898
+    },
+    "5": {
+      "loss": 1.67790484,
+      "grad_norm": 3.3659308,
+      "learning_rate": 8.536e-05,
+      "token_acc": 0.60268231
+    },
+    "10": {
+      "loss": 1.63734589,
+      "grad_norm": 3.11677527,
+      "learning_rate": 5e-05,
+      "token_acc": 0.58889199
+    },
+    "15": {
+      "loss": 1.63770275,
+      "grad_norm": 3.43390989,
+      "learning_rate": 1.464e-05,
+      "token_acc": 0.60345379
+    },
+    "20": {
+      "loss": 1.66614532,
+      "grad_norm": 4.61592531,
+      "learning_rate": 0.0,
+      "token_acc": 0.60567823
+    }
+  },
+  "gsm8k": {
+    "5": {
+      "native_correct": 1.0,
+      "candidate_correct": 0.0,
+      "same_extracted": 3,
+      "same_text": 0
+    },
+    "10": {
+      "native_correct": 2.0,
+      "candidate_correct": 1.0,
+      "same_extracted": 5,
+      "same_text": 1
+    },
+    "15": {
+      "native_correct": 3.0,
+      "candidate_correct": 3.0,
+      "same_extracted": 7,
+      "same_text": 3
+    },
+    "20": {
+      "native_correct": 4.0,
+      "candidate_correct": 2.0,
+      "same_extracted": 5,
+      "same_text": 1
+    }
+  },
+  "candidate_pytest_passed": 1,
+  "candidate_fallback": 0,
+  "candidate_first_update": {
+    "tracked": 386,
+    "changed": 351
+  },
+  "projection_calls": 48,
+  "manifest_sha256": [
+    "f8f7c0cfd8df0a748e87fd139f98a3f9c1942c7a495ac6a299eeaa03b715c42b",
+    "166de5d3f1834a6415f0c3b7d3935c4af1f9cb1e1740c621825e9baf23a756c1"
+  ],
+  "candidate_xml_sha256": "619e1deddea9af2cbfbd7403d06091bb9c665b53574be7d213fa833578f2b84c",
+  "full_acceptance": false
+}

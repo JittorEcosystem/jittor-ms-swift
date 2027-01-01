@@ -452,6 +452,7 @@ On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native bloc
 
 <a id="gsm8k-paired"></a>
 
+[Training evaluation 327085.0](../support/evidence/train-eval-327085.json) completed 20 updates with zero fallbacks. At the four GSM8K evaluations, the candidate scored 0, 1, 3 and 2 out of ten. Native 260806.0 scored 1, 2, 3 and 4. Quality differences remain open.
 [GSM8K evaluations](../support/evidence/a-operator-localization-20261212.en.md#gsm8k-paired) at updates 5, 10, 15 and 20 of 260806.0 and 260840.0 matched on 13 of 40 extracted answers and two full responses. Training L2 remains open.
 
 <a id="gptq-attention-replay"></a>

@@ -452,6 +452,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="gsm8k-paired"></a>
 
+[训练评测 327085.0](../support/evidence/train-eval-327085.json) 完成 20 步且回退为零。四轮 GSM8K 每轮 10 题，候选答对 0、1、3、2 题，原生 260806.0 答对 1、2、3、4 题。质量差异待查。
 [GSM8K 逐题核验](../support/evidence/a-operator-localization-20261212.md#gsm8k-paired) 对照 260806.0 和 260840.0 第 5、10、15、20 步的 40 对记录，抽取答案相同 13 对，全文相同 2 对。训练 L2 仍待核验。
 
 <a id="gptq-attention-replay"></a>
