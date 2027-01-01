@@ -1,0 +1,45 @@
+{
+  "nodeid": "tests/test_align/test_vllm_vlm.py::test_paddleocr_vl",
+  "step": "326446.0",
+  "node": "cscg-qh04",
+  "gpu": "RTX 4090",
+  "count": 1,
+  "exit_code": "0:0",
+  "input": "317167.0",
+  "native": "317406.0",
+  "previous_candidate": "317404.0",
+  "input_sha256": "a536dbea1e1c41e95d1415e9afb11de575ca0d2e5545934c596242ebc7909225",
+  "elements_each": 3359232,
+  "order": [
+    "Q",
+    "K",
+    "V",
+    "attention"
+  ],
+  "mismatches_native": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "mismatches_previous_candidate": [
+    339,
+    341,
+    0,
+    308857
+  ],
+  "fp32_expanded_sha256": [
+    "169129fd5db41a55ab9e800ca43fcff475d42c7461b7d3c4acba4afb8c2a5692",
+    "f65e500315a789ad8cb8a325d17d104721df5bde54012fd71d3b7aaf3cee9396",
+    "9c98e0ceb9c3836324a472c69dd337d468fee2c0cc27bbf52c37ae3f7237e582",
+    "2116149232601e12aab7ded9351d8c11e08254c1814ef949165ca7f6aec8a81c"
+  ],
+  "evidence": {
+    "chain.py": "64a307fd9c3d55eef5df5846767fcdaf5aafb73c690c90876e9c3e2070cb2c4c",
+    "chain.sh": "0918026009283fb4c96e5c889f69a9253e343e2283cd3144388cb84d444698d2",
+    "step": "d0199644ddb993609bd066d0e190bc51fb895aa784617ddad3343bc49fa6214d",
+    "device": "6928896886bd05a97adb54981c5ad8bf38819999393a484fd66a7a1e9499fbd8",
+    "report.json": "514709d15712d2427227a4849fd3d46abd86908c01602b4ee27979821886aaa8"
+  },
+  "scope": "First vision block operator replay, no model invocation or numerical acceptance"
+}
