@@ -419,6 +419,8 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 
 [XComposer 2.5 图像分支](../support/evidence/xcomposer-image-327213.md) · 326912.0 和 327213.0 的 24 个词元相同。该配置排除六项张量，原例仍待验收。
 
+[Qwen 工具调用与 Kimi-Dev 模板替代对照](../support/evidence/template-controls-327676.md) · 两端工具参数一致，Coder 回复在湿度细节上有差异。三项原例仍待验收。
+
 [Qwen3.8 文本模板与 0.8B 替代权重](../support/evidence/qwen38-text-327178.md) · 两端三档推理强度编码和加法回复一致。两项 27B 原例仍待验收。
 
 [MedGemma 4B 替代](../support/evidence/medgemma-4b-327205.md) · 两端两套模板的四份回复一致。27B 文本原例仍待验收。

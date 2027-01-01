@@ -1,0 +1,187 @@
+{
+  "swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "controls": [
+    {
+      "node": "tests/test_align/test_template/test_agent.py::test_qwen3_5",
+      "official_credit": false,
+      "precision": "BF16",
+      "weights_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "runs": [
+        {
+          "step": "326872.0",
+          "backend": "torch",
+          "hardware": "1 x RTX 4090",
+          "junit_passed": 1,
+          "junit_sha256": "6a09bf2918b634505c5c7242c5bf1402aa984a0ed0956e928a70f666bab8f905",
+          "input_lengths": [
+            354,
+            461
+          ],
+          "completion_lengths": [
+            43,
+            20
+          ],
+          "reply_sha256": [
+            "ae442c7a6d495f32b9001d9751bf79096da03bfd759b5e591c03a3d5f10ecbbd",
+            "7d468edb21f50e0fdc5072de733173cdfca095e471e2571cc62f645141a2cd74"
+          ],
+          "tool": "get_current_weather",
+          "arguments": {
+            "location": "Beijing, China",
+            "unit": "fahrenheit"
+          }
+        },
+        {
+          "step": "327046.0",
+          "backend": "jittor",
+          "hardware": "1 x RTX 4090",
+          "junit_passed": 1,
+          "junit_sha256": "ebc73bd4ed9de5c4c28ec5c7d2d84a9f9a60d88f8c1e6e34645fbdfaf569b995",
+          "input_lengths": [
+            354,
+            461
+          ],
+          "completion_lengths": [
+            43,
+            20
+          ],
+          "reply_sha256": [
+            "ae442c7a6d495f32b9001d9751bf79096da03bfd759b5e591c03a3d5f10ecbbd",
+            "7d468edb21f50e0fdc5072de733173cdfca095e471e2571cc62f645141a2cd74"
+          ],
+          "backend_fallback_count": 0,
+          "tool": "get_current_weather",
+          "arguments": {
+            "location": "Beijing, China",
+            "unit": "fahrenheit"
+          }
+        }
+      ],
+      "original": "Qwen/Qwen3.5-35B-A3B",
+      "substitute": "Qwen3.5-0.8B",
+      "source_sha256": "897804002c967799c185b2e73e636900c0fbeb0fabec2d21179d52291aa15909"
+    },
+    {
+      "node": "tests/test_align/test_template/test_agent.py::test_qwen3_coder",
+      "official_credit": false,
+      "precision": "BF16",
+      "weights_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "runs": [
+        {
+          "step": "327654.0",
+          "backend": "torch",
+          "hardware": "1 x RTX 4090",
+          "junit_passed": 1,
+          "junit_sha256": "d55ee8a2a781c627c84d3096acd10b622df5ea568077da1663d50132b6eccb9e",
+          "input_lengths": [
+            427,
+            535
+          ],
+          "completion_lengths": [
+            47,
+            21
+          ],
+          "reply_sha256": [
+            "37cf279100a7f2419e0ef033d0c938c81c424989ab219fe2c8d568ede9152308",
+            "da2b1da3d629cc276d29774385d075d6be13d0cb1067ae838c3937e6a9fd9289"
+          ],
+          "tool": "get_current_weather",
+          "arguments": {
+            "location": "Beijing, China",
+            "unit": "celsius"
+          }
+        },
+        {
+          "step": "327676.0",
+          "backend": "jittor",
+          "hardware": "1 x RTX 4090",
+          "junit_passed": 1,
+          "junit_sha256": "1635903a89b8e035f3617120e3af20d7a3dd721eb909335222bc9a54219a766d",
+          "input_lengths": [
+            427,
+            535
+          ],
+          "completion_lengths": [
+            47,
+            28
+          ],
+          "reply_sha256": [
+            "37cf279100a7f2419e0ef033d0c938c81c424989ab219fe2c8d568ede9152308",
+            "dd7ff5f68eb231f65ffac59d3a65b885e6312da7bbf9577fbc114fa512ad2e55"
+          ],
+          "backend_fallback_count": 0,
+          "tool": "get_current_weather",
+          "arguments": {
+            "location": "Beijing, China",
+            "unit": "celsius"
+          }
+        }
+      ],
+      "original": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "substitute": "Qwen3.5-0.8B",
+      "source_sha256": "897804002c967799c185b2e73e636900c0fbeb0fabec2d21179d52291aa15909"
+    },
+    {
+      "node": "tests/test_align/test_template/test_llm.py::test_kimi_dev",
+      "official_credit": false,
+      "precision": "BF16",
+      "weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "runs": [
+        {
+          "step": "327186.0",
+          "backend": "torch",
+          "hardware": "1 x RTX 4090",
+          "junit_passed": 1,
+          "junit_sha256": "4dc883318be329ed7feaaa277871873ce1e32fd92652b49bf7d58dda4a5b7de7",
+          "input_lengths": [
+            30,
+            58,
+            30,
+            58
+          ],
+          "completion_lengths": [
+            14,
+            36,
+            14,
+            36
+          ],
+          "reply_sha256": [
+            "7f4f11f33c16cfc3410a33a9cceae51946708da3e5f8f4b764ab3a3cd6bf665d",
+            "ea6806423daa0ea70fa75a0cc4e8fea37a2455a05a4c8d7d48d0119ecb191360",
+            "7f4f11f33c16cfc3410a33a9cceae51946708da3e5f8f4b764ab3a3cd6bf665d",
+            "ea6806423daa0ea70fa75a0cc4e8fea37a2455a05a4c8d7d48d0119ecb191360"
+          ]
+        },
+        {
+          "step": "327217.0",
+          "backend": "jittor",
+          "hardware": "1 x RTX 4090",
+          "junit_passed": 1,
+          "junit_sha256": "480896ff1c8f7ac7bc16f42534d2f643b04c3d0b063063a260d5059b24dd9bd6",
+          "input_lengths": [
+            30,
+            58,
+            30,
+            58
+          ],
+          "completion_lengths": [
+            14,
+            36,
+            14,
+            36
+          ],
+          "reply_sha256": [
+            "7f4f11f33c16cfc3410a33a9cceae51946708da3e5f8f4b764ab3a3cd6bf665d",
+            "ea6806423daa0ea70fa75a0cc4e8fea37a2455a05a4c8d7d48d0119ecb191360",
+            "7f4f11f33c16cfc3410a33a9cceae51946708da3e5f8f4b764ab3a3cd6bf665d",
+            "ea6806423daa0ea70fa75a0cc4e8fea37a2455a05a4c8d7d48d0119ecb191360"
+          ],
+          "backend_fallback_count": 0
+        }
+      ],
+      "original": "moonshotai/Kimi-Dev-72B",
+      "substitute": "Qwen/Qwen2.5-1.5B-Instruct",
+      "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327"
+    }
+  ]
+}

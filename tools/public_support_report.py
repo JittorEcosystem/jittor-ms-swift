@@ -2146,6 +2146,10 @@ def unit_lines(registry,lock,english):
                'All 24 tokens matched in 326912.0 and 327213.0. Six tensors were excluded. The original test remains open.'
                if english else '[XComposer 2.5 图像分支](../support/evidence/xcomposer-image-327213.md) · '
                '326912.0 和 327213.0 的 24 个词元相同。该配置排除六项张量，原例仍待验收。'), '']
+    lines += [('[Qwen tool calls and Kimi-Dev template controls](../support/evidence/template-controls-327676.en.md) · '
+               'Tool arguments matched. The Coder replies differed in humidity detail. All three original cases remain open.'
+               if english else '[Qwen 工具调用与 Kimi-Dev 模板替代对照](../support/evidence/template-controls-327676.md) · '
+               '两端工具参数一致，Coder 回复在湿度细节上有差异。三项原例仍待验收。'), '']
     lines += [('[Qwen3.8 text templates with 0.8B weights](../support/evidence/qwen38-text-327178.en.md) · '
                'Both backends matched all three effort encodings and the arithmetic reply. Both 27B tests remain open.'
                if english else '[Qwen3.8 文本模板与 0.8B 替代权重](../support/evidence/qwen38-text-327178.md) · '
