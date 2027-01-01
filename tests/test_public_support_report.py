@@ -88,7 +88,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
     assert all(r['nodeid'] != omni for r in registry['unit_tests']['additional_cuda_l2'])
     l1 = 262 + len(new_nodes)
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': l1, 'L2': 145, 'L3': 10, 'L4': 33}
+        'cpu_host': 32, 'L1': l1, 'L2': 145, 'L3': 11, 'L4': 33}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -102,11 +102,11 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
         assert f'| NVIDIA / CUDA | {l1}' in first
-        assert f'L1 {l1}, L2 145, L3 10, L4 33' in first
+        assert f'L1 {l1}, L2 145, L3 11, L4 33' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 384 | 276 | 108 | {l1} | 145 | 10 | 33 |' in summary
+        assert f'| 634 | 385 | 277 | 108 | {l1} | 145 | 11 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -167,9 +167,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '276/634' in cuda_cell
-        assert f'L1 {l1} · L2 145 · L3 10 · L4 33' in cuda_cell
-        assert '384/634' in cuda_cell
+        assert '277/634' in cuda_cell
+        assert f'L1 {l1} · L2 145 · L3 11 · L4 33' in cuda_cell
+        assert '385/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -1636,6 +1636,16 @@ def test_lora_aligner_matched_batches():
     assert result['input_mismatches'] == result['nonfinite'] == 0
     assert result['eval_batches'] == 2 and result['samples'] == [38, 2]
     assert result['atol'] == result['rtol'] == 0.01
+    replay = result['adamw_gpu_replay']
+    assert replay['step'] == '327048.0' and replay['gpu_count'] == 1 and replay['fallback'] == 0
+    assert replay['microbatch_indices'] == [3, 7, 11, 15, 18]
+    assert replay['weight_max_abs_by_backend'] == {'native': [0] * 5, 'candidate': [0] * 5}
+    for moment in ('exp_avg', 'exp_avg_sq'):
+        assert len(replay[moment]) == 5
+        for update in replay[moment]:
+            assert update['zero_disagreements'] == 0
+            assert 0 <= update['max_tolerance_fraction'] <= 1
+            assert 0 <= update['max_abs'] < 0.001
     assert len(result['microbatches']) == 19
     for row in result['microbatches']:
         a, b = row['loss']

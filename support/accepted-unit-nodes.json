@@ -309,7 +309,8 @@
         "tests/test_align/test_template/test_llm.py::test_llama",
         "tests/test_align/test_template/test_llm.py::test_telechat2",
         "tests/test_align/test_template/test_llm.py::test_minicpm",
-        "tests/test_align/test_template/test_llm.py::test_internlm3"
+        "tests/test_align/test_template/test_llm.py::test_internlm3",
+        "tests/train/test_freeze.py::test_lora_aligner"
       ]
     },
     "F": {

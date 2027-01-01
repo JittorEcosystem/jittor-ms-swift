@@ -472,5 +472,89 @@
         "zero_mask": 0
       }
     }
-  ]
+  ],
+  "adamw_gpu_replay": {
+    "step": "327048.0",
+    "gpu_count": 1,
+    "device": "RTX 4090",
+    "source": "captured accumulated gradients",
+    "microbatch_indices": [
+      3,
+      7,
+      11,
+      15,
+      18
+    ],
+    "weight_max_abs_by_backend": {
+      "native": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "candidate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "exp_avg": [
+      {
+        "max_abs": 0.00022066524252295494,
+        "max_tolerance_fraction": 0.022031283123054943,
+        "zero_disagreements": 0
+      },
+      {
+        "max_abs": 0.0002231195685453713,
+        "max_tolerance_fraction": 0.022299399392113648,
+        "zero_disagreements": 0
+      },
+      {
+        "max_abs": 0.00019066996173933148,
+        "max_tolerance_fraction": 0.01905432153757541,
+        "zero_disagreements": 0
+      },
+      {
+        "max_abs": 0.0001685594324953854,
+        "max_tolerance_fraction": 0.016844842482450932,
+        "zero_disagreements": 0
+      },
+      {
+        "max_abs": 0.00015170348342508078,
+        "max_tolerance_fraction": 0.015161356129314678,
+        "zero_disagreements": 0
+      }
+    ],
+    "exp_avg_sq": [
+      {
+        "max_abs": 3.2862844818737358e-06,
+        "max_tolerance_fraction": 0.0003286242439274331,
+        "zero_disagreements": 0
+      },
+      {
+        "max_abs": 2.765123099379707e-06,
+        "max_tolerance_fraction": 0.0002765083865030074,
+        "zero_disagreements": 0
+      },
+      {
+        "max_abs": 2.56124167208327e-06,
+        "max_tolerance_fraction": 0.00025612047519373444,
+        "zero_disagreements": 0
+      },
+      {
+        "max_abs": 2.3608808987773955e-06,
+        "max_tolerance_fraction": 0.00023608470095731274,
+        "zero_disagreements": 0
+      },
+      {
+        "max_abs": 2.2428366719395854e-06,
+        "max_tolerance_fraction": 0.00022428060869134664,
+        "zero_disagreements": 0
+      }
+    ],
+    "fallback": 0
+  }
 }

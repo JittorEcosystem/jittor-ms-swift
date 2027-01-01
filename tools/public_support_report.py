@@ -2282,10 +2282,12 @@ def unit_lines(registry,lock,english):
     lines += ['', ('[LoRA aligner on matched batches](../support/evidence/cuda-unit-326553.en.md) · '
                    '326472.0 and 326553.0 matched all 19 training and two evaluation batches after restoring '
                    '131 frozen vision parameters to BF16. Gradients and weights were within tolerance. '
-                   'Both runs reached 57.69% evaluation token accuracy on one RTX 4090 each.'
+                   'Both runs reached 57.69% evaluation token accuracy on one RTX 4090 each. '
+                   'AdamW replay on 327048.0 reproduced all five weight updates exactly on each backend. Both moments matched within tolerance.'
                    if english else '[LoRA 对齐层同批复核](../support/evidence/cuda-unit-326553.md) · '
                    '326472.0 和 326553.0 各用一张 RTX 4090。候选将 131 个冻结视觉参数恢复为 BF16 后，'
-                   '19 个训练微批和两个验证批输入一致，梯度与参数均在容差内，验证词元准确率均为 57.69%。')]
+                   '19 个训练微批和两个验证批输入一致，梯度与参数均在容差内，验证词元准确率均为 57.69%。'
+                   '327048.0 以两端各自的累积梯度回放 AdamW，逐次精确复现五步权重，两端的一阶矩和二阶矩差异均在容差内。')]
     lines += ['', ('[Full Aligner loss reconstruction](../support/evidence/align-loss-grid-317239.json) used the first 30 labels and the 146-label accumulation group. '
                    'With FP32 division and rescaling, only one FP32 sum reproduces the native loss in 315641.0 (83.410469 before scaling). '
                    'Rounding that sum to BF16 gives 83.5 and a loss of 0.571918. The loss in 317239.0 (0.575342) requires 84 under the same BF16 sum hypothesis. '

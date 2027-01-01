@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 384 | 276 | 108 | 282 | 145 | 10 | 33 |
+| 634 | 385 | 277 | 108 | 282 | 145 | 11 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -424,7 +424,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [Full and LoRA Aligner metric windows](../support/evidence/align-window-314575.json) · In the offline reconstruction, the last update used no images on native and four on Jittor. Both native runs logged zero final gradient norm. The final training accuracy covers steps 2–5. On the same 26 reconstructed evaluation labels, the rounded accuracies imply 15 correct on native for each run, 3 on Jittor Full and 4 on Jittor LoRA. These are inferred counts for the earlier runs. See the matched LoRA comparison below.
 
-[LoRA aligner on matched batches](../support/evidence/cuda-unit-326553.en.md) · 326472.0 and 326553.0 matched all 19 training and two evaluation batches after restoring 131 frozen vision parameters to BF16. Gradients and weights were within tolerance. Both runs reached 57.69% evaluation token accuracy on one RTX 4090 each.
+[LoRA aligner on matched batches](../support/evidence/cuda-unit-326553.en.md) · 326472.0 and 326553.0 matched all 19 training and two evaluation batches after restoring 131 frozen vision parameters to BF16. Gradients and weights were within tolerance. Both runs reached 57.69% evaluation token accuracy on one RTX 4090 each. AdamW replay on 327048.0 reproduced all five weight updates exactly on each backend. Both moments matched within tolerance.
 
 [Full Aligner loss reconstruction](../support/evidence/align-loss-grid-317239.json) used the first 30 labels and the 146-label accumulation group. With FP32 division and rescaling, only one FP32 sum reproduces the native loss in 315641.0 (83.410469 before scaling). Rounding that sum to BF16 gives 83.5 and a loss of 0.571918. The loss in 317239.0 (0.575342) requires 84 under the same BF16 sum hypothesis. Final rounding alone cannot explain the gap. This calculation does not identify the executed kernel or change acceptance.
 
@@ -929,6 +929,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · CUDA L2 · [Reviewed paired evidence](../support/evidence/mpo-image-326461.json)
 - `tests/train/test_freeze.py::test_lora_aligner` · CUDA L2 · [Reviewed paired evidence](../support/evidence/cuda-unit-326553.en.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L3 · [Training and optimizer states](../support/evidence/cuda-unit-319199.en.md)
+- `tests/train/test_freeze.py::test_lora_aligner` · CUDA L3 · [Training and optimizer states](../support/evidence/cuda-unit-326553.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmo-image-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [Paired inference measurements](../support/evidence/b-astra3-internvl3-9b-l4-20261221.en.md)
@@ -1204,7 +1205,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 282, L2 145, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 282, L2 145, L3 11, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

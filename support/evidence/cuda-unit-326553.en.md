@@ -16,3 +16,9 @@ All 19 training and two evaluation input digests matched, including applicable i
 | Highest device usage sampled every two seconds (MiB) | 18,874 | 20,720 |
 
 Both completed five updates and changed 151,552 elements relative to initialization. The fifth gradient norm was zero on both sides. AdamW still applied momentum and weight decay. Reconstructing each update from the retained accumulated gradients matched measured parameters within 1.1 × 10⁻⁹. The derived_adamw entries are offline estimates. Both sides verified the saved adapter and read back the step count at checkpoint 5. The case requires neither resume nor performance testing. No resume or speed claim is made.
+
+## CUDA L3 training and optimizer state
+
+Step 327048.0 ran the two AdamW implementations sequentially on one RTX 4090. The original temporary optimizer files were no longer available. Each backend started from its recorded initial parameters and replayed its own accumulated gradients after microbatches 4, 8, 12, 16 and 19. Both used FP32 parameters, fused AdamW, an initial learning rate of 0.0001 with a five-step cosine schedule, betas of 0.9 and 0.95, epsilon of 1e-8, weight decay of 0.1 and a gradient norm limit of 1. The candidate recorded zero backend fallbacks.
+
+Every update reproduced the corresponding training weights exactly on each backend. We compared 151,552 elements per moment per step from each optimizer's state_dict. All values were finite and zero masks agreed. The maximum absolute differences were below 0.00022312 for the first moment and 0.000003287 for the second. All elements met the tolerance of 0.01 + 0.01 × |native value|. The adamw_gpu_replay section of the JSON records the five updates. This evidence covers the fixed training and state trajectories. Checkpoint resume remains untested.
