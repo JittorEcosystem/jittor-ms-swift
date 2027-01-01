@@ -1,0 +1,142 @@
+{
+  "node_id": "tests/train/test_pt.py::test_llm",
+  "source_sha256": "81320cd2d64de5b004e3dcbe480ee94fde3ac2451ec2a0be56de77cc9817c872",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model_revision": "39693e977abe9d530648468641ad032a02ba93f7",
+  "native_step": "327304.0",
+  "candidate_step": "327385.0",
+  "device": "RTX 4090",
+  "gpu_count": 1,
+  "node": "cscg-qh04",
+  "elapsed": "00:44:45",
+  "peak_sample_mib": 22574,
+  "pytest_passed": 1,
+  "fallback": 0,
+  "matched_microbatches": 50,
+  "optimizer_updates": 13,
+  "checkpoints": [
+    5,
+    10,
+    13
+  ],
+  "merged_shards": 4,
+  "nonempty_inference": true,
+  "eval_reference_then_candidate": [
+    {
+      "step": 5,
+      "eval_loss": [
+        1.59857476,
+        1.59603202
+      ],
+      "eval_token_acc": [
+        0.59640103,
+        0.59383033
+      ]
+    },
+    {
+      "step": 10,
+      "eval_loss": [
+        1.57780051,
+        1.5767442
+      ],
+      "eval_token_acc": [
+        0.59897172,
+        0.59897172
+      ]
+    },
+    {
+      "step": 13,
+      "eval_loss": [
+        1.57687509,
+        1.57917547
+      ],
+      "eval_token_acc": [
+        0.59897172,
+        0.59897172
+      ]
+    }
+  ],
+  "max_abs_loss_delta": 0.0008516311645507812,
+  "gradient_observations": [
+    {
+      "count": 20185088,
+      "index": 1,
+      "largest_parameter": "base_model.model.model.layers.25.self_attn.k_proj.lora_B.default.weight",
+      "max_abs": 0.0018310546875,
+      "rms": 1.56142857059218e-05,
+      "zero_disagreements": 3509,
+      "relative_l2": 0.2751986478547158
+    },
+    {
+      "count": 20185088,
+      "index": 7,
+      "largest_parameter": "base_model.model.model.layers.7.self_attn.k_proj.lora_B.default.weight",
+      "max_abs": 0.00264739990234375,
+      "rms": 1.8399604122139458e-05,
+      "zero_disagreements": 10318,
+      "relative_l2": 0.24733463862327745
+    },
+    {
+      "count": 20185088,
+      "index": 50,
+      "largest_parameter": "base_model.model.model.layers.5.mlp.gate_proj.lora_B.default.weight",
+      "max_abs": 0.0059920549392700195,
+      "rms": 3.364066166747368e-05,
+      "zero_disagreements": 23983,
+      "relative_l2": 0.24766111841061572
+    }
+  ],
+  "full_acceptance": false,
+  "limitations": [
+    "Different gradient zero masks. No post hoc numerical threshold.",
+    "Only three gradient snapshots. Optimizer step counters do not establish numerical alignment.",
+    "No speed or resume claim.",
+    "AdamW moments were compared by saved position. The candidate optimizer file does not record names. The original input hashes do not prove identical dropout masks."
+  ],
+  "sha256": {
+    "junit.xml": "e03bdddb4078a46ebde093d0cdd5849d8a3a35dda4407f84a8c0ac73532dbb4f",
+    "receipt.json": "7a8f569f42d7ca4200a19583dd57c069138675ee0a3e3e1ca095d2a533ea1318",
+    "worker-evidence.json": "28f4ec05751a55be59b489ca94bfadf13c0f15d9b8d19a5956496beffc44a8b7",
+    "device-attestation.json": "5f7dc50755d1c987bd0124ca07e90f7fa3cbca2e825f0ab8475007d3b1047e3d",
+    "manifest.json": "98f019942a14d5c74f5af0e47637a25549cd32116e3ae79d0d8c54433ad920a6",
+    "full-run.jsonl": "08a0cd374ca4849cd4b5f351f428c4d2b9aa2c286a3b9486151225e0ce447f51",
+    "accounting": "ac8a93f82e18479647029e6fe2839d3cd11e60aa6c79fbe4085a25001a18c39f",
+    "raw.log": "24a624626772d492122170ea0cd5a417f31ce297d0cd3e87832899883285bd4d",
+    "usage.csv": "eb156a8f4d8b22b478b0e9823abc33c891e6bf87dc531fbe2c32742aff4f5c1a"
+  },
+  "data_loader_warning": "Compatibility layer used one prefetch thread for the requested multiprocess DataLoader.",
+  "configuration": "Expandable native segments and bounded saved-input staging. Candidate used the original training API with an isolated allocator setting and chunked FP32 cross-entropy. The host merge used generic CPU kernels.",
+  "final_checkpoint": {
+    "lora_parameters": {
+      "elements": 20185088,
+      "zero_mask_disagreements": 0,
+      "relative_l2": 0.02154448002667907,
+      "per_factor_relative_l2": {
+        "A": 0.012538085164944401,
+        "B": 0.372532682219633
+      },
+      "max_abs": 0.001245721708983183
+    },
+    "first_moment_by_position": {
+      "elements": 20185088,
+      "zero_mask_disagreements": 0,
+      "relative_l2": 0.18820274216600605,
+      "per_factor_relative_l2": {
+        "A": 0.09801001076277416,
+        "B": 0.1926204401598496
+      },
+      "max_abs": 0.0007390207247226499
+    },
+    "second_moment_by_position": {
+      "elements": 20185088,
+      "zero_mask_disagreements": 0,
+      "relative_l2": 0.07999934157150662,
+      "per_factor_relative_l2": {
+        "A": 0.04227804244833711,
+        "B": 0.08817635865026421
+      },
+      "max_abs": 5.985848474665545e-06
+    }
+  },
+  "relative_l2_definition": "Euclidean norm of candidate minus reference divided by the reference norm."
+}
