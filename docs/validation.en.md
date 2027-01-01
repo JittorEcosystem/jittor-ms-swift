@@ -62,6 +62,12 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [Candidate 327606.0](../support/evidence/freeze-lora-vit-327606.json) passed pytest on two RTX 4090 GPUs with zero backend fallbacks after the cross-device scalar and cross-entropy checks passed. It completed five updates and saved an adapter. Only 256 LoRA tensors in visual blocks were trainable. The candidate used zero data loader workers instead of one. [Native 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) used one GPU. Original configuration and gradient and optimizer comparisons remain open.
 
+<a id="kto-llm-327545"></a>
+
+### Qwen2-7B-Instruct · tests/train/test_kto.py::test_llm
+
+[CUDA evidence](../support/evidence/kto-llm-327545.json) · Native 251356.0 and candidate 327545.0 each passed pytest on one RTX 4090. The candidate used a distinct training response for the single validation example’s KL comparison. It completed 13 updates, saved checkpoints at 5, 10 and 13, merged LoRA and produced one nonempty response with zero backend fallbacks. All 30 checkpoint files retained their hashes through the merge. L1 covers this adjusted run only. The native KL pair, gradients and optimizer states remain unverified for L2 and L3.
+
 <a id="hf-dpo-327297"></a>
 
 ### Qwen2.5-3B-Instruct · tests/megatron/test_rlhf.py::test_hf

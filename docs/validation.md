@@ -62,6 +62,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [候选 327606.0](../support/evidence/freeze-lora-vit-327606.json) 在两张 RTX 4090 上通过跨卡标量和交叉熵检查后通过 pytest，后端回退为零。完成 5 步更新并保存适配器，仅视觉块内的 256 个 LoRA 张量可训练。候选数据加载进程数从 1 改为 0，[原生 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) 使用单卡。原配置运行及梯度、优化器对比仍待验证。
 
+<a id="kto-llm-327545"></a>
+
+### Qwen2-7B-Instruct · tests/train/test_kto.py::test_llm
+
+[CUDA 证据](../support/evidence/kto-llm-327545.json) · 原生 251356.0 与候选 327545.0 各在一张 RTX 4090 上通过 pytest。候选为唯一的验证样本选取一条不同的训练回答做 KL 对照，完成 13 次更新，在第 5、10、13 步保存，合并 LoRA 后生成一条非空回答，后端回退为零。合并前后 30 件检查点文件摘要一致。L1 仅限此次调整后的运行。原生 KL 配对、梯度与优化器状态尚未核对，L2 和 L3 待验。
+
 <a id="hf-dpo-327297"></a>
 
 ### Qwen2.5-3B-Instruct · tests/megatron/test_rlhf.py::test_hf

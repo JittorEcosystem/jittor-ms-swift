@@ -1,0 +1,106 @@
+{
+  "scope": "CUDA L1 execution with a candidate-side KL pairing adjustment. No full acceptance credit.",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node": "tests/train/test_kto.py::test_llm",
+  "source_sha256": "02472c6fce42e641cf8fa9b0fc54c3e0752da6b86bc0440164637e2160827312",
+  "model": "Qwen/Qwen2-7B-Instruct",
+  "dataset": "AI-ModelScope/ultrafeedback-binarized-preferences-cleaned-kto#100",
+  "hardware": "One RTX 4090 per run",
+  "model_files_verified_against_native_manifest": 15,
+  "native": {
+    "step": "251356.0",
+    "runtime": "PyTorch",
+    "pytest_passed": 1,
+    "junit_sha256": "d3cb49abff416f6783ae21b0410832da108f07622d414fdf8b972a4713b1dc40",
+    "retained": "Source digest, placement, snapshot verification, oracle console, file inventory and JUnit. No paired gradient or optimizer tensors."
+  },
+  "candidate": {
+    "step": "327545.0",
+    "runtime": "Jittor",
+    "pytest_passed": 1,
+    "slurm": "COMPLETED",
+    "junit_sha256": "ce1688883eca5114f410a415386c58a2e7c5b0f559379d8a6deebba3ece66b9f",
+    "fallback": 0,
+    "adjustments": [
+      "The single validation example cannot rotate to a different answer. A distinct training response supplies its KL counterpart.",
+      "Run the model version check in a joined thread, release training references before inference and use a row-wise FP32 logsumexp reduction."
+    ],
+    "swift_adapter_sha256": "10d952ac31345b008c9cc3748b2c8aef0a6919a66202ba403d01237872d1582d",
+    "split": [
+      99,
+      1
+    ],
+    "microbatch": 2,
+    "gradient_accumulation": 4,
+    "epochs": 1,
+    "updates": 13,
+    "loss": [
+      [
+        1,
+        0.4997064471244812
+      ],
+      [
+        5,
+        0.4736817181110382
+      ],
+      [
+        10,
+        0.45487451553344727
+      ]
+    ],
+    "grad_norm": [
+      [
+        1,
+        3.933835983276367
+      ],
+      [
+        5,
+        3.7022900581359863
+      ],
+      [
+        10,
+        3.4834606647491455
+      ]
+    ],
+    "eval_loss": [
+      [
+        5,
+        0.24625682830810547
+      ],
+      [
+        10,
+        0.19039016962051392
+      ],
+      [
+        13,
+        0.19176173210144043
+      ]
+    ],
+    "checkpoint_steps": [
+      5,
+      10,
+      13
+    ],
+    "state_files_verified_before_and_after_merge": 30,
+    "archive_files": 31,
+    "archive_bytes": 727296968,
+    "file_sha256": {
+      "checkpoint-5/adapter_model.safetensors": "3aa2e5ebedb6e5e33f3488166079922ba323b97e732c4ebf7321b5f41cc12deb",
+      "checkpoint-5/optimizer.pt": "3338b16745585e500f469b5342126e5c151671ade61668418b866a10966a97f5",
+      "checkpoint-5/trainer_state.json": "4caed2206c7f53a08658a1883cb5bae9ea5a5901bb7e34dda2b2564b46f5826c",
+      "checkpoint-10/adapter_model.safetensors": "f9bfaf688fdccee44445f28e3aae65e48511fd7e37da92c920093e78e7ac00b4",
+      "checkpoint-10/optimizer.pt": "c88dbacee4eb497c5f38a3c3d80260627f8d38c2bcaa6dde64c0010f69ff6794",
+      "checkpoint-10/trainer_state.json": "c5f0545d5e31401e655eefac3dcaf2cf7a9f07c58bf76a9fed9c4fe3d2263698",
+      "checkpoint-13/adapter_model.safetensors": "15dbcbabd35728ab923112f16c3db9864bab29aa216f88b155b1859ef246e900",
+      "checkpoint-13/optimizer.pt": "b6fe35573f90be941f40f32fa85c87fc810935ccc1f4c459096dee0761093652",
+      "checkpoint-13/trainer_state.json": "12a7b692508ca412b0d5c9ec541981d8bd2beed459de80c0c7d21c20f36af953"
+    },
+    "merged_lora": true,
+    "nonempty_inference_records": 1
+  },
+  "previous_attempt": "327388.0 finished training and ran out of host memory during merge. 327545.0 used 112 GiB of host memory.",
+  "limits": [
+    "Identical KL pairing across backends is unverified.",
+    "L2 numerical and L3 training-state parity remain open. No L4 performance claim."
+  ]
+}
