@@ -544,6 +544,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{vit_run}]({validation}#freeze-lora-vit-327884)'
     kto_llm = 'Qwen2-7B KTO · L1 with adjusted KL pairing' if english else 'Qwen2-7B KTO · 调整 KL 配对后通过 L1'
     cuda_cell += f'<br>[{kto_llm}]({validation}#kto-llm-327545)'
+    mllm_dpo = 'Qwen2-VL DPO · reload OOM, validation losses differ' if english else 'Qwen2-VL DPO · 重载显存不足，验证损失超差'
+    cuda_cell += f'<br>[{mllm_dpo}]({validation}#dpo-mllm-327937)'
     hf_dpo = 'HF DPO · L1 passed, gradients differ' if english else 'HF DPO · L1 通过，梯度有差异'
     cuda_cell += f'<br>[{hf_dpo}]({validation}#hf-dpo-327297)'
     pt_split = 'Qwen2-7B pretraining · both runs passed, gradients differ' if english else 'Qwen2-7B 预训练 · 双端运行通过，梯度有差异'
@@ -1753,6 +1755,14 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="kto-llm-327545"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_kto.py::test_llm', '',
               ('[CUDA evidence](../support/evidence/kto-llm-327545.json) · Native 251356.0 and candidate 327545.0 each passed pytest on one RTX 4090. The candidate used a distinct training response for the single validation example’s KL comparison. It completed 13 updates, saved checkpoints at 5, 10 and 13, merged LoRA and produced one nonempty response with zero backend fallbacks. All 30 checkpoint files retained their hashes through the merge. L1 covers this adjusted run only. The native KL pair, gradients and optimizer states remain unverified for L2 and L3.'
                if english else '[CUDA 证据](../support/evidence/kto-llm-327545.json) · 原生 251356.0 与候选 327545.0 各在一张 RTX 4090 上通过 pytest。候选为唯一的验证样本选取一条不同的训练回答做 KL 对照，完成 13 次更新，在第 5、10、13 步保存，合并 LoRA 后生成一条非空回答，后端回退为零。合并前后 30 件检查点文件摘要一致。L1 仅限此次调整后的运行。原生 KL 配对、梯度与优化器状态尚未核对，L2 和 L3 待验。'), '']
+    dpo_trace = json.loads((ROOT / 'support/evidence/dpo-mllm-327937.json').read_text())
+    if (dpo_trace['official_credit'] or dpo_trace['exit'] != 1 or dpo_trace['fallback_after'] != 0
+            or [r['step'] for r in dpo_trace['metrics'] if r['metric'] == 'eval_loss'
+                and not r['within_tolerance']] != [5, 10, 13]):
+        raise ValueError('Review the Qwen2-VL DPO resume comparison')
+    lines += ['<a id="dpo-mllm-327937"></a>', '', '### Qwen2-VL-7B-Instruct · tests/train/test_rlhf.py::test_mllm', '',
+              ('[Training and resume](../support/evidence/dpo-mllm-327937.json) used one RTX 4090 per run. Native 311073.0 ran out of memory on reload and 311312.0 ran inference separately. Candidate 327662.0 used a fused backward and projected only the supervised suffix. After 327846.0 stopped at update 12, 327937.0 restored 392 optimizer states at update 10 and counted the remaining microbatches in groups of 4, 4 and 2. It saved checkpoint 13 and merged LoRA. Reload ran out of memory with zero fallbacks. Validation loss exceeded tolerance at steps 5, 10 and 13. Final candidate loss was 0.59109 versus native 0.64674. The original test remains open.'
+               if english else '[训练与续跑对照](../support/evidence/dpo-mllm-327937.json) 每次使用一张 RTX 4090。原生 311073.0 重载时显存不足，311312.0 单独完成推理。候选 327662.0 使用融合反向，输出投影裁去未监督前缀。327846.0 停在第 12 步后，327937.0 从第 10 步恢复 392 项优化器状态，按 4、4、2 个微批累计，保存第 13 步检查点并合并 LoRA。重载时显存不足，回退为零。第 5、10、13 步验证损失均超差，末次候选为 0.59109，原生为 0.64674。原例仍待验收。'), '']
     lines += ['<a id="hf-dpo-327297"></a>', '', '### Qwen2.5-3B-Instruct · tests/megatron/test_rlhf.py::test_hf', '',
               ('[CUDA evidence](../support/evidence/hf-dpo-327297.json) · [Native 321082.0](#execution-astra2-hf-dpo-native-321082) and candidate 327297.0 each passed the official HF DPO test on one RTX 4090 with 100 updates. The candidate recorded zero backend fallbacks. Inputs, labels, positions and step indices matched for all 1,598 microbatches. Maximum absolute differences were 0.0060131 for loss and 0.0024693 for final LoRA weights. L1 only. Native diagnostic 327742.0 matched initial LoRA weights across all 504 tensors. Gradient zero masks differed at 493 and 623 elements for updates one and two. AdamW states also differed. Native losses matched 321082.0 for the first 16 microbatches and diverged after the first update. The cause remains open.'
                if english else '[CUDA 证据](../support/evidence/hf-dpo-327297.json) · [原生 321082.0](#execution-astra2-hf-dpo-native-321082) 与候选 327297.0 各在一张 RTX 4090 上通过官方 HF DPO 测试，均完成 100 次更新。候选后端回退为零。全部 1598 个微批的输入、标签、位置和步号一致。损失与最终 LoRA 权重的最大绝对差分别为 0.0060131 和 0.0024693。仅确认 L1，原生补采 327742.0 与候选的 504 个 LoRA 张量初值完全一致。前两步梯度零值位置分别有 493 和 623 处差异，AdamW 状态也有差异。原生补采与 321082.0 的前 16 个微批损失完全一致，首次更新后出现偏差，原因待查。'), '']

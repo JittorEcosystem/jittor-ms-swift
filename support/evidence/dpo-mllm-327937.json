@@ -1,0 +1,147 @@
+{
+  "node": "tests/train/test_rlhf.py::test_mllm",
+  "source": "2f3e0be10db091c7fa5eb103fe2d486b0cb88d45d9c8c0fdb65b286bed9dea2b",
+  "native_training": "311073.0",
+  "native_inference": "311312.0",
+  "native_reload_failed": true,
+  "previous_candidate": "327499.0",
+  "candidate": "327662.0",
+  "gpus_per_training_step": 1,
+  "official_credit": false,
+  "training_microbatches_through_step_ten": 40,
+  "previous_oom_microbatch": 38,
+  "sequence_length": 615,
+  "suffix_length": 248,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "metrics": [
+    {
+      "step": 1,
+      "metric": "loss",
+      "native": 0.69314718,
+      "candidate": 0.7000944018363953,
+      "abs_delta": 0.00694722183639529,
+      "within_tolerance": true
+    },
+    {
+      "step": 1,
+      "metric": "grad_norm",
+      "native": 4.44824886,
+      "candidate": 4.480635166168213,
+      "abs_delta": 0.03238630616821325,
+      "within_tolerance": true
+    },
+    {
+      "step": 1,
+      "metric": "learning_rate",
+      "native": 9.855e-05,
+      "candidate": 9.85470908713026e-05,
+      "abs_delta": 2.9091286973906847e-09,
+      "within_tolerance": true
+    },
+    {
+      "step": 5,
+      "metric": "loss",
+      "native": 0.68109924,
+      "candidate": 0.6795597076416016,
+      "abs_delta": 0.0015395323583984322,
+      "within_tolerance": true
+    },
+    {
+      "step": 5,
+      "metric": "grad_norm",
+      "native": 4.52235031,
+      "candidate": 4.345997333526611,
+      "abs_delta": 0.17635297647338888,
+      "within_tolerance": false
+    },
+    {
+      "step": 5,
+      "metric": "learning_rate",
+      "native": 6.773e-05,
+      "candidate": 6.773024435212678e-05,
+      "abs_delta": 2.443521267758101e-10,
+      "within_tolerance": true
+    },
+    {
+      "step": 5,
+      "metric": "eval_loss",
+      "native": 0.64471817,
+      "candidate": 0.5981608629226685,
+      "abs_delta": 0.04655730707733152,
+      "within_tolerance": false
+    },
+    {
+      "step": 10,
+      "metric": "loss",
+      "native": 0.69394927,
+      "candidate": 0.7048242092132568,
+      "abs_delta": 0.010874939213256885,
+      "within_tolerance": true
+    },
+    {
+      "step": 10,
+      "metric": "grad_norm",
+      "native": 3.61868358,
+      "candidate": 3.670335531234741,
+      "abs_delta": 0.05165195123474131,
+      "within_tolerance": false
+    },
+    {
+      "step": 10,
+      "metric": "learning_rate",
+      "native": 1.257e-05,
+      "candidate": 1.257446259144494e-05,
+      "abs_delta": 4.4625914449405345e-09,
+      "within_tolerance": true
+    },
+    {
+      "step": 10,
+      "metric": "eval_loss",
+      "native": 0.6586194,
+      "candidate": 0.5763430595397949,
+      "abs_delta": 0.08227634046020504,
+      "within_tolerance": false
+    },
+    {
+      "step": 13,
+      "metric": "eval_loss",
+      "native": 0.64673924,
+      "candidate": 0.5910938382148743,
+      "abs_delta": 0.05564540178512578,
+      "within_tolerance": false
+    }
+  ],
+  "resumed_candidate": "327937.0",
+  "optimizer_states": 392,
+  "remaining_microbatches": [
+    4,
+    4,
+    2
+  ],
+  "previous_resume": "327846.0",
+  "matched_input_metadata": 10,
+  "previous_resume_max_micro_loss_difference": 0.01718422770500183,
+  "exit": 1,
+  "fallback_after": 0,
+  "checkpoint_13_sha256": {
+    "optimizer.pt": "487d624a1d9f644aa449847778d8d497b6a88e2f9194c1800a6604a8bac8bcc7",
+    "adapter_model.safetensors": "16f15f8d35ad232b504875451b52703da24d802e8b57c7a417e3b3ecaedfb101",
+    "trainer_state.json": "3dff385285a6d70d9574e57bb0b969bfa04c9b5f0516b4360d14743d42ef4d1b"
+  },
+  "observed_peak_mib": 24076,
+  "failure": "CUDA out of memory reloading merged weights",
+  "receipt_sha256": {
+    "report.json": "30af02d6a5d650c0d43280e7beee2c0f01335ed40dde6d77ab39b092d424a8de",
+    "candidate.log": "1a244cf4b055a20ef2a9c73b37d07e206cc8d34e6957c5770ebfe329b490d6c2",
+    "step-full.txt": "8967af6ec1c142ccfda3f9ccc19d7e4de2de3b3ba2f9d864ed67abab701930e7",
+    "batches.jsonl": "e05f6bb01b52a20bb8906f4cf3ed77e5004f6a37b76a05d4e4a07a844fa753c8",
+    "junit.xml": "aa81b6c865824e9efd4771d4306b0c4bce16c68470681886588fb711b01f4c75"
+  },
+  "segmented_training": true,
+  "resume_adjustment": "Count the ten remaining microbatches for the final accumulation boundary after skipping forty.",
+  "train_changes": [
+    "CUDA selective log-softmax backward",
+    "Drop unsupervised prefix positions only at output projection"
+  ]
+}
