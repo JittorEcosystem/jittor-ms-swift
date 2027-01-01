@@ -1,0 +1,53 @@
+{
+  "reference": "314071.0",
+  "step": "326894.0",
+  "cuda_devices": 1,
+  "batches": 19,
+  "rotary_reinitialized": false,
+  "fallback": 0,
+  "metrics": {
+    "1/5 loss": [
+      2.416,
+      2.426
+    ],
+    "1/5 grad_norm": [
+      1.516,
+      1.481
+    ],
+    "1/5 token_acc": [
+      0.5068,
+      0.5068
+    ],
+    "5/5 loss": [
+      1.017,
+      1.017
+    ],
+    "5/5 grad_norm": [
+      0.0,
+      0.0
+    ],
+    "5/5 token_acc": [
+      0.6965,
+      0.6979
+    ],
+    "5/5 eval_loss": [
+      1.495,
+      1.508
+    ],
+    "5/5 eval_token_acc": [
+      0.5769,
+      0.5769
+    ],
+    "5/5 train_loss": [
+      1.297,
+      1.298
+    ]
+  },
+  "candidate_sha256": {
+    "receipt.json": "8cccc6d8a4df536a806f696b9f6e8e954c452728549d260ab6737001a47b1974",
+    "junit.xml": "74668d2dc27e1fc8d79c9de94dab82163513cd4895641a9bcc5891e60f7b9ad7",
+    "raw.log": "71695e071c63a4ef5177343666bcb6e04ee1a439cf3df028f3807c57390fa9b3",
+    "step": "f6c4a655b9505cda45ebfa741356896f530912536f3c71c6c3874a98de458211"
+  },
+  "scope": "forward training and evaluation diagnostics, no gradient or optimizer parity claim"
+}
