@@ -143,5 +143,35 @@
   "train_changes": [
     "CUDA selective log-softmax backward",
     "Drop unsupervised prefix positions only at output projection"
-  ]
+  ],
+  "separate_inference": {
+    "step": "328070.0",
+    "gpus": 1,
+    "counts": {
+      "num_prompt_tokens": 373,
+      "num_generated_tokens": 27,
+      "num_samples": 1
+    },
+    "matches_native_counts": true,
+    "text_compared": false,
+    "generation": {
+      "params": 730,
+      "device": "cuda:0",
+      "input_shape": [
+        1,
+        373
+      ],
+      "shape": [
+        1,
+        400
+      ],
+      "fallback": 0
+    },
+    "sha256": {
+      "report.json": "90cebf97bbc19cbd18578df41b44b86f7ca49f9bf3bd41bb3059d2351a8c9338",
+      "step-full.txt": "3ef5186f470fbf6ea523fea1f6ff29f1f25753332213f003364e316fa8aaf57a",
+      "candidate.log": "b2bb5d091cb8ccf0dffefebff2eabd53db55b05714e72e6866c4eddb45957579",
+      "generation.jsonl": "0de3f1dff002661981f2d26de52b4d62c22346167dd99f51ee95830905a264a1"
+    }
+  }
 }
