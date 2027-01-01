@@ -1,0 +1,247 @@
+{
+  "diagnostic_only": true,
+  "reference": "316013.0",
+  "capture": {
+    "step": "327904.0",
+    "gpus": 1,
+    "diagnostic_only": true,
+    "exit": 1,
+    "matched_prefix": 12,
+    "candidate_length": 30,
+    "fallback": 0,
+    "position": 42,
+    "first_layer": {
+      "input_key_equal": true,
+      "cos_equal": true,
+      "sin_equal": true,
+      "second_output_equals_unrotated_input": true,
+      "changed_entries": 189,
+      "max_abs": 5.640625,
+      "next_step_retains_second_write": true
+    },
+    "forward_calls": [
+      {
+        "step": 2,
+        "call": 2,
+        "inputs": {
+          "positions": [
+            42.0,
+            42.0,
+            42.0
+          ]
+        },
+        "thread": "MainThread",
+        "stack": [
+          [
+            "core.py",
+            "run_busy_loop",
+            1419
+          ],
+          [
+            "core.py",
+            "_process_engine_step",
+            1472
+          ],
+          [
+            "core.py",
+            "step_with_batch_queue",
+            668
+          ],
+          [
+            "uniproc_executor.py",
+            "execute_model",
+            122
+          ],
+          [
+            "uniproc_executor.py",
+            "collective_rpc",
+            109
+          ],
+          [
+            "serial_utils.py",
+            "run_method",
+            510
+          ],
+          [
+            "worker_base.py",
+            "execute_model",
+            375
+          ],
+          [
+            "grad.py",
+            "wrapped",
+            34
+          ],
+          [
+            "gpu_worker.py",
+            "execute_model",
+            1170
+          ],
+          [
+            "grad.py",
+            "wrapped",
+            34
+          ],
+          [
+            "model_runner.py",
+            "execute_model",
+            1776
+          ],
+          [
+            "nn_frontend.py",
+            "module_call",
+            50
+          ],
+          [
+            "module.py",
+            "__call__",
+            262
+          ],
+          [
+            "graph_replay.py",
+            "__call__",
+            914
+          ],
+          [
+            "nn_frontend.py",
+            "module_call",
+            50
+          ],
+          [
+            "padworker.py",
+            "run",
+            159
+          ],
+          [
+            "decode.py",
+            "record",
+            64
+          ]
+        ]
+      },
+      {
+        "step": 2,
+        "call": 3,
+        "inputs": {
+          "positions": [
+            42.0,
+            42.0,
+            42.0
+          ]
+        },
+        "thread": "MainThread",
+        "stack": [
+          [
+            "core.py",
+            "_process_engine_step",
+            1472
+          ],
+          [
+            "core.py",
+            "step_with_batch_queue",
+            668
+          ],
+          [
+            "uniproc_executor.py",
+            "execute_model",
+            122
+          ],
+          [
+            "uniproc_executor.py",
+            "collective_rpc",
+            109
+          ],
+          [
+            "serial_utils.py",
+            "run_method",
+            510
+          ],
+          [
+            "worker_base.py",
+            "execute_model",
+            375
+          ],
+          [
+            "grad.py",
+            "wrapped",
+            34
+          ],
+          [
+            "gpu_worker.py",
+            "execute_model",
+            1170
+          ],
+          [
+            "grad.py",
+            "wrapped",
+            34
+          ],
+          [
+            "model_runner.py",
+            "execute_model",
+            1776
+          ],
+          [
+            "nn_frontend.py",
+            "module_call",
+            50
+          ],
+          [
+            "module.py",
+            "__call__",
+            262
+          ],
+          [
+            "graph_replay.py",
+            "__call__",
+            918
+          ],
+          [
+            "graph_replay.py",
+            "_capture_now",
+            576
+          ],
+          [
+            "nn_frontend.py",
+            "module_call",
+            50
+          ],
+          [
+            "padworker.py",
+            "run",
+            159
+          ],
+          [
+            "decode.py",
+            "record",
+            64
+          ]
+        ]
+      }
+    ]
+  },
+  "eager": {
+    "step": "327989.0",
+    "gpus": 1,
+    "flags": {
+      "enforce_eager": true,
+      "prior": 1,
+      "current": 0
+    },
+    "exit": 1,
+    "matched_prefix": 17,
+    "candidate_length": 27,
+    "cap": 30,
+    "original_cap": 64,
+    "fallback": 0,
+    "positions": [
+      41.0,
+      42.0,
+      43.0,
+      44.0
+    ],
+    "prefix_checks": 16,
+    "changed_prefixes": 0,
+    "assertion_passed": false
+  }
+}
