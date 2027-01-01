@@ -1,0 +1,231 @@
+{
+  "node": "tests/train/test_freeze.py::test_lora_vit",
+  "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "source_after": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "backend": "jittor",
+  "model": "Qwen/Qwen2-VL-7B-Instruct",
+  "jittor": "2.0.2",
+  "transformers": "5.13.0",
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "workers": 1,
+  "loader_sha256": "b87620bf6ce9deac99bec8561d9daf7e7e7018397d49e9dd2cd989d32507c238",
+  "train": {
+    "tensors": 986,
+    "parameters": 8296618496,
+    "trainable": 5242880,
+    "devices": [
+      "cuda:0",
+      "cuda:1"
+    ]
+  },
+  "samples": [
+    38,
+    2
+  ],
+  "steps": 5,
+  "checkpoint": {
+    "trainer_state.json": "310764fe46d4bfb64671de3d9e03a96ce853de2a7a4105bab26bb9aa212219c2",
+    "args.json": "b9998ef0cae64c087581640d17248e20f42cdb559eb48ebdf1b1a201406b5c73",
+    "adapter_config.json": "4be64fe473b1aa69a7cc3cbfc871bad3105bb907987d5a11fac43c412a6e0fbc",
+    "adapter_model.safetensors": "be3d3965eaf7e4462fb4698f0a823c053c317ae6818373f9f8c09b85a22b2a83"
+  },
+  "exit": 0,
+  "image_read_records": {
+    "native": 1,
+    "candidate": 21,
+    "candidate_trace_matches_327606": true,
+    "native_trace_complete": false
+  },
+  "step_id": "327884.0",
+  "gpu": "2 x RTX 4090",
+  "peak_sampled_mib": [
+    21528,
+    11988
+  ],
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "trainable_visual_lora_tensors": 256,
+  "updates": [
+    {
+      "step": 1,
+      "gradient": {
+        "missing": 0,
+        "nonzero_tensors": 128,
+        "nonzero_elements": 2949120
+      },
+      "updates": {
+        "lora_A": 128,
+        "lora_B": 128
+      },
+      "from_initial": {
+        "lora_A": 128,
+        "lora_B": 128
+      },
+      "exp_avg": {
+        "missing": 0,
+        "nonzero_tensors": 128,
+        "nonzero_elements": 2949120
+      },
+      "exp_avg_sq": {
+        "missing": 0,
+        "nonzero_tensors": 128,
+        "nonzero_elements": 2949018
+      }
+    },
+    {
+      "step": 2,
+      "gradient": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242880
+      },
+      "updates": {
+        "lora_A": 128,
+        "lora_B": 128
+      },
+      "from_initial": {
+        "lora_A": 128,
+        "lora_B": 128
+      },
+      "exp_avg": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242879
+      },
+      "exp_avg_sq": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242606
+      }
+    },
+    {
+      "step": 3,
+      "gradient": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242880
+      },
+      "updates": {
+        "lora_A": 128,
+        "lora_B": 128
+      },
+      "from_initial": {
+        "lora_A": 128,
+        "lora_B": 128
+      },
+      "exp_avg": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242880
+      },
+      "exp_avg_sq": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242686
+      }
+    },
+    {
+      "step": 4,
+      "gradient": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242880
+      },
+      "updates": {
+        "lora_A": 128,
+        "lora_B": 128
+      },
+      "from_initial": {
+        "lora_A": 128,
+        "lora_B": 128
+      },
+      "exp_avg": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242880
+      },
+      "exp_avg_sq": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242748
+      }
+    },
+    {
+      "step": 5,
+      "gradient": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242864
+      },
+      "updates": {
+        "lora_A": 128,
+        "lora_B": 128
+      },
+      "from_initial": {
+        "lora_A": 128,
+        "lora_B": 128
+      },
+      "exp_avg": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242880
+      },
+      "exp_avg_sq": {
+        "missing": 0,
+        "nonzero_tensors": 256,
+        "nonzero_elements": 5242775
+      }
+    }
+  ],
+  "logged": [
+    {
+      "global_step/max_steps": "1/5",
+      "loss": "7.416",
+      "grad_norm": "0.9049",
+      "token_acc": "0.04531"
+    },
+    {
+      "global_step/max_steps": "5/5",
+      "loss": "7.73",
+      "grad_norm": "1.507",
+      "token_acc": "0.07279"
+    }
+  ],
+  "native": {
+    "step_id": "324801.0",
+    "gpu": "1 x RTX 4090",
+    "logged": [
+      {
+        "global_step/max_steps": "1/5",
+        "loss": "2.416",
+        "grad_norm": "10.77",
+        "token_acc": "0.5068"
+      },
+      {
+        "global_step/max_steps": "5/5",
+        "loss": "1.016",
+        "grad_norm": "0",
+        "token_acc": "0.6965"
+      }
+    ],
+    "adapter_sha256": "ef873146911d009ef23fae4fd52b91a450dcd00adeab15938c59ed20328c3e1c"
+  },
+  "same_adapter_bytes_as_327606": false,
+  "limits": "Execution only. The compatibility loader defers prefetch for one worker. Native and candidate GPU counts differ. Loss and gradient norms differ. No aligned batch, gradient, optimizer or resume claim.",
+  "sha256": {
+    "receipt.json": "20c75efd8f9c2d8599b6ad1fd2e78bbcd42a944e818a26c48329dbfb606380cb",
+    "junit.xml": "fea4cb77af7f565a22eb5c9419baafc0ea73d2c3d0749401a846a99e7801af1a",
+    "memory.csv": "81a815d857008abbe593e5c5410adf04598f564d694d7e1db9cfe07db727000d",
+    "raw.log": "6acc57b7c4e87fcfc59e584c4341fe8705453dffe2eca58c0520292cc76b3915",
+    "post-1.json": "d81ac062e6326d82266f3992edf847690e4b0dd77b60babdf5b2500d4b1a9e07",
+    "post-2.json": "0e2e8d4eac606034be442f5846cc45af80b4c3a969ecfbed05be1ef90cf9cad2",
+    "post-3.json": "244665c1e7302a65439f431a6f8b78bbdf3192f410de6ea6d71f049f30a35613",
+    "post-4.json": "f25b315c8cb63d01cf74838d262422d68848f24a6721658d5d46efd1042180f1",
+    "post-5.json": "3db89a6bbe4d853918c2ad1b17cd5c1eee933744e1774b4037a1917f251e0d20",
+    "pre-1.json": "f8e390afb2762e0f323965b07b5e218585fae079585b47c7177bcb467a5c5e6d",
+    "pre-2.json": "d4195fad9633493a03f6fd58013afad4d85fa1b08fa0584403232ffcea5c33c8",
+    "pre-3.json": "83d553baa4c9279acea7e7e203f91557683e53a798d2a2e5063cd31e16c418e3",
+    "pre-4.json": "8fb4d437b565d590018223210152aa112bd47dce92505b0a415de920bf3b9f15",
+    "pre-5.json": "2900c080648f3b8333dda9eec84370a211b6ef028a8ee26638b35c11804470ee"
+  }
+}

@@ -62,6 +62,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [两步对比](../support/evidence/grpo-minimal-327685.json) · 原生 246821.0 和候选 327685.0 各使用两张 RTX 4090，在不同兼容修复下通过 pytest。候选两个进程的后端回退均为零。保存的 336 个适配器张量逐项一致。两端两步的奖励、损失和梯度范数均为零，最终 672 个 AdamW 矩张量也全零。生成长度和同一推理请求的回答有差异，数值对齐及非零更新仍未验证。
 
+<a id="freeze-lora-vit-327884"></a>
+
+### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit · 327884.0
+
+[候选 327884.0](../support/evidence/freeze-lora-vit-327884.json) 使用两张 RTX 4090，数据加载器以单工作线程延迟预取，通过 pytest，后端回退为零。5 步中每步均观测到全部 256 个视觉 LoRA 张量更新，梯度及 AdamW 两组矩均为有限值，已保存适配器。第 1 和第 5 步日志的损失为 7.416 和 7.73，[原生 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) 单卡对应值为 2.416 和 1.016。原生回执仅记录 1 次图像读取，候选记录 21 次。批次顺序、数值对齐及恢复能力仍待验证。
+
 <a id="freeze-lora-vit-327606"></a>
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit

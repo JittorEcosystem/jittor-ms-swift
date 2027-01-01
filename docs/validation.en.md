@@ -62,6 +62,12 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [Two-step comparison](../support/evidence/grpo-minimal-327685.json) · Native 246821.0 and candidate 327685.0 passed pytest with different runtime fixes on two RTX 4090 GPUs each. Both candidate ranks reported zero backend fallbacks. All 336 saved adapter tensors matched. Both runs had zero rewards, losses and gradient norms throughout, and all 672 final AdamW moment tensors were zero. Completion lengths and the answer to the same inference prompt differed. Numerical and nonzero training agreement remain open.
 
+<a id="freeze-lora-vit-327884"></a>
+
+### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit · 327884.0
+
+[Candidate 327884.0](../support/evidence/freeze-lora-vit-327884.json) passed pytest on two RTX 4090 GPUs with zero backend fallbacks. The loader used one worker with deferred prefetch. At each of five steps all 256 visual LoRA tensors changed and had finite gradients and both AdamW moments. The adapter was saved. Logged losses at steps 1 and 5 were 7.416 and 7.73. [Native 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) on one GPU logged 2.416 and 1.016. The native receipt recorded one image read and the candidate recorded 21. Batch order, numerical agreement and resume behavior remain unverified.
+
 <a id="freeze-lora-vit-327606"></a>
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit
