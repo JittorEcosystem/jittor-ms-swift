@@ -435,6 +435,7 @@
         "tests/test_align/test_vllm_vlm.py::test_glm4v",
         "tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2",
         "tests/test_align/test_vllm_vlm.py::test_deepseek_ocr",
+        "tests/test_align/test_vllm_vlm.py::test_paddleocr_vl",
         "tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl",
         "tests/eval/test_eval.py::test_eval_mllm"
       ]

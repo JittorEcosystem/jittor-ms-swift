@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 389 | 281 | 108 | 286 | 146 | 11 | 33 |
+| 634 | 390 | 282 | 108 | 286 | 146 | 11 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -870,7 +870,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_vllm_vlm.py::test_deepseek_ocr` · [复核证据](../support/evidence/cuda-unit-300951.md)
 <a id="paddle-316020"></a>
 
-- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [复核证据](../support/evidence/cuda-unit-301155.md) · 原生功能对照，文本有差异 `306565.0` · 对照 316013.0 / 316020.0 在第 18 个词元分歧，候选前缀检查失败。316285.0 / 316278.0 的视觉首差在位置插值。316452.0 嵌入已对齐，首个 LayerNorm 仍有差异。317167.0 归一化和 QKV 已对齐，首差移至注意力输出。 · [328022.0 / 327989.0](../support/evidence/paddle-matched-328022.json) 在 vLLM 0.29.0 下全部 27 个词元一致，最大分数差 0.21875。两端均未通过旧版 30 词元检查。
+- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [复核证据](../support/evidence/cuda-unit-301155.md) · 原生功能对照，文本有差异 `306565.0` · 对照 316013.0 / 316020.0 在第 18 个词元分歧，候选前缀检查失败。316285.0 / 316278.0 的视觉首差在位置插值。316452.0 嵌入已对齐，首个 LayerNorm 仍有差异。317167.0 归一化和 QKV 已对齐，首差移至注意力输出。 · [328022.0 / 327989.0](../support/evidence/paddle-matched-328022.json) 在 vLLM 0.29.0 下全部 27 个词元一致，最大分数差 0.21875。两端均未通过旧版 30 词元检查。 · [328155.0](../support/evidence/paddle-official-328155.json) 通过上限 64 的官方请求，30 个词元和停止位置与 306565.0 一致。两端均未描述猫，仅验收 L1。
 - `tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2` · [复核证据](../support/evidence/cuda-unit-304709.md)
 - `tests/app/test_app.py::test_lora` · [复核证据](../support/evidence/cuda-unit-306572.md)
 - `tests/deploy/test_logprobs.py::test_vllm_origin` · [复核证据](../support/evidence/cuda-unit-306856.md)

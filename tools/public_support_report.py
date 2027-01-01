@@ -586,7 +586,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{offload_label_315396}]({validation}#offload-315396)'
     offload_label_315450 = 'Qwen2.5-Omni · adapted functional pass, scores differ' if english else 'Qwen2.5-Omni · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_315450}]({validation}#offload-315450)'
-    paddle_label = 'PaddleOCR-VL · 27 tokens match on vLLM 0.29, scores differ' if english else 'PaddleOCR-VL · vLLM 0.29 下 27 个词元一致，分数有差异'
+    paddle_label = 'PaddleOCR-VL · official L1, 30 tokens match' if english else 'PaddleOCR-VL · 官方 L1，30 个词元一致'
     cuda_cell += f'<br>[{paddle_label}]({validation}#paddle-316020)'
     offload_label_315681 = 'Qwen2-Audio · adapted functional pass, scores differ' if english else 'Qwen2-Audio · 修复配置功能通过，分数有差异'
     cuda_cell += f'<br>[{offload_label_315681}]({validation}#offload-315681)'
@@ -2724,6 +2724,15 @@ def unit_lines(registry,lock,english):
                 raise ValueError('Review matched PaddleOCR-VL diagnostics')
             lines[-1] += (' · [328022.0 / 327989.0](../support/evidence/paddle-matched-328022.json) matched all 27 tokens on vLLM 0.29.0. The maximum score difference was 0.21875. Both failed the older 30-token check.'
                           if english else ' · [328022.0 / 327989.0](../support/evidence/paddle-matched-328022.json) 在 vLLM 0.29.0 下全部 27 个词元一致，最大分数差 0.21875。两端均未通过旧版 30 词元检查。')
+            official = json.loads((ROOT / 'support/evidence/paddle-official-328155.json').read_text())
+            if (official['node'] != record['nodeid'] or official['source_sha256'] != control['source_sha256']
+                    or official['native'] != control['step'] or official['limit'] != 64
+                    or official['generated'] != 30 or not official['equal_generated_ids']
+                    or not official['equal_text'] or not official['worker_stopped']
+                    or official['parent_and_worker_fallback'] or official['numerical_credit']):
+                raise ValueError('Review PaddleOCR-VL official stopping and worker evidence')
+            lines[-1] += (' · [328155.0](../support/evidence/paddle-official-328155.json) passed the official request with limit 64. All 30 tokens and the stop matched 306565.0. Both responses omitted the cat. L1 only.'
+                          if english else ' · [328155.0](../support/evidence/paddle-official-328155.json) 通过上限 64 的官方请求，30 个词元和停止位置与 306565.0 一致。两端均未描述猫，仅验收 L1。')
     for record in unit['additional_cuda_l2']:
         evidence = record['evidence']
         if english and evidence.endswith('.md'):

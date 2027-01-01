@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 389 | 281 | 108 | 286 | 146 | 11 | 33 |
+| 634 | 390 | 282 | 108 | 286 | 146 | 11 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -870,7 +870,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_vllm_vlm.py::test_deepseek_ocr` · [Reviewed evidence](../support/evidence/cuda-unit-300951.en.md)
 <a id="paddle-316020"></a>
 
-- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [Reviewed evidence](../support/evidence/cuda-unit-301155.en.md) · Native control only, text differs `306565.0` · Probe 316013.0 / 316020.0 diverged at token 18. The candidate prefix check failed. In 316285.0 / 316278.0 the first visual difference was position interpolation. In 316452.0 embeddings matched and the first LayerNorm differed. In 317167.0 normalization and QKV matched. The first mismatch was the attention output. · [328022.0 / 327989.0](../support/evidence/paddle-matched-328022.json) matched all 27 tokens on vLLM 0.29.0. The maximum score difference was 0.21875. Both failed the older 30-token check.
+- `tests/test_align/test_vllm_vlm.py::test_paddleocr_vl` · [Reviewed evidence](../support/evidence/cuda-unit-301155.en.md) · Native control only, text differs `306565.0` · Probe 316013.0 / 316020.0 diverged at token 18. The candidate prefix check failed. In 316285.0 / 316278.0 the first visual difference was position interpolation. In 316452.0 embeddings matched and the first LayerNorm differed. In 317167.0 normalization and QKV matched. The first mismatch was the attention output. · [328022.0 / 327989.0](../support/evidence/paddle-matched-328022.json) matched all 27 tokens on vLLM 0.29.0. The maximum score difference was 0.21875. Both failed the older 30-token check. · [328155.0](../support/evidence/paddle-official-328155.json) passed the official request with limit 64. All 30 tokens and the stop matched 306565.0. Both responses omitted the cat. L1 only.
 - `tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2` · [Reviewed evidence](../support/evidence/cuda-unit-304709.en.md)
 - `tests/app/test_app.py::test_lora` · [Reviewed evidence](../support/evidence/cuda-unit-306572.en.md)
 - `tests/deploy/test_logprobs.py::test_vllm_origin` · [Reviewed evidence](../support/evidence/cuda-unit-306856.en.md)
