@@ -1,5 +1,5 @@
 {
-  "scope": "CUDA L1 execution with a candidate-side KL pairing adjustment. No full acceptance credit.",
+  "scope": "CUDA L1 execution with the same singleton KL pairing fix in both training pipelines. No full acceptance credit.",
   "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
   "node": "tests/train/test_kto.py::test_mllm",
   "source_sha256": "02472c6fce42e641cf8fa9b0fc54c3e0752da6b86bc0440164637e2160827312",
@@ -12,7 +12,8 @@
     "runtime": "PyTorch",
     "pytest_passed": 1,
     "junit_sha256": "7fb5fa0290139a1ac4b611f6077e20f81578a989231d1aa13548a947a490214c",
-    "retained": "Source digest, placement, oracle console, file inventory and JUnit. No paired gradient or optimizer tensors."
+    "retained": "Source digest, placement, oracle console, file inventory and JUnit. No paired gradient or optimizer tensors.",
+    "swift_commit": "4a9243e491b9f65fdc20c33acda5a9e15b70d787"
   },
   "candidate": {
     "step": "328009.0",
@@ -123,7 +124,22 @@
   },
   "previous_attempt": "327674.0 ran out of GPU memory after four updates. 328009.0 used bounded backward recomputation.",
   "limits": [
-    "Identical KL pairing across backends is unverified.",
+    "Native records do not identify the actual sampled KL counterpart or the input tensors seen at runtime.",
     "L2 numerical and L3 training-state parity remain open. No L4 performance claim."
-  ]
+  ],
+  "shared_source_check": {
+    "singleton_fix_commit": "2b676135c9c88bf0f034e55cabd96d2461f9b80e",
+    "method": "Compared the four SHA-256 digests recorded by the native job with the candidate source reconstructed from the pinned upstream tree and the recorded Swift patch. The dataset digests compare the native fixture requirements with the candidate staging log.",
+    "sha256": {
+      "tests/train/test_kto.py": "02472c6fce42e641cf8fa9b0fc54c3e0752da6b86bc0440164637e2160827312",
+      "swift/pipelines/train/kto.py": "a97d59067e9d61547232541d437f411c81f9ac7ba2e777be96494d6b97df8096",
+      "swift/pipelines/train/rlhf.py": "bf1350ebe0a6772fea57b38e548f3fab187980f7861f6b024261b09ae5cdadce",
+      "swift/pipelines/train/sft.py": "cf2a960fcc92967203ff027324ac7f69abdd1a6aac5bb072f5b2f4e82bd79b7d"
+    },
+    "parquet_sha256": [
+      "f3f3a307b4c41829be4a12f10a4ef14784c7c5624b24f0a7b0841dd42d48ffa4",
+      "e76a62b2f656a89eae48349efea7fdf17a8a3773fa4dd3885593b43f22d42784"
+    ],
+    "scope": "The source trees differ outside these files, including vLLM video metadata and sequence classification logic in the Qwen template."
+  }
 }

@@ -90,7 +90,7 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_kto.py::test_mllm
 
-[CUDA evidence](../support/evidence/kto-mllm-328009.json) · Native 250949.0 and candidate 328009.0 each passed pytest on one RTX 4090. The candidate paired the single validation example with a different training response for KL evaluation. It used fixed-order vocabulary sums and recomputed gradients in blocks of up to 128 sequence positions. It completed 13 updates, saved checkpoints at 5, 10 and 13, merged LoRA and produced one nonempty response with zero backend fallbacks. All 30 checkpoint files retained their hashes through the merge. L1 covers this adjusted run only. The native KL pair, gradients and optimizer states remain unverified for L2 and L3.
+[CUDA evidence](../support/evidence/kto-mllm-328009.json) · Native 250949.0 and candidate 328009.0 each passed pytest on one RTX 4090. The native job recorded matching SHA-256 digests for the test and the KTO, RLHF and SFT pipelines. Both runs used the same code to pair the single validation example with a different training response. The candidate used fixed-order vocabulary sums and recomputed gradients in blocks of up to 128 sequence positions. It completed 13 updates, saved checkpoints at 5, 10 and 13, merged LoRA and produced one nonempty response with zero backend fallbacks. All 30 checkpoint files retained their hashes through the merge. L1 covers this adjusted run only. The native KL pair, gradients and optimizer states remain unverified for L2 and L3.
 
 <a id="hf-dpo-327297"></a>
 
