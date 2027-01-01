@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 379 | 271 | 108 | 279 | 143 | 10 | 33 |
+| 634 | 380 | 272 | 108 | 280 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -548,7 +548,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 279 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 280 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -846,6 +846,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_llm.py::test_telechat2` · [Reviewed evidence](../support/evidence/e-astra2-telechat2-profile-20261219.en.en.md)
 - `tests/test_align/test_template/test_llm.py::test_minicpm` · [Reviewed evidence](../support/evidence/e-astra3-minicpm4-profile-20261217.en.en.md)
 - `tests/deploy/test_dataset.py::test_vllm_origin` · [Reviewed evidence](../support/evidence/cuda-unit-324807.en.md)
+- `tests/test_align/test_padding_side.py::test_mllm` · [Reviewed evidence](../support/evidence/cuda-unit-325251.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1039,7 +1040,7 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 
 [Regular and streaming requests on each backend](../support/evidence/deploy-request-modes-306867.json) returned the same 21 tokens. Relative scores ruled out a common shift followed by FP32 rounding at 20 positions on native PyTorch and 18 on Jittor, including the first position on both. The streaming request also set `top_k=20` and `top_p=0.8`, so this comparison cannot isolate the effect of streaming.
 
-[Qwen2-VL padding comparison](../support/evidence/padding-mllm-282726.json) counts identical responses across five pairs of inference settings, each with 20 examples. Native pytest passed in 282726.0 with counts of 17, 15, 17, 16 and 16. Jittor 283017.0 crashed during inference after saving the left-padding checkpoint. Four separate runs using the left and right checkpoints yielded 16, 18, 18, 16 and 18 matches. These counts measure consistency within each backend. Jittor pytest and numerical alignment remain unverified.
+[Qwen2-VL padding comparison](../support/evidence/padding-mllm-282726.json) counts identical responses across five pairs of inference settings, each with 20 examples. Native pytest passed in 282726.0 with counts of 17, 15, 17, 16 and 16. Jittor 283017.0 crashed during inference after saving the left-padding checkpoint. Four separate runs using the left and right checkpoints yielded 16, 18, 18, 16 and 18 matches. These counts measure consistency within each backend. The [complete Jittor pytest 325251.0](../support/evidence/cuda-unit-325251.en.md) subsequently passed with counts of 14, 15, 20, 15 and 14. Numerical parity remains unverified.
 
 [Padding checkpoint comparison](../support/evidence/padding-mllm-deltas-283471.json) · All four step-124 adapters used seed 42. Across 196 LoRA updates, cosine similarity between left and right padding was 0.9753 for PyTorch and 0.9750 for Jittor. With padding matched across backends, it was 0.0152 for both sides. The saved weights differed before inference. The printed 147-token example and labels matched across runs. The full first batch was not recorded. Both isolated CPU constructors produced identical initial A matrices for all 196 modules. The original training-time initialization remains unverified.
 
@@ -1189,7 +1190,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 279, L2 143, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 280, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

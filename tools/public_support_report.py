@@ -1108,10 +1108,34 @@ def verify_dataset_deployment(inventory):
             raise ValueError('Check vLLM batch responses and worker fallback evidence')
 
 
+def verify_padding_mllm(lock, inventory):
+    evidence = ROOT / 'support/evidence'
+    run = json.loads((evidence / 'padding-mllm-325251.json').read_text())
+    old = json.loads((evidence / 'padding-mllm-282726.json').read_text())
+    source = ROOT / 'upstream/snapshot/tests/test_align/test_padding_side.py'
+    rows = [mode['responses_sha256'] for mode in run['modes']]
+    counts = [sum(a == b for a, b in zip(rows[i], rows[j], strict=True))
+              for i, j in old['pairs_zero_based']]
+    if not (run['node'] == old['nodeid'] in inventory['groups']['B']['cuda']
+            and run['upstream_commit'] == lock['commit']
+            and run['source_sha256'] == old['source_sha256'] == hashlib.sha256(source.read_bytes()).hexdigest()
+            and run['native_step'] == '282726.0' and old['native_pytest_passed']
+            and run['step'] == '325251.0' and run['pytest_passed'] == 1
+            and run['gpus'] == 1 and run['gpu'] == 'RTX 4090' and run['fallback'] == [0, 0]
+            and run['model'] == old['model'] and run['batch_sizes'] == [1, 16, 1, 16]
+            and len(rows) == 4 and all(len(row) == 20 for row in rows)
+            and counts == run['comparison']['counts'] and run['native_equal'] == old['native_equal_responses']
+            and run['eval_steps'] == [100, 124] and set(run['checkpoints']) == {'left', 'right'}
+            and all(side['updates'][kind]['changed'] == side['updates'][kind]['tensors'] == 196
+                    for side in run['checkpoints'].values() for kind in ('A', 'B'))):
+        raise ValueError('Check Qwen2-VL padding pytest, adapters and response counts')
+
+
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_realworldqa(lock, data)
     verify_dataset_deployment(data)
+    verify_padding_mllm(lock, data)
     mpo = json.loads((ROOT / 'support/evidence/mpo-video-324100.json').read_text())
     video_source = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_video.py'
     if not (mpo['node'] == 'tests/test_align/test_template/test_video.py::test_internvl2_5_mpo'
@@ -2591,11 +2615,11 @@ def unit_lines(registry,lock,english):
                'Native pytest passed in 282726.0 with counts of 17, 15, 17, 16 and 16. '
                'Jittor 283017.0 crashed during inference after saving the left-padding checkpoint. '
                'Four separate runs using the left and right checkpoints yielded 16, 18, 18, 16 and 18 matches. '
-               'These counts measure consistency within each backend. Jittor pytest and numerical alignment remain unverified.'
+               'These counts measure consistency within each backend. The [complete Jittor pytest 325251.0](../support/evidence/cuda-unit-325251.en.md) subsequently passed with counts of 14, 15, 20, 15 and 14. Numerical parity remains unverified.'
                if english else '[Qwen2-VL 填充方式对照](../support/evidence/padding-mllm-282726.json)按原例顺序统计五组推理设置之间的回复一致数，每组 20 条。'
                '原生 282726.0 通过 pytest，一致数为 17、15、17、16、16。Jittor 283017.0 保存左填充检查点后在推理时崩溃。'
                '复用左右填充检查点的四次独立推理得到 16、18、18、16、18。'
-               '这些计数衡量各后端内部的回复一致性。Jittor 完整 pytest 和跨后端数值对齐仍待验证。'), '']
+               '这些计数衡量各后端内部的回复一致性。[Jittor 完整 pytest 325251.0](../support/evidence/cuda-unit-325251.md) 后续通过，一致数为 14、15、20、15、14。跨后端数值对齐仍待验证。'), '']
     lines += [('[Padding checkpoint comparison](../support/evidence/padding-mllm-deltas-283471.json) · All four step-124 adapters used seed 42. '
                'Across 196 LoRA updates, cosine similarity between left and right padding was 0.9753 for PyTorch and 0.9750 for Jittor. '
                'With padding matched across backends, it was 0.0152 for both sides. '

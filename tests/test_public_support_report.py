@@ -106,7 +106,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 379 | 271 | 108 | {l1} | 143 | 10 | 33 |' in summary
+        assert f'| 634 | 380 | 272 | 108 | {l1} | 143 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -167,9 +167,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '271/634' in cuda_cell
+        assert '272/634' in cuda_cell
         assert f'L1 {l1} · L2 143 · L3 10 · L4 33' in cuda_cell
-        assert '379/634' in cuda_cell
+        assert '380/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -1298,6 +1298,21 @@ def test_padding_side_native_pass_and_resumed_inference_stay_separate():
         run = runs[step]
         assert run['checkpoint_step'] == training and run['batch'] == size
         assert run['count'] == evidence['denominator'] == 20 and run['fallback_at_receipt'] == 0
+
+
+def test_padding_mllm_complete_candidate_run():
+    import json
+
+    data = json.loads((ROOT / 'support/evidence/padding-mllm-325251.json').read_text())
+    assert data['node'] == 'tests/test_align/test_padding_side.py::test_mllm'
+    assert data['comparison']['counts'] == [14, 15, 20, 15, 14]
+    assert data['comparison']['equals_label'] == [[1, 17]] * 4
+    assert data['logged_steps'] == [1, *range(5, 121, 5)]
+    for side in ('left', 'right'):
+        assert data['candidate'][side]['epoch'] == data['native'][side]['epoch'] == [1.0]
+        assert data['max_absolute_printed_diff'][side]['learning_rate'] == 0
+        checkpoint = data['checkpoints'][side]
+        assert checkpoint['sha256_100'] != checkpoint['sha256_124']
 
 
 def test_gpt_oss_original_rms_forward_comparison():
