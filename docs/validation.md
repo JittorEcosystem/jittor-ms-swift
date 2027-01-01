@@ -56,6 +56,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [CUDA 替代配置](../support/evidence/packing-327240.md) · 两端均完成 21 次更新、LoRA 合并及 11 条推理。7B 原例仍待验收。
 
+<a id="grpo-vl-native-328120"></a>
+
+### Qwen2-VL-2B-Instruct · tests/train/test_grpo.py::test_mllm_pt
+
+[原生 328120.0](../support/evidence/grpo-vl-native-328120.json) 在两张 RTX 4090 上通过 pytest。加载检查点时保留推理列过滤，缓存解码采用模型生成的位置索引，长度从 517 变为 1。完成 100 步，末检查点推理返回图像描述。21 次日志的奖励和梯度范数均为零，第 50 和第 100 步模型文件相同，优化器文件不同。尚未证实有效学习或与 Jittor 对齐。
+
 <a id="grpo-minimal-327685"></a>
 
 ### Qwen2-0.5B · tests/train/test_grpo.py::test_grpo_minimal

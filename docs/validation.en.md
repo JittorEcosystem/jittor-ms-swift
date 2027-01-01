@@ -56,6 +56,12 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [CUDA substitution](../support/evidence/packing-327240.en.md) · Both backends completed 21 updates, LoRA merging and 11 inference samples. The 7B case remains open.
 
+<a id="grpo-vl-native-328120"></a>
+
+### Qwen2-VL-2B-Instruct · tests/train/test_grpo.py::test_mllm_pt
+
+[Native 328120.0](../support/evidence/grpo-vl-native-328120.json) passed pytest on two RTX 4090 GPUs. The run preserved inference column filtering and used model-generated positions for cached decoding. Position length went from 517 to 1. All 100 steps ran and checkpoint inference returned an image description. All 21 logged rewards and gradient norms were zero. The model files at steps 50 and 100 were identical. The optimizer files differed. Learning and Jittor agreement remain unverified.
+
 <a id="grpo-minimal-327685"></a>
 
 ### Qwen2-0.5B · tests/train/test_grpo.py::test_grpo_minimal

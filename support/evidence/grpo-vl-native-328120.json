@@ -1,0 +1,89 @@
+{
+  "node": "tests/train/test_grpo.py::test_mllm_pt",
+  "step": "328120.0",
+  "devices": "2 x RTX 4090",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "ebe51121822f0b2590c30df7928ae7d9a61159f07a285dab97c5791059d20f09",
+  "backend": "native PyTorch 2.11.0+cu130",
+  "transformers": "4.56.2",
+  "trl": "0.26.2",
+  "qwen_vl_utils": "0.0.11",
+  "model": "Qwen/Qwen2-VL-2B-Instruct",
+  "dataset": "modelscope/coco_2014_caption:validation#100",
+  "tuner_type": "full",
+  "max_completion_length": 4096,
+  "num_generations": 2,
+  "pytest_passed": 1,
+  "steps": 100,
+  "peak_bytes": [
+    8022660608,
+    11395474944
+  ],
+  "logged_steps": [
+    1,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100
+  ],
+  "nonzero_logged_gradient_norms": 0,
+  "nonzero_logged_rewards": 0,
+  "answers": 1,
+  "checkpoint_sha256": {
+    "checkpoint-100": {
+      "model.safetensors": "8467351968202a320c86bc5d2b84217a331fb8488a33be660ea0ee5127ff7c98",
+      "optimizer.pt": "aa2524e30c3892d301a4dc5e5ac01fcdb8be24685aa2dcbe337be07619a5cdb4",
+      "trainer_state.json": "3cffc55599d0a46ad859cafee230edc0f00f006fe5a6e7cd50a295ad739a10ce"
+    },
+    "checkpoint-50": {
+      "model.safetensors": "8467351968202a320c86bc5d2b84217a331fb8488a33be660ea0ee5127ff7c98",
+      "optimizer.pt": "bb368987327e82e568caf67b257613422d72d5e2f5b926320258fc051d392d01",
+      "trainer_state.json": "0db7bfb23ce93d42ed8cf85834e0eaaa5ae8669bbc007f7136eefc6b143f7de3"
+    }
+  },
+  "scope": "Modified native reference only. Matching model files at steps 50 and 100 do not establish training progress. Optimizer file hash differences alone cannot identify a numerical update.",
+  "changes": [
+    "Preserve inference column filtering on checkpoint reload.",
+    "Let Qwen2-VL generate cached positions from the attention mask and multimodal grid instead of passing the full four-axis prompt positions."
+  ],
+  "positions": {
+    "prefill": [
+      4,
+      2,
+      517
+    ],
+    "decode": [
+      4,
+      2,
+      1
+    ]
+  },
+  "sha256": {
+    "trajectory.json": "0f39e90361b0622b9bc9066e3ed92b20656a567dd0f289ae5051aac0ba68711e",
+    "step": "31fa8ac7c634c500116f42236caa3780e86a19159c07fdcd05303f17e55b26dc",
+    "device": "5e5514b3d36978d1fe43f120de71f8ddba5884d53048f63ac81ad6edda3f5c87",
+    "junit.xml": "149bf191f854c2cf3c17768feae47d3568ac8d938e16c9a5ae77ea43e1cf2538",
+    "raw.log": "8f69212d15c2e38fc39c3463257966a7ea8eb54134ec059656043fcad0e83a6d",
+    "answers.json": "adcb930f8374c04d056702b8344a685ad140c3bbfc1219599374a100344d004b",
+    "sha256": "2b21aef676cb034b28c9724da78213104cddd8ff26448ca2fbd4d59580b0be88",
+    "pre.log": "76d79f17137e028ff40a6fb35e54e22127509512544379dd362c1dffaa2355d2",
+    "qwen.py": "ead45005c8f472043adf24da237b2fdd182d69df95987f32af2d7b51f7f563c0",
+    "infer_args.py": "1a7f71040419c6f5b467a46dfbdc6dbf534d4834871b44a87bf41fbdca3b023b"
+  }
+}
