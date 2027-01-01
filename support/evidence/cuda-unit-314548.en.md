@@ -29,3 +29,7 @@ SHA-256
 - trainer_state.json `7a4e56439c120871ecf0c9e91a0225f673635951387028700df1802875e805ee`
 - optimizer.pt `c04e8b5f17d3c63361812e4950f2643735b2c1628b5b6eb12ce394f8c8e41a30`
 - scheduler.pt `c8cbe1029ce58a9aa5bbe8ef1efcb936afcb4894e7eb9e4a4fb9d3eb38c64123`
+
+## Sampling order and rotary frequencies
+
+After restoring 148 rotary frequency values and matching the sample order, [326492.0](full-aligner-326492.json) segfaulted after two updates on one GPU on qh04. Prefetch and forward execution overlapped. The cause remains open. With serial loading, [326575.0](align-326575.0.json) matched the order of all 19 microbatches in native 314071.0. The five-step pytest passed on one RTX 4090 on qh11 with zero fallbacks. Native and candidate first losses were 2.416 and 2.421. Evaluation losses were 1.495 and 1.502. Frequencies were restored manually. Full gradient and optimizer trajectories remain unverified.

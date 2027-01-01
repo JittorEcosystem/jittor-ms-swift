@@ -1,0 +1,48 @@
+{
+  "step": "326492.0",
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "accepted": false,
+  "gpu_count": 1,
+  "peak_sampled_mib": 24018,
+  "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "reference": "314071.0",
+  "native_first": {
+    "loss": 2.416,
+    "grad_norm": 1.516,
+    "token_acc": 0.5068,
+    "step": "1/5"
+  },
+  "candidate_first": {
+    "loss": 2.418,
+    "grad_norm": 1.51,
+    "token_acc": 0.5068
+  },
+  "issued_batches": 14,
+  "observed_microbatches": 8,
+  "progress": "2/5",
+  "error": "SIGSEGV",
+  "crashing_thread": [
+    "_copy_detached_storage",
+    "_ip",
+    "_api_add",
+    "get_rope_index",
+    "_get_position_ids",
+    "_data_collator",
+    "data_collator",
+    "_fetch",
+    "run",
+    "_worker",
+    "run",
+    "_bootstrap_inner",
+    "_bootstrap"
+  ],
+  "worker_concurrency_causation_proven": false,
+  "rotary_values_restored": 148,
+  "sha256": {
+    "memory.csv": "cfaa3a41d7ffe86d669b5270599590d12fc0fdbf9599687071929e5d90e21dda",
+    "step": "0ff3b68c80e1b435252a7155b684d4a9d2b410eff76ec4e8184e195fff1a10a8",
+    "receipt.json": "c7fe56a9a5fd5d079210d2b553e8e5536699f9e77922fec89ad72f9ee8c8f739",
+    "raw.log": "4cbb402a1005ed5ee990c6f6cf0e654a4beb540f02c104e6583206d677e9b0d3",
+    "rotary-check.json": "000312a78f4402f47df6d9148e354d49d2da22ef040a0b5ab7a672621d5a59f6"
+  }
+}

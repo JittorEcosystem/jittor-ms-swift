@@ -1,0 +1,55 @@
+{
+  "weights": {
+    "native_sha": "73eb57e44671b941d0dd7815cae3c883764e67c6162483a3d84da831d90f0921",
+    "candidate_sha": "4672a0d34cc7fb1431fc9fe7a94190c552e20349b2d59870aa25e3804349f9f2",
+    "native_count": 330,
+    "candidate_count": 329,
+    "missing": [
+      "embeddings.packing_position_embedding.weight"
+    ],
+    "mismatch_count": {
+      "shape": 0,
+      "dtype": 110,
+      "sha": 0
+    }
+  },
+  "vision": {
+    "native_sha": "ce095bf5ea6f4a3d082f82e0c197269b252b00ce10c0d54896afeac2d15110b4",
+    "candidate_sha": "82eeff1c7c8116ed7c10bdf73710d02b2f05df2f40b31f93e740e598f3b8a75e",
+    "native_count": 196,
+    "candidate_count": 196,
+    "missing": [],
+    "mismatch_count": {
+      "shape": 0,
+      "dtype": 0,
+      "sha": 186
+    }
+  },
+  "first": "block00.mlp",
+  "different_blocks": 27,
+  "last_equal": false,
+  "numerical_credit": false,
+  "step": "326577.0",
+  "native": "316285.0",
+  "prior": "317167.0",
+  "gpu_count": 1,
+  "worker_fallback": 0,
+  "matching_prefix": [
+    "pixels",
+    "grid",
+    "patch",
+    "position",
+    "embeddings",
+    "block00.norm1",
+    "block00.qkv",
+    "block00.attention",
+    "block00.projection",
+    "block00.norm2"
+  ],
+  "digest": {
+    "step": "cc18397abe749f2ba344f9a901895ab2b58e90e3354a6ec5f49aaf690550409c",
+    "device": "13467327cd12bfc3a5f0ae8b413e09c52242634ea7b46b55467172443ac6cd31",
+    "guarded-worker.json": "e81accb6bd0fe22445a7d01e6af57524e071bb25ecdaca2bc61618e1464ef6e7",
+    "raw.log": "59aef84df3fed930b72507b8b90f9962b91b5e2c9a612461b3e865de32c59657"
+  }
+}
