@@ -1,0 +1,163 @@
+{
+  "steps": [
+    "327871.0",
+    "327871.1"
+  ],
+  "gpus_per_step": 1,
+  "diagnostic_only": true,
+  "triton": [
+    "3.7.1",
+    "3.7.1"
+  ],
+  "fusion": [
+    true,
+    true
+  ],
+  "kernels": [
+    {
+      "reduce_segments": {
+        "name": "reduce_segments",
+        "num_warps": 4,
+        "num_stages": 3,
+        "enable_fp_fusion": true,
+        "triton_version": "3.7.1",
+        "default_dot_input_precision": "tf32",
+        "ptx_version": null,
+        "ttir": "9981c94880bd0c41fbc6f72e9b3876e0f30205ea534fc7e9743765a79deb2d99",
+        "ttgir": "dc91fda2ce97a88d69c008790ddbd8260faf1d6d34a40fa44520511fe28cd083",
+        "ptx": "a06e0ac214d5121e9654e9c62d1952e36d69941e60649316fd561738ce38000f",
+        "cubin": "54c34f96751213d540fb816bc2c7f65050051e25a5d3989514b6e66087d09a31"
+      },
+      "kernel_unified_attention": {
+        "name": "kernel_unified_attention",
+        "num_warps": 4,
+        "num_stages": 3,
+        "enable_fp_fusion": true,
+        "triton_version": "3.7.1",
+        "default_dot_input_precision": "tf32",
+        "ptx_version": null,
+        "ttir": "7c89dd392cede424ad08376c32975f3d0930e0cc7146e7d5d24c99fe4f9d1762",
+        "ttgir": "75a2f90b5453692e32ad269ba44c9b94b03dc65c4d1e49e867fe12bb9359764d",
+        "ptx": "a5ff8a36d8f7025830fb55a7f31967b609297041839f644f456b3a7cf7747320",
+        "cubin": "07ec85cf1a29e9932da31fc8f42dac386aba459efbf038536f1195c13ed9472b"
+      }
+    },
+    {
+      "reduce_segments": {
+        "name": "reduce_segments",
+        "num_warps": 4,
+        "num_stages": 3,
+        "enable_fp_fusion": true,
+        "triton_version": "3.7.1",
+        "default_dot_input_precision": "tf32",
+        "ptx_version": null,
+        "ttir": "183f44ffbd27fdec8f6a21b145ee01b0716fd06015558b46e16ae25788adbccd",
+        "ttgir": "0092d1e1b2ad9263c3a4f62ea07921f36eb91ddc5580fd914d9f098027297bea",
+        "ptx": "fbfb10be38fa38073dbff85d91c9185cc7ca38a25982b2d8e5f6060ebc83d970",
+        "cubin": "2e281b46419eea2a6c53fa67e9d27dadc081ae8aa1454df81e71e22148d91157"
+      },
+      "kernel_unified_attention": {
+        "name": "kernel_unified_attention",
+        "num_warps": 4,
+        "num_stages": 3,
+        "enable_fp_fusion": true,
+        "triton_version": "3.7.1",
+        "default_dot_input_precision": "tf32",
+        "ptx_version": null,
+        "ttir": "51c5d2010977d861b373c3d0380d136b2940632cafcf3dea8abacce244929ce0",
+        "ttgir": "cec274e08be29a35e3007210ab0072e74d2d386288e5572a923c4608adca35e5",
+        "ptx": "d0522dadbfcd53e6f4bd834f638f6d6a78ebbc478fd305b8905fc3a41bfb4794",
+        "cubin": "3db477a3af02b6992d25ba7526177f50e036c38ac77b171cebba59cd39086715"
+      }
+    }
+  ],
+  "diff": {
+    "kv-10-2": {
+      "softmax_segm_output": {
+        "changed": 0,
+        "size": 10752,
+        "max_abs": 0.0
+      },
+      "softmax_segm_max": {
+        "changed": 0,
+        "size": 84,
+        "max_abs": 0.0
+      },
+      "softmax_segm_expsum": {
+        "changed": 0,
+        "size": 84,
+        "max_abs": 0.0
+      },
+      "output": {
+        "changed": 1,
+        "size": 3584,
+        "max_abs": 1.1920928955078125e-07
+      },
+      "different_entry": {
+        "head": 18,
+        "channel": 115,
+        "native": -2.86102294921875e-05,
+        "candidate": -2.849102020263672e-05,
+        "fp64_from_stored_segments": -2.854616147321337e-05
+      }
+    },
+    "kv-10-16": {
+      "softmax_segm_output": {
+        "changed": 0,
+        "size": 10752,
+        "max_abs": 0.0
+      },
+      "softmax_segm_max": {
+        "changed": 0,
+        "size": 84,
+        "max_abs": 0.0
+      },
+      "softmax_segm_expsum": {
+        "changed": 0,
+        "size": 84,
+        "max_abs": 0.0
+      },
+      "output": {
+        "changed": 1,
+        "size": 3584,
+        "max_abs": 0.0001220703125
+      },
+      "different_entry": {
+        "head": 22,
+        "channel": 103,
+        "native": 0.027099609375,
+        "candidate": 0.0269775390625,
+        "fp64_from_stored_segments": 0.027038569411996633
+      }
+    },
+    "kv-29-1": {
+      "softmax_segm_output": {
+        "changed": 0,
+        "size": 10752,
+        "max_abs": 0.0
+      },
+      "softmax_segm_max": {
+        "changed": 0,
+        "size": 84,
+        "max_abs": 0.0
+      },
+      "softmax_segm_expsum": {
+        "changed": 0,
+        "size": 84,
+        "max_abs": 0.0
+      },
+      "output": {
+        "changed": 1,
+        "size": 3584,
+        "max_abs": 1.52587890625e-05
+      },
+      "different_entry": {
+        "head": 10,
+        "channel": 78,
+        "native": 0.0020751953125,
+        "candidate": 0.0020904541015625,
+        "fp64_from_stored_segments": 0.0020828249181341543
+      }
+    }
+  }
+}
