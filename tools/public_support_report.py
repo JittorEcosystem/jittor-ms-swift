@@ -713,7 +713,6 @@ def repaired_templates(lock):
     rows = []
     for model, stem in [
             ('DeepSeek-R1-Distill', 'e-astra3-deepseek-r1-profile-20261217'),
-            ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
     ]:
@@ -1522,6 +1521,20 @@ def accepted_unit_totals(lock):
             and native['sha256']['original-junit.xml'] == '7d5519df5eba55af7892ed0115fc59641014c241906948a74416f4de6d9fea5d'
             and candidate['sha256']['junit.xml'] == '05b45fad207698d04ec90724bfde453c46fa56174e37dcdbe59647b24cb55678'):
         raise ValueError('Check minicpm template acceptance')
+    pair = json.loads((ROOT / 'support/evidence/internlm-replies-327087.json').read_text())
+    profile = json.loads((ROOT / 'support/evidence/e-astra2-internlm-chat7b-profile-20261217.json').read_text())
+    native, candidate = pair['captures']
+    if not (pair['nodeid'] == profile['node_id'] == source + '::test_internlm'
+            and pair['nodeid'] in data['groups']['E']['cuda'] and profile['baseline_accepted'] is False
+            and profile['jittor']['source_sha256'] == digest and profile['native']['target_and_helper_ast_equal']
+            and profile['fallback_before'] == profile['fallback_after'] == candidate['fallback'] == 0
+            and [r['step'] for r in pair['original_pytest']] == ['253519.0', '274437.0']
+            and [r['junit'] for r in pair['original_pytest']] == [profile[k]['junit_sha256'] for k in ('native', 'jittor')]
+            and pair['supplemental_step'] == '327087.0' and pair['gpu_count'] == 1
+            and [native['role'], candidate['role']] == ['native', 'candidate']
+            and all(r['parameters'] == 7321948160 and r['dtype'].split('.')[-1] == 'float16'
+                    and len(r['reply_chars']) == 2 and min(r['reply_chars']) > 0 for r in pair['captures'])):
+        raise ValueError('Check InternLM two-turn template receipts')
     pair = json.loads((ROOT / 'support/evidence/internlm3-replies-326918.json').read_text())
     profile = json.loads((ROOT / 'support/evidence/e-astra2-internlm3-profile-20261217.json').read_text())
     native, candidate = pair['captures']
@@ -1796,6 +1809,9 @@ def unit_lines(registry,lock,english):
                if english else '[图像评分记录](../support/evidence/valley-image-318087.json) 复用原生 312834.0。317952.0 采集首轮回复后因缺视觉内核失败。'
                '318087.0 复用首轮回复，加载 96 和 128 维 BF16 模板，仅运行图像请求。每步各用一张 RTX 4090。'
                '1,187 项状态和两轮回复均相同。按 FP64 诊断口径，两轮分别有 313,284 / 1,213,432 和 522,078 / 1,061,753 个分数超差。分步结果不计 L2 通过。'), '']
+    lines += ['### InternLM-Chat-7B', '',
+              ('[Default template](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) · Native 253519.0 and Jittor 274437.0 each completed both turns. Step 327087.0 captured the replies with legacy caches. This covers template behavior only.'
+               if english else '[默认模板](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) · 原生 253519.0 与候选 274437.0 完成两轮对话，327087.0 使用传统缓存补采回复。仅验收修复配置下的模板功能。'), '']
     lines += ['### InternLM3-8B', '',
               ('[ChatML template repair](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) · PyTorch 253709.0 and Jittor 274404.0 passed the Swift/Jinja comparison. In 326918.0 each backend requested a description of the missing image. Wording differed across backends. No numerical or performance claim.'
                if english else '[ChatML 模板修复](../support/evidence/e-astra2-internlm3-profile-20261217.md) · 原生 253709.0 与 Jittor 274404.0 各自通过 Swift 与 Jinja 回复相等断言。326918.0 补采时，两端均说明看不到图片并请求描述，措辞有差异。未计数值或性能通过。'), '']
@@ -2460,6 +2476,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/f-astra3-qwen3-vl-profile-20261218.md',
             'support/evidence/e-astra2-chatglm4-profile-20261218.md',
             'support/evidence/e-astra2-telechat2-profile-20261219.md',
+            'support/evidence/e-astra2-internlm-chat7b-profile-20261217.md',
             'support/evidence/e-astra2-internlm3-profile-20261217.md',
             'support/evidence/e-astra3-minicpm4-profile-20261217.md',
             'support/evidence/a-r1-tool-profile-313336.md',

@@ -1,0 +1,69 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_internlm",
+  "original_pytest": [
+    {
+      "step": "253519.0",
+      "host": "cscg-qh04",
+      "elapsed": "00:02:36",
+      "devices": 1,
+      "peak_mib": 14828,
+      "junit": "f738e299250c736f163a7393be245b44f24fc0bdc66f111795c7e908832dfa31"
+    },
+    {
+      "step": "274437.0",
+      "host": "cscg-qh13",
+      "elapsed": "00:21:03",
+      "devices": 1,
+      "peak_mib": 16558,
+      "junit": "003d33c7475683c6467197c55c4fdcd156ce55bc952488dfa0a590a14453869c"
+    }
+  ],
+  "supplemental_step": "327087.0",
+  "host": "cscg-qh07",
+  "gpu_count": 1,
+  "device": "RTX 4090",
+  "elapsed": "00:07:45",
+  "captures": [
+    {
+      "role": "native",
+      "parameters": 7321948160,
+      "dtype": "torch.float16",
+      "reply_chars": [
+        15,
+        28
+      ],
+      "fallback": null,
+      "sha256": {
+        "answers.json": "c81e8034640befa48a5fa3fc1485d50e05b6cf5ec3869a76b7f5bdead440b446",
+        "runtime.json": "a5b29ff2ca7fba2c5bf98763cd90143bc527c1852567e8170873ea9a5b521222",
+        "placement.json": "56062796fd5d6c4863b4bc7053ff6c035c09db5025ba8383f1cca4dbc785b50b"
+      }
+    },
+    {
+      "role": "candidate",
+      "parameters": 7321948160,
+      "dtype": "torch.float16",
+      "reply_chars": [
+        15,
+        28
+      ],
+      "fallback": 0,
+      "sha256": {
+        "answers.json": "c81e8034640befa48a5fa3fc1485d50e05b6cf5ec3869a76b7f5bdead440b446",
+        "runtime.json": "e8eaa340d2c91b1d4ae946c3881662c5a7e33f0ec25d9427964801cd6d35e52a",
+        "placement.json": "56062796fd5d6c4863b4bc7053ff6c035c09db5025ba8383f1cca4dbc785b50b"
+      }
+    }
+  ],
+  "manifest_sha256": "c0f23264c62b2b9bd0fa58efece842037bc5dff8af49b1189116100462f9907b",
+  "sha256": {
+    "cgroup": "66c8bab81fbff78804b6cf73d543610fb456f97815cead876293d38b9cde61f9",
+    "step": "7130e075596e6c094a2991c989cd8f3f461101f953e6538e28012042fd357cb3",
+    "device": "91007efa22e3f5b00176c9ae59285309d46bac18aa9393e8f44a7143197e623e",
+    "gpu.csv": "387577e6fec43620e0c90cfd61c57bf9448d3a9f6f958790b8e4f093f2a2740c",
+    "accounting": "00cfe105f7364e772832299f402072f7fbae56eb0df202170b127ddff1c9fdcf",
+    "transferred": "55cbc133cbae420afdcde0e5c3432366dafaf0837af74aa0f0777df1534f47b7",
+    "staged": "67652d097a2c114e83ec2ec81e1aa0bdfc280e149d57429aa05efe73099f7a77"
+  },
+  "scope": "Default template, legacy generation cache, Transformers 4.56.2 supplemental capture"
+}
