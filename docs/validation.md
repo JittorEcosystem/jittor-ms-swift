@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 383 | 275 | 108 | 281 | 144 | 10 | 33 |
+| 634 | 383 | 275 | 108 | 281 | 145 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -419,7 +419,9 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [Full Aligner 标签计数](../support/evidence/align-label-counts-315641.json)使用训练模板离线重建了全部 38 条样本。两端最先发出的 4 个微批各含 8 条样本，仅 2 条重合。原生 315641.0 共 146 个有效标签，Jittor 315713.0 共 1,280 个。两端都只对首个微批执行前向，分别有 30 和 449 个有效标签，均与历史标签摘要一致。316395.0、316578.0 和 317239.0 已匹配原生的前 4 个微批顺序和首批标签。这些对照没有执行完整的参数更新步骤。
 
-[Full 和 LoRA Aligner 指标复核](../support/evidence/align-window-314575.json) · 离线重建的末步中，原生没有图像，Jittor 有 4 张图。两次原生训练的末步梯度范数均为零。末次训练准确率覆盖第 2 至 5 步。用相同的 26 个重建验证标签和日志准确率反推，原生两例各答对 15 个词元，Jittor Full 和 LoRA 分别答对 3 和 4 个。这些计数来自推算，数值验收仍待完成。
+[Full 和 LoRA Aligner 指标复核](../support/evidence/align-window-314575.json) · 离线重建的末步中，原生没有图像，Jittor 有 4 张图。两次原生训练的末步梯度范数均为零。末次训练准确率覆盖第 2 至 5 步。用相同的 26 个重建验证标签和日志准确率反推，原生两例各答对 15 个词元，Jittor Full 和 LoRA 分别答对 3 和 4 个。这些计数来自历史日志推算。下文另列 LoRA 同批复核。
+
+[LoRA 对齐层同批复核](../support/evidence/cuda-unit-326553.md) · 326472.0 和 326553.0 各用一张 RTX 4090。候选将 131 个冻结视觉参数恢复为 BF16 后，19 个训练微批和两个验证批输入一致，梯度与参数均在容差内，验证词元准确率均为 57.69%。
 
 [Full Aligner 损失复核](../support/evidence/align-loss-grid-317239.json)使用首个微批的 30 个标签和累积组的 146 个标签。按 FP32 先求均值再缩放，只有一个 FP32 总和能复现原生 315641.0 的损失，缩放前约为 83.410469。仅将总和舍入到 BF16 得到 83.5，对应损失 0.571918。同一假设下，317239.0 的损失 0.575342 对应总和 84。仅靠最后一次舍入无法解释差异。该计算未确定实际调用的内核，验收等级不变。
 
@@ -921,6 +923,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_vision.py::test_got_ocr_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md)
 - `tests/test_align/test_template/test_vision.py::test_ovis_ocr2` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · CUDA L2 · [双侧复核证据](../support/evidence/mpo-image-326461.json)
+- `tests/train/test_freeze.py::test_lora_aligner` · CUDA L2 · [双侧复核证据](../support/evidence/cuda-unit-326553.md)
 - `tests/train/test_ppo.py::test_rm` · CUDA L3 · [训练与优化器状态](../support/evidence/cuda-unit-319199.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [同卡推理测量](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [同卡推理测量](../support/evidence/f-astra2-minicpmo-image-l4-20261221.md)
@@ -1197,7 +1200,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 281, L2 144, L3 10, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 281, L2 145, L3 10, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

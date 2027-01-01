@@ -2257,11 +2257,18 @@ def unit_lines(registry,lock,english):
                    'In the offline reconstruction, the last update used no images on native and four on Jittor. '
                    'Both native runs logged zero final gradient norm. The final training accuracy covers steps 2–5. '
                    'On the same 26 reconstructed evaluation labels, the rounded accuracies imply 15 correct on native for each run, '
-                   '3 on Jittor Full and 4 on Jittor LoRA. These are inferred counts. Numerical acceptance remains open.'
+                   '3 on Jittor Full and 4 on Jittor LoRA. These are inferred counts for the earlier runs. See the matched LoRA comparison below.'
                    if english else '[Full 和 LoRA Aligner 指标复核](../support/evidence/align-window-314575.json) · '
                    '离线重建的末步中，原生没有图像，Jittor 有 4 张图。两次原生训练的末步梯度范数均为零。末次训练准确率覆盖第 2 至 5 步。'
                    '用相同的 26 个重建验证标签和日志准确率反推，原生两例各答对 15 个词元，Jittor Full 和 LoRA 分别答对 3 和 4 个。'
-                   '这些计数来自推算，数值验收仍待完成。')]
+                   '这些计数来自历史日志推算。下文另列 LoRA 同批复核。')]
+    lines += ['', ('[LoRA aligner on matched batches](../support/evidence/cuda-unit-326553.en.md) · '
+                   '326472.0 and 326553.0 matched all 19 training and two evaluation batches after restoring '
+                   '131 frozen vision parameters to BF16. Gradients and weights were within tolerance. '
+                   'Both runs reached 57.69% evaluation token accuracy on one RTX 4090 each.'
+                   if english else '[LoRA 对齐层同批复核](../support/evidence/cuda-unit-326553.md) · '
+                   '326472.0 和 326553.0 各用一张 RTX 4090。候选将 131 个冻结视觉参数恢复为 BF16 后，'
+                   '19 个训练微批和两个验证批输入一致，梯度与参数均在容差内，验证词元准确率均为 57.69%。')]
     lines += ['', ('[Full Aligner loss reconstruction](../support/evidence/align-loss-grid-317239.json) used the first 30 labels and the 146-label accumulation group. '
                    'With FP32 division and rescaling, only one FP32 sum reproduces the native loss in 315641.0 (83.410469 before scaling). '
                    'Rounding that sum to BF16 gives 83.5 and a loss of 0.571918. The loss in 317239.0 (0.575342) requires 84 under the same BF16 sum hypothesis. '

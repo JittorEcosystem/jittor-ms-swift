@@ -88,7 +88,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
     assert all(r['nodeid'] != omni for r in registry['unit_tests']['additional_cuda_l2'])
     l1 = 261 + len(new_nodes)
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': l1, 'L2': 144, 'L3': 10, 'L4': 33}
+        'cpu_host': 32, 'L1': l1, 'L2': 145, 'L3': 10, 'L4': 33}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -102,11 +102,11 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
         assert f'| NVIDIA / CUDA | {l1}' in first
-        assert f'L1 {l1}, L2 144, L3 10, L4 33' in first
+        assert f'L1 {l1}, L2 145, L3 10, L4 33' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 383 | 275 | 108 | {l1} | 144 | 10 | 33 |' in summary
+        assert f'| 634 | 383 | 275 | 108 | {l1} | 145 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -168,7 +168,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
         assert '275/634' in cuda_cell
-        assert f'L1 {l1} · L2 144 · L3 10 · L4 33' in cuda_cell
+        assert f'L1 {l1} · L2 145 · L3 10 · L4 33' in cuda_cell
         assert '383/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
@@ -1617,3 +1617,35 @@ def test_dataset_deployment_needs_all_responses(monkeypatch):
     monkeypatch.setattr(Path, 'read_text', lambda p: json.dumps(record) if p == path else original(p))
     with pytest.raises(ValueError, match='batch responses'):
         report.verify_dataset_deployment(inventory)
+
+def test_lora_aligner_matched_batches():
+    import hashlib
+    import json
+    evidence = ROOT / 'support/evidence'
+    result = json.loads((evidence / 'aligner-326553.json').read_text())
+    source = ROOT / 'upstream/snapshot/tests/train/test_freeze.py'
+    assert result['source_sha256'] == hashlib.sha256(source.read_bytes()).hexdigest()
+    assert result['node'] == 'tests/train/test_freeze.py::test_lora_aligner'
+    native, candidate = result['runs']
+    assert [native['step'], candidate['step']] == ['326472.0', '326553.0']
+    assert native['global_step'] == candidate['global_step'] == 5
+    assert native['gpu_count'] == candidate['gpu_count'] == 1
+    assert result['initial_parameter_tensors'] == 734 and result['initial_buffers'] == 3
+    assert result['frozen_visual_dtype_matches_after_cast'] == 131
+    assert result['fallback'] == result['outside'] == result['zero_mask_mismatches'] == 0
+    assert result['input_mismatches'] == result['nonfinite'] == 0
+    assert result['eval_batches'] == 2 and result['samples'] == [38, 2]
+    assert result['atol'] == result['rtol'] == 0.01
+    assert len(result['microbatches']) == 19
+    for row in result['microbatches']:
+        a, b = row['loss']
+        assert abs(a - b) <= 0.01 + 0.01 * abs(a)
+        assert 0 <= row['grad_max_abs'] <= 0.01
+        assert 0 <= row['parameter_max_abs'] <= 0.01
+    for run in result['runs']:
+        assert run['initial_to_final_changed'] == result['trainable_elements'] == 151552
+        assert run['history'][-2]['eval_token_acc'] == 15 / 26
+        assert re.fullmatch('[0-9a-f]{64}', run['adapter_sha256'])
+    for suffix in ('', '.en'):
+        page = (ROOT / f'docs/validation{suffix}.md').read_text()
+        assert f'cuda-unit-326553{suffix}.md' in page
