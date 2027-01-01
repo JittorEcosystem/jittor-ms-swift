@@ -18,13 +18,15 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 382 | 274 | 108 | 281 | 143 | 10 | 33 |
+| 634 | 383 | 275 | 108 | 281 | 144 | 10 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
 [此前固定 softmax 归约顺序的配置](../support/evidence/mpo-video-l2-319947.md) · 仅限 306550.0 原生阶段和 319947.0。
+
+[InternVL2.5 MPO 图片](../support/evidence/mpo-image-326461.json) · PyTorch 323929.0 与 Jittor 326461.0 各用一张 RTX 4090，英文和中文回复均通过原始全文断言。两端采用 Transformers 4.46.3，仅在本模型的 Swift 加载进程中把旧类型名 internvl2_5 映射到 internvl_chat，固定版测试和模板保持不变。637 个参数张量均与检查点一致，362 个数组全部有限且一致，含 67 步分数。Jittor 零回退。本例只做推理，无性能声明。279267.0 的历史配置另列。
 
 [InternVL2.5 MPO 视频](../support/evidence/mpo-video-324100.json) · 在 Transformers 4.56.2 下，PyTorch 324080.0 和 Jittor 324100.0 各用一张 RTX 4090，均通过完整回答断言。两端都将旧模型名解析为 internvl_chat，保留原模板。此前固定 softmax 归约顺序的分数结果仍仅适用于原限定配置。
 
@@ -360,7 +362,6 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) | `test_internlm` | `274437.0` | 通过 | — |
 | [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.md) | `test_deepseek_janus_pro_gene` | `275928.0` | 通过 | — |
 | [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.md) | `test_yi_vl` | `277438.0` | 通过 | — |
-| [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md) | `test_internvl2_5_mpo` | `279267.0` | 通过 | 通过 · `274612.0` → `279267.0` |
 
 破折号表示此配置未登记 L2 通过。269091.0 仅复用成功的原生阶段，旧候选失败导致该作业整体失败。
 
@@ -387,6 +388,8 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 [InternVL2.5 MPO 输入](../support/evidence/mpo1b-template-inputs-20261230.json) · 仅在 1B 图片模型上将旧类型名映射到 `internvl_chat`，双端离线复现了 274612.0 和 279267.0 的两组提示。两个掩码一致，3,010,560 个图像值转为 FP32 后逐项一致。两项输入核验均不改变 CUDA 计数。
 
 <a id="mpo-image-audit-279267"></a>
+
+`274612.0` → `279267.0`
 
 [InternVL2.5 MPO 图像修复配置通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)。两端归档的测试文件均与上游原件一致，包含模型类型别名修复的 25 项输入校验均通过。仅 Jittor 运行目录保留了步骤脚本，尚无法确认整个 Swift 源码目录与固定版一致。[原件复核](../support/evidence/mpo-image-audit-279267.json)确认两端均通过两条原断言，637 个参数与原权重一致。两端各 362 个数组的值全部有限且逐字节一致，含 67 步共 10,162,158 个分数。两段回复独立解码后均符合原断言。图片第 28 步词元 100137 与结束符同为 23.125 分，两端均选 100137。第 38 步结束符领先 3.875 分，两端均停止。本例仅验证推理，训练和性能不适用，未声明加速。固定版统计不变。
 
@@ -917,6 +920,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · CUDA L2 · [双侧复核证据](../support/evidence/phi3-eager-v2-279445.md)
 - `tests/test_align/test_template/test_vision.py::test_got_ocr_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md)
 - `tests/test_align/test_template/test_vision.py::test_ovis_ocr2` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · CUDA L2 · [双侧复核证据](../support/evidence/mpo-image-326461.json)
 - `tests/train/test_ppo.py::test_rm` · CUDA L3 · [训练与优化器状态](../support/evidence/cuda-unit-319199.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [同卡推理测量](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [同卡推理测量](../support/evidence/f-astra2-minicpmo-image-l4-20261221.md)
@@ -1193,7 +1197,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 281, L2 143, L3 10, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 281, L2 144, L3 10, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

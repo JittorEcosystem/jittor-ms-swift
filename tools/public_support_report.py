@@ -717,7 +717,6 @@ def repaired_templates(lock):
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
-            ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
@@ -765,42 +764,51 @@ def verify_legacy_mpo_video(lock):
         raise ValueError('Review video score evidence: ' + stem)
 
 
+def verify_legacy_mpo_image(lock):
+    stem = 'f-astra3-internvl25-mpo-image-profile-20261219'
+    data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
+    native, comparison = data['native'], data['comparison']
+    candidate = data['jittor']
+    step = candidate['step']
+    audit = json.loads((ROOT / 'support/evidence/mpo-image-audit-279267.json').read_text())
+    source = audit['source_review']
+    ok = (audit['nodeid'] == data['node_id'] and audit['source_sha256'] == data['source_sha256']
+          and audit['steps'] == [native['step'], data['jittor']['step']]
+          and source['archived_test_sha256'] == data['source_sha256']
+          and source['upstream_commit'] == data['upstream_commit']
+          and source['checked_inputs_per_run'] == 25
+          and source['native_step_script_archived_in_run'] is False
+          and source['full_pinned_tree_verified'] is False
+          and audit['baseline_accepted'] is False and audit['check'] == 'finite-and-hashed'
+          and audit['arrays'] == {'buffer': [25, 800], 'input': [269, 4304021],
+                                  'logits': [67, 10162158], 'vision': [1, 5248000]}
+          and all(side['parameters'] == audit['parameters'] == 637
+                  and side['model_fp32_sha256'] == audit['weights']
+                  and side['hashes']['trace.jsonl'] == audit['trace']
+                  and side['hashes']['loaded-checkpoint-value-verification.json'] == audit['inventory_sha256']
+                  for side in (native, data['jittor']))
+          and comparison['pass'] is True and not comparison['missing']
+          and not comparison['extra'] and not comparison['failures']
+          and sum(comparison['counts'].values()) == 362)
+    if not (ok and data['upstream_commit'] == lock['commit'] and data['baseline_accepted'] is False
+            and candidate['allocated_gpu_count'] == native['allocated_gpu_count'] == 1
+            and candidate['fallback_before'] == candidate['fallback_after'] == 0
+            and native['step'] == '274612.0' and step == '279267.0'):
+        raise ValueError('Review the legacy MPO image profile')
+
+
 def repaired_l2_steps(lock):
-    """Keep numerical evidence within the exact repaired profile that produced it."""
+    """Only count numerical checks for configurations outside the pinned inventory."""
+    verify_legacy_mpo_image(lock)
     steps = {}
     for _, _, step, stem in repaired_templates(lock):
-        if stem not in {
-            'f-astra3-internvl25-mpo-image-profile-20261219',
-        }:
-            continue
         data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
-        native, comparison = data['native'], data.get('comparison')
-        if stem.startswith('f-astra3-internvl25-mpo-image-'):
-            audit = json.loads((ROOT / 'support/evidence/mpo-image-audit-279267.json').read_text())
-            source = audit['source_review']
-            ok = (audit['nodeid'] == data['node_id'] and audit['source_sha256'] == data['source_sha256']
-                  and audit['steps'] == [native['step'], data['jittor']['step']]
-                  and source['archived_test_sha256'] == data['source_sha256']
-                  and source['upstream_commit'] == data['upstream_commit']
-                  and source['checked_inputs_per_run'] == 25
-                  and source['native_step_script_archived_in_run'] is False
-                  and source['full_pinned_tree_verified'] is False
-                  and audit['baseline_accepted'] is False and audit['check'] == 'finite-and-hashed'
-                  and audit['arrays'] == {'buffer': [25, 800], 'input': [269, 4304021],
-                                          'logits': [67, 10162158], 'vision': [1, 5248000]}
-                  and all(side['parameters'] == audit['parameters'] == 637
-                          and side['model_fp32_sha256'] == audit['weights']
-                          and side['hashes']['trace.jsonl'] == audit['trace']
-                          and side['hashes']['loaded-checkpoint-value-verification.json'] == audit['inventory_sha256']
-                          for side in (native, data['jittor']))
-                  and comparison['pass'] is True and not comparison['missing']
-                  and not comparison['extra'] and not comparison['failures']
-                  and sum(comparison['counts'].values()) == 362)
-        else:
-            ok = (data['full_model_L2_pass'] is True and comparison['pass'] is True
-                  and not comparison['errors']
-                  and comparison.get('hashes_equal', comparison.get('exact')) == comparison['count'])
-        if not ok or native['allocated_gpu_count'] != 1 or not re.fullmatch(r'\d+\.\d+', native['step']):
+        if data.get('full_model_L2_pass') is not True:
+            continue
+        native, comparison = data['native'], data['comparison']
+        if not (comparison['pass'] is True and not comparison['errors']
+                and comparison.get('hashes_equal', comparison.get('exact')) == comparison['count']
+                and native['allocated_gpu_count'] == 1 and re.fullmatch(r'\d+\.\d+', native['step'])):
             raise ValueError('Review paired numerical evidence: ' + stem)
         steps[stem] = (native['step'], step)
     return steps
@@ -1209,6 +1217,20 @@ def accepted_unit_totals(lock):
             and mpo['weights']['all_values_match'] and mpo['weights']['parameters'] == 637
             and mpo['transformers'] == '4.56.2' and mpo['gpu_count_per_step'] == 1):
         raise ValueError('Check the pinned InternVL2.5 MPO video pair')
+    image_pair = json.loads((ROOT / 'support/evidence/mpo-image-326461.json').read_text())
+    image_source = video_source.with_name('test_vision.py')
+    native, candidate = image_pair['results']
+    if not (image_pair['node'] == 'tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo'
+            and image_pair['node'] in data['groups']['B']['cuda'] and image_pair['commit'] == lock['commit']
+            and image_pair['source_sha256'] == hashlib.sha256(image_source.read_bytes()).hexdigest()
+            and (native['step'], candidate['step']) == ('323929.0', '326461.0')
+            and native['weight'] == candidate['weight'] and native['trace'] == candidate['trace']
+            and image_pair['parameters_matched'] == 637 and image_pair['arrays_compared'] == 362
+            and image_pair['finite_arrays']['logits'] == [67, 10162158]
+            and image_pair['mismatches'] == candidate['fallback'] == 0
+            and image_pair['gpus_per_step'] == 1 and image_pair['full_response_assertions'] == 2
+            and image_pair['pytest_each'] == dict(passed=1, failed=0, errors=0, skipped=0)):
+        raise ValueError('Check the pinned InternVL2.5 MPO image pair')
     verify_legacy_mpo_video(lock)
     verify_qwen3_pinned(lock, data)
     evidence = ROOT / 'support/evidence'
@@ -1576,6 +1598,9 @@ def accepted_unit_lines(lock, levels, english):
         '',
         ('[Earlier ordered softmax profile](../support/evidence/mpo-video-l2-319947.en.md) · 306550.0 native phase and 319947.0 only.'
          if english else '[此前固定 softmax 归约顺序的配置](../support/evidence/mpo-video-l2-319947.md) · 仅限 306550.0 原生阶段和 319947.0。'),
+        '',
+        ('[InternVL2.5 MPO image](../support/evidence/mpo-image-326461.json) · PyTorch 323929.0 and Jittor 326461.0 each passed both full responses on one RTX 4090. Transformers 4.46.3 resolved the legacy model type through a process-local Swift alias from internvl2_5 to internvl_chat for this model only. The pinned test and template were unchanged. All 637 parameter tensors matched the checkpoint. All 362 finite arrays matched, including 67 steps of logits. Jittor recorded zero fallbacks. Inference only, with no performance claim. The earlier 279267.0 profile stays separate.'
+         if english else '[InternVL2.5 MPO 图片](../support/evidence/mpo-image-326461.json) · PyTorch 323929.0 与 Jittor 326461.0 各用一张 RTX 4090，英文和中文回复均通过原始全文断言。两端采用 Transformers 4.46.3，仅在本模型的 Swift 加载进程中把旧类型名 internvl2_5 映射到 internvl_chat，固定版测试和模板保持不变。637 个参数张量均与检查点一致，362 个数组全部有限且一致，含 67 步分数。Jittor 零回退。本例只做推理，无性能声明。279267.0 的历史配置另列。'),
         '',
         ('[InternVL2.5 MPO video](../support/evidence/mpo-video-324100.json) · PyTorch 324080.0 and Jittor 324100.0 each passed the full response assertion on one RTX 4090 with Transformers 4.56.2. Both resolved the legacy model name to internvl_chat and kept the original template. The earlier ordered softmax score check remains specific to its configuration.'
          if english else '[InternVL2.5 MPO 视频](../support/evidence/mpo-video-324100.json) · 在 Transformers 4.56.2 下，PyTorch 324080.0 和 Jittor 324100.0 各用一张 RTX 4090，均通过完整回答断言。两端都将旧模型名解析为 internvl_chat，保留原模板。此前固定 softmax 归约顺序的分数结果仍仅适用于原限定配置。'),
@@ -2097,7 +2122,7 @@ def unit_lines(registry,lock,english):
                    if english else '[Keye-VL-1.5 输入](../support/evidence/keye15-template-inputs-20261230.json) · 双端使用原加载器复现了 276045.0 和 278096.0 的 754 个提示词元。掩码、图像网格和 1,714,608 个 FP32 图像值离线比对一致。核验止于历史配置修改视觉注意力之前。')]
     lines += ['', ('[InternVL2.5 MPO inputs](../support/evidence/mpo1b-template-inputs-20261230.json) · Mapping the old model name to `internvl_chat` for the 1B image model reproduced both prompts from 274612.0 and 279267.0 offline. Both masks and all 3,010,560 image values matched after conversion to FP32. Neither input check changes CUDA counts.'
                    if english else '[InternVL2.5 MPO 输入](../support/evidence/mpo1b-template-inputs-20261230.json) · 仅在 1B 图片模型上将旧类型名映射到 `internvl_chat`，双端离线复现了 274612.0 和 279267.0 的两组提示。两个掩码一致，3,010,560 个图像值转为 FP32 后逐项一致。两项输入核验均不改变 CUDA 计数。')]
-    lines += ['', '<a id="mpo-image-audit-279267"></a>', '',
+    lines += ['', '<a id="mpo-image-audit-279267"></a>', '', '`274612.0` → `279267.0`', '',
               ('[InternVL2.5 MPO image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) '
                'passed for the repaired image configuration. Both runs archived the exact upstream test file and '
                'passed 25 input checks, including the model type alias fix. Only the Jittor run retained its step script. '

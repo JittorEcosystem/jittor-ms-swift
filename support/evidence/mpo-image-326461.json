@@ -1,0 +1,88 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+  "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "source_archive_sha256": "16397175f895ba549b9350ef7d74836236dfd7e9597298d0cc7ca42fd3881e06",
+  "model": "OpenGVLab/InternVL2_5-1B-MPO",
+  "alias": {
+    "internvl2_5": "internvl_chat"
+  },
+  "transformers": "4.46.3",
+  "checkpoint_sha256": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec",
+  "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "parameters_matched": 637,
+  "device": "RTX 4090",
+  "gpus_per_step": 1,
+  "pytest_each": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0
+  },
+  "full_response_assertions": 2,
+  "results": [
+    {
+      "peak": 3182,
+      "samples": 84,
+      "junit": "a77ff73ae2faf00ad14954377881e84b097940ec73733096ad684902fb070f8e",
+      "receipt": "465296d948925dc6f85c57c78f1e40f022cbaa81ff30d55d20148814d7f8ccdf",
+      "memory": "07cf246f36c842da4f36fc21f4da6d6c7a57ff5b748c7b6326b4dc194fe68cf8",
+      "device": "6effcbe6d07b7318355eb1853a6554151eb3325fdfd79f1a39a84806fed825f4",
+      "seal": "cf4fb84425938eb0d6fe5183196d6ba22fe0ceba2d9f654b86f12e711a1a9896",
+      "step": "323929.0",
+      "host": "cscg-qh08",
+      "weight": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488",
+      "trace": "9989207ce5d8da1a73ea7ea0bd7e4298c424ec5e731bc788dcb051aaa33c1e30",
+      "log": "154b445e3a5546f9283e4b6149de77fddeb16e9bdcb8e01ab99d66be3104d2c7",
+      "backend": "PyTorch",
+      "pytest_seconds": 83.58
+    },
+    {
+      "peak": 3164,
+      "samples": 691,
+      "junit": "22b6869600f40a77bfa0ed5ec591b22188e5b84622b3dfa1492a549051255928",
+      "receipt": "b48fcf7957765dd54f12eef6d44527752962d376ac065397733559378259cb7c",
+      "memory": "6e41a2492c142d92e870c1e1a526dc8ce40913a29a844d70b33ea788b0bf3eb7",
+      "device": "8783070fca229ffb8e44a546d2e3f8a21ff05a85d40ea7f8a40529d9eb02f69e",
+      "seal": "dddca6ebbcec995fa7a36eaadeff0fa0e3fcaae413675a4e0c17c02b0842ff77",
+      "step": "326461.0",
+      "host": "cscg-qh17",
+      "weight": "71a4296b99fbda048204a314e4dc8da9a2f168b2715a266c0363b8d2db39e488",
+      "trace": "9989207ce5d8da1a73ea7ea0bd7e4298c424ec5e731bc788dcb051aaa33c1e30",
+      "log": "ab09951e4a566529d50340d6cf514239d4b9cc4e8c8662b3485588b39a4237d4",
+      "backend": "Jittor",
+      "pytest_seconds": 978.676,
+      "fallback": 0
+    }
+  ],
+  "finite_arrays": {
+    "buffer": [
+      25,
+      800
+    ],
+    "input": [
+      269,
+      4304021
+    ],
+    "vision": [
+      1,
+      5248000
+    ],
+    "logits": [
+      67,
+      10162158
+    ]
+  },
+  "arrays_compared": 362,
+  "mismatches": 0,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "L1": "pass",
+  "L2": "pass",
+  "L3": "inference only",
+  "L4": "no performance requirement or claim",
+  "prior_attempts": {
+    "323932.0": "timeout",
+    "326452.0": "startup manifest path failure"
+  }
+}
