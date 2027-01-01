@@ -1,0 +1,169 @@
+{
+  "steps": [
+    "327349.0",
+    "327349.1"
+  ],
+  "trace_sha256": [
+    "63d4f10deb7cad5400368d9387391acf9bb19c3b892aa8e7bee3c7de54d2a864",
+    "e9caf5aa6f0e354679b78691ea9d53b376a90d1f67a2cc829eed8259d36e22c4"
+  ],
+  "same_inputs": [
+    true,
+    true
+  ],
+  "updates": 2,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "numerical_credit": false,
+  "totals": {
+    "loss1": {
+      "tensors": 1,
+      "shape_diff": 0,
+      "dtype_diff": 0,
+      "size": 1,
+      "over": 0,
+      "zero_diff": 0,
+      "tensors_over": 0,
+      "max_abs": 0.00018286705017089844
+    },
+    "gradient1": {
+      "tensors": 386,
+      "shape_diff": 0,
+      "dtype_diff": 0,
+      "size": 140577664,
+      "over": 10,
+      "zero_diff": 292,
+      "tensors_over": 1,
+      "max_abs": 0.0234375
+    },
+    "weight1": {
+      "tensors": 386,
+      "shape_diff": 0,
+      "dtype_diff": 0,
+      "size": 140577664,
+      "over": 0,
+      "zero_diff": 1,
+      "tensors_over": 0,
+      "max_abs": 0.000244140625
+    },
+    "exp_avg1": {
+      "tensors": 386,
+      "shape_diff": 0,
+      "dtype_diff": 0,
+      "size": 140577664,
+      "over": 0,
+      "zero_diff": 292,
+      "tensors_over": 0,
+      "max_abs": 0.000396728515625
+    },
+    "exp_avg_sq1": {
+      "tensors": 386,
+      "shape_diff": 0,
+      "dtype_diff": 0,
+      "size": 140577664,
+      "over": 0,
+      "zero_diff": 292,
+      "tensors_over": 0,
+      "max_abs": 2.47955322265625e-05
+    },
+    "loss2": {
+      "tensors": 1,
+      "shape_diff": 0,
+      "dtype_diff": 0,
+      "size": 1,
+      "over": 0,
+      "zero_diff": 0,
+      "tensors_over": 0,
+      "max_abs": 0.0016314983367919922
+    },
+    "gradient2": {
+      "tensors": 386,
+      "shape_diff": 0,
+      "dtype_diff": 0,
+      "size": 140577664,
+      "over": 13,
+      "zero_diff": 578,
+      "tensors_over": 2,
+      "max_abs": 0.01611328125
+    },
+    "weight2": {
+      "tensors": 386,
+      "shape_diff": 0,
+      "dtype_diff": 0,
+      "size": 140577664,
+      "over": 0,
+      "zero_diff": 0,
+      "tensors_over": 0,
+      "max_abs": 0.00048828125
+    },
+    "exp_avg2": {
+      "tensors": 386,
+      "shape_diff": 0,
+      "dtype_diff": 0,
+      "size": 140577664,
+      "over": 0,
+      "zero_diff": 755,
+      "tensors_over": 0,
+      "max_abs": 0.0004730224609375
+    },
+    "exp_avg_sq2": {
+      "tensors": 386,
+      "shape_diff": 0,
+      "dtype_diff": 0,
+      "size": 140577664,
+      "over": 0,
+      "zero_diff": 755,
+      "tensors_over": 0,
+      "max_abs": 2.6702880859375e-05
+    }
+  },
+  "violations": [
+    {
+      "key": "base_model.model.model.embed_tokens.modules_to_save.default.weight",
+      "group": "gradient",
+      "index": 1,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        151936,
+        896
+      ],
+      "size": 136134656,
+      "zero": 135836435,
+      "over": 10,
+      "max_abs": 0.0234375,
+      "zero_diff": 291
+    },
+    {
+      "key": "base_model.model.model.embed_tokens.modules_to_save.default.weight",
+      "group": "gradient",
+      "index": 2,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        151936,
+        896
+      ],
+      "size": 136134656,
+      "zero": 135735246,
+      "over": 12,
+      "max_abs": 0.01611328125,
+      "zero_diff": 400
+    },
+    {
+      "key": "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight",
+      "group": "gradient",
+      "index": 2,
+      "dtype": "torch.float32",
+      "shape": [
+        128,
+        8
+      ],
+      "size": 1024,
+      "zero": 0,
+      "over": 1,
+      "max_abs": 0.01104736328125,
+      "zero_diff": 0
+    }
+  ],
+  "cards": 1,
+  "fallback": 0
+}
