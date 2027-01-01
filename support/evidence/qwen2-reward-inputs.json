@@ -1,0 +1,91 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_qwen2_reward",
+  "official_credit": false,
+  "model_execution": false,
+  "scope": "Offline tokenizer and collated input comparison only",
+  "swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "assertion_commit": "96717711bbe6a9a58988d61b9c79309dec49eeea",
+  "suffix_commit": "0b6aee8639a7438e763912684ec702d41f2bba3f",
+  "model": "Qwen/Qwen2-Math-RM-72B",
+  "modelscope_revision": "7509fba987bd7c017a3d1571dee614c8e0596603",
+  "huggingface_revisions": [
+    "46df1cb3c7ce8622c1015e4799ea92918849981f",
+    "24a4c4b1705755d5f4402751b3b49fbbb9a370bb"
+  ],
+  "small_files_sha256": {
+    "config.json": "d13b0bb1ae61c94e169df0a192976820dddaa9643ff14869fd5d6f874c952a58",
+    "configuration.json": "a78221ae93dd8977b26fcd1d106fa5ad7e7f1fd3a7d93bfd9d6fba5ed00ec4d2",
+    "configuration_qwen2_rm.py": "c50ec249c0ab452765dd6acc9825448dd11a268ff62ddc9b2dbdeab25a1008e2",
+    "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors.index.json": "df32c635f69ef5814375c8bfa70a63cb6b17f1872cd8831b0e434db93d9f9ceb",
+    "tokenizer.json": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+    "tokenizer_config.json": "be21acaf90e7f449b7282fdef7b06516a0102476e86cbc2108e18ac071f9cc9c",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "modeling_qwen2_rm.py": "f5e6320279eb81102fff35ed1fcaa3c0176e24f7b28282b56f203911b3c99398"
+  },
+  "matched_shard_metadata": {
+    "count": 37,
+    "bytes": 145546770162,
+    "weights_loaded": false
+  },
+  "reconstructed_historical_swift": {
+    "tokens": 425,
+    "last_id": 151645,
+    "score_index_zero_based": 424,
+    "ids_json_sha256": "e016520ae3a8e354049eb44a76ffe9fbc79bfb27146620785305b57cbb53214d"
+  },
+  "historical_jinja": {
+    "tokens": 426,
+    "last_id": 198,
+    "score_index_zero_based": 425,
+    "ids_json_sha256": "4a3efb6e1421e4e68d66e0d3c99f545339ee09fe8503e81453da7cf867d8be7a"
+  },
+  "fixed_routes": [
+    [
+      "native",
+      "swift"
+    ],
+    [
+      "native",
+      "jinja"
+    ],
+    [
+      "candidate",
+      "swift"
+    ],
+    [
+      "candidate",
+      "jinja"
+    ]
+  ],
+  "fixed_batch": {
+    "attention_mask": [
+      "int64",
+      [
+        1,
+        426
+      ],
+      "8d542037e82d3d9428d7a56f9e974de93bf46c0d14ffe9aaf2fca9d8d6d72750"
+    ],
+    "input_ids": [
+      "int64",
+      [
+        1,
+        426
+      ],
+      "3dc95e64d12dcadce666fb2bb56c54bd7275bbaeb523e3f6a8f4d70a81bf99ea"
+    ]
+  },
+  "fixed_input_ids": {
+    "tokens": 426,
+    "last_id": 198,
+    "score_index_zero_based": 425,
+    "ids_json_sha256": "4a3efb6e1421e4e68d66e0d3c99f545339ee09fe8503e81453da7cf867d8be7a"
+  },
+  "serialized_expected_values": [
+    "1.84375",
+    "1.390625"
+  ],
+  "fixed_response_type": "numeric"
+}

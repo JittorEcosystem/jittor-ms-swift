@@ -2059,8 +2059,14 @@ def unit_lines(registry,lock,english):
                if english else '- `test_qwen2_5_prm` 原生 278942.0 的两个模板返回相同列表，后三项与断言的差值为 −0.00390625、+0.00390625、+0.00390625。'),
               ('- `test_skywork_reward` used a historical file with relocated imports in 253652.0. Both values were 0.125 low. Diagnostics 253664.0 and 253805.0 also missed the targets. Neither Skywork nor PRM has a candidate verdict here.'
                if english else '- `test_skywork_reward` 的 253652.0 使用移动了导入位置的历史文件，两项均低 0.125。诊断 253664.0 和 253805.0 也未命中。这里未对 Skywork 或 PRM 的候选端作判定。'),
-              ('- `test_qwen2_reward` was inspected statically. No 72B execution is claimed.'
-               if english else '- `test_qwen2_reward` 仅核对源码，未实跑 72B 模型。'), '']
+              ('- `test_qwen2_reward` expects two different strings. The [offline input comparison](../support/evidence/qwen2-reward-inputs.json) '
+               'reconstructed 425 tokens for the historical Swift template and 426 for Jinja. '
+               'After the [ChatML suffix change](https://github.com/modelscope/ms-swift/commit/0b6aee8639a7438e763912684ec702d41f2bba3f), '
+               'both templates on both backends produced the same 426 IDs and attention mask. The last token is a newline. The 72B model was not run.'
+               if english else '- `test_qwen2_reward` 要求两个不同的字符串。[离线输入对照](../support/evidence/qwen2-reward-inputs.json) '
+               '重建出历史 Swift 模板的 425 个词元和 Jinja 模板的 426 个词元。'
+               '[ChatML 结束符变更](https://github.com/modelscope/ms-swift/commit/0b6aee8639a7438e763912684ec702d41f2bba3f)后，'
+               '两端两种模板的 426 个词元 ID 和注意力掩码均相同，末位是换行符。未运行 72B 模型。'), '']
     lines += ['<a id="minicpmo-video-314742"></a>', '', '### MiniCPM-o 2.6 · test_minicpmo_2_6_video', '',
               ('[Native 314741.0 and candidate 314742.0](../support/evidence/minicpmo-video-314742.json) each used one RTX 4090 and a 9 GiB weight offload budget. Both failed the original exact-text assertion. '
                'Offline preprocessing matched across 83 prompt tokens, 10 frames and 30 image tiles. The expected text and both replies each re-encoded to 64 tokens. '

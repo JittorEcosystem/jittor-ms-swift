@@ -347,7 +347,7 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 - `test_internlm2_reward` returned 0.489501953125 on native 247787.0. After conversion to strings, native 304488.0 and candidate 305037.0 both missed 0.48681640625 despite identical inputs and masks. With the vectors saved in 248399.0, changing only the order of FP32 additions cannot bridge the 11 FP16 intervals.
 - `test_qwen2_5_prm` returned identical lists for both native templates in 278942.0. The last three values differed from the assertion by −0.00390625, +0.00390625 and +0.00390625.
 - `test_skywork_reward` used a historical file with relocated imports in 253652.0. Both values were 0.125 low. Diagnostics 253664.0 and 253805.0 also missed the targets. Neither Skywork nor PRM has a candidate verdict here.
-- `test_qwen2_reward` was inspected statically. No 72B execution is claimed.
+- `test_qwen2_reward` expects two different strings. The [offline input comparison](../support/evidence/qwen2-reward-inputs.json) reconstructed 425 tokens for the historical Swift template and 426 for Jinja. After the [ChatML suffix change](https://github.com/modelscope/ms-swift/commit/0b6aee8639a7438e763912684ec702d41f2bba3f), both templates on both backends produced the same 426 IDs and attention mask. The last token is a newline. The 72B model was not run.
 
 <a id="minicpmo-video-314742"></a>
 
