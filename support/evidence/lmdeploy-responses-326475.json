@@ -1,0 +1,137 @@
+{
+  "node": "tests/deploy/test_dataset.py::test_lmdeploy",
+  "source": "f163a546b336949f9147c82961a6289124ea1a8e357339eb9f3028ed9d2a82bc",
+  "reference_sha256": "528e227bc3da1b934794acffd1403e75be40b861f83f6e06e5f45dcdd6643918",
+  "level": "L1",
+  "dataset": "AI-ModelScope/alpaca-gpt4-data-zh#1000",
+  "kv_fraction": 0.5,
+  "model": "Qwen/Qwen2-7B-Instruct",
+  "revision": "39693e977abe9d530648468641ad032a02ba93f7",
+  "lmdeploy": "0.7.1",
+  "numerical_credit": false,
+  "quality_claim": false,
+  "performance_claim": false,
+  "runs": {
+    "311470.0": {
+      "host": "qh04",
+      "gpus": 1,
+      "step": "311470.0",
+      "official": true,
+      "valid": 1000,
+      "printed": 1000,
+      "http200": 1000,
+      "shutdown_complete": true,
+      "semaphore_warning": true,
+      "pytest_passed": 1,
+      "sha256": {
+        "receipt.json": "4f13315f386b14aa3e687cc4cfcb85604a640175a05843d3ddd24c997ba49b04",
+        "native.log": "2f74c2e0aa3cdfd3cf48c951cc7974fdb722ce0f00af91fb82384d532f0173dd",
+        "step": "5dd3e680195a10f14c77e7f7e56ecdf71820c34d3b90b709555c7dd2e23be14e",
+        "official.xml": "0a54305e67f3fa21f4b4c9285487ff8a714780c71fd72e4b67df39860e3751c5"
+      }
+    },
+    "318900.0": {
+      "host": "qh04",
+      "gpus": 1,
+      "step": "318900.0",
+      "official": true,
+      "valid": 1000,
+      "printed": 1000,
+      "http200": 1000,
+      "shutdown_complete": true,
+      "semaphore_warning": true,
+      "parent_fallback": [
+        0,
+        0
+      ],
+      "server_initial_fallback": 0,
+      "server_exit_fallback": null,
+      "empty": 558,
+      "pytest_passed": 1,
+      "sha256": {
+        "receipt.json": "31695db08186352248ad134ec5a4fc95c8b6d84dec896fbf47fd66bc5487ef7d",
+        "raw.log": "7ae8c6a59f4958a934b79b1a601a20d84f5806100240e10f9548998c3a35d467",
+        "step": "35a221f55d555ad9188b64105488c82c8fa40ec926a4582571fd3c44a560982c",
+        "child-1496096.json": "7969f7b8fd1923169fed80c7706bc9193072e2f14a1bc03b6254bcd21ff68b0a",
+        "official.xml": "794e558e998c3b009186e81fea7bfd32e9d5538f63cf4e9d437cfb07fb58a4f1"
+      }
+    },
+    "326460.0": {
+      "host": "qh17",
+      "gpus": 1,
+      "step": "326460.0",
+      "official": false,
+      "valid": 1000,
+      "printed": 1000,
+      "http200": 1000,
+      "shutdown_complete": true,
+      "semaphore_warning": true,
+      "length_limit_observation": {
+        "requested": 256,
+        "reported": 257,
+        "count": 13
+      },
+      "finish": {
+        "empty_one_token_stop": 558,
+        "nonempty_stop": 429,
+        "nonempty_length": 13
+      },
+      "usage": [
+        154531,
+        27950
+      ],
+      "sha256": {
+        "receipt.json": "2dbf2fa5af3918a48fa20af8e3046698de245dd56c630497f0510ce108008fa0",
+        "native.log": "4c402f77b611813ff2c7323e18f609718a5358b36946089c492e841d80aba19a",
+        "step": "0221232fcd5d3bdfb9b2bb4191297bc1a08f911f186c763c7e7ec5199ce1234a",
+        "termination.json": "cce0865c69f835b6954682f438d4968f73ecbf231e9e6d86344e4d37ab6cf751"
+      }
+    },
+    "326475.0": {
+      "host": "qh11",
+      "gpus": 1,
+      "step": "326475.0",
+      "official": false,
+      "valid": 1000,
+      "printed": 1000,
+      "http200": 1000,
+      "shutdown_complete": true,
+      "semaphore_warning": true,
+      "parent_fallback": [
+        0,
+        0
+      ],
+      "server_initial_fallback": 0,
+      "server_exit_fallback": null,
+      "empty": 556,
+      "length_limit_observation": {
+        "requested": 256,
+        "reported": 257,
+        "count": 13
+      },
+      "finish": {
+        "empty_one_token_stop": 556,
+        "nonempty_stop": 431,
+        "nonempty_length": 13
+      },
+      "usage": [
+        154531,
+        28033
+      ],
+      "sha256": {
+        "receipt.json": "87669bb73903fed8ade9963b4027bd0ea37b9d471a5d7cbb97b02dc34d6409df",
+        "raw.log": "3c5fcd6bffcbf16f208b1b8b8f42416bcf0b6837a633df0534eef901f76db890",
+        "step": "4b54f1e31749aeaa4c3dc6e99090c8db96fd35d56d23f6d7b3cb016c641bce37",
+        "child-365625.json": "7aa06de7261e332c036c3ebbc70f9605f2ab08b83685d0e316f71e64c30731d0",
+        "termination.json": "8a88e6b0adc3f6579b8b66f45c475ae03dcc5ede743a3fc83ff80fa9fc3d5af2"
+      }
+    }
+  },
+  "comparison": {
+    "both_empty": 556,
+    "same_nonempty": 140,
+    "different_nonempty": 302,
+    "native_empty_only": 2,
+    "candidate_empty_only": 0
+  }
+}

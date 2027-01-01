@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 381 | 273 | 108 | 281 | 143 | 10 | 33 |
+| 634 | 382 | 274 | 108 | 281 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -1029,7 +1029,7 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 
 [Transformers deployment](../support/evidence/transformers-dataset-318977.json) · Native 318977.0 and [Jittor 325739.0](../support/evidence/cuda-unit-325739.en.md) each returned choices for all 1,000 requests. First-choice text was empty or missing in 514 and 523 responses respectively. The original test prints the response count. This check does not measure answer quality.
 
-[LMDeploy dataset inputs](../support/evidence/lmdeploy-dataset-inputs-311470.json) · Native step 311470.0 served 1,000 requests with a KV cache fraction of 0.5. Both offline reconstructions matched on the full requests and all 154,531 prompt IDs. Only the token total can be checked against the server log. [Jittor step 318900.0](../support/evidence/cuda-unit-318900.en.md) returned 1,000 responses with choices. In 558 cases the first choice had empty or missing text. Per-token score parity remains unverified.
+[LMDeploy batch deployment](../support/evidence/cuda-unit-318900.en.md) · Native 311470.0 and Jittor 318900.0 each returned 1,000 responses with choices. In supplementary runs 326460.0 and 326475.0, 558 and 556 first choices were empty. Each backend reported 257 tokens for 13 responses despite the requested 256. Only response-count functionality is credited.
 
 [Batch deployment](../support/evidence/dataset-vllm-pairs-324807.json) passed for Swift vLLM (306505.0 and 306982.0) and direct vLLM (306504.0 and 324807.0). All four runs printed 1,000, with HTTP 200 and nonempty choices for every request. Each candidate used the guarded eager worker. This covers the batch API only. Native 306504.0 logged EngineDeadError during shutdown after all responses.
 

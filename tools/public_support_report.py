@@ -1108,6 +1108,36 @@ def verify_dataset_deployment(inventory):
             raise ValueError('Check vLLM batch responses and worker fallback evidence')
 
 
+def verify_lmdeploy_dataset(lock, inventory):
+    evidence = ROOT / 'support/evidence'
+    data = json.loads((evidence / 'lmdeploy-responses-326475.json').read_text())
+    reference = (evidence / 'lmdeploy-dataset-inputs-311470.json').read_bytes()
+    control = json.loads(reference)
+    source = ROOT / 'upstream/snapshot/tests/deploy/test_dataset.py'
+    runs = data['runs']
+    original = [runs[k] for k in ('311470.0', '318900.0')]
+    probes = [runs[k] for k in ('326460.0', '326475.0')]
+    if not (data['node'] == control['native_cuda']['node'] == 'tests/deploy/test_dataset.py::test_lmdeploy'
+            and data['node'] in inventory['groups']['B']['cuda']
+            and data['reference_sha256'] == hashlib.sha256(reference).hexdigest()
+            and data['source'] == hashlib.sha256(source.read_bytes()).hexdigest()
+            and control['original_commit'] == lock['commit']
+            and data['revision'] == control['revision'] and data['kv_fraction'] == 0.5
+            and data['dataset'] == 'AI-ModelScope/alpaca-gpt4-data-zh#1000'
+            and data['level'] == 'L1' and not data['quality_claim'] and not data['numerical_credit']
+            and all(r['official'] and r['pytest_passed'] == 1 for r in original)
+            and all(r['step'] == k and r['gpus'] == 1 and r['valid'] == r['printed'] == r['http200'] == 1000
+                    and r['shutdown_complete'] for k, r in runs.items())
+            and all(r['server_initial_fallback'] == 0 and r['parent_fallback'] == [0, 0]
+                    for r in (original[1], probes[1]))
+            and all(not r['official'] and r['usage'][0] == 154531 and sum(r['finish'].values()) == 1000
+                    and r['length_limit_observation'] == {'requested': 256, 'reported': 257, 'count': 13}
+                    for r in probes)
+            and [r['finish']['empty_one_token_stop'] for r in probes] == [558, 556]
+            and sum(data['comparison'].values()) == 1000):
+        raise ValueError('Check LMDeploy batch receipts and reported length limits')
+
+
 def verify_transformers_dataset(lock, inventory):
     evidence = ROOT / 'support/evidence'
     record = json.loads((evidence / 'cuda-unit-325739.json').read_text())
@@ -1167,6 +1197,7 @@ def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_realworldqa(lock, data)
     verify_dataset_deployment(data)
+    verify_lmdeploy_dataset(lock, data)
     verify_transformers_dataset(lock, data)
     verify_padding_mllm(lock, data)
     mpo = json.loads((ROOT / 'support/evidence/mpo-video-324100.json').read_text())
@@ -2619,8 +2650,13 @@ def unit_lines(registry,lock,english):
                if english else '[Qwen2-VL 预训练](../support/evidence/pt-vision-pair-318038.json) · 318038.0 在单张 RTX 4090 上对比冻结投影开启和关闭输入梯度时的首个视觉块。首差出现在 LayerNorm，1,884,160 个值中有 527,756 个不同，最大绝对差约 1.431 × 10⁻⁶。两份缓存内核的归约次序不同，实际调用路径待核。未更新参数，不计入通过数。'), '']
     lines += [('[Transformers deployment](../support/evidence/transformers-dataset-318977.json) · Native 318977.0 and [Jittor 325739.0](../support/evidence/cuda-unit-325739.en.md) each returned choices for all 1,000 requests. First-choice text was empty or missing in 514 and 523 responses respectively. The original test prints the response count. This check does not measure answer quality.'
                if english else '[Transformers 部署](../support/evidence/transformers-dataset-318977.json) · 原生 318977.0 与 [Jittor 325739.0](../support/evidence/cuda-unit-325739.md) 各 1,000 条响应均包含候选项。首候选文本为空或缺失的分别有 514 和 523 条。原例打印响应数量，未评估答案质量。'), '']
-    lines += [('[LMDeploy dataset inputs](../support/evidence/lmdeploy-dataset-inputs-311470.json) · Native step 311470.0 served 1,000 requests with a KV cache fraction of 0.5. Both offline reconstructions matched on the full requests and all 154,531 prompt IDs. Only the token total can be checked against the server log. [Jittor step 318900.0](../support/evidence/cuda-unit-318900.en.md) returned 1,000 responses with choices. In 558 cases the first choice had empty or missing text. Per-token score parity remains unverified.'
-               if english else '[LMDeploy 数据集输入](../support/evidence/lmdeploy-dataset-inputs-311470.json) · 原生 311470.0 在 KV 缓存比例 0.5 下完成 1,000 条请求。两端离线重建的完整请求与 154,531 个提示 ID 均一致。原服务日志仅能核对词元总数。[Jittor 318900.0](../support/evidence/cuda-unit-318900.md) 返回 1,000 条带候选的响应，其中 558 条首个候选文本为空或缺失。逐词元分数尚未核对。'), '']
+    lines += [('[LMDeploy batch deployment](../support/evidence/cuda-unit-318900.en.md) · '
+               'Native 311470.0 and Jittor 318900.0 each returned 1,000 responses with choices. '
+               'In supplementary runs 326460.0 and 326475.0, 558 and 556 first choices were empty. '
+               'Each backend reported 257 tokens for 13 responses despite the requested 256. Only response-count functionality is credited.'
+               if english else '[LMDeploy 批量部署](../support/evidence/cuda-unit-318900.md) · '
+               '原生 311470.0 和 Jittor 318900.0 各返回 1,000 条带候选的响应。补采 326460.0 和 326475.0 的首候选分别有 558 和 556 条为空。'
+               '两端各有 13 条报告 257 个生成词元，超过请求的 256。仅验收批量响应数量功能。'), '']
     lines += [('[Batch deployment](../support/evidence/dataset-vllm-pairs-324807.json) passed for Swift vLLM (306505.0 and 306982.0) and direct vLLM (306504.0 and 324807.0). All four runs printed 1,000, with HTTP 200 and nonempty choices for every request. Each candidate used the guarded eager worker. This covers the batch API only. Native 306504.0 logged EngineDeadError during shutdown after all responses.'
                if english else '[批量部署](../support/evidence/dataset-vllm-pairs-324807.json)在 Swift vLLM（306505.0、306982.0）和直启 vLLM（306504.0、324807.0）两条路径通过。四次均打印 1000，每条请求均返回 HTTP 200 和非空 choices。候选端采用逐次检查回退的 eager 配置。验收仅覆盖批量接口。原生 306504.0 在全部回复完成后的关停阶段记录 EngineDeadError。'), '']
     lines += [('[Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. '

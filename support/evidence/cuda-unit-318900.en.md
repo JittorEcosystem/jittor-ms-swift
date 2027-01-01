@@ -20,3 +20,11 @@ SHA-256
 - samples.csv `259597d50d9cd049996290cda663aa96efab003a8a36a1c26b2a8f18dc339b66`
 - native offline log `c76851c6782da6c4b4709ce5a392834ea0d0839cba18b33c9ec73d945cd960bb`
 - candidate offline log `51b47a7a85332c7f3a1a3a26fb87c9a2b0af924881517f9388de18c494b221ee`
+
+## Batch response checks
+
+The [four receipts](lmdeploy-responses-326475.json) distinguish the official pytest runs from the observations. Native 311470.0 and Jittor 318900.0 each passed one official test. The test calls the public client and prints the response count. Both returned 1,000 responses with choices and printed 1000. Acceptance covers batch deployment under the recorded configuration only.
+
+Native 326460.0 and Jittor 326475.0 collected first-choice finish reasons for the same requests on one RTX 4090 each. Prompt lengths matched at all positions. Reported generation totals were 27,950 and 28,033. Both returned empty text in 556 cases, with two additional empty responses on native only. Among nonempty pairs, 140 matched and 302 differed. Each empty response reported one token and `stop`. The token IDs were unavailable, so this does not establish EOS. These counts apply only to the supplementary runs.
+
+Each backend reported 257 tokens for all 13 responses ending in `length`, exceeding the request limit of 256. This agrees with the [TurboMind 0.7.1 length boundary](https://github.com/InternLM/lmdeploy/blob/v0.7.1/src/turbomind/models/llama/LlamaBatch.cc#L335-L340). All four logs recorded server shutdown and a semaphore cleanup warning. Candidate fallback counts were zero at server startup and before and after in the parent. Server exit counts were unavailable. This evidence does not establish strict length enforcement, text quality, numerical parity or performance.

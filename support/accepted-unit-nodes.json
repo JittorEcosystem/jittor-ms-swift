@@ -144,7 +144,8 @@
         "tests/deploy/test_dataset.py::test_vllm",
         "tests/deploy/test_dataset.py::test_vllm_origin",
         "tests/test_align/test_padding_side.py::test_mllm",
-        "tests/deploy/test_dataset.py::test_pt"
+        "tests/deploy/test_dataset.py::test_pt",
+        "tests/deploy/test_dataset.py::test_lmdeploy"
       ]
     },
     "C": {
