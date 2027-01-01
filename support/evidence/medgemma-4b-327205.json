@@ -1,0 +1,42 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_medgemma3",
+  "swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "original_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "substitute_sha256": "746eb952b043c8b41a270d90d684b22939e9b2984b3b86ebad7ed6f74c9cd16c",
+  "original": "google/medgemma-27b-text-it",
+  "substitute": "google/medgemma-4b-it",
+  "official_credit": false,
+  "max_tokens": 128,
+  "temperature": 0,
+  "runs": [
+    {
+      "backend": "torch",
+      "step": "327142.0",
+      "hardware": "1 x RTX 4090",
+      "model_revision": "5d5c88b15e2a1abe68c4cdaf55ab000c8c26f3b2",
+      "asset_manifest_sha256": "5d12bb700ede37aa0318b3cc8e61f6776b97c5d6cf82a6a4b5ca445149dd62d2",
+      "files": 16,
+      "junit_passed": 1,
+      "characters": 579,
+      "reply_sha256": {
+        "swift": "bf813f26865bc3e0110335ee059004130d62e1d5e034cdd9b3aa71d235997f25",
+        "jinja": "bf813f26865bc3e0110335ee059004130d62e1d5e034cdd9b3aa71d235997f25"
+      }
+    },
+    {
+      "backend": "jittor",
+      "step": "327205.0",
+      "hardware": "1 x RTX 4090",
+      "model_revision": "5d5c88b15e2a1abe68c4cdaf55ab000c8c26f3b2",
+      "asset_manifest_sha256": "5d12bb700ede37aa0318b3cc8e61f6776b97c5d6cf82a6a4b5ca445149dd62d2",
+      "files": 16,
+      "junit_passed": 1,
+      "characters": 579,
+      "reply_sha256": {
+        "swift": "bf813f26865bc3e0110335ee059004130d62e1d5e034cdd9b3aa71d235997f25",
+        "jinja": "bf813f26865bc3e0110335ee059004130d62e1d5e034cdd9b3aa71d235997f25"
+      },
+      "backend_fallback_count": 0
+    }
+  ]
+}

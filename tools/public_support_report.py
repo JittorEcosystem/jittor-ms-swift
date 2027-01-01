@@ -2083,6 +2083,10 @@ def unit_lines(registry,lock,english):
                'All 24 tokens matched in 326912.0 and 327213.0. Six tensors were excluded. The original test remains open.'
                if english else '[XComposer 2.5 图像分支](../support/evidence/xcomposer-image-327213.md) · '
                '326912.0 和 327213.0 的 24 个词元相同。该配置排除六项张量，原例仍待验收。'), '']
+    lines += [('[MedGemma 4B substitution](../support/evidence/medgemma-4b-327205.en.md) · '
+               'All four replies matched across both templates and backends. The 27B text test remains open.'
+               if english else '[MedGemma 4B 替代](../support/evidence/medgemma-4b-327205.md) · '
+               '两端两套模板的四份回复一致。27B 文本原例仍待验收。'), '']
     lines += [('[Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.en.md) · '
                'Swift and Jinja agreed within each backend. Native 318115.0 and Jittor 327207.0 generated 49 and 44 tokens in their image replies respectively. L1 only.'
                if english else '[Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.md) · '

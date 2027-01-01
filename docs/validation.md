@@ -347,6 +347,8 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 
 [XComposer 2.5 图像分支](../support/evidence/xcomposer-image-327213.md) · 326912.0 和 327213.0 的 24 个词元相同。该配置排除六项张量，原例仍待验收。
 
+[MedGemma 4B 替代](../support/evidence/medgemma-4b-327205.md) · 两端两套模板的四份回复一致。27B 文本原例仍待验收。
+
 [Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.md) · 两端各自的 Swift 和 Jinja 回答一致。带图回答原生 318115.0 生成 49 个词元，Jittor 327207.0 生成 44 个。仅计 L1。
 
 [视觉模板词元对照](../support/evidence/vision-template-ids-20261229.md) · 34 个用例的已记录输入 ID 均一致，64 组生成序列有 46 组一致。未增加 L2 通过数。
