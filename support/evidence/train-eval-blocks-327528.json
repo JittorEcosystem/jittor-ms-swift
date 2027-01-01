@@ -1,0 +1,385 @@
+{
+  "steps": [
+    {
+      "step": "327528.0",
+      "trace": "e1c9b17bc7a5af70231e8e25053d98a9be64ddf6965060d4d65fb3aee8eaecfc",
+      "loss": 1.4966970682144165
+    },
+    {
+      "step": "327528.1",
+      "trace": "a9d924f899fef891fbc7b530352fe36778058784d3057c63e38b0512781362f6",
+      "loss": 1.4965142011642456
+    }
+  ],
+  "cards": 1,
+  "fallback": 0,
+  "observations": [
+    {
+      "tag": "forward_embedding",
+      "max_abs": 0.0,
+      "over": 0,
+      "changed": 0,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block00",
+      "max_abs": 0.0078125,
+      "over": 0,
+      "changed": 2362,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block01",
+      "max_abs": 0.015625,
+      "over": 0,
+      "changed": 82324,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block02",
+      "max_abs": 0.046875,
+      "over": 1,
+      "changed": 260469,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block03",
+      "max_abs": 0.0625,
+      "over": 158,
+      "changed": 468730,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block04",
+      "max_abs": 0.09375,
+      "over": 458,
+      "changed": 687970,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block05",
+      "max_abs": 0.09375,
+      "over": 1121,
+      "changed": 800507,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block06",
+      "max_abs": 0.109375,
+      "over": 4074,
+      "changed": 846274,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block07",
+      "max_abs": 0.125,
+      "over": 23408,
+      "changed": 877357,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block08",
+      "max_abs": 0.125,
+      "over": 46453,
+      "changed": 903079,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block09",
+      "max_abs": 0.1875,
+      "over": 58286,
+      "changed": 916590,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block10",
+      "max_abs": 0.15625,
+      "over": 74821,
+      "changed": 931174,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block11",
+      "max_abs": 0.15625,
+      "over": 81980,
+      "changed": 938963,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block12",
+      "max_abs": 0.1875,
+      "over": 96922,
+      "changed": 947122,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block13",
+      "max_abs": 0.1875,
+      "over": 112905,
+      "changed": 938235,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block14",
+      "max_abs": 0.1875,
+      "over": 139442,
+      "changed": 940695,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block15",
+      "max_abs": 0.28125,
+      "over": 143446,
+      "changed": 941805,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block16",
+      "max_abs": 0.40625,
+      "over": 187601,
+      "changed": 946107,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block17",
+      "max_abs": 0.5078125,
+      "over": 240082,
+      "changed": 942875,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block18",
+      "max_abs": 0.71875,
+      "over": 297099,
+      "changed": 950216,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block19",
+      "max_abs": 0.828125,
+      "over": 347862,
+      "changed": 985484,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block20",
+      "max_abs": 1.0,
+      "over": 403033,
+      "changed": 1031586,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block21",
+      "max_abs": 1.0,
+      "over": 446517,
+      "changed": 1055782,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block22",
+      "max_abs": 1.25,
+      "over": 496646,
+      "changed": 1067766,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_block23",
+      "max_abs": 4.5,
+      "over": 581133,
+      "changed": 1084014,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "forward_norm",
+      "max_abs": 3.625,
+      "over": 718925,
+      "changed": 1082031,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_norm",
+      "max_abs": 8.821487426757812e-06,
+      "over": 0,
+      "changed": 444267,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block23",
+      "max_abs": 4.9591064453125e-05,
+      "over": 0,
+      "changed": 454514,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block22",
+      "max_abs": 9.5367431640625e-05,
+      "over": 0,
+      "changed": 640894,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block21",
+      "max_abs": 0.0001087188720703125,
+      "over": 0,
+      "changed": 646551,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block20",
+      "max_abs": 0.0001983642578125,
+      "over": 0,
+      "changed": 648416,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block19",
+      "max_abs": 0.000232696533203125,
+      "over": 0,
+      "changed": 650212,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block18",
+      "max_abs": 0.0001373291015625,
+      "over": 0,
+      "changed": 651252,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block17",
+      "max_abs": 0.0001277923583984375,
+      "over": 0,
+      "changed": 652006,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block16",
+      "max_abs": 0.000125885009765625,
+      "over": 0,
+      "changed": 652189,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block15",
+      "max_abs": 0.000152587890625,
+      "over": 0,
+      "changed": 653597,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block14",
+      "max_abs": 0.00025177001953125,
+      "over": 0,
+      "changed": 653627,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block13",
+      "max_abs": 0.000217437744140625,
+      "over": 0,
+      "changed": 652753,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block12",
+      "max_abs": 0.0001983642578125,
+      "over": 0,
+      "changed": 654924,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block11",
+      "max_abs": 0.000202178955078125,
+      "over": 0,
+      "changed": 653078,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block10",
+      "max_abs": 0.00019073486328125,
+      "over": 0,
+      "changed": 654820,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block09",
+      "max_abs": 0.00018310546875,
+      "over": 0,
+      "changed": 653132,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block08",
+      "max_abs": 0.0002593994140625,
+      "over": 0,
+      "changed": 654213,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block07",
+      "max_abs": 0.00069427490234375,
+      "over": 0,
+      "changed": 654463,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block06",
+      "max_abs": 0.0001983642578125,
+      "over": 0,
+      "changed": 654947,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block05",
+      "max_abs": 0.000213623046875,
+      "over": 0,
+      "changed": 655091,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block04",
+      "max_abs": 0.0001983642578125,
+      "over": 0,
+      "changed": 654687,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block03",
+      "max_abs": 0.0002040863037109375,
+      "over": 0,
+      "changed": 654723,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block02",
+      "max_abs": 0.000339508056640625,
+      "over": 0,
+      "changed": 655777,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block01",
+      "max_abs": 0.0003662109375,
+      "over": 0,
+      "changed": 655708,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_block00",
+      "max_abs": 0.00067901611328125,
+      "over": 0,
+      "changed": 656486,
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "tag": "grad_embedding",
+      "max_abs": 0.0185546875,
+      "over": 4,
+      "changed": 657322,
+      "dtype": "torch.bfloat16"
+    }
+  ],
+  "atol": 0.01,
+  "rtol": 0.01,
+  "numerical_credit": false
+}

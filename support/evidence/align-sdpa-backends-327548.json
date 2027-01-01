@@ -1,0 +1,114 @@
+{
+  "torch": "2.11.0+cu130",
+  "results": {
+    "bhsd_default": {
+      "native": {
+        "max_abs": 0.0,
+        "changed": 0,
+        "over": 0
+      },
+      "candidate": {
+        "max_abs": 0.0078125,
+        "changed": 47754,
+        "over": 0
+      }
+    },
+    "bhsd_FLASH_ATTENTION": {
+      "native": {
+        "max_abs": 0.0,
+        "changed": 0,
+        "over": 0
+      },
+      "candidate": {
+        "max_abs": 0.0078125,
+        "changed": 47754,
+        "over": 0
+      }
+    },
+    "bhsd_CUDNN_ATTENTION": {
+      "native": {
+        "max_abs": 0.001953125,
+        "changed": 549,
+        "over": 0
+      },
+      "candidate": {
+        "max_abs": 0.0078125,
+        "changed": 47774,
+        "over": 0
+      }
+    },
+    "bhsd_MATH": {
+      "native": {
+        "max_abs": 0.0078125,
+        "changed": 47760,
+        "over": 0
+      },
+      "candidate": {
+        "max_abs": 0.0009765625,
+        "changed": 587,
+        "over": 0
+      }
+    },
+    "bhsd_EFFICIENT_ATTENTION": {
+      "unsupported": true
+    },
+    "bshd_default": {
+      "native": {
+        "max_abs": 0.0,
+        "changed": 0,
+        "over": 0
+      },
+      "candidate": {
+        "max_abs": 0.0078125,
+        "changed": 47754,
+        "over": 0
+      }
+    },
+    "bshd_FLASH_ATTENTION": {
+      "native": {
+        "max_abs": 0.0,
+        "changed": 0,
+        "over": 0
+      },
+      "candidate": {
+        "max_abs": 0.0078125,
+        "changed": 47754,
+        "over": 0
+      }
+    },
+    "bshd_CUDNN_ATTENTION": {
+      "native": {
+        "max_abs": 0.001953125,
+        "changed": 549,
+        "over": 0
+      },
+      "candidate": {
+        "max_abs": 0.0078125,
+        "changed": 47774,
+        "over": 0
+      }
+    },
+    "bshd_MATH": {
+      "native": {
+        "max_abs": 0.0078125,
+        "changed": 47760,
+        "over": 0
+      },
+      "candidate": {
+        "max_abs": 0.0009765625,
+        "changed": 587,
+        "over": 0
+      }
+    },
+    "bshd_EFFICIENT_ATTENTION": {
+      "unsupported": true
+    }
+  },
+  "step": "327548.0",
+  "cards": 1,
+  "reference_steps": [
+    "327491.0",
+    "327491.1"
+  ],
+  "diagnostic_only": true
+}
