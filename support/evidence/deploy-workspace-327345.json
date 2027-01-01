@@ -1,0 +1,223 @@
+{
+  "step": "327345.0",
+  "gpu_count": 1,
+  "hardware": "RTX 4090",
+  "native_workspace_bytes": 1048576,
+  "native_algorithm": 21,
+  "report_sha256": "cfea7754271c802bcfbaa4eb978b3e455ac02caeae94d2523a0ed27c9896123d",
+  "selected": [
+    {
+      "limit": 1,
+      "mb": 1,
+      "rows": 27,
+      "results": [
+        {
+          "desc": [
+            21,
+            3,
+            1,
+            288,
+            0
+          ],
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            49984,
+            35,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "limit": 1,
+      "mb": 1,
+      "rows": 11,
+      "results": [
+        {
+          "desc": [
+            21,
+            1,
+            0,
+            0,
+            0
+          ],
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            18437,
+            7,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "limit": 1,
+      "mb": 4,
+      "rows": 27,
+      "results": [
+        {
+          "desc": [
+            21,
+            3,
+            4,
+            746496,
+            0
+          ],
+          "native": [
+            46825,
+            38,
+            1.0
+          ],
+          "candidate": [
+            31336,
+            89,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "limit": 1,
+      "mb": 4,
+      "rows": 11,
+      "results": [
+        {
+          "desc": [
+            21,
+            1,
+            0,
+            0,
+            0
+          ],
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            18437,
+            7,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "limit": 1,
+      "mb": 8,
+      "rows": 27,
+      "results": [
+        {
+          "desc": [
+            21,
+            3,
+            4,
+            746496,
+            0
+          ],
+          "native": [
+            46825,
+            38,
+            1.0
+          ],
+          "candidate": [
+            31336,
+            89,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "limit": 1,
+      "mb": 8,
+      "rows": 11,
+      "results": [
+        {
+          "desc": [
+            21,
+            1,
+            0,
+            0,
+            0
+          ],
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            18437,
+            7,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "limit": 1,
+      "mb": 32,
+      "rows": 27,
+      "results": [
+        {
+          "desc": [
+            21,
+            3,
+            4,
+            746496,
+            0
+          ],
+          "native": [
+            46825,
+            38,
+            1.0
+          ],
+          "candidate": [
+            31336,
+            89,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "limit": 1,
+      "mb": 32,
+      "rows": 11,
+      "results": [
+        {
+          "desc": [
+            21,
+            1,
+            0,
+            0,
+            0
+          ],
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            18437,
+            7,
+            0.5
+          ]
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    "changed",
+    "over_0.01_plus_0.01_abs_reference",
+    "max_abs"
+  ]
+}
