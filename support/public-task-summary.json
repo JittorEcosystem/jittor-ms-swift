@@ -893,6 +893,10 @@
       {
         "nodeid": "tests/test_align/test_padding_side.py::test_mllm",
         "evidence": "support/evidence/cuda-unit-325251.md"
+      },
+      {
+        "nodeid": "tests/deploy/test_dataset.py::test_pt",
+        "evidence": "support/evidence/cuda-unit-325739.md"
       }
     ],
     "additional_cuda_l2": [

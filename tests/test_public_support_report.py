@@ -106,7 +106,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 380 | 272 | 108 | {l1} | 143 | 10 | 33 |' in summary
+        assert f'| 634 | 381 | 273 | 108 | {l1} | 143 | 10 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -167,9 +167,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '272/634' in cuda_cell
+        assert '273/634' in cuda_cell
         assert f'L1 {l1} · L2 143 · L3 10 · L4 33' in cuda_cell
-        assert '380/634' in cuda_cell
+        assert '381/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -1298,6 +1298,19 @@ def test_padding_side_native_pass_and_resumed_inference_stay_separate():
         run = runs[step]
         assert run['checkpoint_step'] == training and run['batch'] == size
         assert run['count'] == evidence['denominator'] == 20 and run['fallback_at_receipt'] == 0
+
+
+def test_transformers_dataset_full_response_count():
+    import json
+
+    data = json.loads((ROOT / 'support/evidence/cuda-unit-325739.json').read_text())
+    assert data['node'] == 'tests/deploy/test_dataset.py::test_pt'
+    assert data['candidate']['limit_minutes'] == 150
+    assert data['comparison']['candidate_usage'] == [154531, 29872]
+    assert data['comparison']['counts'] == {
+        'both_empty': 477, 'native_empty_only': 37, 'candidate_empty_only': 46,
+        'same_nonempty': 9, 'different_nonempty': 431}
+    assert data['candidate_finish'] == {'empty_one_token_stop': 523, 'nonempty_stop': 464, 'nonempty_length': 13}
 
 
 def test_padding_mllm_complete_candidate_run():

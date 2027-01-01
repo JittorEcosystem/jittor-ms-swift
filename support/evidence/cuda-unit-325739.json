@@ -1,0 +1,87 @@
+{
+  "node": "tests/deploy/test_dataset.py::test_pt",
+  "reference": "transformers-dataset-318977.json",
+  "reference_sha256": "424e670595401940283410795abba7b6ea4105d73170c93f4da91e97d588d76f",
+  "native_step": "318977.0",
+  "native_printed_count": 1000,
+  "candidate": {
+    "step": "325739.0",
+    "state": "COMPLETED",
+    "elapsed_s": 4809,
+    "host": "cscg-qh08",
+    "gpus": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "sampled_peak_mib": 15557,
+    "http200": 1000,
+    "posts": 1000,
+    "node": "tests/deploy/test_dataset.py::test_pt",
+    "source": "f163a546b336949f9147c82961a6289124ea1a8e357339eb9f3028ed9d2a82bc",
+    "dtype": "bfloat16",
+    "pytest_passed": 1,
+    "valid": 1000,
+    "empty": 523,
+    "ordered_content_hash": "001a97d551253d16981b2138a81cb875b381e7cc6a5af9f90bcbee4544c472d7",
+    "evidence": {
+      "raw.log": "c0c821a8ec582d71f0d4c5e4b5d5d6881fd03df8c011dd5560cbe22657967683",
+      "receipt.json": "acb8d2abb5a612345f81868962bce3457022e01f26f2be10096eb7b906f12252",
+      "server.json": "90096a66c9f1c84572fbfe3597a9d3972fba5d4af57c5015f750101cf12e8df7",
+      "official.xml": "d9c1f0ce2efeca3cb87de5e7115286baad45f6f9e0f9ff5ee321d3f00031ae71",
+      "device": "64c584dffafaa30af4d234c0d6ba980dcf58f35dd89dff37eccc865fa46d0b1e",
+      "samples.csv": "bf6af499594edabe0fac9485ff3ebe5569b324898c29516bdfd2fc9c65771469",
+      "cgroup": "4d912a6f236aff2d035ed3e344c253e9565c1777b7f38656c0433d7835be4688",
+      "step": "82c073237eccef797f837db1d7f2e44bc271c349f3efdde4461509ad4a0f0e2b",
+      "slurm-config": "e15c13d0189db89d3fe07e20d52644560d7101be7e2208eb42085da2f53a9243",
+      "exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "server-end.json": "48cc46509d991eb2609f22018bbac37c218b73e40e7cfcdc19fb3fe94cbe2c9a",
+      "runtime-admission.json": "83a5ea4527d6b7b2f15a34353eefe5b8e5a74d05c6bfb7772d831a58f52971d1",
+      "model-loader.json": "6e0485a409b5de33dca34252bffa0ceb38189b0f4e77daf2f813bbb5f2f9a1c2",
+      "deploy-child-model-loader.json": "6e0485a409b5de33dca34252bffa0ceb38189b0f4e77daf2f813bbb5f2f9a1c2",
+      "layout-receipt.json": "dc76ad97329e0deb82b3b733bf35f4535ab659b05f572649b6a9ccc9f2a12eba"
+    },
+    "shim_version": "2.0.2",
+    "core_sha": "9fe6749c6743698d01ce21e31ff426cd3cc17deb02c50c6067a350c662501571",
+    "responses": 1000,
+    "fallback": 0,
+    "printed_count": 1000,
+    "parent_fallback": [
+      0,
+      0
+    ],
+    "server_fallback_at_start_and_response_1000": [
+      0,
+      0
+    ],
+    "pytest_seconds": 4321.802,
+    "limit_minutes": 150,
+    "launch_manifest_sha256": "8cda811f0f1daa8be51e8c4bd0bf5ad330ce86d9d21f06a5516dbef990ec8817",
+    "bootstrap_sha256": "530d590be0f51ae821eaaa4cab48328c3641267811daaa5fb34d165c03713fc3"
+  },
+  "comparison": {
+    "native_sha": "c89bae863c6b32dea95c8bd1411c160d3046bee4dcca6f3135af377944065176",
+    "candidate_sha": "acb8d2abb5a612345f81868962bce3457022e01f26f2be10096eb7b906f12252",
+    "counts": {
+      "both_empty": 477,
+      "native_empty_only": 37,
+      "candidate_empty_only": 46,
+      "same_nonempty": 9,
+      "different_nonempty": 431
+    },
+    "candidate_usage": [
+      154531,
+      29872
+    ],
+    "quality_claim": false
+  },
+  "request": {
+    "temperature": 0.8,
+    "seed": 42,
+    "max_tokens": 256
+  },
+  "dataset": "AI-ModelScope/alpaca-gpt4-data-zh#1000",
+  "candidate_finish": {
+    "empty_one_token_stop": 523,
+    "nonempty_stop": 464,
+    "nonempty_length": 13
+  },
+  "scope": "Original response-count test with the existing dataset routing profile. No text quality, numerical or performance claim."
+}

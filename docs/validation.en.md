@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 380 | 272 | 108 | 280 | 143 | 10 | 33 |
+| 634 | 381 | 273 | 108 | 281 | 143 | 10 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -548,7 +548,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 280 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 281 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -847,6 +847,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_llm.py::test_minicpm` · [Reviewed evidence](../support/evidence/e-astra3-minicpm4-profile-20261217.en.en.md)
 - `tests/deploy/test_dataset.py::test_vllm_origin` · [Reviewed evidence](../support/evidence/cuda-unit-324807.en.md)
 - `tests/test_align/test_padding_side.py::test_mllm` · [Reviewed evidence](../support/evidence/cuda-unit-325251.en.md)
+- `tests/deploy/test_dataset.py::test_pt` · [Reviewed evidence](../support/evidence/cuda-unit-325739.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -1026,7 +1027,7 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 
 [Qwen2-VL pretraining](../support/evidence/pt-vision-pair-318038.json) · Step 318038.0 on one RTX 4090 compared the first vision block with and without input gradients at the frozen projection. The first difference was in LayerNorm, with 527,756 of 1,884,160 values differing by at most 1.431 × 10⁻⁶. The cached kernels use different reduction orders. Runtime dispatch remains unverified. No training update or acceptance credit.
 
-[Transformers deployment](../support/evidence/transformers-dataset-318977.json) · The native backend returned choices for all 1,000 requests in 318977.0. The original test prints the response count. This check does not measure answer quality.
+[Transformers deployment](../support/evidence/transformers-dataset-318977.json) · Native 318977.0 and [Jittor 325739.0](../support/evidence/cuda-unit-325739.en.md) each returned choices for all 1,000 requests. First-choice text was empty or missing in 514 and 523 responses respectively. The original test prints the response count. This check does not measure answer quality.
 
 [LMDeploy dataset inputs](../support/evidence/lmdeploy-dataset-inputs-311470.json) · Native step 311470.0 served 1,000 requests with a KV cache fraction of 0.5. Both offline reconstructions matched on the full requests and all 154,531 prompt IDs. Only the token total can be checked against the server log. [Jittor step 318900.0](../support/evidence/cuda-unit-318900.en.md) returned 1,000 responses with choices. In 558 cases the first choice had empty or missing text. Per-token score parity remains unverified.
 
@@ -1190,7 +1191,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 280, L2 143, L3 10, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 281, L2 143, L3 10, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

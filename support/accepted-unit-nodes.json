@@ -143,7 +143,8 @@
         "tests/test_align/test_template/test_vision.py::test_internvl3_8b",
         "tests/deploy/test_dataset.py::test_vllm",
         "tests/deploy/test_dataset.py::test_vllm_origin",
-        "tests/test_align/test_padding_side.py::test_mllm"
+        "tests/test_align/test_padding_side.py::test_mllm",
+        "tests/deploy/test_dataset.py::test_pt"
       ]
     },
     "C": {

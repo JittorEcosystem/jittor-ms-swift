@@ -1108,6 +1108,38 @@ def verify_dataset_deployment(inventory):
             raise ValueError('Check vLLM batch responses and worker fallback evidence')
 
 
+def verify_transformers_dataset(lock, inventory):
+    evidence = ROOT / 'support/evidence'
+    record = json.loads((evidence / 'cuda-unit-325739.json').read_text())
+    reference = (evidence / 'transformers-dataset-318977.json').read_bytes()
+    control = json.loads(reference)
+    native, candidate = control['native_control'], record['candidate']
+    source = ROOT / 'upstream/snapshot/tests/deploy/test_dataset.py'
+    pair = record['comparison']
+    counts = pair['counts']
+    finish = record['candidate_finish']
+    if not (record['node'] == native['node'] == candidate['node'] == 'tests/deploy/test_dataset.py::test_pt'
+            and record['node'] in inventory['groups']['B']['cuda']
+            and record['reference_sha256'] == hashlib.sha256(reference).hexdigest()
+            and control['original_commit'] == lock['commit']
+            and native['source'] == candidate['source'] == hashlib.sha256(source.read_bytes()).hexdigest()
+            and record['dataset'] == 'AI-ModelScope/alpaca-gpt4-data-zh#1000'
+            and record['request'] == {'seed': 42, 'temperature': 0.8, 'max_tokens': 256}
+            and native['step'] == record['native_step'] == '318977.0' and candidate['step'] == '325739.0'
+            and all(r['state'] == 'COMPLETED' and r['gpus'] == r['pytest_passed'] == 1
+                    and r['posts'] == r['valid'] == r['http200'] == 1000 for r in (native, candidate))
+            and record['native_printed_count'] == candidate['printed_count'] == candidate['responses'] == 1000
+            and candidate['parent_fallback'] == candidate['server_fallback_at_start_and_response_1000'] == [0, 0]
+            and candidate['fallback'] == 0 and not pair['quality_claim']
+            and pair['native_sha'] == native['evidence']['receipt.json']
+            and pair['candidate_sha'] == candidate['evidence']['receipt.json']
+            and sum(counts.values()) == sum(finish.values()) == 1000
+            and counts['both_empty'] + counts['native_empty_only'] == native['empty']
+            and counts['both_empty'] + counts['candidate_empty_only'] == candidate['empty']
+            and candidate['empty'] == finish['empty_one_token_stop']):
+        raise ValueError('Check the original Transformers dataset deployment and response receipts')
+
+
 def verify_padding_mllm(lock, inventory):
     evidence = ROOT / 'support/evidence'
     run = json.loads((evidence / 'padding-mllm-325251.json').read_text())
@@ -1135,6 +1167,7 @@ def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     verify_realworldqa(lock, data)
     verify_dataset_deployment(data)
+    verify_transformers_dataset(lock, data)
     verify_padding_mllm(lock, data)
     mpo = json.loads((ROOT / 'support/evidence/mpo-video-324100.json').read_text())
     video_source = ROOT / 'upstream/snapshot/tests/test_align/test_template/test_video.py'
@@ -2584,8 +2617,8 @@ def unit_lines(registry,lock,english):
                '两轮回复均与原生 295410.0 一致。旧图片回复未通过质量检查，未重跑 pytest，不声明逐张量对齐。'), '']
     lines += [('[Qwen2-VL pretraining](../support/evidence/pt-vision-pair-318038.json) · Step 318038.0 on one RTX 4090 compared the first vision block with and without input gradients at the frozen projection. The first difference was in LayerNorm, with 527,756 of 1,884,160 values differing by at most 1.431 × 10⁻⁶. The cached kernels use different reduction orders. Runtime dispatch remains unverified. No training update or acceptance credit.'
                if english else '[Qwen2-VL 预训练](../support/evidence/pt-vision-pair-318038.json) · 318038.0 在单张 RTX 4090 上对比冻结投影开启和关闭输入梯度时的首个视觉块。首差出现在 LayerNorm，1,884,160 个值中有 527,756 个不同，最大绝对差约 1.431 × 10⁻⁶。两份缓存内核的归约次序不同，实际调用路径待核。未更新参数，不计入通过数。'), '']
-    lines += [('[Transformers deployment](../support/evidence/transformers-dataset-318977.json) · The native backend returned choices for all 1,000 requests in 318977.0. The original test prints the response count. This check does not measure answer quality.'
-               if english else '[Transformers 部署](../support/evidence/transformers-dataset-318977.json) · 318977.0 原生端的 1,000 条响应均包含候选项。原例打印响应数量，未评估答案质量。'), '']
+    lines += [('[Transformers deployment](../support/evidence/transformers-dataset-318977.json) · Native 318977.0 and [Jittor 325739.0](../support/evidence/cuda-unit-325739.en.md) each returned choices for all 1,000 requests. First-choice text was empty or missing in 514 and 523 responses respectively. The original test prints the response count. This check does not measure answer quality.'
+               if english else '[Transformers 部署](../support/evidence/transformers-dataset-318977.json) · 原生 318977.0 与 [Jittor 325739.0](../support/evidence/cuda-unit-325739.md) 各 1,000 条响应均包含候选项。首候选文本为空或缺失的分别有 514 和 523 条。原例打印响应数量，未评估答案质量。'), '']
     lines += [('[LMDeploy dataset inputs](../support/evidence/lmdeploy-dataset-inputs-311470.json) · Native step 311470.0 served 1,000 requests with a KV cache fraction of 0.5. Both offline reconstructions matched on the full requests and all 154,531 prompt IDs. Only the token total can be checked against the server log. [Jittor step 318900.0](../support/evidence/cuda-unit-318900.en.md) returned 1,000 responses with choices. In 558 cases the first choice had empty or missing text. Per-token score parity remains unverified.'
                if english else '[LMDeploy 数据集输入](../support/evidence/lmdeploy-dataset-inputs-311470.json) · 原生 311470.0 在 KV 缓存比例 0.5 下完成 1,000 条请求。两端离线重建的完整请求与 154,531 个提示 ID 均一致。原服务日志仅能核对词元总数。[Jittor 318900.0](../support/evidence/cuda-unit-318900.md) 返回 1,000 条带候选的响应，其中 558 条首个候选文本为空或缺失。逐词元分数尚未核对。'), '']
     lines += [('[Batch deployment](../support/evidence/dataset-vllm-pairs-324807.json) passed for Swift vLLM (306505.0 and 306982.0) and direct vLLM (306504.0 and 324807.0). All four runs printed 1,000, with HTTP 200 and nonempty choices for every request. Each candidate used the guarded eager worker. This covers the batch API only. Native 306504.0 logged EngineDeadError during shutdown after all responses.'
