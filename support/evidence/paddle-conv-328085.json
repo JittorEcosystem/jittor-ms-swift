@@ -1,0 +1,80 @@
+{
+  "native": "328072.0",
+  "candidate": "327989.0",
+  "reference": "328022.0",
+  "vllm": "0.29.0",
+  "gpus_each": 1,
+  "diagnostic_only": true,
+  "weights": {
+    "total": 329,
+    "value_digest_matches": 329,
+    "dtype_differences": 110
+  },
+  "vision": {
+    "total": 196,
+    "matched": 3,
+    "changed": 193,
+    "first_difference": [
+      "patch"
+    ]
+  },
+  "patch_elements": 3359232,
+  "replays": {
+    "328080.0": {
+      "conv_direct": {
+        "native_diff": 0,
+        "candidate_diff": 365,
+        "max_abs_native": 0.0
+      },
+      "conv_separate": {
+        "native_diff": 0,
+        "candidate_diff": 365,
+        "max_abs_native": 0.0
+      },
+      "conv_float": {
+        "native_diff": 985356,
+        "candidate_diff": 985345,
+        "max_abs_native": 0.0625
+      },
+      "conv_float_sep": {
+        "native_diff": 365,
+        "candidate_diff": 0,
+        "max_abs_native": 0.015625
+      },
+      "linear_direct": {
+        "native_diff": 985340,
+        "candidate_diff": 985382,
+        "max_abs_native": 0.0625
+      },
+      "linear_separate": {
+        "native_diff": 188,
+        "candidate_diff": 287,
+        "max_abs_native": 0.015625
+      },
+      "linear_float": {
+        "native_diff": 985356,
+        "candidate_diff": 985345,
+        "max_abs_native": 0.0625
+      },
+      "linear_float_sep": {
+        "native_diff": 365,
+        "candidate_diff": 0,
+        "max_abs_native": 0.015625
+      }
+    },
+    "328085.0": {
+      "0": {
+        "status": 0,
+        "native_diff": 365,
+        "candidate_diff": 0,
+        "max_abs_native": 0.015625
+      },
+      "1": {
+        "status": 0,
+        "native_diff": 0,
+        "candidate_diff": 365,
+        "max_abs_native": 0.0
+      }
+    }
+  }
+}
