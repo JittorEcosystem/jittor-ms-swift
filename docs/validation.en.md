@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 387 | 279 | 108 | 284 | 146 | 11 | 33 |
+| 634 | 388 | 280 | 108 | 285 | 146 | 11 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -345,6 +345,8 @@ The [BF16 template rerun](../support/evidence/chatglm4-317820.json) passed the o
 
 These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.
 
+[Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.en.md) · Swift and Jinja agreed within each backend. Native 318115.0 and Jittor 327207.0 generated 49 and 44 tokens in their image replies respectively. L1 only.
+
 [Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.
 
 [Qwen3-VL-4B image decoding](../support/evidence/qwen3-vl-decode-20261230.json) · Offline reconstruction matched all 590 prompt IDs and 3,538,944 image values. Both configurations selected greedy decoding. The original Swift and Jinja traces diverged at token 4 across backends (31619 vs 3265). Numerical acceptance remains open.
@@ -563,7 +565,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 284 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 285 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -826,6 +828,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_vision.py::test_hunyuan_ocr` · [Reviewed evidence](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_ui_tars` · [Reviewed evidence](../support/evidence/f-astra3-ui-tars-profile-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_ocr` · [Reviewed evidence](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis1_6` · [Reviewed evidence](../support/evidence/cuda-unit-327207.en.md)
 - `tests/test_align/test_template/test_vision.py::test_ovis2` · [Reviewed evidence](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_dots_ocr` · [Reviewed evidence](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_megrez_omni` · [Reviewed evidence](../support/evidence/f-astra3-megrez-omni-profile-20261218.en.md)
@@ -1215,7 +1218,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 284, L2 146, L3 11, L4 33; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 285, L2 146, L3 11, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

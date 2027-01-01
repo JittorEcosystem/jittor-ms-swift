@@ -2079,6 +2079,10 @@ def unit_lines(registry,lock,english):
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
               ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'
                if english else '下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。'), '']
+    lines += [('[Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.en.md) · '
+               'Swift and Jinja agreed within each backend. Native 318115.0 and Jittor 327207.0 generated 49 and 44 tokens in their image replies respectively. L1 only.'
+               if english else '[Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.md) · '
+               '两端各自的 Swift 和 Jinja 回答一致。带图回答原生 318115.0 生成 49 个词元，Jittor 327207.0 生成 44 个。仅计 L1。'), '']
     lines += [('[Vision template token comparison](../support/evidence/vision-template-ids-20261229.en.md) · All recorded input IDs matched. Generated IDs matched in 46 of 64 sequences across 34 tests. No additional L2 credit.'
                if english else '[视觉模板词元对照](../support/evidence/vision-template-ids-20261229.md) · 34 个用例的已记录输入 ID 均一致，64 组生成序列有 46 组一致。未增加 L2 通过数。'), '']
     lines += [('[Qwen3-VL-4B image decoding](../support/evidence/qwen3-vl-decode-20261230.json) · '

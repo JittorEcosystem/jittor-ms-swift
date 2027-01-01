@@ -1,0 +1,67 @@
+{
+  "INPUT_IDS": [
+    {
+      "length": 10,
+      "sha256": "29195df6711fb11f318468a168d8141039b0e26126eb63aaa87b1efd43e897a4"
+    },
+    {
+      "length": 46,
+      "sha256": "20ec1ee074e3de9da473133eea946bf5cf8b29ccfd54655c8b18259aa9ce8862"
+    },
+    {
+      "length": 10,
+      "sha256": "29195df6711fb11f318468a168d8141039b0e26126eb63aaa87b1efd43e897a4"
+    },
+    {
+      "length": 46,
+      "sha256": "20ec1ee074e3de9da473133eea946bf5cf8b29ccfd54655c8b18259aa9ce8862"
+    }
+  ],
+  "GENERATE_IDS": [
+    {
+      "length": 14,
+      "sha256": "aaf7f0cf1851980ac9f859a1b98c58d4601582bd686685b342f19e6bfe8aff65"
+    },
+    {
+      "length": 44,
+      "sha256": "ca49a4931e9569cb3990c42c0856ba133eebd816314f6b26962fa66d95414427"
+    },
+    {
+      "length": 14,
+      "sha256": "aaf7f0cf1851980ac9f859a1b98c58d4601582bd686685b342f19e6bfe8aff65"
+    },
+    {
+      "length": 44,
+      "sha256": "ca49a4931e9569cb3990c42c0856ba133eebd816314f6b26962fa66d95414427"
+    }
+  ],
+  "step": "327207.0",
+  "node": "tests/test_align/test_template/test_vision.py::test_ovis1_6",
+  "gpus": 1,
+  "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "baseline": "318115.0",
+  "jittor": "2.0.2",
+  "parameters": 10206910518,
+  "dtype": "torch.bfloat16",
+  "fallback_after": 0,
+  "device": "NVIDIA GeForce RTX 4090",
+  "hashes": {
+    "step": "211fa7df8db4449163fc3ae2c5671a5e538268d816c9cc21ef2d5405a9f18991",
+    "receipt.json": "e22148f387a2b2a2f17bf7b8b66eff4fed84cdd55aa68012209e6c5fe22e99a1",
+    "junit.xml": "e1d222e55c95567d8247fe32243a47be78842c7377d80ccd18d9147f494d4650",
+    "raw.log": "f6de8b61e47f5f315cea28398e54a54b7afa8bf9064e66d4c22b2f4cf436530d"
+  },
+  "tiled_projections": 116,
+  "image": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "transformers": "4.51.3",
+  "level": "L1",
+  "pytest_passed": 1,
+  "templates_equal": true,
+  "fallback_before": 0,
+  "text_equal": [
+    true,
+    false,
+    true,
+    false
+  ]
+}
