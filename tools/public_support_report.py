@@ -538,7 +538,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     streaming_label = 'Qwen2 streaming SFT · separate stages, first loss differs' if english else 'Qwen2 流式训练 · 分阶段记录，首批损失有差异'
     cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
-    pt_split = 'Qwen2-7B pretraining · separate stages only' if english else 'Qwen2-7B 预训练 · 仅分阶段记录'
+    pt_split = 'Qwen2-7B pretraining · native pass, candidate partial' if english else 'Qwen2-7B 预训练 · 原生通过，候选部分完成'
     cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
     janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
     cuda_cell += f'<br>[{janus_score}]({validation}#janus-316591)'
@@ -1728,6 +1728,8 @@ def unit_lines(registry,lock,english):
                '对称分解中，B 因子差异项的平方范数占总差异平方范数的 99.86%。'
                '证据列出交叉项，并用 QR 分解逐组复核。现有记录无法确定最先出现差异的层。'), '']
     lines += ['<a id="pt-split-303481"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm', '',
+              ('[Native PyTorch run](../support/evidence/pt-native-327304.json) on one RTX 4090. Step 294612.0 ran out of memory during backward. With expandable CUDA segments and 27 checkpoint inputs staged on the host only for microbatch 7, step 327275.0 completed training but ran out of memory loading the merged model. Step 327304.0 also collected unreachable trainer objects before inference. Allocated memory dropped from 14.43 GiB to 18.25 MiB. The original pytest passed with 50 microbatches, 13 updates, three evaluations, LoRA merge and inference. The candidate still lacks a complete run and paired gradient and optimizer checks.'
+               if english else '[原生 PyTorch 记录](../support/evidence/pt-native-327304.json)。单张 RTX 4090 上，294612.0 在反向传播时显存不足。327275.0 启用可扩展显存段，仅在第 7 个微批将 27 份检查点输入暂存到主机，完成训练后在加载合并模型时显存不足。327304.0 另在推理前回收不可达的训练对象，已分配显存从 14.43 GiB 降到 18.25 MiB。原生 pytest 通过，完成 50 个微批、13 次更新、三次评估、LoRA 合并和推理。候选仍缺同次完整运行及梯度、优化器对照。'), '',
               ('[Separate CUDA stages](../support/evidence/pt-split-303481.json) on one RTX 4090 per step. Step 303214.0 used an adapted allocator and chunked cross-entropy. It processed 99 training samples in 50 microbatches, made 13 AdamW updates and evaluated at steps 5, 10 and 13. The job failed while saving merged weights. Step 303481.0 resumed from checkpoint 13 and completed the LoRA merge and inference with one nonempty response. All ten checkpoint files matched the preflight hashes. The output manifest lists four merged shards. The two steps lack a single complete pytest run with JUnit, receipt and worker evidence. No acceptance credit.'
                if english else '[分阶段 CUDA 记录](../support/evidence/pt-split-303481.json)。两个步骤各使用一张 RTX 4090。303214.0 调整了显存分配器并分块计算交叉熵，处理 99 条训练样本、50 个微批次，完成 13 次 AdamW 更新，在第 5、10、13 步评估。作业在保存合并权重时失败。303481.0 从第 13 步检查点续跑，完成 LoRA 合并及推理，生成一条非空回复。检查点的 10 个文件均与续跑前的哈希一致，输出清单列出 4 个合并分片。缺少同一次完整 pytest 的 JUnit、回执和工作进程证据，不计入通过数。'), '']
     janus_link = f'../support/evidence/f-astra3-janus-profile-20261218{vl_suffix}.md'

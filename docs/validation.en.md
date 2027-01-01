@@ -52,6 +52,8 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 ### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm
 
+[Native PyTorch run](../support/evidence/pt-native-327304.json) on one RTX 4090. Step 294612.0 ran out of memory during backward. With expandable CUDA segments and 27 checkpoint inputs staged on the host only for microbatch 7, step 327275.0 completed training but ran out of memory loading the merged model. Step 327304.0 also collected unreachable trainer objects before inference. Allocated memory dropped from 14.43 GiB to 18.25 MiB. The original pytest passed with 50 microbatches, 13 updates, three evaluations, LoRA merge and inference. The candidate still lacks a complete run and paired gradient and optimizer checks.
+
 [Separate CUDA stages](../support/evidence/pt-split-303481.json) on one RTX 4090 per step. Step 303214.0 used an adapted allocator and chunked cross-entropy. It processed 99 training samples in 50 microbatches, made 13 AdamW updates and evaluated at steps 5, 10 and 13. The job failed while saving merged weights. Step 303481.0 resumed from checkpoint 13 and completed the LoRA merge and inference with one nonempty response. All ten checkpoint files matched the preflight hashes. The output manifest lists four merged shards. The two steps lack a single complete pytest run with JUnit, receipt and worker evidence. No acceptance credit.
 
 <a id="gemma3-306559"></a>

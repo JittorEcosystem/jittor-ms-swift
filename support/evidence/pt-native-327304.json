@@ -1,0 +1,122 @@
+{
+  "node_id": "tests/train/test_pt.py::test_llm",
+  "source_sha256": "81320cd2d64de5b004e3dcbe480ee94fde3ac2451ec2a0be56de77cc9817c872",
+  "revision": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "Qwen/Qwen2-7B-Instruct",
+  "model_revision": "39693e977abe9d530648468641ad032a02ba93f7",
+  "dtype": "bfloat16",
+  "native_only": true,
+  "full_acceptance": false,
+  "original_oom_step": "294612.0",
+  "native_trials": [
+    {
+      "step": "327275.0",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "node": "cscg-qh04",
+      "elapsed": "00:02:00",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "peak_sample_mib": 24004,
+      "pytest_passed": false,
+      "staged_bytes": 907296768,
+      "restored_in_reverse_order": 27,
+      "microbatches": 50,
+      "updates": 13,
+      "eval_loss": [
+        1.59883344,
+        1.57761645,
+        1.57657421
+      ],
+      "max_abs_microbatch_loss_difference_vs_303214": 0.0009313821792602539,
+      "sha256": {
+        "step.txt": "3ac2c102b670af410642fc23ffadba93e31a0861281ee8e9f549f055c0a5b172",
+        "cgroup.txt": "459ee40729672c634dc5d92ecccc286640b1738c6babac86b23f3314a9d6c46d",
+        "gpu.csv": "802159c4d55338879289d33c37103383000ca44adbd1f7965cf56fb067c23771",
+        "usage.csv": "27fb2b6fea3f8746f58c42b1a56e66504d668e5b985da0fe52bc47cbf120d087",
+        "training.jsonl": "810ce1dae468fc54beb86b076668b2e5df4e3a2916414d82064c196a7b52e837",
+        "placement.jsonl": "cba065ef88c1f19e1be8ee2cee2f21a6808b800e372561e1b221f688f50d7f0a",
+        "raw.log": "2a3c3c65266ac6be2d255a7ebeb1cbbc403b5cc7fda65c6154fe33aec25be703",
+        "junit.xml": "76776620901d70b1ededc9e99aeca8e4fc07d618b03511bf0a47e8885c483772",
+        "sealed.sha": "58604dc692b3077ac4935d840e059475712b41c18c3ad32f5f838f747437273d",
+        "roundtrip.log": "e0dc491b792752e8bbb5dd30a33f8d3629a7614dfc5304dde07a18c5362b8e00"
+      },
+      "failure": "Out of memory loading merged weights on CUDA after 13 updates"
+    },
+    {
+      "step": "327304.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "node": "cscg-qh04",
+      "elapsed": "00:03:41",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "peak_sample_mib": 23720,
+      "pytest_passed": true,
+      "staged_bytes": 907296768,
+      "restored_in_reverse_order": 27,
+      "microbatches": 50,
+      "updates": 13,
+      "eval_loss": [
+        1.59857476,
+        1.57780051,
+        1.57687509
+      ],
+      "max_abs_microbatch_loss_difference_vs_303214": 0.0009499788284301758,
+      "sha256": {
+        "step.txt": "720d63bfc71cb64e545f65176bdab63e855b90b67cd5ef8d40911e41687d5907",
+        "cgroup.txt": "b211af7076ba137d4796e09c6700b1051af353976385fda1ac1b2fad42ae32c0",
+        "gpu.csv": "d3ffb3b2e431ded9138d362e81aaa7d07cf0520f0f6739943281addd898a2f08",
+        "usage.csv": "93d41a5a5b8cbb9f04cad4c3b8d52a313a3ec1886b7f8211a021fdb3b7b18929",
+        "training.jsonl": "0368bab3eef55b1db0b426c54695d0b85b5daedd27985a03e0c387145a33f256",
+        "placement.jsonl": "6782bce34672901568a785da6030f4de16b0071a61c0c0c828dd40c70e5d5b67",
+        "raw.log": "f46b90f5783adffe1303405178ee8d261953e24657bca7ad38303e194b523059",
+        "junit.xml": "3717fcefa6c6b4b08ab692980485cf372d17b9031acf11cda1d111dad96ae35c",
+        "sealed.sha": "0cf0dae41faa693402df88a2eb24b908ec1e3fb26bf182f6411a623a4e21d195",
+        "roundtrip.log": "e0dc491b792752e8bbb5dd30a33f8d3629a7614dfc5304dde07a18c5362b8e00",
+        "files.txt": "320ec15bb47ed9b04615c1d2df14f2a92754ba5c550d2086b4c284728fd38d83",
+        "checkpoints.tgz": "a8803421b56a5e604490c53ab958d9ed00c0738a85ddd22554a3df4709f270c1"
+      },
+      "adjusted_stage": "Python garbage collection and CUDA cache reclamation after training and before inference"
+    }
+  ],
+  "native_adjustments": [
+    "expandable_segments",
+    "Stage 27 BF16 reentrant checkpoint inputs during microbatch 7 only",
+    "Collect unreachable trainer references before inference in 327304.0"
+  ],
+  "cycle": {
+    "live_before": true,
+    "live_after": false,
+    "before": 15492791808,
+    "after": 19136512,
+    "free": 24676925440
+  },
+  "merged_shards": 4,
+  "historical_candidate_steps": [
+    "303214.0",
+    "303481.0"
+  ],
+  "limitations": [
+    "Historical candidate training and inference were separate invocations",
+    "Microbatch loss differences are descriptive only",
+    "No full paired gradient or optimizer validation",
+    "No performance claim",
+    "The two native training attempts had identical input summaries but different gradient digests. The largest absolute microbatch loss difference was 0.001198500394821167."
+  ],
+  "retained_native_arrays_sha256": {
+    "first-13.f32": "3a8302cd68a420dd5b2711e131601492401d57f7466d9e699a013a7bae70d200",
+    "gradient-01.f32": "7a04a624efb237ddc91145e16abe215d2094cfcd587c862ac2f4c5dbf557afd4",
+    "gradient-07.f32": "dc3a565db237f675953a92bca18d070d9f5a2fccb06ffe3346489ae215bda613",
+    "gradient-50.f32": "1f846321cb93bc42908260c847531c16ea53151f7d8315345848348c0ae4bf83",
+    "params-13.f32": "4f741499498a6b2a220ea132463ddb121b93439839f5825bee06bce5d8b9c05a",
+    "second-13.f32": "0ac7af5a205731d44249455e5e58d750bdd482ccbf7c9c7ce3fe382296faac5a"
+  },
+  "inference_result_file_bytes": 8183,
+  "native_runtime": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "allocator": "expandable_segments"
+  }
+}
