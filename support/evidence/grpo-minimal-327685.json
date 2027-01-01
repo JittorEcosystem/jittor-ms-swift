@@ -1,0 +1,108 @@
+{
+  "node": "tests/train/test_grpo.py::test_grpo_minimal",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": "Modified configurations. Execution and endpoint comparison only.",
+  "hardware": "2 x RTX 4090 per run",
+  "native": {
+    "step": "246821.0",
+    "repair": "db79b984d3cf46f0fbe96f5f0103c77a2c191a11",
+    "mean_completion_lengths": [
+      128.0,
+      101.0
+    ],
+    "inference_sha256": "28b3a9bf587f7741f841c0e0e2b85c1c3ffdf79abc28f07db3dbdc5cbe8194a8",
+    "trainer_state_sha256": "3a85fa7b258322158838ac8be05bd117b86a534c9e0aa9e5fd8e62ce33f714ad",
+    "adapter_sha256": "5ad627e22dd82c5928a8570854767665a7840130e102476eea5d5964be1d5f07",
+    "optimizer_sha256": "81736bf802b9c18703628d40bef63cfbac76edf44688afe748728779c2e4a73a",
+    "junit_sha256": "bd12563e93223baba2c2492f420930eb1ffacd5e40d528a54ba00358f7b4c013"
+  },
+  "candidate": {
+    "step": "327685.0",
+    "ranks": [
+      {
+        "rank": 0,
+        "device": 0,
+        "source_sha": "ebe51121822f0b2590c30df7928ae7d9a61159f07a285dab97c5791059d20f09",
+        "exit": 0,
+        "fallback": 0,
+        "peak": 3101864448,
+        "trl": "0.26.2",
+        "revision": "64c24a46f4b9bed1f6b918e328cd1e4554784ce7",
+        "junit_sha256": "8f3c498b1e9deae3d2b17d779fde313ac59ada49009c07badec3f2bfe5b7286c",
+        "ordered_calls": 9,
+        "logps_sha256": "ddffa25fa30cef90de15f797b455d5d3d2e2bb59e759ac7993aedd69535a0e73",
+        "within_candidate_matching_logps": [
+          256,
+          256
+        ]
+      },
+      {
+        "rank": 1,
+        "device": 1,
+        "source_sha": "ebe51121822f0b2590c30df7928ae7d9a61159f07a285dab97c5791059d20f09",
+        "exit": 0,
+        "fallback": 0,
+        "peak": 3064964608,
+        "trl": "0.26.2",
+        "revision": "64c24a46f4b9bed1f6b918e328cd1e4554784ce7",
+        "junit_sha256": "2a1688bec847ad7f74531f52c38ee4253d912af65decd5f2e28fcbfa11c18e7c",
+        "ordered_calls": 9,
+        "logps_sha256": "ffb2f3556573224e48c57e6de192bee310f845e1ff3c5a6d51e81076f6c08698",
+        "within_candidate_matching_logps": [
+          256,
+          256
+        ]
+      }
+    ],
+    "dataset": "AI-ModelScope/alpaca-gpt4-data-zh#20",
+    "model": "Qwen/Qwen2-0.5B",
+    "mean_completion_lengths": [
+      125.75,
+      117.25
+    ],
+    "file_sha256": {
+      "args.json": "3b0e54d4631445741456db84228927f387d4db7bc343b77062f89d2f472dd0f8",
+      "rng_state_0.pth": "1b36df319fecd2a80e36adf4bb1c8c374cccc5e6b1ed31206926ed4e41a90fb8",
+      "scheduler.pt": "6486aeb715578746636de62f79f2ed1d37991a8576e22e8f1d78b3f0c63a26e5",
+      "rng_state_1.pth": "2c769383930df76f9b3f7a96102217915b2a0e50d09e490a71667ed8513579d1",
+      "adapter_config.json": "f382dd70777643c81a78d266216ebe79c351a041d6cf214554b546228524d0e7",
+      "trainer_state.json": "44b9004b29d471cb384f4615b8da9075e6cf0c5f54bd42227fd2c809d9930584",
+      "additional_config.json": "c7799462ebedae6557ffad31566029e2d2f958b7b40e46e972cf901bcaf45733",
+      "training_args.bin": "206e4a42a7c63386d2f80c28fe3a19624ededf06334d5551e375a6f143a45aa9",
+      "optimizer.pt": "39b015367fe452480f479830fd38a18b0a6c8c80ea6ec1843f85cb5c8b4b1661",
+      "adapter_model.safetensors": "f869db631076121099350aa808af4eef7c04fab1de3020899a1a3739cdea8376",
+      "README.md": "8a4335d2850225c85db6ad95123b735b87b001515a7b3c496e88e2c17f77d87f"
+    },
+    "inference_sha256": "10bd094c42a2aae562ef08719128dfe971bd3226600542ecfdc48531026267d4",
+    "template_sha256": "e7601635759dc4daa24d98773e6c9a20fa475050c0ecdaed28da07fe231e9056",
+    "ordered_reduction_sha256": "e9aa932f971708c40f9b505a0c681ad202300db12c0eb29a7ef1440047bd8160",
+    "changes": [
+      "Qwen2 generation omits unused dataset provenance",
+      "Ordered FP32 row logsumexp"
+    ]
+  },
+  "comparison": {
+    "steps": 2,
+    "loss": [
+      0,
+      0
+    ],
+    "reward": [
+      0,
+      0
+    ],
+    "grad_norm": [
+      0,
+      0
+    ],
+    "adapter_tensors": 336,
+    "adapter_max_abs": 0,
+    "optimizer_moment_tensors": 672,
+    "nonzero_moment_elements": 0,
+    "optimizer_step": 2,
+    "scheduler_epoch": 2,
+    "same_inference_prompt": true,
+    "same_response": false
+  },
+  "limits": "Different generated completions and runtime changes. Zero rewards on both steps. No cross-backend token, per-parameter gradient, nonzero learning or resume claim."
+}

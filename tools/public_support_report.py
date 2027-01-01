@@ -538,6 +538,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     streaming_label = 'Qwen2 streaming SFT · separate stages, first loss differs' if english else 'Qwen2 流式训练 · 分阶段记录，首批损失有差异'
     cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
+    grpo_run = 'Minimal GRPO · adapters match, generations differ' if english else '最小 GRPO · 适配器一致，生成结果不同'
+    cuda_cell += f'<br>[{grpo_run}]({validation}#grpo-minimal-327685)'
     vit_run = 'Vision LoRA · modified run only' if english else '视觉 LoRA · 仅变更配置运行通过'
     cuda_cell += f'<br>[{vit_run}]({validation}#freeze-lora-vit-327606)'
     kto_llm = 'Qwen2-7B KTO · L1 with adjusted KL pairing' if english else 'Qwen2-7B KTO · 调整 KL 配对后通过 L1'
@@ -1739,6 +1741,9 @@ def unit_lines(registry,lock,english):
     lines += ['### Qwen2-0.5B-Instruct · tests/train/test_packing.py::test_llm', '',
               ('[CUDA substitution](../support/evidence/packing-327240.en.md) · Both backends completed 21 updates, LoRA merging and 11 inference samples. The 7B case remains open.'
                if english else '[CUDA 替代配置](../support/evidence/packing-327240.md) · 两端均完成 21 次更新、LoRA 合并及 11 条推理。7B 原例仍待验收。'), '']
+    lines += ['<a id="grpo-minimal-327685"></a>', '', '### Qwen2-0.5B · tests/train/test_grpo.py::test_grpo_minimal', '',
+              ('[Two-step comparison](../support/evidence/grpo-minimal-327685.json) · Native 246821.0 and candidate 327685.0 passed pytest with different runtime fixes on two RTX 4090 GPUs each. Both candidate ranks reported zero backend fallbacks. All 336 saved adapter tensors matched. Both runs had zero rewards, losses and gradient norms throughout, and all 672 final AdamW moment tensors were zero. Completion lengths and the answer to the same inference prompt differed. Numerical and nonzero training agreement remain open.'
+               if english else '[两步对比](../support/evidence/grpo-minimal-327685.json) · 原生 246821.0 和候选 327685.0 各使用两张 RTX 4090，在不同兼容修复下通过 pytest。候选两个进程的后端回退均为零。保存的 336 个适配器张量逐项一致。两端两步的奖励、损失和梯度范数均为零，最终 672 个 AdamW 矩张量也全零。生成长度和同一推理请求的回答有差异，数值对齐及非零更新仍未验证。'), '']
     lines += ['<a id="freeze-lora-vit-327606"></a>', '', '### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit', '',
               ('[Candidate 327606.0](../support/evidence/freeze-lora-vit-327606.json) passed pytest on two RTX 4090 GPUs with zero backend fallbacks after the cross-device scalar and cross-entropy checks passed. It completed five updates and saved an adapter. Only 256 LoRA tensors in visual blocks were trainable. The candidate used zero data loader workers instead of one. [Native 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) used one GPU. Original configuration and gradient and optimizer comparisons remain open.'
                if english else '[候选 327606.0](../support/evidence/freeze-lora-vit-327606.json) 在两张 RTX 4090 上通过跨卡标量和交叉熵检查后通过 pytest，后端回退为零。完成 5 步更新并保存适配器，仅视觉块内的 256 个 LoRA 张量可训练。候选数据加载进程数从 1 改为 0，[原生 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) 使用单卡。原配置运行及梯度、优化器对比仍待验证。'), '']

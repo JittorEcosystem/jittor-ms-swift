@@ -56,6 +56,12 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [CUDA substitution](../support/evidence/packing-327240.en.md) · Both backends completed 21 updates, LoRA merging and 11 inference samples. The 7B case remains open.
 
+<a id="grpo-minimal-327685"></a>
+
+### Qwen2-0.5B · tests/train/test_grpo.py::test_grpo_minimal
+
+[Two-step comparison](../support/evidence/grpo-minimal-327685.json) · Native 246821.0 and candidate 327685.0 passed pytest with different runtime fixes on two RTX 4090 GPUs each. Both candidate ranks reported zero backend fallbacks. All 336 saved adapter tensors matched. Both runs had zero rewards, losses and gradient norms throughout, and all 672 final AdamW moment tensors were zero. Completion lengths and the answer to the same inference prompt differed. Numerical and nonzero training agreement remain open.
+
 <a id="freeze-lora-vit-327606"></a>
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit

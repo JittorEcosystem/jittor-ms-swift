@@ -56,6 +56,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [CUDA 替代配置](../support/evidence/packing-327240.md) · 两端均完成 21 次更新、LoRA 合并及 11 条推理。7B 原例仍待验收。
 
+<a id="grpo-minimal-327685"></a>
+
+### Qwen2-0.5B · tests/train/test_grpo.py::test_grpo_minimal
+
+[两步对比](../support/evidence/grpo-minimal-327685.json) · 原生 246821.0 和候选 327685.0 各使用两张 RTX 4090，在不同兼容修复下通过 pytest。候选两个进程的后端回退均为零。保存的 336 个适配器张量逐项一致。两端两步的奖励、损失和梯度范数均为零，最终 672 个 AdamW 矩张量也全零。生成长度和同一推理请求的回答有差异，数值对齐及非零更新仍未验证。
+
 <a id="freeze-lora-vit-327606"></a>
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit
