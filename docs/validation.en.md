@@ -48,6 +48,10 @@ Input IDs, labels and masks matched across all microbatches. Maximum absolute di
 
 The first microbatch loss was 0.33050391 for native and 0.33013940 for the candidate, before any optimizer update. Across 196 final LoRA pairs, the Frobenius norm of the update difference was 32.61% of the native LoRA update norm. In a symmetric decomposition, the B-factor term accounted for 99.86% of the squared difference norm. We report the cross term and checked each pair independently by QR decomposition. These measurements do not identify the first divergent layer.
 
+### Qwen2.5-0.5B-Instruct · tests/train/test_channel.py::test_channel
+
+[CUDA substitution](../support/evidence/channel-327043.en.md) · Both backends completed 93 updates with two synthetic channels. The original 7B case remains open.
+
 ### Qwen2-0.5B-Instruct · tests/train/test_packing.py::test_llm
 
 [CUDA substitution](../support/evidence/packing-327240.en.md) · Both backends completed 21 updates, LoRA merging and 11 inference samples. The 7B case remains open.

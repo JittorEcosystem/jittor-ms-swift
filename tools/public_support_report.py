@@ -1727,6 +1727,9 @@ def unit_lines(registry,lock,english):
                '汇总最终 196 组 LoRA 参数，两端增量之差的 Frobenius 范数为原生 LoRA 增量范数的 32.61%。'
                '对称分解中，B 因子差异项的平方范数占总差异平方范数的 99.86%。'
                '证据列出交叉项，并用 QR 分解逐组复核。现有记录无法确定最先出现差异的层。'), '']
+    lines += ['### Qwen2.5-0.5B-Instruct · tests/train/test_channel.py::test_channel', '',
+              ('[CUDA substitution](../support/evidence/channel-327043.en.md) · Both backends completed 93 updates with two synthetic channels. The original 7B case remains open.'
+               if english else '[CUDA 替代配置](../support/evidence/channel-327043.md) · 两端均用双通道合成数据完成 93 次更新。7B 原例仍待验收。'), '']
     lines += ['### Qwen2-0.5B-Instruct · tests/train/test_packing.py::test_llm', '',
               ('[CUDA substitution](../support/evidence/packing-327240.en.md) · Both backends completed 21 updates, LoRA merging and 11 inference samples. The 7B case remains open.'
                if english else '[CUDA 替代配置](../support/evidence/packing-327240.md) · 两端均完成 21 次更新、LoRA 合并及 11 条推理。7B 原例仍待验收。'), '']

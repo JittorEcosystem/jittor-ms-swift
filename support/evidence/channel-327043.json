@@ -1,0 +1,177 @@
+{
+  "node": "tests/train/test_channel.py::test_channel",
+  "official_credit": false,
+  "substitute": "Qwen/Qwen2.5-0.5B-Instruct",
+  "synthetic_rows": {
+    "general": 500,
+    "math": 500
+  },
+  "sha256": {
+    "channel.jsonl": "6180b9c3bd136379423d2c2fc42ac88a276dd332524cb5ccf99c8c0fedf90477",
+    "model.sha": "54ce33595e42be1028e200768a89b1d5ee799e2080e5e0c80d61eeabdd75f4ad",
+    "original.py": "3fb19236db3ac61757cce14cf24948265cbb4061b94b1baa0db9483b4c8ef4e9",
+    "test_channel.py": "f27fd7760a134267de3d37df8391583f09ab12a22373b15be2b0dab14ba228ea"
+  },
+  "runs": [
+    {
+      "step": "326464.0",
+      "hardware": "1 x RTX 4090",
+      "updates": 93,
+      "junit_passed": 1,
+      "adapter_sha256": "6a208483db2c448e4597254609cf2ec857fa20b1ab6c25675bd278ac43e49bc3"
+    },
+    {
+      "step": "327043.0",
+      "hardware": "1 x RTX 4090",
+      "updates": 93,
+      "junit_passed": 1,
+      "adapter_sha256": "1132e100c03426a41a52a083a379a93324ebcf4e9f7412488a7f8c8a57f3af61",
+      "backend_fallback_count": 0
+    }
+  ],
+  "comparison": {
+    "train": {
+      "steps": [
+        1,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90
+      ],
+      "metrics": {
+        "loss": {
+          "peak_abs": 0.0067147016525268555,
+          "peak_step": 1,
+          "last_pair": [
+            0.05031775236129761,
+            0.05014675259590149
+          ]
+        },
+        "loss_general": {
+          "peak_abs": 0.0038626267134778125,
+          "peak_step": 1,
+          "last_pair": [
+            0.08669896203357984,
+            0.0864160243713237
+          ]
+        },
+        "loss_math": {
+          "peak_abs": 0.008204729129106525,
+          "peak_step": 1,
+          "last_pair": [
+            2.7450429711570132e-05,
+            2.4316392521908944e-05
+          ]
+        },
+        "token_acc": {
+          "peak_abs": 0.0030448020878642845,
+          "peak_step": 85,
+          "last_pair": [
+            0.9695203944419543,
+            0.9704168534289557
+          ]
+        },
+        "grad_norm": {
+          "peak_abs": 0.09936973452568054,
+          "peak_step": 35,
+          "last_pair": [
+            0.4076998233795166,
+            0.4217939078807831
+          ]
+        },
+        "learning_rate": {
+          "peak_abs": 0.0,
+          "peak_step": 1,
+          "last_pair": [
+            2.5653383040524227e-07,
+            2.5653383040524227e-07
+          ]
+        }
+      }
+    },
+    "validation": {
+      "steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        93
+      ],
+      "metrics": {
+        "eval_loss": {
+          "peak_abs": 0.002062559127807617,
+          "peak_step": 55,
+          "last_pair": [
+            0.05553461238741875,
+            0.05348677560687065
+          ]
+        },
+        "eval_loss_general": {
+          "peak_abs": 0.00348351452801679,
+          "peak_step": 93,
+          "last_pair": [
+            0.09197479969746358,
+            0.08849128516944679
+          ]
+        },
+        "eval_loss_math": {
+          "peak_abs": 0.0002345751971006394,
+          "peak_step": 30,
+          "last_pair": [
+            1.7433966665218274e-05,
+            1.9587578329568107e-05
+          ]
+        },
+        "eval_token_acc": {
+          "peak_abs": 0.02238805970149249,
+          "peak_step": 45,
+          "last_pair": [
+            0.9701492537313433,
+            0.9701492537313433
+          ]
+        }
+      }
+    }
+  },
+  "config": {
+    "seed": 42,
+    "data_seed": 42,
+    "per_device_train_batch_size": 1,
+    "packing": true,
+    "num_train_epochs": 3.0,
+    "split_dataset_ratio": 0.01,
+    "enable_channel_loss": true,
+    "attn_impl": "flash_attn",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "max_length": 128,
+    "zero_stage": 2
+  }
+}
