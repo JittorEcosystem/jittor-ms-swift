@@ -56,6 +56,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [CUDA 替代配置](../support/evidence/packing-327240.md) · 两端均完成 21 次更新、LoRA 合并及 11 条推理。7B 原例仍待验收。
 
+<a id="hf-dpo-327297"></a>
+
+### Qwen2.5-3B-Instruct · tests/megatron/test_rlhf.py::test_hf
+
+[CUDA 证据](../support/evidence/hf-dpo-327297.json) · [原生 321082.0](#execution-astra2-hf-dpo-native-321082) 与候选 327297.0 各在一张 RTX 4090 上通过官方 HF DPO 测试，均完成 100 次更新。候选后端回退为零。全部 1598 个微批的输入、标签、位置和步号一致。损失与最终 LoRA 权重的最大绝对差分别为 0.0060131 和 0.0024693。仅确认 L1，L2 和 L3 对比仍缺原生梯度与 AdamW 快照。
+
 <a id="pt-split-303481"></a>
 
 ### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm

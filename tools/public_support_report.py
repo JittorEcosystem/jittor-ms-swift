@@ -538,6 +538,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     streaming_label = 'Qwen2 streaming SFT · separate stages, first loss differs' if english else 'Qwen2 流式训练 · 分阶段记录，首批损失有差异'
     cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
+    hf_dpo = 'HF DPO · both runs passed at L1' if english else 'HF DPO · 双端运行通过 L1'
+    cuda_cell += f'<br>[{hf_dpo}]({validation}#hf-dpo-327297)'
     pt_split = 'Qwen2-7B pretraining · both runs passed, gradients differ' if english else 'Qwen2-7B 预训练 · 双端运行通过，梯度有差异'
     cuda_cell += f'<br>[{pt_split}]({validation}#pt-split-303481)'
     janus_score = 'Janus-Pro-1B · score differences' if english else 'Janus-Pro-1B · 分数有差异'
@@ -1733,6 +1735,9 @@ def unit_lines(registry,lock,english):
     lines += ['### Qwen2-0.5B-Instruct · tests/train/test_packing.py::test_llm', '',
               ('[CUDA substitution](../support/evidence/packing-327240.en.md) · Both backends completed 21 updates, LoRA merging and 11 inference samples. The 7B case remains open.'
                if english else '[CUDA 替代配置](../support/evidence/packing-327240.md) · 两端均完成 21 次更新、LoRA 合并及 11 条推理。7B 原例仍待验收。'), '']
+    lines += ['<a id="hf-dpo-327297"></a>', '', '### Qwen2.5-3B-Instruct · tests/megatron/test_rlhf.py::test_hf', '',
+              ('[CUDA evidence](../support/evidence/hf-dpo-327297.json) · [Native 321082.0](#execution-astra2-hf-dpo-native-321082) and candidate 327297.0 each passed the official HF DPO test on one RTX 4090 with 100 updates. The candidate recorded zero backend fallbacks. Inputs, labels, positions and step indices matched for all 1,598 microbatches. Maximum absolute differences were 0.0060131 for loss and 0.0024693 for final LoRA weights. L1 only. Native gradient and AdamW snapshots are missing for L2 and L3 comparisons.'
+               if english else '[CUDA 证据](../support/evidence/hf-dpo-327297.json) · [原生 321082.0](#execution-astra2-hf-dpo-native-321082) 与候选 327297.0 各在一张 RTX 4090 上通过官方 HF DPO 测试，均完成 100 次更新。候选后端回退为零。全部 1598 个微批的输入、标签、位置和步号一致。损失与最终 LoRA 权重的最大绝对差分别为 0.0060131 和 0.0024693。仅确认 L1，L2 和 L3 对比仍缺原生梯度与 AdamW 快照。'), '']
     lines += ['<a id="pt-split-303481"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm', '',
               ('[Candidate run](../support/evidence/pt-candidate-327385.json). Step 327385.0 completed the original pytest on one RTX 4090 with zero recorded backend fallbacks. It matched all 50 native microbatch inputs and accumulation denominators, performed 13 updates, evaluated and saved at steps 5, 10 and 13, merged four shards and completed inference. The DataLoader emitted one warning about single-thread prefetching. The merge used generic CPU kernels in the original host merge phase. The largest absolute microbatch loss difference was 0.000852. Relative gradient L2 errors at microbatches 1, 7 and 50 were 27.52%, 24.73% and 24.77%. Gradient zero masks differed at all three observations. Numerical alignment and full acceptance remain open. No speed claim.\n'
                if english else '[候选运行记录](../support/evidence/pt-candidate-327385.json)。327385.0 在单张 RTX 4090 上通过同一次原始 pytest，后端回退计数为零。50 个微批的输入和累积归约分母均与原生一致，完成 13 次更新，在第 5、10、13 步评估并保存，合并权重写出四个分片后完成推理。DataLoader 提示使用单线程预取。原有主机合并阶段采用通用 CPU 算子。微批损失最大绝对差约 0.000852。第 1、7、50 微批的梯度相对 L2 误差分别为 27.52%、24.73%、24.77%，三次梯度的零值位置均有差异。数值对齐和完整验收仍未通过，不作性能声明。\n'),

@@ -1,0 +1,128 @@
+{
+  "scope": "L1 execution only",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "Qwen2.5-3B-Instruct",
+  "task": "HF DPO LoRA",
+  "hardware": "1 x RTX 4090 per run",
+  "visibility": "Restore the assigned GPU after collection",
+  "runs": {
+    "native": {
+      "attention": "flash_attention_2",
+      "batches": 1598,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": "78bb4b4604dde2e4e36036cc6ad2465f34361b5b27633f6f77d2d51a5cf08120",
+        "adapter_model.safetensors": "45985d7237f1fbf7df0d2474cce5d27856374939d65aa378d4f7521065603e4f",
+        "trainer_state.json": "d345aa69cd49b1f7fe23c5bc0d59eb506935dcd304ce9c203a228ed6cb09b90a"
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "node": "tests/megatron/test_rlhf.py::test_hf",
+      "peak": 14385512448,
+      "policy": 1608,
+      "pytest_exit": 0,
+      "reference": 1608,
+      "restored_before_call": true,
+      "runtime": 883.672,
+      "source_sha256": "b3ddda73c7639edd289f09b20f342f91e175a811c00fe4a9c70052f86bf272d3",
+      "steps": 100,
+      "torch": "2.11.0+cu130",
+      "trainable": 14966784,
+      "transformers": "4.56.2",
+      "step_id": "321082.0",
+      "sha256": {
+        "junit.xml": "683848656a4ebfbed66dc2504125754858886656528566242c4b4649440df742",
+        "receipt.json": "c60fb820589e73bce852c7bff7ad9d6490eee034d34c5f69aabb29e3cb4e0b6a",
+        "train.jsonl": "ede5db11e29eefa5a739c6bc629ac7795515b2a69fb749cf4572782d30f2ad8d"
+      }
+    },
+    "candidate": {
+      "attention": "flash_attention_2",
+      "batches": 1598,
+      "device": "cuda:0",
+      "fallback": 0,
+      "files": {
+        "adapter_config.json": "0c40bad81fbba80744895d96bf35043f08622084a9d057c2b74ea9a5d78762a8",
+        "adapter_model.safetensors": "067d61396c8b26fe9cb3c69bb7591a7ecd99497dd66b1ceaa573d27ad0a99e92",
+        "optimizer.pt": "c9ee47f84361a10995d1dec3667957b5434cdca4f0a3722b701babb46c69946b",
+        "scheduler.pt": "d1f8b894316b2d572d3b4531f18c0d4bd97d03f619bfc84068af3934f480b23e",
+        "trainer_state.json": "e1e063b50acf1e846129b7216438b90393f4012a5860a9bd4a2edf450588ad4c"
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "jittor": "2.0.2",
+      "node": "tests/megatron/test_rlhf.py::test_hf",
+      "observations": [
+        [
+          "pre",
+          1
+        ],
+        [
+          "post",
+          1
+        ],
+        [
+          "pre",
+          2
+        ],
+        [
+          "post",
+          2
+        ],
+        [
+          "pre",
+          100
+        ],
+        [
+          "post",
+          100
+        ]
+      ],
+      "peak": 19734519808,
+      "policy": 1608,
+      "pytest_exit": 0,
+      "reference": 1608,
+      "runtime": 7037.0845,
+      "source_sha256": "b3ddda73c7639edd289f09b20f342f91e175a811c00fe4a9c70052f86bf272d3",
+      "steps": 100,
+      "torch": "2.0.2",
+      "trainable": 14966784,
+      "transformers": "4.56.2",
+      "step_id": "327297.0",
+      "sha256": {
+        "junit.xml": "e45e58ac4763e4608fd7f7f5b128b6981e1c19884f1a4eb645bed30b95edbb6b",
+        "receipt.json": "7d02d153dde41685370e01cc37f2a2f4e2e08c46a0eec922d0b6ae1b84600ef5",
+        "train.jsonl": "7b961ba82a226fdccf1a8cca18f82781b8b5b579a24f5ac2699cf04fa8cb5be5"
+      }
+    }
+  },
+  "comparison": {
+    "matched_training_microbatches": 1598,
+    "matched_fields": [
+      "input_ids",
+      "labels",
+      "position_ids",
+      "step"
+    ],
+    "loss": {
+      "count": 1598,
+      "unequal": 1591,
+      "zero_mask_mismatches": 0,
+      "max_abs": 0.006013121455907822
+    },
+    "final_adapter": {
+      "tensors": 504,
+      "count": 14966784,
+      "unequal": 14966753,
+      "zero_mask_mismatches": 0,
+      "max_abs": 0.002469300525262952
+    }
+  },
+  "candidate_snapshot_sha256": {
+    "1-pre": "d7a23a8b3b4a89c79eb082b8b8dbb7a07157a9de99a448b8c96c18687e8112fb",
+    "1-post": "d198864c3991b0985c3220a49389075521c8ce3803c9119d243c1d63864b2515",
+    "2-pre": "cd263dbb502bd3fb873ae8b275b56511da2181ac004d8ed9011e143b3e0b6cd8",
+    "2-post": "48db3706f52078c7f8393b4d342a1fe7406069fc7c8c90a0ea2e8e8277024fe0",
+    "100-pre": "0a1f57726881755daa152986d550821fed20aca4d429be572d130b9e21c0c64e",
+    "100-post": "00754e318a1d4ba91ab3edf1d53fd9031b0762e02bbd68c12a670473aa22e06e"
+  },
+  "limits": "Native gradient and AdamW snapshots unavailable for paired comparison. No numerical, trajectory or resume claim."
+}

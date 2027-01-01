@@ -56,6 +56,12 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [CUDA substitution](../support/evidence/packing-327240.en.md) · Both backends completed 21 updates, LoRA merging and 11 inference samples. The 7B case remains open.
 
+<a id="hf-dpo-327297"></a>
+
+### Qwen2.5-3B-Instruct · tests/megatron/test_rlhf.py::test_hf
+
+[CUDA evidence](../support/evidence/hf-dpo-327297.json) · [Native 321082.0](#execution-astra2-hf-dpo-native-321082) and candidate 327297.0 each passed the official HF DPO test on one RTX 4090 with 100 updates. The candidate recorded zero backend fallbacks. Inputs, labels, positions and step indices matched for all 1,598 microbatches. Maximum absolute differences were 0.0060131 for loss and 0.0024693 for final LoRA weights. L1 only. Native gradient and AdamW snapshots are missing for L2 and L3 comparisons.
+
 <a id="pt-split-303481"></a>
 
 ### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm
