@@ -419,6 +419,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [XComposer 2.5 image branch](../support/evidence/xcomposer-image-327213.en.md) · All 24 tokens matched in 326912.0 and 327213.0. Six tensors were excluded. The original test remains open.
 
+[Qwen3.8 text templates with 0.8B weights](../support/evidence/qwen38-text-327178.en.md) · Both backends matched all three effort encodings and the arithmetic reply. Both 27B tests remain open.
+
 [MedGemma 4B substitution](../support/evidence/medgemma-4b-327205.en.md) · All four replies matched across both templates and backends. The 27B text test remains open.
 
 [Llama 3.2 Vision 11B](../support/evidence/cuda-unit-327488.en.md) · Native 327454.0 and Jittor 327488.0 returned the same kitten description with Swift and Jinja. The first-turn greetings differed across backends. L1 only.

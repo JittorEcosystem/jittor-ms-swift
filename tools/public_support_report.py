@@ -2146,6 +2146,10 @@ def unit_lines(registry,lock,english):
                'All 24 tokens matched in 326912.0 and 327213.0. Six tensors were excluded. The original test remains open.'
                if english else '[XComposer 2.5 图像分支](../support/evidence/xcomposer-image-327213.md) · '
                '326912.0 和 327213.0 的 24 个词元相同。该配置排除六项张量，原例仍待验收。'), '']
+    lines += [('[Qwen3.8 text templates with 0.8B weights](../support/evidence/qwen38-text-327178.en.md) · '
+               'Both backends matched all three effort encodings and the arithmetic reply. Both 27B tests remain open.'
+               if english else '[Qwen3.8 文本模板与 0.8B 替代权重](../support/evidence/qwen38-text-327178.md) · '
+               '两端三档推理强度编码和加法回复一致。两项 27B 原例仍待验收。'), '']
     lines += [('[MedGemma 4B substitution](../support/evidence/medgemma-4b-327205.en.md) · '
                'All four replies matched across both templates and backends. The 27B text test remains open.'
                if english else '[MedGemma 4B 替代](../support/evidence/medgemma-4b-327205.md) · '

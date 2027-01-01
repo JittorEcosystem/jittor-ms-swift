@@ -1,0 +1,59 @@
+{
+  "nodes": [
+    "tests/test_align/test_template/test_llm.py::test_qwen3_8",
+    "tests/test_align/test_template/test_llm.py::test_qwen3_8_reasoning_effort"
+  ],
+  "swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "original": "Qwen/Qwen3.8-27B",
+  "substitute": "Qwen/Qwen3.5-0.8B weights and model config with Qwen3.8 processor",
+  "original_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "asset_manifest_sha256": "c62a33c7ee519f6df5aab71d8d4bffb968d935c373e2604e29ba19954ffc78e9",
+  "weights_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+  "official_credit": false,
+  "precision": "BF16",
+  "preflight_input_lengths": {
+    "None": 42,
+    "xhigh": 53,
+    "medium": 11,
+    "low": 41
+  },
+  "runs": [
+    {
+      "backend": "torch",
+      "step": "327136.0",
+      "hardware": "1 x RTX 4090",
+      "junit_passed": 2,
+      "junit_sha256": "9e558b943ae06b7afcacd96219e2495cf8df71be95e20e03dd8e14fcb24b4403",
+      "accounting_sha256": "b480193b0ca99be2c75d74f9c2b6e2ed1e7c47cf7a018d97e546ade068802c26",
+      "reply_sha256": {
+        "swift": "a22f6f53dc49213b64eb78b6340d55b595eb7e71d5c7faa5263c61e51281eb43",
+        "jinja": "a22f6f53dc49213b64eb78b6340d55b595eb7e71d5c7faa5263c61e51281eb43"
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 42,
+        "completion_tokens": 12,
+        "total_tokens": 54
+      }
+    },
+    {
+      "backend": "jittor",
+      "step": "327178.0",
+      "hardware": "1 x RTX 4090",
+      "junit_passed": 2,
+      "junit_sha256": "44888831b5e4162241c8fea664b04ab2766ae76b03cc38845bc5bd5cbf2034cc",
+      "accounting_sha256": "0443024509e36fe969f6724eaf404287f68c6fe4c8109e58c383a41bc0d80bf1",
+      "reply_sha256": {
+        "swift": "a22f6f53dc49213b64eb78b6340d55b595eb7e71d5c7faa5263c61e51281eb43",
+        "jinja": "a22f6f53dc49213b64eb78b6340d55b595eb7e71d5c7faa5263c61e51281eb43"
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 42,
+        "completion_tokens": 12,
+        "total_tokens": 54
+      },
+      "backend_fallback_count": 0
+    }
+  ]
+}
