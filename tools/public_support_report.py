@@ -2079,6 +2079,10 @@ def unit_lines(registry,lock,english):
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
               ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'
                if english else '下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。'), '']
+    lines += [('[XComposer 2.5 image branch](../support/evidence/xcomposer-image-327213.en.md) · '
+               'All 24 tokens matched in 326912.0 and 327213.0. Six tensors were excluded. The original test remains open.'
+               if english else '[XComposer 2.5 图像分支](../support/evidence/xcomposer-image-327213.md) · '
+               '326912.0 和 327213.0 的 24 个词元相同。该配置排除六项张量，原例仍待验收。'), '']
     lines += [('[Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.en.md) · '
                'Swift and Jinja agreed within each backend. Native 318115.0 and Jittor 327207.0 generated 49 and 44 tokens in their image replies respectively. L1 only.'
                if english else '[Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.md) · '
