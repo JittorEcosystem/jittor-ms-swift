@@ -1,0 +1,52 @@
+{
+  "node": "tests/train/test_packing.py::test_llm",
+  "original_model": "Qwen/Qwen2-7B-Instruct",
+  "substitute": "Qwen/Qwen2-0.5B-Instruct",
+  "original_sha256": "74ed18c014402f0ce0f2a22f947bf7e406184111a85cea9852765e06942f5c11",
+  "substitute_sha256": "ec2dcf0d342f3adf21cd247fc300fec3ee9e8cdcfa021791b91da1cdf76b6c2b",
+  "official_credit": false,
+  "microbatch": 1,
+  "accumulation": 8,
+  "epochs": 3,
+  "max_length": 4096,
+  "runs": [
+    {
+      "step": "327116.0",
+      "hardware": "1 x RTX 4090",
+      "junit_passed": 1,
+      "steps": 21,
+      "eval_loss": 1.674368143081665,
+      "eval_token_acc": 0.5771292435973794,
+      "inference_progress": "11/11",
+      "weight_sha256": {
+        "model.safetensors": "a6a6d6aeae7465a5168c0f3f9ed1c309d89a4abcb48d134accd660c5d96853be",
+        "adapter_model.safetensors": "7115bb12a49dd41f5ddcc5c67ab305a6d27be4507b22112fe5c2417e0b6696dd"
+      }
+    },
+    {
+      "step": "327240.0",
+      "hardware": "1 x RTX 4090",
+      "junit_passed": 1,
+      "steps": 21,
+      "eval_loss": 1.6743052005767822,
+      "eval_token_acc": 0.5765336509827278,
+      "inference_progress": "11/11",
+      "weight_sha256": {
+        "model.safetensors": "a6a24a54b48905f7e501162ab3e93585cda310052c491955c1fd5658297888c0",
+        "adapter_model.safetensors": "1f2179aac144f8370b188f28c44d3ecac50d122587e8db6ec2632bb6e35e66de"
+      },
+      "fallback": 0
+    }
+  ],
+  "train_eval_sha256": [
+    "5f0cceef54a78ba2e54803e3e83561cb31d43be351aa257e46aea314b0a55082",
+    "f6c1f510c5546d28cb7746639e4dde775996d0ddf1998f6fd290610dae053452"
+  ],
+  "asset_manifest": "30458d83df450e775629e882debb42a54dc8ef77b942b0552e0410ed9922bc5e",
+  "max_abs_difference": {
+    "loss": 0.0004979372024536133,
+    "token_acc": 0.0009659502535619424,
+    "grad_norm": 0.0027562379837036133,
+    "learning_rate": 0.0
+  }
+}

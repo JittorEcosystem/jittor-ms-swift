@@ -1727,6 +1727,9 @@ def unit_lines(registry,lock,english):
                '汇总最终 196 组 LoRA 参数，两端增量之差的 Frobenius 范数为原生 LoRA 增量范数的 32.61%。'
                '对称分解中，B 因子差异项的平方范数占总差异平方范数的 99.86%。'
                '证据列出交叉项，并用 QR 分解逐组复核。现有记录无法确定最先出现差异的层。'), '']
+    lines += ['### Qwen2-0.5B-Instruct · tests/train/test_packing.py::test_llm', '',
+              ('[CUDA substitution](../support/evidence/packing-327240.en.md) · Both backends completed 21 updates, LoRA merging and 11 inference samples. The 7B case remains open.'
+               if english else '[CUDA 替代配置](../support/evidence/packing-327240.md) · 两端均完成 21 次更新、LoRA 合并及 11 条推理。7B 原例仍待验收。'), '']
     lines += ['<a id="pt-split-303481"></a>', '', '### Qwen2-7B-Instruct · tests/train/test_pt.py::test_llm', '',
               ('[Native PyTorch run](../support/evidence/pt-native-327304.json) on one RTX 4090. Step 294612.0 ran out of memory during backward. With expandable CUDA segments and 27 checkpoint inputs staged on the host only for microbatch 7, step 327275.0 completed training but ran out of memory loading the merged model. Step 327304.0 also collected unreachable trainer objects before inference. Allocated memory dropped from 14.43 GiB to 18.25 MiB. The original pytest passed with 50 microbatches, 13 updates, three evaluations, LoRA merge and inference. The candidate still lacks a complete run and paired gradient and optimizer checks.'
                if english else '[原生 PyTorch 记录](../support/evidence/pt-native-327304.json)。单张 RTX 4090 上，294612.0 在反向传播时显存不足。327275.0 启用可扩展显存段，仅在第 7 个微批将 27 份检查点输入暂存到主机，完成训练后在加载合并模型时显存不足。327304.0 另在推理前回收不可达的训练对象，已分配显存从 14.43 GiB 降到 18.25 MiB。原生 pytest 通过，完成 50 个微批、13 次更新、三次评估、LoRA 合并和推理。候选仍缺同次完整运行及梯度、优化器对照。'), '',
