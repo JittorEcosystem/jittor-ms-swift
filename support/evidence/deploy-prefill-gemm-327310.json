@@ -1,0 +1,515 @@
+{
+  "327260.0": {
+    "report_sha256": "62df66f8b39fada3c7326944fdd91d2eddb12135a14857a56039006177891f61",
+    "gpus": 1,
+    "rows": [
+      {
+        "linear_False": {
+          "native": [
+            33061,
+            6,
+            0.5
+          ],
+          "candidate": [
+            45113,
+            15,
+            0.5
+          ]
+        },
+        "add_False": {
+          "native": [
+            44349,
+            31,
+            0.5
+          ],
+          "candidate": [
+            23162,
+            35,
+            0.5
+          ]
+        },
+        "split_False": {
+          "native": [
+            44344,
+            31,
+            0.5
+          ],
+          "candidate": [
+            23173,
+            35,
+            0.5
+          ]
+        },
+        "linear_True": {
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            49984,
+            35,
+            0.5
+          ]
+        },
+        "add_True": {
+          "native": [
+            46825,
+            38,
+            1.0
+          ],
+          "candidate": [
+            31336,
+            89,
+            1.0
+          ]
+        },
+        "split_True": {
+          "native": [
+            50489,
+            59,
+            1.0
+          ],
+          "candidate": [
+            32615,
+            111,
+            1.0
+          ]
+        },
+        "float": {
+          "native": [
+            33075,
+            6,
+            0.5
+          ],
+          "candidate": [
+            45112,
+            15,
+            0.5
+          ]
+        }
+      },
+      {
+        "linear_False": {
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            18437,
+            7,
+            0.5
+          ]
+        },
+        "add_False": {
+          "native": [
+            14176,
+            4,
+            0.5
+          ],
+          "candidate": [
+            9470,
+            14,
+            0.5
+          ]
+        },
+        "split_False": {
+          "native": [
+            3342,
+            0,
+            0.5
+          ],
+          "candidate": [
+            16573,
+            9,
+            0.5
+          ]
+        },
+        "linear_True": {
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            18437,
+            7,
+            0.5
+          ]
+        },
+        "add_True": {
+          "native": [
+            14176,
+            4,
+            0.5
+          ],
+          "candidate": [
+            9470,
+            14,
+            0.5
+          ]
+        },
+        "split_True": {
+          "native": [
+            4489,
+            0,
+            0.5
+          ],
+          "candidate": [
+            13948,
+            7,
+            0.25
+          ]
+        },
+        "float": {
+          "native": [
+            138,
+            0,
+            0.03125
+          ],
+          "candidate": [
+            18440,
+            7,
+            0.5
+          ]
+        }
+      }
+    ]
+  },
+  "327310.0": {
+    "report_sha256": "7ef91c98c231aa6a827ba8f8a9ff52357f0a95e93928a30a50603032e120998a",
+    "gpus": 1,
+    "rows": [
+      [
+        {
+          "desc": [
+            21,
+            3,
+            4,
+            746496,
+            0
+          ],
+          "native": [
+            46825,
+            38,
+            1.0
+          ],
+          "candidate": [
+            31336,
+            89,
+            1.0
+          ]
+        },
+        {
+          "desc": [
+            21,
+            8,
+            4,
+            1990656,
+            0
+          ],
+          "native": [
+            49984,
+            34,
+            0.5
+          ],
+          "candidate": [
+            0,
+            0,
+            0.0
+          ]
+        },
+        {
+          "desc": [
+            21,
+            6,
+            2,
+            2985984,
+            0
+          ],
+          "native": [
+            44346,
+            31,
+            0.5
+          ],
+          "candidate": [
+            23172,
+            35,
+            0.5
+          ]
+        },
+        {
+          "desc": [
+            21,
+            5,
+            1,
+            288,
+            0
+          ],
+          "native": [
+            48125,
+            52,
+            0.5
+          ],
+          "candidate": [
+            54661,
+            71,
+            0.5
+          ]
+        },
+        {
+          "desc": [
+            21,
+            1,
+            0,
+            0,
+            0
+          ],
+          "native": [
+            33061,
+            6,
+            0.5
+          ],
+          "candidate": [
+            45113,
+            15,
+            0.5
+          ]
+        },
+        {
+          "desc": [
+            6,
+            1,
+            0,
+            0,
+            0
+          ],
+          "native": [
+            33061,
+            6,
+            0.5
+          ],
+          "candidate": [
+            45113,
+            15,
+            0.5
+          ]
+        },
+        {
+          "desc": [
+            21,
+            8,
+            4,
+            1990656,
+            0
+          ],
+          "native": [
+            49984,
+            34,
+            0.5
+          ],
+          "candidate": [
+            0,
+            0,
+            0.0
+          ]
+        },
+        {
+          "desc": [
+            21,
+            4,
+            4,
+            995328,
+            0
+          ],
+          "native": [
+            50619,
+            38,
+            1.0
+          ],
+          "candidate": [
+            30796,
+            65,
+            1.0
+          ]
+        }
+      ],
+      [
+        {
+          "desc": [
+            21,
+            1,
+            0,
+            0,
+            0
+          ],
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            18437,
+            7,
+            0.5
+          ]
+        },
+        {
+          "desc": [
+            21,
+            1,
+            0,
+            0,
+            0
+          ],
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            18437,
+            7,
+            0.5
+          ]
+        },
+        {
+          "desc": [
+            21,
+            9,
+            4,
+            811008,
+            0
+          ],
+          "native": [
+            18437,
+            7,
+            0.5
+          ],
+          "candidate": [
+            0,
+            0,
+            0.0
+          ]
+        },
+        {
+          "desc": [
+            21,
+            16,
+            4,
+            1419264,
+            0
+          ],
+          "native": [
+            18535,
+            4,
+            0.5
+          ],
+          "candidate": [
+            12154,
+            20,
+            0.5
+          ]
+        },
+        {
+          "desc": [
+            21,
+            1,
+            0,
+            0,
+            0
+          ],
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            18437,
+            7,
+            0.5
+          ]
+        },
+        {
+          "desc": [
+            21,
+            1,
+            0,
+            0,
+            0
+          ],
+          "native": [
+            0,
+            0,
+            0.0
+          ],
+          "candidate": [
+            18437,
+            7,
+            0.5
+          ]
+        }
+      ]
+    ]
+  },
+  "fields": [
+    "algorithm",
+    "split_k",
+    "reduction_scheme",
+    "workspace_bytes",
+    "status"
+  ],
+  "comparison": [
+    "unequal",
+    "outside_reference_tolerance",
+    "max_abs"
+  ],
+  "atol": 0.01,
+  "rtol": 0.01,
+  "reference": "Each comparison uses the named trace as its reference.",
+  "tokens": [
+    27,
+    11
+  ],
+  "metadata": {
+    "native-326587": {
+      "parameter.model.layers.0.self_attn.qkv_proj.bias": [
+        "torch.bfloat16",
+        [
+          4608
+        ],
+        "cuda:0",
+        "d8342334a13118c11c06624253af3d7474bee956c671530edf99f76ef045740a"
+      ],
+      "parameter.model.layers.0.self_attn.qkv_proj.weight": [
+        "torch.bfloat16",
+        [
+          4608,
+          3584
+        ],
+        "cuda:0",
+        "d5f82b0f8d2c8e3a245434f736cbabae9acaa25512e6ed5d4778606b5107693b"
+      ]
+    },
+    "candidate-326890": {
+      "parameter.model.layers.0.self_attn.qkv_proj.bias": [
+        "torch.bfloat16",
+        [
+          4608
+        ],
+        "cuda:0",
+        "d8342334a13118c11c06624253af3d7474bee956c671530edf99f76ef045740a"
+      ],
+      "parameter.model.layers.0.self_attn.qkv_proj.weight": [
+        "torch.bfloat16",
+        [
+          4608,
+          3584
+        ],
+        "cuda:0",
+        "d5f82b0f8d2c8e3a245434f736cbabae9acaa25512e6ed5d4778606b5107693b"
+      ]
+    }
+  }
+}

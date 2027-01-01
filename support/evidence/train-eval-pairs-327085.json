@@ -1,0 +1,773 @@
+{
+  "order": [
+    "260806.0",
+    "327085.0"
+  ],
+  "candidate_first_step_counts": {
+    "torch.bfloat16": 136178560,
+    "torch.float32": 4399104
+  },
+  "storage": [
+    {
+      "optimizer_bytes": {
+        "5": 580231209,
+        "10": 580231209,
+        "15": 580231209,
+        "20": 580231209
+      },
+      "estimated_moment_bytes": 579907072,
+      "asset_trace_sha": "89c379fda9b778120c8fffebc73f302a1befb32cf8ae264f615ef11e0076eb09"
+    },
+    {
+      "optimizer_bytes": {
+        "5": 1124701669,
+        "10": 1124701669,
+        "15": 1124701669,
+        "20": 1124701669
+      },
+      "estimated_moment_bytes": 1124621312,
+      "asset_trace_sha": "89c379fda9b778120c8fffebc73f302a1befb32cf8ae264f615ef11e0076eb09"
+    }
+  ],
+  "pairs": {
+    "5": [
+      {
+        "index": 0,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 454,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          367,
+          376
+        ]
+      },
+      {
+        "index": 1,
+        "correct": [
+          1,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 72,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          154,
+          434
+        ]
+      },
+      {
+        "index": 2,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 153,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          329,
+          423
+        ]
+      },
+      {
+        "index": 3,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 280,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          164,
+          219
+        ]
+      },
+      {
+        "index": 4,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 122,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          247,
+          308
+        ]
+      },
+      {
+        "index": 5,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 137,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          231,
+          214
+        ]
+      },
+      {
+        "index": 6,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 861,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          259,
+          262
+        ]
+      },
+      {
+        "index": 7,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 13,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          462,
+          399
+        ]
+      },
+      {
+        "index": 8,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 571,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          340,
+          336
+        ]
+      },
+      {
+        "index": 9,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 222,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          305,
+          200
+        ]
+      }
+    ],
+    "10": [
+      {
+        "index": 0,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 827,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          245,
+          245
+        ]
+      },
+      {
+        "index": 1,
+        "correct": [
+          1,
+          1
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 479,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          277,
+          275
+        ]
+      },
+      {
+        "index": 2,
+        "correct": [
+          1,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 131,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          340,
+          319
+        ]
+      },
+      {
+        "index": 3,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 431,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          152,
+          164
+        ]
+      },
+      {
+        "index": 4,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 132,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          297,
+          329
+        ]
+      },
+      {
+        "index": 5,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 103,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          213,
+          212
+        ]
+      },
+      {
+        "index": 6,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 220,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          261,
+          279
+        ]
+      },
+      {
+        "index": 7,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 585,
+        "finish": [
+          "max_tokens",
+          "stop"
+        ],
+        "usage": [
+          230,
+          512,
+          339
+        ]
+      },
+      {
+        "index": 8,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 477,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          282,
+          255
+        ]
+      },
+      {
+        "index": 9,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 218,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          149,
+          243
+        ]
+      }
+    ],
+    "15": [
+      {
+        "index": 0,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 69,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          229,
+          245
+        ]
+      },
+      {
+        "index": 1,
+        "correct": [
+          1,
+          1
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 974,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          274,
+          277
+        ]
+      },
+      {
+        "index": 2,
+        "correct": [
+          1,
+          1
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 382,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          339,
+          360
+        ]
+      },
+      {
+        "index": 3,
+        "correct": [
+          1,
+          1
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 741,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          218,
+          218
+        ]
+      },
+      {
+        "index": 4,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 132,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          230,
+          328
+        ]
+      },
+      {
+        "index": 5,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 687,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          208,
+          208
+        ]
+      },
+      {
+        "index": 6,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 889,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          279,
+          279
+        ]
+      },
+      {
+        "index": 7,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 25,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          337,
+          385
+        ]
+      },
+      {
+        "index": 8,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 79,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          275,
+          273
+        ]
+      },
+      {
+        "index": 9,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 266,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          176,
+          185
+        ]
+      }
+    ],
+    "20": [
+      {
+        "index": 0,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 626,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          229,
+          229
+        ]
+      },
+      {
+        "index": 1,
+        "correct": [
+          1,
+          1
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 109,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          274,
+          338
+        ]
+      },
+      {
+        "index": 2,
+        "correct": [
+          1,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 131,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          339,
+          314
+        ]
+      },
+      {
+        "index": 3,
+        "correct": [
+          1,
+          1
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 741,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          218,
+          218
+        ]
+      },
+      {
+        "index": 4,
+        "correct": [
+          1,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 132,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          237,
+          427,
+          328
+        ]
+      },
+      {
+        "index": 5,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 103,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          208,
+          193
+        ]
+      },
+      {
+        "index": 6,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 180,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          303,
+          279
+        ]
+      },
+      {
+        "index": 7,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 220,
+        "finish": [
+          "stop",
+          "max_tokens"
+        ],
+        "usage": [
+          230,
+          388,
+          512
+        ]
+      },
+      {
+        "index": 8,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": false,
+        "equal_prefix_chars": 111,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          277,
+          230
+        ]
+      },
+      {
+        "index": 9,
+        "correct": [
+          0,
+          0
+        ],
+        "same_answer": true,
+        "equal_prefix_chars": 239,
+        "finish": [
+          "stop",
+          "stop"
+        ],
+        "usage": [
+          230,
+          149,
+          143
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "src/bindings/pyjt/py_converter.h": "ab4de908dd80cc9fa6ccb5abc60e6bc7507601e424a2006356f3c690fbbe16df",
+    "compat/torch/serialization/portable.py": "86f1ad69f1556e216377b8afa8b2ff9f8e8f94e751f56ea3b86548a66af6bf00",
+    "optim/algorithms/adam.py": "0279efb74f0ea98760aab03cdf86ca123a341be500195ea9807b5595d786cd02",
+    "optim/base.py": "6cc3f399fb888384e4c24646e0996299bdeb99ee5403caffbda43a99b1699e90"
+  },
+  "usage_order": [
+    "shared_prompt_tokens",
+    "native_output_tokens",
+    "candidate_output_tokens"
+  ]
+}
