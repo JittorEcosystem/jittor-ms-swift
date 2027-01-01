@@ -26,3 +26,5 @@ SHA-256
 - archive-status.txt 4926cb603e86783b3b1457ee2ddf52f54594142ed0e391940355a6ae86934970
 - overlay-89.tar.zst `8fc209d83e97ceb737a507f22554a22297527248a43f0c30bc017149ed495eef`
 - overlay/vllm/v1/worker/gpu_worker.py `f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545`
+
+[Native control 326428.0](deploy-probabilities-326423.json) used one RTX 4090 on qh06 with eager execution, Triton attention and built-in sampling. Against 306867.0 all 42 selected tokens matched. Identical top-five rankings increased from 38 to 39 and the largest absolute selected log probability difference fell from 0.057778 to 0.056635. The joint change cannot isolate any one operator. After the client finished, the harness terminated the server as in the original test. The server exit code was −15.

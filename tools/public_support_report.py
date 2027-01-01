@@ -2636,6 +2636,13 @@ def unit_lines(registry,lock,english):
                if english else '[候选词元间的对数概率差](../support/evidence/deploy-logprob-gaps-306867.json)从首个词元起就不同。'
                '普通和流式请求各有 19/21 个位置无法用统一偏移和最终 FP32 舍入解释。'
                '第 17 个位置两端均把错误数字 6 排在第一，正确数字 7 排在第三。两端注意力与采样后端不同，现有日志不足以确定原因。'), '']
+    lines += [('[Direct server diagnostics](../support/evidence/deploy-probabilities-326423.json) · '
+               'Native 326422.0 and Jittor 326423.0 each reproduced all 42 rows from their respective Swift runs. '
+               'Native control 326428.0 used eager execution, Triton attention and built-in sampling. '
+               'Against 306867.0 the maximum selected log probability difference was 0.056635. Three top-five rankings still differed.'
+               if english else '[直启服务补采](../support/evidence/deploy-probabilities-326423.json) · '
+               '原生 326422.0 和 Jittor 326423.0 各自复现了同后端 Swift 的全部 42 行概率记录。'
+               '原生对照 326428.0 启用 eager、Triton 注意力和内置采样后，与 306867.0 所选对数概率最大绝对差为 0.056635，前五候选顺序仍有 3 处不同。'), '']
     lines += [('[Regular and streaming requests on each backend](../support/evidence/deploy-request-modes-306867.json) '
                'returned the same 21 tokens. Relative scores ruled out a common shift followed by FP32 rounding at '
                '20 positions on native PyTorch and 18 on Jittor, including the first position on both. '

@@ -26,3 +26,5 @@ SHA-256
 - archive-status.txt 617089d969652bffac151c9c7a5494e2acd2929ee91aded462e876116ba61d65
 - overlay-89.tar.zst `8fc209d83e97ceb737a507f22554a22297527248a43f0c30bc017149ed495eef`
 - overlay/vllm/v1/worker/gpu_worker.py `f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545`
+
+[直启补采](deploy-probabilities-326423.json)复用原例的服务命令与客户端，仅启用概率打印。原生 326422.0 和候选 326423.0 各用一张 RTX 4090。普通和流式请求各返回 21 个位置，含结束词元。两端各自与 Swift 部署的 274132.0、306867.0 对应记录逐项一致。跨端 42 个所选词元相同，前五候选顺序有 4 处不同。两个服务进程均退出 0，候选父进程前后和工作进程首次执行时回退计数为零，退出时工作进程计数未采集。补采未重跑官方 pytest。

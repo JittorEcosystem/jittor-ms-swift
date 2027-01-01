@@ -26,3 +26,5 @@ SHA-256
 - archive-status.txt 4926cb603e86783b3b1457ee2ddf52f54594142ed0e391940355a6ae86934970
 - overlay-89.tar.zst `8fc209d83e97ceb737a507f22554a22297527248a43f0c30bc017149ed495eef`
 - overlay/vllm/v1/worker/gpu_worker.py `f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545`
+
+[原生对照 326428.0](deploy-probabilities-326423.json) 在 qh06 用一张 RTX 4090 启用 eager、Triton 注意力和内置采样。与 306867.0 对比，42 个所选词元一致，前五候选顺序相同的位置从 38 个增加至 39 个。所选对数概率的最大绝对差从 0.057778 降至 0.056635。三项配置同时改变，不能据此判断单个算子的影响。客户端完成后按原例终止服务，服务进程退出码为 −15。

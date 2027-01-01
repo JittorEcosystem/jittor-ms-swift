@@ -26,3 +26,5 @@ SHA-256
 - archive-status.txt 617089d969652bffac151c9c7a5494e2acd2929ee91aded462e876116ba61d65
 - overlay-89.tar.zst `8fc209d83e97ceb737a507f22554a22297527248a43f0c30bc017149ed495eef`
 - overlay/vllm/v1/worker/gpu_worker.py `f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545`
+
+[Direct server diagnostics](deploy-probabilities-326423.json) enabled probability printing in the original client with the same server command. Native 326422.0 and candidate 326423.0 each used one RTX 4090. Each mode returned 21 positions including the end token. Every row matched its Swift counterpart in 274132.0 and 306867.0 respectively. Across backends all 42 selected tokens matched and four top-five rankings differed. Both servers exited with code zero. Candidate fallback counts were zero before and after in the parent and at first worker execution. The exit counter for the worker was unavailable. These diagnostics did not rerun pytest.

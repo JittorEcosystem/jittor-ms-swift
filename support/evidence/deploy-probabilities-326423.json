@@ -1,0 +1,119 @@
+{
+  "source": "83bdb395a9dfe64b6cd4c54beb1c12bb5896f3d4a9541d235e25f22a5acf4c93",
+  "revision": "39693e977abe9d530648468641ad032a02ba93f7",
+  "model": "Qwen/Qwen2-7B-Instruct",
+  "official_rerun": false,
+  "numerical_credit": false,
+  "per_run": {
+    "regular": 21,
+    "streaming": 21,
+    "includes_end": true,
+    "distinct_top_candidates": 5,
+    "finite_nonpositive_ordered": true,
+    "utf8_verified": true,
+    "selected_matches_first": true
+  },
+  "original_swift_steps": [
+    "274132.0",
+    "306867.0"
+  ],
+  "original_direct_steps": [
+    "274249.0",
+    "306856.0"
+  ],
+  "runs": {
+    "326423.0": {
+      "server_exit": 0,
+      "sha256": {
+        "probabilities.txt": "0cd166a815d1becca9df50f4a07c2a9dd317d8e95d3ceefc6f7a1768dc94c01a",
+        "receipt.json": "c6474c8c8b7b18d81f6accb06de8a8bc96b7843a26d6ec08041d9130c487f0bd",
+        "step": "c60c2d55c85edca0a04aece6c529474243743a0ff3db8dec78ac0937b082df56",
+        "devices.csv": "a2763a3bfeffe1e7545ceb0a714fdc9ff82d0a3b1fa19a7939fce8eac80273ac",
+        "archive-status.txt": "536492d328e951f6789267e42a056f0eb4a6f8d3d611c0baf779b2d3b45ffb31",
+        "worker": "9b45a33788dbf42dde6e919ed8f5e0d8ea92e813f8009620eca49af2ba0737bf",
+        "candidate.log": "612318e19ccf5961f92114802baf80e26985c6d10120051b23d1e164a8d7ef5b"
+      },
+      "answers": [
+        "The product of 123 and 234 is 28622.",
+        "The product of 123 and 234 is 28622."
+      ],
+      "paired": {
+        "selected_equal": 42,
+        "score_equal": 8,
+        "max_score_delta": 0.05777770280838013,
+        "mean_score_delta": 0.003994956566982651,
+        "top5_order_equal": 38,
+        "full_rows_equal": 1
+      },
+      "swift_identical_rows": 42,
+      "fallback_parent_before_after": [
+        0,
+        0
+      ],
+      "worker_fallback_at_first_execution": 0,
+      "worker_fallback_at_exit": null,
+      "gpus": 1,
+      "host": "qh11",
+      "node": "tests/deploy/test_logprobs.py::test_vllm_origin",
+      "diagnostic_exit": 0,
+      "backend": "Jittor"
+    },
+    "326428.0": {
+      "server_exit": -15,
+      "sha256": {
+        "probabilities.txt": "e1bf63ae34d267e7d01a617cfc4c49e07ecd0ab736e37fb12e5e0ba78d641133",
+        "receipt.json": "1a795835d23d490f0e683bbb0220f3a77d3db2cd22a7318877c4fb58001a56a7",
+        "step": "24ef2d3d89ef0ad005d9c7bfdbb4fbc2655b56695f0bc649dcaa0655b71155f1",
+        "devices.csv": "ab4a1e58015525cc14208d39ca8658a39eb0084fcf9f40ef4313629aa01f6481",
+        "archive-status.txt": "9a1a4e48dce5325e11ec8941723d17df69e0dfaa841d79eb0af2be2146145217",
+        "native.log": "4bab81d0b7a1a9e14159b64f9132bbe5f6d278ccbca580ce2ffe69c5937601f4"
+      },
+      "answers": [
+        "The product of 123 and 234 is 28622.",
+        "The product of 123 and 234 is 28622."
+      ],
+      "original": {
+        "selected_equal": 42,
+        "score_equal": 8,
+        "max_score_delta": 0.05777770280838013,
+        "mean_score_delta": 0.003994956566982651,
+        "top5_order_equal": 38,
+        "full_rows_equal": 1
+      },
+      "matched": {
+        "selected_equal": 42,
+        "score_equal": 9,
+        "max_score_delta": 0.05663534998893738,
+        "mean_score_delta": 0.0038219802465354136,
+        "top5_order_equal": 39,
+        "full_rows_equal": 0
+      },
+      "gpus": 1,
+      "host": "qh06",
+      "node": "tests/deploy/test_logprobs.py::test_vllm",
+      "diagnostic_exit": 0,
+      "backend": "Native PyTorch"
+    },
+    "326422.0": {
+      "server_exit": 0,
+      "sha256": {
+        "probabilities.txt": "d0944e2867e67ec8e264ab13108d8493044add1e174204f3e550045172f456b3",
+        "receipt.json": "e6395c8a63acb005ddc62ded1eb3efbd1fbd4ac015dc1acfaa5d0190847e2231",
+        "step": "19272e549d21157669a4f208493f5ededf4b1dfd07b1716c5ed19649111d2f9b",
+        "devices.csv": "e470a913bc2e73320b8eed8b7f64488fe690f9daf57a44ef0b685ad078dbcbe9",
+        "archive-status.txt": "0fe9c13c17fce20683c2cdb9d4707fb9771ebafb11c1a63fde365cf3cba5d3c6",
+        "native.log": "e535e163fbc4dedbfd65bc1ccb736e3c2a0f3c81fb6c0d30523bcc48a64fe14e"
+      },
+      "answers": [
+        "The product of 123 and 234 is 28622.",
+        "The product of 123 and 234 is 28622."
+      ],
+      "swift_identical_rows": 42,
+      "gpus": 1,
+      "host": "qh04",
+      "node": "tests/deploy/test_logprobs.py::test_vllm_origin",
+      "diagnostic_exit": 0,
+      "backend": "Native PyTorch"
+    }
+  }
+}
