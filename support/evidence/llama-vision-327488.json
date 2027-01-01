@@ -1,0 +1,52 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_llama_vision",
+  "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "level": "CUDA L1",
+  "model": "LLM-Research/Llama-3.2-11B-Vision-Instruct",
+  "model_files": 17,
+  "bytes": 21349857305,
+  "files_manifest_sha256": "1c9f8187b369a7b0f8fba524c70c8d3f10d73578759b653c8155913c96f71be8",
+  "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "transformers": "4.51.3",
+  "gpu": "RTX 4090",
+  "parameters": 10670220835,
+  "dtype": "torch.bfloat16",
+  "seed": 42,
+  "max_tokens": 128,
+  "temperature": 0,
+  "repetition_penalty": 1,
+  "templates": [
+    "swift",
+    "jinja"
+  ],
+  "calls_per_backend": 4,
+  "image_response": "这是一只小猫。",
+  "image_response_utf8_sha256": "635826beb6e0eb5c037706da5b36749ba126e83518464fa33ac94028e01e9e26",
+  "native": {
+    "step": "327454.0",
+    "runtime": "PyTorch 2.11.0+cu130",
+    "gpus": 1,
+    "slurm": "COMPLETED",
+    "exit_code": 0,
+    "pytest_passed": 1,
+    "greeting_characters": 35,
+    "greeting_utf8_sha256": "7e0c8e74c22816d4d1e1717a56e8d2d0eb207c6de0cbee9a03795ab1c929a597",
+    "swift_jinja_equal_each_turn": true
+  },
+  "candidate": {
+    "step": "327488.0",
+    "runtime": "Jittor 2.0.2",
+    "gpus": 1,
+    "slurm": "COMPLETED",
+    "exit_code": 0,
+    "pytest_passed": 1,
+    "greeting_characters": 34,
+    "greeting_utf8_sha256": "62ac27934143a22cb6df437989012d4460405e2bc3fb5ac521e1f1c3849c816e",
+    "swift_jinja_equal_each_turn": true,
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "overlay_sha256": "11c1c00e5eea3ffb931cf7d099c0f15bb848b3bcd275c8730d000eef1443a7d0",
+    "fx_pytree_sha256": "87597a470933e5bf83f91cc6507b1c22ebde936fa8f437340dfdb993f32eaf0b"
+  }
+}

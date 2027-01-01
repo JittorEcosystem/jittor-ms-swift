@@ -2097,6 +2097,11 @@ def unit_lines(registry,lock,english):
                'All four replies matched across both templates and backends. The 27B text test remains open.'
                if english else '[MedGemma 4B 替代](../support/evidence/medgemma-4b-327205.md) · '
                '两端两套模板的四份回复一致。27B 文本原例仍待验收。'), '']
+    lines += [('[Llama 3.2 Vision 11B](../support/evidence/cuda-unit-327488.en.md) · '
+               'Native 327454.0 and Jittor 327488.0 returned the same kitten description with Swift and Jinja. '
+               'The first-turn greetings differed across backends. L1 only.'
+               if english else '[Llama 3.2 Vision 11B](../support/evidence/cuda-unit-327488.md) · '
+               '原生 327454.0 与 Jittor 327488.0 的 Swift 和 Jinja 图像回复均为“这是一只小猫。”。首轮问候措辞跨端有差异。仅计 L1。'), '']
     lines += [('[Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.en.md) · '
                'Swift and Jinja agreed within each backend. Native 318115.0 and Jittor 327207.0 generated 49 and 44 tokens in their image replies respectively. L1 only.'
                if english else '[Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.md) · '
