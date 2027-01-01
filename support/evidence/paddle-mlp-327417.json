@@ -1,0 +1,61 @@
+{
+  "steps": [
+    "326914.0",
+    "327417.0"
+  ],
+  "cards_per_step": 1,
+  "workspace_bytes": 1048576,
+  "heuristics_requested": 1,
+  "algorithm_fields": [
+    "id",
+    "splitK",
+    "reduction",
+    "workspace",
+    "status"
+  ],
+  "diagnostic_only": true,
+  "results": {
+    "fc1_algorithm": [
+      5,
+      3,
+      1,
+      3128,
+      0
+    ],
+    "fc1": {
+      "shape": [
+        1,
+        2916,
+        4304
+      ],
+      "sha": "97f2d0c093ffd481bf475a7a58cf4342e0f40e166cbf9ef0796a7c386dd38ad1",
+      "match": true
+    },
+    "tanh": {
+      "shape": [
+        1,
+        2916,
+        4304
+      ],
+      "sha": "da043e879811da3e0e57601db622d68368d6486a8d59e820495bac35064c9816",
+      "match": true
+    },
+    "fc2_algorithm": [
+      6,
+      7,
+      1,
+      1656,
+      0
+    ],
+    "tanh_out": {
+      "shape": [
+        1,
+        2916,
+        1152
+      ],
+      "sha": "002e606da234b1a8ad44723abaf8945f96cc94deb30ce67a3fb9f873d149be8f",
+      "match": true
+    },
+    "fallback": 0
+  }
+}
