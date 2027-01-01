@@ -538,6 +538,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     streaming_label = 'Qwen2 streaming SFT · separate stages, first loss differs' if english else 'Qwen2 流式训练 · 分阶段记录，首批损失有差异'
     cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
+    vit_run = 'Vision LoRA · modified run only' if english else '视觉 LoRA · 仅变更配置运行通过'
+    cuda_cell += f'<br>[{vit_run}]({validation}#freeze-lora-vit-327606)'
     hf_dpo = 'HF DPO · both runs passed at L1' if english else 'HF DPO · 双端运行通过 L1'
     cuda_cell += f'<br>[{hf_dpo}]({validation}#hf-dpo-327297)'
     pt_split = 'Qwen2-7B pretraining · both runs passed, gradients differ' if english else 'Qwen2-7B 预训练 · 双端运行通过，梯度有差异'
@@ -1735,6 +1737,9 @@ def unit_lines(registry,lock,english):
     lines += ['### Qwen2-0.5B-Instruct · tests/train/test_packing.py::test_llm', '',
               ('[CUDA substitution](../support/evidence/packing-327240.en.md) · Both backends completed 21 updates, LoRA merging and 11 inference samples. The 7B case remains open.'
                if english else '[CUDA 替代配置](../support/evidence/packing-327240.md) · 两端均完成 21 次更新、LoRA 合并及 11 条推理。7B 原例仍待验收。'), '']
+    lines += ['<a id="freeze-lora-vit-327606"></a>', '', '### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit', '',
+              ('[Candidate 327606.0](../support/evidence/freeze-lora-vit-327606.json) passed pytest on two RTX 4090 GPUs with zero backend fallbacks after the cross-device scalar and cross-entropy checks passed. It completed five updates and saved an adapter. Only 256 LoRA tensors in visual blocks were trainable. The candidate used zero data loader workers instead of one. [Native 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) used one GPU. Original configuration and gradient and optimizer comparisons remain open.'
+               if english else '[候选 327606.0](../support/evidence/freeze-lora-vit-327606.json) 在两张 RTX 4090 上通过跨卡标量和交叉熵检查后通过 pytest，后端回退为零。完成 5 步更新并保存适配器，仅视觉块内的 256 个 LoRA 张量可训练。候选数据加载进程数从 1 改为 0，[原生 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) 使用单卡。原配置运行及梯度、优化器对比仍待验证。'), '']
     lines += ['<a id="hf-dpo-327297"></a>', '', '### Qwen2.5-3B-Instruct · tests/megatron/test_rlhf.py::test_hf', '',
               ('[CUDA evidence](../support/evidence/hf-dpo-327297.json) · [Native 321082.0](#execution-astra2-hf-dpo-native-321082) and candidate 327297.0 each passed the official HF DPO test on one RTX 4090 with 100 updates. The candidate recorded zero backend fallbacks. Inputs, labels, positions and step indices matched for all 1,598 microbatches. Maximum absolute differences were 0.0060131 for loss and 0.0024693 for final LoRA weights. L1 only. Native gradient and AdamW snapshots are missing for L2 and L3 comparisons.'
                if english else '[CUDA 证据](../support/evidence/hf-dpo-327297.json) · [原生 321082.0](#execution-astra2-hf-dpo-native-321082) 与候选 327297.0 各在一张 RTX 4090 上通过官方 HF DPO 测试，均完成 100 次更新。候选后端回退为零。全部 1598 个微批的输入、标签、位置和步号一致。损失与最终 LoRA 权重的最大绝对差分别为 0.0060131 和 0.0024693。仅确认 L1，L2 和 L3 对比仍缺原生梯度与 AdamW 快照。'), '']
