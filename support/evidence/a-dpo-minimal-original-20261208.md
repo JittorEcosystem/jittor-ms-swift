@@ -254,3 +254,13 @@ Step 287294.0 took 623 seconds on one RTX 4090 on cscg-qh04. Jittor [4be74ff37](
 - 287294.0 regression.log SHA-256 `005bad53bd480b9a45f28e3f04da29b570253f23b768f2779102158cc5e91788`
 - 287294.0 jittor.json SHA-256 `e065f8574bbb28801029dca216ee5d1f7ef152e2e21a5c4e9d5fb5563eb4e039`
 - 287294.0 jittor.log SHA-256 `ee6a249a54ac3e1e3b2c1e9319a0b796e3f2f3bf62a1c6f835ebe3182895af2d`
+
+## 两步梯度复核 / Two-update gradient comparison
+
+[逐项统计与摘要](dpo-gradients-327802.json)。单张 RTX 4090 上的 327802.0 使用固定顺序的 BF16 注意力反向矩阵乘法，后端回退为零。两批输入和初始参数均与原生 278559.0 完全一致。对每步 4399104 个梯度值使用绝对与相对容差各 0.01，分别有 469 和 30322 个超差，零值位置分别有 4 和 102 处不同。第二步损失在容差内，梯度范数与奖励差超差。672 个优化器矩张量均有限，尚未证明状态一致。
+
+327835.0 在另一项单卡诊断中用同一批数据重复原生末层注意力反向计算 16 次。其中一次的 Q 梯度有 3 个值与初次计算不同，K 和 V 梯度全部一致。单分片下 Q 梯度与正向遍历的矩阵乘法完全一致。这项局部结果不足以解释训练差异。两项均为诊断，未增加官方通过数。
+
+[Counts and digests](dpo-gradients-327802.json). Step 327802.0 used ordered BF16 matrix multiplication for attention gradients on one RTX 4090 with zero backend fallbacks. Both input batches and the initial parameters matched native step 278559.0 exactly. With absolute and relative tolerances of 0.01 each, 469 and 30,322 of 4,399,104 gradient values exceeded tolerance at the two updates. Zero masks differed at 4 and 102 elements. Second-update loss was within tolerance. Gradient norm and reward margin were outside tolerance. All 672 optimizer moment tensors were finite. State agreement remains open.
+
+In a separate single-GPU diagnostic, step 327835.0 repeated the native final-layer attention backward pass 16 times on identical inputs. One repetition differed from the initial Q gradient at three elements. K and V gradients matched throughout. With a single key split, Q gradients matched forward-order matrix multiplication exactly. This local result cannot account for the training discrepancy on its own. Neither diagnostic adds a passing official test.

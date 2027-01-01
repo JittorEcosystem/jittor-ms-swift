@@ -1,0 +1,193 @@
+{
+  "node": "tests/train/test_rlhf.py::test_dpo_minimal",
+  "scope": "Two-update diagnostic only. No additional pytest or numerical acceptance.",
+  "candidate_step": "327802.0",
+  "native_reference": "278559.0",
+  "hardware": "1 x RTX 4090 per step",
+  "dtype": "float32 comparison of exported arrays",
+  "atol": 0.01,
+  "rtol": 0.01,
+  "receipt": {
+    "hashes": {
+      "grads1.npz": "230dd5f20fcada6d5e593e802a0d55ebae256f4bde7b011f9332ea53c80a1e6d",
+      "batch1.npz": "6dcf2e067231a100114511aa262ee81929499340d05091995949a6d9c49fa859",
+      "params2.npz": "e1ba4160080be5b97462e1b34d244d56165f5d61f202fad1d3e091566a1e30e8",
+      "grads0.npz": "20dc691b2bd5627ff294250b7b508f8812b508548e0a79910033a19d93c44ac0",
+      "batch0.npz": "6acfe0ae5cf5c074685cac8fec1595c9afc2bad7da73ba44342941214364a961",
+      "params0.npz": "4badd4c01827840cdd83a6762c1ab35f5c65f72bffdc1eb3c846c128faa8b028",
+      "params1.npz": "1953699336f47296e836e65bbd2e61008677daee1f4ed09cd63cf1efd9e8a906"
+    },
+    "side": "run",
+    "history": [
+      {
+        "loss": 0.6931471824645996,
+        "grad_norm": 88.27975463867188,
+        "logps/chosen": -657.1672973632812,
+        "logps/rejected": -880.5650634765625,
+        "rewards/margins": 0.0
+      },
+      {
+        "loss": 0.6128657460212708,
+        "grad_norm": 84.37842559814453,
+        "logps/chosen": -198.01638793945312,
+        "logps/rejected": -633.4521484375,
+        "rewards/margins": 0.16757355630397797
+      }
+    ],
+    "fallback": 0
+  },
+  "comparison": {
+    "batch0.npz": {
+      "count": 5328,
+      "outside_tolerance": 0,
+      "zero_mask_mismatches": 0,
+      "max_abs": 0.0
+    },
+    "batch1.npz": {
+      "count": 5502,
+      "outside_tolerance": 0,
+      "zero_mask_mismatches": 0,
+      "max_abs": 0.0
+    },
+    "grads0.npz": {
+      "count": 4399104,
+      "outside_tolerance": 469,
+      "zero_mask_mismatches": 4,
+      "max_abs": 0.0703125
+    },
+    "grads1.npz": {
+      "count": 4399104,
+      "outside_tolerance": 30322,
+      "zero_mask_mismatches": 102,
+      "max_abs": 0.2578125
+    },
+    "params0.npz": {
+      "count": 4399104,
+      "outside_tolerance": 0,
+      "zero_mask_mismatches": 0,
+      "max_abs": 0.0
+    },
+    "params1.npz": {
+      "count": 4399104,
+      "outside_tolerance": 0,
+      "zero_mask_mismatches": 4,
+      "max_abs": 0.00019998718198621646
+    },
+    "params2.npz": {
+      "count": 4399104,
+      "outside_tolerance": 0,
+      "zero_mask_mismatches": 0,
+      "max_abs": 0.0002949912450276315
+    }
+  },
+  "native_repeat": {
+    "step": "327835.0",
+    "trials": 16,
+    "raw_q_difference_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw_kv_difference_counts": [
+      0,
+      0
+    ],
+    "split_one_q_vs_forward": [
+      0,
+      0,
+      0.0
+    ],
+    "limits": "One attention block, one archived microbatch. Does not explain the full training discrepancy."
+  },
+  "sha256": {
+    "327802.0/receipt.json": "082277324f771d1eb555c5740d3311d6ca8c19b48908c6ae34262d816a7383d7",
+    "327802.0/audit.log": "334c09a9b86ec7e3e31df52ef38729522e769a8e89c2960a7b77568cb71ad1bf",
+    "327835.0/report.json": "d14a78d00283eefbbbf2978271cde84f6de9d0ee1cc50d328aca5cfd2bdf95fa"
+  },
+  "paired_metrics": [
+    {
+      "update": 1,
+      "metric": "loss",
+      "native": 0.6931471824645996,
+      "candidate": 0.6931471824645996,
+      "outside_tolerance": false
+    },
+    {
+      "update": 1,
+      "metric": "grad_norm",
+      "native": 88.3046646118164,
+      "candidate": 88.27975463867188,
+      "outside_tolerance": false
+    },
+    {
+      "update": 1,
+      "metric": "logps/chosen",
+      "native": -657.1672973632812,
+      "candidate": -657.1672973632812,
+      "outside_tolerance": false
+    },
+    {
+      "update": 1,
+      "metric": "logps/rejected",
+      "native": -880.5650634765625,
+      "candidate": -880.5650634765625,
+      "outside_tolerance": false
+    },
+    {
+      "update": 1,
+      "metric": "rewards/margins",
+      "native": 0.0,
+      "candidate": 0.0,
+      "outside_tolerance": false
+    },
+    {
+      "update": 2,
+      "metric": "loss",
+      "native": 0.6219895482063293,
+      "candidate": 0.6128657460212708,
+      "outside_tolerance": false
+    },
+    {
+      "update": 2,
+      "metric": "grad_norm",
+      "native": 85.87559509277344,
+      "candidate": 84.37842559814453,
+      "outside_tolerance": true
+    },
+    {
+      "update": 2,
+      "metric": "logps/chosen",
+      "native": -198.88265991210938,
+      "candidate": -198.01638793945312,
+      "outside_tolerance": false
+    },
+    {
+      "update": 2,
+      "metric": "logps/rejected",
+      "native": -634.120361328125,
+      "candidate": -633.4521484375,
+      "outside_tolerance": false
+    },
+    {
+      "update": 2,
+      "metric": "rewards/margins",
+      "native": 0.14776764810085297,
+      "candidate": 0.16757355630397797,
+      "outside_tolerance": true
+    }
+  ],
+  "optimizer_moment_sha256": "6e9c6423227890c1ba89e6f771295873ceabde4801321f01f6d4ccb4b5b52d47"
+}
