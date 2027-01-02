@@ -100,6 +100,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [候选 327606.0](../support/evidence/freeze-lora-vit-327606.json) 在两张 RTX 4090 上通过跨卡标量和交叉熵检查后通过 pytest，后端回退为零。完成 5 步更新并保存适配器，仅视觉块内的 256 个 LoRA 张量可训练。候选数据加载进程数从 1 改为 0，[原生 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) 使用单卡。原配置运行及梯度、优化器对比仍待验证。
 
+<a id="sequence-resume-328964"></a>
+
+### Qwen2-0.5B · tests/train/test_resume_from_checkpoint.py::test_resume_from_checkpoint
+
+[CUDA 证据](../support/evidence/sequence-resume-328964.json) · 原生 327932.0 和候选 328964.0 均在两张 RTX 4090 上通过序列并行与样本打包测试。两个进程各自完成 10 步训练，再在原进程中从第 5 步恢复。第 6 步的连续训练与恢复训练损失绝对差分别为 0 和 1.1921e-7，均低于 0.01。候选零回退。仅确认 L1。跨框架最大损失差约 0.045733，梯度范数和 token 准确率也有差异。独立进程恢复及优化器状态对齐仍待验证。
+
 <a id="kto-llm-327545"></a>
 
 ### Qwen2-7B-Instruct · tests/train/test_kto.py::test_llm

@@ -100,6 +100,12 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [Candidate 327606.0](../support/evidence/freeze-lora-vit-327606.json) passed pytest on two RTX 4090 GPUs with zero backend fallbacks after the cross-device scalar and cross-entropy checks passed. It completed five updates and saved an adapter. Only 256 LoRA tensors in visual blocks were trainable. The candidate used zero data loader workers instead of one. [Native 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) used one GPU. Original configuration and gradient and optimizer comparisons remain open.
 
+<a id="sequence-resume-328964"></a>
+
+### Qwen2-0.5B · tests/train/test_resume_from_checkpoint.py::test_resume_from_checkpoint
+
+[CUDA evidence](../support/evidence/sequence-resume-328964.json) · Native 327932.0 and candidate 328964.0 each passed on two RTX 4090 GPUs with sequence parallelism and packing. Both ranks trained to step 10 and resumed from step 5 in the same processes. At step 6, the absolute loss differences between uninterrupted and resumed training were 0 and 1.1921e-7 respectively, below 0.01. The candidate recorded zero fallbacks. L1 only. Across frameworks, the maximum loss difference reached 0.045733. Gradient norms and token accuracy also differed. Independent process restart and optimizer state parity remain unverified.
+
 <a id="kto-llm-327545"></a>
 
 ### Qwen2-7B-Instruct · tests/train/test_kto.py::test_llm

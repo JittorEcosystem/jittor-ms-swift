@@ -1,0 +1,74 @@
+{
+  "nodeid": "tests/train/test_resume_from_checkpoint.py::test_resume_from_checkpoint",
+  "source_sha256": "8132333fb88ddeb30f5c290f74374d31e214b94b19df13fb553f7a0d38aadde7",
+  "scope": "L1 only. The original assertion passed in both environments. Training parity is open.",
+  "model": "Qwen/Qwen2-0.5B",
+  "dataset": "AI-ModelScope/alpaca-gpt4-data-zh",
+  "offline_samples": {
+    "train": 2000,
+    "validation": 10
+  },
+  "packing": true,
+  "sequence_parallel_size": 2,
+  "attention": "flash_attn",
+  "per_device_batch_size": 2,
+  "gradient_accumulation_steps": 4,
+  "max_length": 2048,
+  "device_per_run": "2 x RTX 4090, one node, two ranks",
+  "procedure": "In each rank run sft_main to step 10, then call it again in the same process from checkpoint-5 to step 10. Compare log_history[6].loss (step 6) with absolute difference < 0.01. Each rank passed one unmodified test in each environment.",
+  "native": {
+    "step": "327932.0",
+    "backend": "PyTorch",
+    "elapsed_seconds": 67,
+    "loss_at_index_6": [
+      1.8467941284179688,
+      1.8467941284179688
+    ],
+    "absolute_difference": 0,
+    "max_resume_loss_delta": 0.0005441904067993164,
+    "junit_sha256": [
+      "4e1bbec7dc0f6ea66ebdebfa4969869fc2c92751bc8b5cb6bf7c7693fa8c268b",
+      "8443e030f41bf2111c128631f362c5a0441ca752b03cf6488e30590b74323981"
+    ]
+  },
+  "candidate": {
+    "step": "328964.0",
+    "backend": "Jittor",
+    "elapsed_seconds": 1710,
+    "patches": "https://github.com/King-Wood-Shen/jittor/commit/81d6b33bba48add53abad1491027ec9869ab40fb",
+    "patch_sha256": {
+      "equal_split": "1002ac27c6e4db68f0f08c523dae282fe2856ffc0da9cc15ceec17ea987c37f7",
+      "meta_detach": "6b9d83e84e9e03c2e9fff3041a0999e5b9f4cf31fd2af7af6df1cb07039f5c49"
+    },
+    "exchange": "Synchronous all_to_all_single using device all-gather for implicit equal splits on contiguous buffers. Exchange checks in FP32 and BF16 on both ranks.",
+    "fallback_by_rank": [
+      0,
+      0
+    ],
+    "loss_at_index_6": [
+      1.892526626586914,
+      1.8925267457962036
+    ],
+    "absolute_difference": 1.1920928955078125e-7,
+    "max_resume_loss_delta": 2.384185791015625e-7,
+    "junit_sha256": [
+      "3442b93de0545f02ac7b3e475337a9a37eb2721ee93e43d35e9badbba72d04aa",
+      "6ce497b823a5e62e7d447098babef969de171863cdc27c2decd449e2b8affa7e"
+    ],
+    "rank0_artifact_manifest_sha256": "2fecde2134553473458fb86bf614589c0940bc061e12f5aa98113cc2a924c53a",
+    "checkpoint_files": "Adapter, optimizer, scheduler, trainer state and both RNG state files listed for checkpoint-5 and both checkpoint-10 outputs."
+  },
+  "max_absolute_difference_vs_native": {
+    "first_run": {
+      "loss": 0.04573249816894531,
+      "grad_norm": 1.040168285369873,
+      "token_acc": 0.00947684721473141
+    },
+    "resumed_run": {
+      "loss": 0.04573261737823486,
+      "grad_norm": 1.040168285369873,
+      "token_acc": 0.008860466908082287
+    }
+  },
+  "limitations": "Earlier candidate 328615.0 failed when rebuilding an embedding on meta. No independent process restart, per-parameter gradient or optimizer trajectory parity, or performance claim. Elapsed times include setup."
+}
