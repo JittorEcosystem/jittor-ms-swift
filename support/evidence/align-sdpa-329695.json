@@ -733,5 +733,24 @@
       "147cf88a1f040b27a606dcc20365c21a86c4d86b35422222fb914b9e52642351",
       "dba4d7d04cb9a5730249908614dc3625dddb8c2643bf4e7451c61f62a3afd20b"
     ]
+  },
+  "dispatch_replay": {
+    "steps": [
+      "329755.0",
+      "329755.1"
+    ],
+    "candidate_fallback": 0,
+    "projection_max_abs": 0.0078125,
+    "projection_over": 0,
+    "scope": "First visual block. Native normalized inputs on both sides. Both SDPA calls receive Q, K and V detached and re-enabled for gradients. Additional forward-only comparisons use no_grad or detached inputs. No optimizer step or backward comparison.",
+    "trace_sha256": [
+      "f347ca75d37d9a4caa41bb5bc1e7f24ce9aedb02bb723b30078634bfd30eac5f",
+      "f42b1a50ad80e49d97cc6beb9b4e7de6a32f2490f02a6c30e39a125dfac4199a"
+    ],
+    "native_backend": "ATen flash_attention (1), with and without gradient tracking",
+    "candidate_tracked": "_MemoryEfficientAttention",
+    "candidate_detached_or_no_grad": "_composite",
+    "segments": "Both segments reproduced the controlled_replay chunk metrics. Python calls were traced on the candidate. No fused SDPA kernel was reported.",
+    "gpu": "one RTX 4090 reused serially"
   }
 }
