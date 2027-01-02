@@ -427,6 +427,8 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 
 [XComposer 2.5 图像分支](../support/evidence/xcomposer-image-327213.md) · 326912.0 和 327213.0 的 24 个词元相同。该配置排除六项张量，原例仍待验收。
 
+[Mistral 7B 模板对照](../support/evidence/mistral-7b-328591.json) · test_mistral_small 的 PyTorch 328571.0 和 Jittor 328591.0 各使用一张 RTX 4090、BF16 的 Mistral-7B-Instruct-v0.3 和 mistral_nemo 模板。两端的 Swift 与 Jinja 在两轮中生成的词元均一致，Jittor 零回退。此前使用 llama 模板的 7B 作业 327266.0 失败。原版 24B 仍待验收。
+
 [TeleChat-7B 资源替代](../support/evidence/telechat-7b-328349.json) · test_telechat 的 PyTorch 328343.0 和 Jittor 328349.0 各使用一张 RTX 4090 和 FP16 权重，两端均逐字匹配原断言的 207 个字符。Jittor 回退计数为零，12B 原例仍待验收。
 
 [Qwen 工具调用与 Kimi-Dev 模板替代对照](../support/evidence/template-controls-327676.md) · 两端工具参数一致，Coder 回复在湿度细节上有差异。三项原例仍待验收。

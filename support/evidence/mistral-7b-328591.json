@@ -1,0 +1,177 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_mistral_small",
+  "source_revision": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "original": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "original_weight_bytes": 47144806400,
+  "model": "LLM-Research/Mistral-7B-Instruct-v0.3",
+  "resource_substitute": true,
+  "full_acceptance": false,
+  "template": "mistral_nemo",
+  "preserved_default_system": true,
+  "previous_failed_native_step": "327266.0",
+  "max_tokens": 128,
+  "temperature": 0,
+  "sha256": {
+    "original.py": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "test_llm.py": "a409f4901915587c35368edc14223cee836f644edc7f674e787b19665235f676",
+    "template7.py": "9c97a3da943cb170cee34a40ce1c14c37763d45c2162c54e443b1d1044751ab3",
+    "guard.py": "8f54bf8b03bf45de341d5d19f8938f3d1f0559e27f790eb7bad2838f44322d58",
+    "entry.py": "6ab1e64e85a9c397773c4ecf97a4876385c22e86c2e31322ce4e8bd90eac95be",
+    "mis-assets.json": "5703723df69d6ca349c63362469ca2aaa86bc0f515ff841efd0dfa1b0960839d"
+  },
+  "runs": [
+    {
+      "role": "native",
+      "step": "328571.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "peak_sample_mib": 14430,
+      "parameters": 7248023552,
+      "dtypes": [
+        "torch.bfloat16"
+      ],
+      "files_verified": 14,
+      "revision": "c8cfccbcfd71d4e3479498c30b2823bab19c4687",
+      "pytest_seconds": 14.136,
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0,
+      "template_reply_equality": true,
+      "reply_characters": 128,
+      "reply_sha256": "ea55797fbdfe800ab88239d08a5e3b0c96ad7192717e19282a362725c63baaa1",
+      "sequence_order": [
+        "swift_turn1",
+        "swift_turn2",
+        "jinja_turn1",
+        "jinja_turn2"
+      ],
+      "sequences": {
+        "INPUT_IDS": {
+          "lengths": [
+            119,
+            258,
+            119,
+            258
+          ],
+          "sha256": [
+            "737705ea09280e6f96cf087e1faeb4ec2c614943a08bf7b8f4255b192c2453e4",
+            "7fe3ee897638a2b4f2bfb619cdc878cd41e7410e7a6cfe94d1bea3abe185ac94",
+            "737705ea09280e6f96cf087e1faeb4ec2c614943a08bf7b8f4255b192c2453e4",
+            "7fe3ee897638a2b4f2bfb619cdc878cd41e7410e7a6cfe94d1bea3abe185ac94"
+          ],
+          "equal_by_turn": [
+            true,
+            true
+          ]
+        },
+        "GENERATE_IDS": {
+          "lengths": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "sha256": [
+            "59f974fa1f7277da33395afa325817355ae1cbaf72193707a1e53f004a99efeb",
+            "87dfa74cacdb2465774736408b6df7e48386ce57348f8b1fc4bb1c2b2cd10b50",
+            "59f974fa1f7277da33395afa325817355ae1cbaf72193707a1e53f004a99efeb",
+            "87dfa74cacdb2465774736408b6df7e48386ce57348f8b1fc4bb1c2b2cd10b50"
+          ],
+          "equal_by_turn": [
+            true,
+            true
+          ]
+        }
+      },
+      "sha256": {
+        "junit.xml": "e57692000fdd9f05cc49690d79d737954a3c661e5988bb380eed46377863e99d",
+        "raw.log": "5b13701c5194ef6694ca6c3f5f848fa9d0d261cbe2d6b833f149bb3215853fac",
+        "receipt.json": "af844c1c7a850229c5d0d08775d0918d4d3d7190c8b18ad146aeba811a411783",
+        "received.json": "d6a6e80f5672fc4650890272e7d694cc621024311218e9adaa5834f7ae971ea3",
+        "step": "9b88f7d5c0f55c0722625b235b9f25aa9d08aaff74274c28c806a846b8c6f158",
+        "gpu.csv": "c06dd807c33de1d7e32d270c33f9338ac6eb68aa83208cd644fd99a23a8c9d9a"
+      },
+      "jittor_loaded": false
+    },
+    {
+      "role": "candidate",
+      "step": "328591.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "peak_sample_mib": 14452,
+      "parameters": 7248023552,
+      "dtypes": [
+        "torch.bfloat16"
+      ],
+      "files_verified": 14,
+      "revision": "c8cfccbcfd71d4e3479498c30b2823bab19c4687",
+      "pytest_seconds": 150.188,
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0,
+      "template_reply_equality": true,
+      "reply_characters": 128,
+      "reply_sha256": "ea55797fbdfe800ab88239d08a5e3b0c96ad7192717e19282a362725c63baaa1",
+      "sequence_order": [
+        "swift_turn1",
+        "swift_turn2",
+        "jinja_turn1",
+        "jinja_turn2"
+      ],
+      "sequences": {
+        "INPUT_IDS": {
+          "lengths": [
+            119,
+            258,
+            119,
+            258
+          ],
+          "sha256": [
+            "737705ea09280e6f96cf087e1faeb4ec2c614943a08bf7b8f4255b192c2453e4",
+            "7fe3ee897638a2b4f2bfb619cdc878cd41e7410e7a6cfe94d1bea3abe185ac94",
+            "737705ea09280e6f96cf087e1faeb4ec2c614943a08bf7b8f4255b192c2453e4",
+            "7fe3ee897638a2b4f2bfb619cdc878cd41e7410e7a6cfe94d1bea3abe185ac94"
+          ],
+          "equal_by_turn": [
+            true,
+            true
+          ]
+        },
+        "GENERATE_IDS": {
+          "lengths": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "sha256": [
+            "59f974fa1f7277da33395afa325817355ae1cbaf72193707a1e53f004a99efeb",
+            "87dfa74cacdb2465774736408b6df7e48386ce57348f8b1fc4bb1c2b2cd10b50",
+            "59f974fa1f7277da33395afa325817355ae1cbaf72193707a1e53f004a99efeb",
+            "87dfa74cacdb2465774736408b6df7e48386ce57348f8b1fc4bb1c2b2cd10b50"
+          ],
+          "equal_by_turn": [
+            true,
+            true
+          ]
+        }
+      },
+      "sha256": {
+        "junit.xml": "619e90a6d267d862b455ecec8f716068897b7cbe2268c5084e41e989fd6520a4",
+        "raw.log": "cc0a6858dff9014a290cb2b968e11bb1d350a240e9de7e9f156d0074727bc176",
+        "receipt.json": "b9b15dca01a7e89adb9e01e85c1dbfe99e16f58d6b3bc4f9cb2a6c250fcdb79e",
+        "received.json": "72297d03a3ec5bee4b8185870c07181a3dfebcbebca21e7b1b5bf6002f77681f",
+        "step": "cf5749f19c69d29599d266d2e7dcf606e8f825eecb859590790cc3632ca706c5",
+        "gpu.csv": "f2881c8cd31bced2d0ebd9658d559b23cd63dcec8801896f66fda2b0cf65293f"
+      },
+      "fallback": 0,
+      "libtorch": false,
+      "cuda": true
+    }
+  ],
+  "same_final_text_across_engines": true
+}

@@ -2159,6 +2159,14 @@ def unit_lines(registry,lock,english):
                'All 24 tokens matched in 326912.0 and 327213.0. Six tensors were excluded. The original test remains open.'
                if english else '[XComposer 2.5 图像分支](../support/evidence/xcomposer-image-327213.md) · '
                '326912.0 和 327213.0 的 24 个词元相同。该配置排除六项张量，原例仍待验收。'), '']
+    lines += [('[Mistral 7B template comparison](../support/evidence/mistral-7b-328591.json) · '
+               'For test_mistral_small, PyTorch 328571.0 and Jittor 328591.0 each used one RTX 4090 with Mistral-7B-Instruct-v0.3 in BF16 and the mistral_nemo template. '
+               'Swift and Jinja produced identical tokens in both turns on both backends. Jittor recorded zero fallbacks. '
+               'The earlier 7B run 327266.0 failed with the llama template. The original 24B case remains open.'
+               if english else '[Mistral 7B 模板对照](../support/evidence/mistral-7b-328591.json) · '
+               'test_mistral_small 的 PyTorch 328571.0 和 Jittor 328591.0 各使用一张 RTX 4090、BF16 的 Mistral-7B-Instruct-v0.3 和 mistral_nemo 模板。'
+               '两端的 Swift 与 Jinja 在两轮中生成的词元均一致，Jittor 零回退。'
+               '此前使用 llama 模板的 7B 作业 327266.0 失败。原版 24B 仍待验收。'), '']
     lines += [('[TeleChat-7B resource substitute](../support/evidence/telechat-7b-328349.json) · '
                'In test_telechat, PyTorch 328343.0 and Jittor 328349.0 each used one RTX 4090 with FP16 weights. '
                'Both matched the required 207-character answer exactly. Jittor recorded zero fallbacks. The 12B case remains open.'
