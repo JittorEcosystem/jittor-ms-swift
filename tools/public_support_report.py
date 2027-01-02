@@ -546,7 +546,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{review_label}]({validation}#ocr-aligner-review)'
     audit_label = 'InternVL2.5 MPO image · state and logits review' if english else 'InternVL2.5 MPO 图像配置 · 模型状态与分数复核'
     cuda_cell += f'<br>[{audit_label}]({validation}#mpo-image-audit-279267)'
-    vl_label = 'Qwen2-VL deployment with fixes · functional pass, matched V2 tokens agree, QuickGELU change did not improve scores' if english else 'Qwen2-VL 部署修复配置 · 功能通过，V2 同配置词元一致，QuickGELU 调整未改善分数'
+    vl_label = 'Qwen2-VL deployment with fixes · scoped CUDA L1, streaming scores differ' if english else 'Qwen2-VL 部署修复配置 · 限定 CUDA L1，流式分数有差异'
     cuda_cell += f'<br>[{vl_label}]({validation}#vl-deploy-314030)'
     streaming_label = 'Qwen2 streaming SFT · separate stages, first loss differs' if english else 'Qwen2 流式训练 · 分阶段记录，首批损失有差异'
     cuda_cell += f'<br>[{streaming_label}]({validation}#streaming-split-319156)'
@@ -2157,9 +2157,9 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="vl-deploy-314030"></a>', '',
               '### ' + ('Qwen2-VL deployment with fixes' if english else 'Qwen2-VL 部署修复配置'), '',
               (f'[`test_vllm_vlm`]({vl_link}) passed on one RTX 4090 per step (313761.0 and 314030.0). '
-               'Streaming diverged at token 7. This functional result is excluded from L2 and pinned totals.'
+               'Streaming diverged at token 7. CUDA v2 counts the scoped interface at L1 only. [Score replay](../support/evidence/qwen2-vl-cache-330175.json) confirmed 736 cached tokens on both backends.'
                if english else f'[`test_vllm_vlm`]({vl_link}) 在 313761.0 和 314030.0 各使用一张 RTX 4090，功能通过。'
-               '流式回复从第 7 个词元开始不同。未计入 L2 或固定版通过数。'), '']
+               '流式回复从第 7 个词元开始不同。按 CUDA v2 仅计限定接口 L1。[取分复核](../support/evidence/qwen2-vl-cache-330175.json)证实两端均命中 736 个缓存词元。'), '']
     vl_scores = '../support/evidence/qwen2-vl-v2-318315.json'
     lines += [(f'[V2 score comparison]({vl_scores}) reused the native output. Candidate step 318315.0 used one RTX 4090. '
                'All 26 non-streaming tokens matched. Streaming diverged at token 7. Under the same reconstructed noise, '
