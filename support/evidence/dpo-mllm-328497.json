@@ -1,0 +1,131 @@
+{
+  "step": "328497.0",
+  "source": "2f3e0be10db091c7fa5eb103fe2d486b0cb88d45d9c8c0fdb65b286bed9dea2b",
+  "exit": 1,
+  "fallback_after": 0,
+  "microbatches": 50,
+  "state_sha256": "15640eb23c57f168020f74429dda9c376a795d49ed1a3620cf20fe369e38d68e",
+  "generation": [],
+  "node": "tests/train/test_rlhf.py::test_mllm",
+  "native_training": "311073.0",
+  "official_credit": false,
+  "gpus": 1,
+  "accelerator": "RTX 4090",
+  "configuration": "BF16 LayerNorm input boundary, supervised suffix projection, selective log-softmax, explicit garbage collection before reload",
+  "normalization_sha256": "c8e6446eab3d141a232b6d73fe17926e950393eb0267673af437d2b5886474a9",
+  "failure": {
+    "stage": "reload after merge",
+    "operator": "device_copy",
+    "dtype": "bfloat16",
+    "shape": [
+      18944,
+      3584
+    ],
+    "requested_MiB": 130,
+    "free_MiB": 23
+  },
+  "free_bytes_before_after_gc": [
+    5265686528,
+    7062945792
+  ],
+  "metrics": [
+    {
+      "step": 1,
+      "metric": "loss",
+      "native": 0.69314718,
+      "candidate": 0.6931474208831787,
+      "abs_delta": 2.4088317873705023e-07,
+      "within_tolerance": true
+    },
+    {
+      "step": 1,
+      "metric": "grad_norm",
+      "native": 4.44824886,
+      "candidate": 4.453037738800049,
+      "abs_delta": 0.00478887880004919,
+      "within_tolerance": true
+    },
+    {
+      "step": 1,
+      "metric": "learning_rate",
+      "native": 9.855e-05,
+      "candidate": 9.85470908713026e-05,
+      "abs_delta": 2.9091286973906847e-09,
+      "within_tolerance": true
+    },
+    {
+      "step": 5,
+      "metric": "loss",
+      "native": 0.68109924,
+      "candidate": 0.6788426637649536,
+      "abs_delta": 0.0022565762350463814,
+      "within_tolerance": true
+    },
+    {
+      "step": 5,
+      "metric": "grad_norm",
+      "native": 4.52235031,
+      "candidate": 4.446012020111084,
+      "abs_delta": 0.07633828988891622,
+      "within_tolerance": false
+    },
+    {
+      "step": 5,
+      "metric": "learning_rate",
+      "native": 6.773e-05,
+      "candidate": 6.773024435212678e-05,
+      "abs_delta": 2.443521267758101e-10,
+      "within_tolerance": true
+    },
+    {
+      "step": 5,
+      "metric": "eval_loss",
+      "native": 0.64471817,
+      "candidate": 0.6151657700538635,
+      "abs_delta": 0.029552399946136454,
+      "within_tolerance": false
+    },
+    {
+      "step": 10,
+      "metric": "loss",
+      "native": 0.69394927,
+      "candidate": 0.6973945140838623,
+      "abs_delta": 0.0034452440838623755,
+      "within_tolerance": true
+    },
+    {
+      "step": 10,
+      "metric": "grad_norm",
+      "native": 3.61868358,
+      "candidate": 3.6121625900268555,
+      "abs_delta": 0.006520989973144431,
+      "within_tolerance": true
+    },
+    {
+      "step": 10,
+      "metric": "learning_rate",
+      "native": 1.257e-05,
+      "candidate": 1.257446259144494e-05,
+      "abs_delta": 4.4625914449405345e-09,
+      "within_tolerance": true
+    },
+    {
+      "step": 10,
+      "metric": "eval_loss",
+      "native": 0.6586194,
+      "candidate": 0.6189512014389038,
+      "abs_delta": 0.03966819856109616,
+      "within_tolerance": false
+    },
+    {
+      "step": 13,
+      "metric": "eval_loss",
+      "native": 0.64673924,
+      "candidate": 0.6139792203903198,
+      "abs_delta": 0.032760019609680224,
+      "within_tolerance": false
+    }
+  ],
+  "atol": 0.01,
+  "rtol": 0.01
+}

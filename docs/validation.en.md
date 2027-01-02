@@ -112,6 +112,8 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [BF16 LayerNorm diagnostic](../support/evidence/dpo-mllm-328441.json) · On one RTX 4090, the same residual input produced two outputs across gradient modes. Preventing fusion into LayerNorm produced one output, also obtained by synchronizing the input. The first scaled microbatch loss changed from 0.17401570 (328270.0) to 0.17328697 (328441.0). Policy and reference matched at 23 of 24 observed layers. The final language normalization still differed. Seven CUDA LayerNorm tests passed. Full DPO acceptance remains open.
 
+[Single-process retry](../support/evidence/dpo-mllm-328497.json) · With the BF16 LayerNorm fix, 328497.0 completed 13 steps on one RTX 4090 with zero backend fallbacks. Evaluation losses at steps 5, 10 and 13 were 0.615166, 0.618951 and 0.613979 versus 0.644718, 0.658619 and 0.646739 on native 311073.0. All three exceeded tolerance. Despite garbage collection, reloading the merged weights required a 130 MiB device copy with only 23 MiB free. Generation was not reached.
+
 <a id="kto-mllm-328009"></a>
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_kto.py::test_mllm
