@@ -1,0 +1,177 @@
+{
+  "reference": {
+    "node": "tests/train/test_freeze.py::test_full_vit",
+    "step": "330509.0",
+    "host": "cscg-qh09",
+    "gpus": 2,
+    "sampled_peak_MiB": [
+      11312,
+      12452
+    ],
+    "sample_period_s": 2,
+    "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+    "backend": "native",
+    "trainable": 631183360,
+    "train_eval": [
+      38,
+      2
+    ],
+    "bf16_calls": null,
+    "fallback_after": null,
+    "pytest_exit": 0,
+    "seconds": 43.611,
+    "logged": [
+      {
+        "step": "1/5",
+        "loss": 2.416,
+        "grad_norm": 137.0,
+        "token_acc": 0.5068
+      },
+      {
+        "step": "5/5",
+        "loss": 1.015,
+        "grad_norm": 0.0,
+        "token_acc": 0.6971
+      },
+      {
+        "step": "5/5",
+        "eval_loss": 1.469,
+        "eval_token_acc": 0.5769
+      },
+      {
+        "step": "5/5",
+        "train_loss": 1.295
+      }
+    ],
+    "checkpoint_sha256": {
+      "model-00001-of-00004.safetensors": "317678f13edfb9d822b6ba3874e93d1804379ac6a7aa63bb6b9c232556691250",
+      "model-00002-of-00004.safetensors": "bda68d3476306a62f953a93e9965e718aee3b4147e0da9bc33c014c6299b0665",
+      "model-00003-of-00004.safetensors": "eb22108de5fad3910b8c944dd82f8febb9bbec9c049f5075156f17c274578d81",
+      "model-00004-of-00004.safetensors": "791e0ec1e64086cdd9d8871460a4049e0cc3a5d183d457cfaa67276694352933",
+      "scheduler.pt": "e2982dd44ef5f22fdbf58c08319df6c4f90513d989b9bf4446ca385e99a299f0",
+      "optimizer.pt": "6ab7d23f65dd8407ac2da28613afcee37cab5c1b38d81144bea85112a4df255d"
+    },
+    "sha256": {
+      "receipt.json": "25597f6186791c8cd23fb4e1a05e494343a8af2cedf346815015a4aaea3ef10d",
+      "raw.log": "a5bc80a29019376879e3c0ff445d11d7ee59edc94df64d4f79961b50c12fe5e0",
+      "step": "4f3d058908bf17c5cd66fe3e45b1c0f7cfbaafee03a0b80827336b64ee9bd5b3",
+      "junit.xml": "1e738c4d4ae85c8267beef84f7c8c92c5a6710aefaea8c1177cbae8bc0f25368",
+      "memory.csv": "1f43b00d403dfa54bdd50b5ce8eabfa89fce9d5993f4d52bcf1ab837c37a33aa"
+    }
+  },
+  "candidate": {
+    "node": "tests/train/test_freeze.py::test_full_vit",
+    "step": "330131.0",
+    "host": "cscg-qh09",
+    "gpus": 2,
+    "sampled_peak_MiB": [
+      12286,
+      19030
+    ],
+    "sample_period_s": 2,
+    "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+    "backend": "jittor",
+    "trainable": 631183360,
+    "train_eval": [
+      38,
+      2
+    ],
+    "bf16_calls": 1235,
+    "fallback_after": 0,
+    "pytest_exit": 0,
+    "seconds": 1652.505,
+    "logged": [
+      {
+        "step": "1/5",
+        "loss": 2.425,
+        "grad_norm": 60.98,
+        "token_acc": 0.5137
+      },
+      {
+        "step": "5/5",
+        "loss": 1.016,
+        "grad_norm": 0.0,
+        "token_acc": 0.699
+      },
+      {
+        "step": "5/5",
+        "eval_loss": 1.479,
+        "eval_token_acc": 0.5769
+      },
+      {
+        "step": "5/5",
+        "train_loss": 1.297
+      }
+    ],
+    "checkpoint_sha256": {
+      "model-00001-of-00004.safetensors": "57c566fc889d84bdcf417ef4c55e9c40838008c91b557359305962d7327097c8",
+      "model-00002-of-00004.safetensors": "f278e86aacba76e805e1166d99ddcc0ac47e1ca83d3e157e1b009bade61ca235",
+      "model-00003-of-00004.safetensors": "50d60789ca411774c169cf35960d605ea9a134cc1982cf4a89ffa3ed55d901fb",
+      "model-00004-of-00004.safetensors": "283a9ed82b8a64d6bbb6eafce35f9f4eb7be0a649e3b6309c7a6434b33f84105",
+      "trainer_state.json": "0c93bd876ec39e04331ef9fdeb845c4339204147eff119af58584b67eeec9fbc",
+      "optimizer.pt": "1b9dd2d6438eddc7e0236d38832619233cc81db8f7c2107f8ee3cc4d02bd2b2f",
+      "scheduler.pt": "c8cbe1029ce58a9aa5bbe8ef1efcb936afcb4894e7eb9e4a4fb9d3eb38c64123"
+    },
+    "sha256": {
+      "receipt.json": "b9d198286d55a82b7f01f4b611f69efe6273e556d38acf117c85b777675d39a5",
+      "raw.log": "d50d44903f18b7ad6b933814acf7a3448e16a8e92bf0850e25acd8261ab19b03",
+      "step": "4877ebde7326601c235698f58f10d9630b2df627c19936b55095df6a50e97090",
+      "junit.xml": "7bde0753c2c18f0afdc603b8e5f18c308608e19a5f169054ca88075b19ea7cdd",
+      "memory.csv": "548aa6175910c78b9a99d71235030160c603bffad497fd0cee493fcd32fa9ede"
+    }
+  },
+  "delta": [
+    {
+      "loss": 0.009,
+      "grad_norm": -76.02,
+      "token_acc": 0.0069
+    },
+    {
+      "loss": 0.001,
+      "grad_norm": 0.0,
+      "token_acc": 0.0019
+    },
+    {
+      "eval_loss": 0.01,
+      "eval_token_acc": 0.0
+    },
+    {
+      "train_loss": 0.002
+    }
+  ],
+  "prior_native_delta": [
+    {
+      "loss": 0.0,
+      "grad_norm": 1.0,
+      "token_acc": 0.0
+    },
+    {
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "token_acc": -0.0003
+    },
+    {
+      "eval_loss": 0.01,
+      "eval_token_acc": 0.0384
+    },
+    {
+      "train_loss": 0.0
+    }
+  ],
+  "serial_loader": true,
+  "official_credit": false,
+  "trainable_map_match": true,
+  "trainable_tensor_count": 385,
+  "image_sequence_match": true,
+  "image_records": [
+    21,
+    21
+  ],
+  "image_order_hashes": [
+    "9cd6587856662295ae624a46862f8da59f6a1af9ad4279548d70a05eac2226df",
+    "9cd6587856662295ae624a46862f8da59f6a1af9ad4279548d70a05eac2226df"
+  ],
+  "prior_native_step": "324945.0",
+  "delta_definition": "Candidate minus serial native. Prior native delta is serial native minus 324945.0. Values use logged precision.",
+  "scope": "Serial data loading on both sides. Ordered image hashes cover file reads. Transformed tensors were not compared."
+}
