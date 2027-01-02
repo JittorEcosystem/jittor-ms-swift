@@ -1,0 +1,39 @@
+{
+  "changed": 52,
+  "rows": 48,
+  "native_nearest": 26,
+  "candidate_nearest": 25,
+  "neither": 1,
+  "native_different_from_rounded_fp64": 47,
+  "candidate_different_from_rounded_fp64": 48,
+  "max_abs": 0.000244140625,
+  "over": 0,
+  "steps": [
+    "329940.0",
+    "329940.1"
+  ],
+  "gpu": "one RTX 4090 at qh06",
+  "shape": [
+    948,
+    1280
+  ],
+  "epsilon": 1e-06,
+  "candidate_fallback": 0,
+  "mean_rows_changed": 410,
+  "rstd_rows_changed": 425,
+  "same_statistics_different_output": 8,
+  "native_fused_reconstruction_differences": 0,
+  "candidate_separate_reconstruction_differences": 0,
+  "stats_sha256": [
+    "bbb1abe3cf82e87607319a7b8c2f20840e76dd91adc21ea4f5a5fb179b56ec21",
+    "e00c47b0afdbf553d7134ced978f207a2725f22b71912474a54d18d115d5d7e2"
+  ],
+  "isolated_cuda_replay": {
+    "step": "329988.0",
+    "gpu": "one RTX 4090 at qh04",
+    "width": 1280,
+    "kernel_sha256": "b656813ee4fc53242a0ddb4d959972a001ef425054611d197e3cc1f6032d0038",
+    "elements": 1213440,
+    "different": 0
+  }
+}
