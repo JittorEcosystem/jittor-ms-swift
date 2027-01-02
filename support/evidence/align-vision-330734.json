@@ -1,0 +1,848 @@
+{
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "host": "cscg-qh04",
+  "steps": [
+    "330734.0",
+    "330734.1"
+  ],
+  "gpu": "one RTX 4090 reused serially",
+  "candidate_fallback": 0,
+  "full_acceptance": false,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "scope": "First batch, before merger. Forward hooks materialize the patch embedding, all 32 visual block outputs and four submodules of seven blocks. No training update.",
+  "trace_sha256": [
+    "da9328b403ed7b32c749fa3c8f421fb9e30c0e733d205858ce6b9fbcd49c3f9b",
+    "90d9db676f8949b7f2e2ae238c473b1212a8719805b8e8c12b56596d574f5392"
+  ],
+  "comparisons": [
+    {
+      "name": "pixels",
+      "exact": true,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1176
+      ],
+      "size": 1114848,
+      "max_abs": 0.0,
+      "over": 0,
+      "zero_diff": 0
+    },
+    {
+      "name": "patch_embed",
+      "exact": true,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.0,
+      "over": 0,
+      "zero_diff": 0
+    },
+    {
+      "name": "block0.norm1",
+      "exact": true,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.0,
+      "over": 0,
+      "zero_diff": 0
+    },
+    {
+      "name": "block0.attn",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.0078125,
+      "over": 0,
+      "zero_diff": 0
+    },
+    {
+      "name": "block0.norm2",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.25,
+      "over": 11,
+      "zero_diff": 0
+    },
+    {
+      "name": "block0.mlp",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.0625,
+      "over": 90,
+      "zero_diff": 0
+    },
+    {
+      "name": "block0",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.0625,
+      "over": 254,
+      "zero_diff": 762
+    },
+    {
+      "name": "block1.norm1",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.0625,
+      "over": 89,
+      "zero_diff": 0
+    },
+    {
+      "name": "block1.attn",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.015625,
+      "over": 0,
+      "zero_diff": 0
+    },
+    {
+      "name": "block1.norm2",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.125,
+      "over": 329,
+      "zero_diff": 0
+    },
+    {
+      "name": "block1.mlp",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.03125,
+      "over": 5,
+      "zero_diff": 0
+    },
+    {
+      "name": "block1",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.125,
+      "over": 3082,
+      "zero_diff": 1553
+    },
+    {
+      "name": "block2.norm1",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.125,
+      "over": 261,
+      "zero_diff": 0
+    },
+    {
+      "name": "block2.attn",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.015625,
+      "over": 2,
+      "zero_diff": 0
+    },
+    {
+      "name": "block2.norm2",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.125,
+      "over": 3245,
+      "zero_diff": 0
+    },
+    {
+      "name": "block2.mlp",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.0625,
+      "over": 400,
+      "zero_diff": 0
+    },
+    {
+      "name": "block2",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.125,
+      "over": 11458,
+      "zero_diff": 1902
+    },
+    {
+      "name": "block3",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.25,
+      "over": 23081,
+      "zero_diff": 1657
+    },
+    {
+      "name": "block4",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.25,
+      "over": 40019,
+      "zero_diff": 1536
+    },
+    {
+      "name": "block5",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.25,
+      "over": 58258,
+      "zero_diff": 1345
+    },
+    {
+      "name": "block6",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.375,
+      "over": 88728,
+      "zero_diff": 1655
+    },
+    {
+      "name": "block7.norm1",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.25,
+      "over": 29018,
+      "zero_diff": 0
+    },
+    {
+      "name": "block7.attn",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.0517578125,
+      "over": 2152,
+      "zero_diff": 0
+    },
+    {
+      "name": "block7.norm2",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.21875,
+      "over": 55022,
+      "zero_diff": 0
+    },
+    {
+      "name": "block7.mlp",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.125,
+      "over": 4980,
+      "zero_diff": 0
+    },
+    {
+      "name": "block7",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.5625,
+      "over": 119243,
+      "zero_diff": 1608
+    },
+    {
+      "name": "block8",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.6875,
+      "over": 155279,
+      "zero_diff": 1753
+    },
+    {
+      "name": "block9",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.8125,
+      "over": 197881,
+      "zero_diff": 1675
+    },
+    {
+      "name": "block10",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.9375,
+      "over": 250865,
+      "zero_diff": 1713
+    },
+    {
+      "name": "block11",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 1.171875,
+      "over": 313620,
+      "zero_diff": 1399
+    },
+    {
+      "name": "block12",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 2.1875,
+      "over": 362786,
+      "zero_diff": 1133
+    },
+    {
+      "name": "block13",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 2.15625,
+      "over": 395098,
+      "zero_diff": 822
+    },
+    {
+      "name": "block14",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 2.25,
+      "over": 423461,
+      "zero_diff": 829
+    },
+    {
+      "name": "block15.norm1",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 2.0,
+      "over": 273635,
+      "zero_diff": 0
+    },
+    {
+      "name": "block15.attn",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 0.7666015625,
+      "over": 135433,
+      "zero_diff": 0
+    },
+    {
+      "name": "block15.norm2",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 2.166015625,
+      "over": 616449,
+      "zero_diff": 0
+    },
+    {
+      "name": "block15.mlp",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 2.25,
+      "over": 140706,
+      "zero_diff": 0
+    },
+    {
+      "name": "block15",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 3.0625,
+      "over": 447691,
+      "zero_diff": 823
+    },
+    {
+      "name": "block16",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 5.0625,
+      "over": 487012,
+      "zero_diff": 1096
+    },
+    {
+      "name": "block17",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 4.375,
+      "over": 512984,
+      "zero_diff": 755
+    },
+    {
+      "name": "block18",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 5.375,
+      "over": 534769,
+      "zero_diff": 903
+    },
+    {
+      "name": "block19",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 5.875,
+      "over": 552718,
+      "zero_diff": 790
+    },
+    {
+      "name": "block20",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 6.21875,
+      "over": 557711,
+      "zero_diff": 731
+    },
+    {
+      "name": "block21",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 7.875,
+      "over": 564734,
+      "zero_diff": 654
+    },
+    {
+      "name": "block22",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 11.25,
+      "over": 580535,
+      "zero_diff": 687
+    },
+    {
+      "name": "block23.norm1",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 5.75,
+      "over": 437790,
+      "zero_diff": 0
+    },
+    {
+      "name": "block23.attn",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 4.85400390625,
+      "over": 202663,
+      "zero_diff": 0
+    },
+    {
+      "name": "block23.norm2",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 13.25,
+      "over": 754690,
+      "zero_diff": 0
+    },
+    {
+      "name": "block23.mlp",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 1.4453125,
+      "over": 123460,
+      "zero_diff": 0
+    },
+    {
+      "name": "block23",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 17.5,
+      "over": 590091,
+      "zero_diff": 563
+    },
+    {
+      "name": "block24",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 20.75,
+      "over": 601959,
+      "zero_diff": 437
+    },
+    {
+      "name": "block25",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 23.5,
+      "over": 629759,
+      "zero_diff": 471
+    },
+    {
+      "name": "block26",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 17.75,
+      "over": 647838,
+      "zero_diff": 523
+    },
+    {
+      "name": "block27",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 20.125,
+      "over": 664672,
+      "zero_diff": 605
+    },
+    {
+      "name": "block28",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 16.5,
+      "over": 708705,
+      "zero_diff": 851
+    },
+    {
+      "name": "block29",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 14.703125,
+      "over": 756705,
+      "zero_diff": 1164
+    },
+    {
+      "name": "block30",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 17.5,
+      "over": 821492,
+      "zero_diff": 1800
+    },
+    {
+      "name": "block31.norm1",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 5.2109375,
+      "over": 591094,
+      "zero_diff": 0
+    },
+    {
+      "name": "block31.attn",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 11.125,
+      "over": 743149,
+      "zero_diff": 0
+    },
+    {
+      "name": "block31.norm2",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 6.59375,
+      "over": 726221,
+      "zero_diff": 0
+    },
+    {
+      "name": "block31.mlp",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 3040.0,
+      "over": 738140,
+      "zero_diff": 0
+    },
+    {
+      "name": "block31",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 3040.0,
+      "over": 877077,
+      "zero_diff": 2163
+    },
+    {
+      "name": "merger_input",
+      "exact": false,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        948,
+        1280
+      ],
+      "size": 1213440,
+      "max_abs": 3040.0,
+      "over": 877077,
+      "zero_diff": 2163
+    }
+  ],
+  "bf16_calls": 64,
+  "native_match_count": 63,
+  "flash_hits": 64,
+  "training_min_scores": 0,
+  "limited_configuration": true,
+  "prior_evidence": "align-vision-330665.json",
+  "normalization_revision": "King-Wood-Shen/jittor@1272ada35963e1fb048f027f40ff7fd23576f6c4",
+  "flash_source": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+  "error_rule": "abs(candidate - native) > 0.01 + 0.01 * abs(native)"
+}
