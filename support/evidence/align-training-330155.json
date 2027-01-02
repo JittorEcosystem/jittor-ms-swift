@@ -1,0 +1,147 @@
+{
+  "reference": {
+    "node": "tests/train/test_freeze.py::test_full_aligner",
+    "step": "330155.0",
+    "host": "cscg-qh09",
+    "gpus": 2,
+    "sampled_peak_MiB": [
+      9430,
+      11332
+    ],
+    "sample_period_s": 2,
+    "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+    "backend": "native",
+    "trainable": 44575744,
+    "train_eval": [
+      38,
+      2
+    ],
+    "bf16_calls": null,
+    "fallback_after": null,
+    "pytest_exit": 0,
+    "seconds": 43.801,
+    "logged": [
+      {
+        "step": "1/5",
+        "loss": 2.416,
+        "grad_norm": 1.516,
+        "token_acc": 0.5068
+      },
+      {
+        "step": "5/5",
+        "loss": 1.017,
+        "grad_norm": 0.0,
+        "token_acc": 0.6965
+      },
+      {
+        "step": "5/5",
+        "eval_loss": 1.495,
+        "eval_token_acc": 0.5769
+      },
+      {
+        "step": "5/5",
+        "train_loss": 1.297
+      }
+    ],
+    "checkpoint_sha256": {
+      "model-00001-of-00004.safetensors": "317678f13edfb9d822b6ba3874e93d1804379ac6a7aa63bb6b9c232556691250",
+      "model-00002-of-00004.safetensors": "bda68d3476306a62f953a93e9965e718aee3b4147e0da9bc33c014c6299b0665",
+      "model-00003-of-00004.safetensors": "eb22108de5fad3910b8c944dd82f8febb9bbec9c049f5075156f17c274578d81",
+      "model-00004-of-00004.safetensors": "4781d95283af1bdb9d060b88c29d641b07c124e8e6f7953904070e9d13902c4d",
+      "scheduler.pt": "e2982dd44ef5f22fdbf58c08319df6c4f90513d989b9bf4446ca385e99a299f0",
+      "optimizer.pt": "a32575c718f2fd333467054fcbfb6826eb762d14fa94013765053464f397191b"
+    },
+    "sha256": {
+      "receipt.json": "aa6e0b4b98925b071eccc0804884704dda3789b79f451be4fcde30e4482ce3c7",
+      "raw.log": "32d97c64834d50fb088bc1da961e7ce1eff30de6ec8b83ef32cb94bc4b19324b",
+      "step": "c261acfc7cfd7fef5b0736fa09bb7d681c2c09ca23724a1a50f10e4cd9124e82",
+      "junit.xml": "4111db491adecde0f127f771c1958507a255e3a8a0bf14cc1ecef3c0c9e2a7b8",
+      "memory.csv": "d9621e786ada3bd1317628ac4621b921ca303279f44bdf1e11e9622d5a6a0eaf"
+    }
+  },
+  "candidate": {
+    "node": "tests/train/test_freeze.py::test_full_aligner",
+    "step": "330066.0",
+    "host": "cscg-qh09",
+    "gpus": 2,
+    "sampled_peak_MiB": [
+      12286,
+      16892
+    ],
+    "sample_period_s": 2,
+    "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+    "backend": "jittor",
+    "trainable": 44575744,
+    "train_eval": [
+      38,
+      2
+    ],
+    "bf16_calls": 1235,
+    "fallback_after": 0,
+    "pytest_exit": 0,
+    "seconds": 1522.834,
+    "logged": [
+      {
+        "step": "1/5",
+        "loss": 2.422,
+        "grad_norm": 1.474,
+        "token_acc": 0.5137
+      },
+      {
+        "step": "5/5",
+        "loss": 1.017,
+        "grad_norm": 0.0,
+        "token_acc": 0.6976
+      },
+      {
+        "step": "5/5",
+        "eval_loss": 1.509,
+        "eval_token_acc": 0.5769
+      },
+      {
+        "step": "5/5",
+        "train_loss": 1.298
+      }
+    ],
+    "checkpoint_sha256": {
+      "model-00001-of-00004.safetensors": "57c566fc889d84bdcf417ef4c55e9c40838008c91b557359305962d7327097c8",
+      "model-00002-of-00004.safetensors": "f278e86aacba76e805e1166d99ddcc0ac47e1ca83d3e157e1b009bade61ca235",
+      "model-00003-of-00004.safetensors": "50d60789ca411774c169cf35960d605ea9a134cc1982cf4a89ffa3ed55d901fb",
+      "model-00004-of-00004.safetensors": "5919efcf3f09317ebb7a55caad152e08ee06048b116e7e357a327b06c21b8a97",
+      "trainer_state.json": "5018972fadff15a8e7f150086ee55141e06e11a6e07b4420bed74cf9add55873",
+      "optimizer.pt": "bea88a66ebbb2bb0d93254ead4686b543de88a973c27ac8723f149cc3c17654b",
+      "scheduler.pt": "c8cbe1029ce58a9aa5bbe8ef1efcb936afcb4894e7eb9e4a4fb9d3eb38c64123"
+    },
+    "sha256": {
+      "receipt.json": "04c2416af6aab428a38b0b70938d595869e6a679663872e51ddcae1fe06d09ce",
+      "raw.log": "58748a7193d4dad753ec2b95b7ac92bfd4837d07b4ff626459e75530a185d564",
+      "step": "f60267ccdb89aef5ee002b2183d28b47824d61c1ea15dd5eaba8741bbacab6b9",
+      "junit.xml": "bee60200c94075379184a615669d3de04a4b7cdbe55b3257db70a820e0ac5e34",
+      "memory.csv": "eb29f7c154581261e25423017c9709ba5281e6e87e849f86f55fb12720fdaa97"
+    }
+  },
+  "delta": [
+    {
+      "loss": 0.006,
+      "grad_norm": -0.042,
+      "token_acc": 0.0069
+    },
+    {
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "token_acc": 0.0011
+    },
+    {
+      "eval_loss": 0.014,
+      "eval_token_acc": 0.0
+    },
+    {
+      "train_loss": 0.001
+    }
+  ],
+  "snapshots_match": true,
+  "image_hash_sequence_match": true,
+  "official_credit": false,
+  "delta_definition": "Candidate minus native, using the precision in the training logs.",
+  "scope": "Two GPUs per run. Candidate uses serial data loading. Matching trainable parameter names and sizes. This compares logged metrics only. Prior single-GPU trajectory failures remain open."
+}
