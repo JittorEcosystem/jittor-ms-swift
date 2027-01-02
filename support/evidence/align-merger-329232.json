@@ -1,0 +1,135 @@
+{
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "steps": [
+    "329232.0",
+    "329232.1"
+  ],
+  "gpu": "one RTX 4090 reused serially",
+  "full_acceptance": false,
+  "matched_inputs": 2,
+  "matched_trainable_tensors": 6,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "candidate_fallback": 0,
+  "scope": "Before the first optimizer update. Hooks materialize the inputs and outputs of four merger modules. BF16 values widened to FP32. Candidate loader serialized.",
+  "trace_sha256": [
+    "b8e8714c585bd1d18d39a12d6bdb8967120201ca1104fe12894e074dc7c100bd",
+    "cd8040005a3c712ace21b87b789ecea95115e69118f63cbed462d5dc78566e17"
+  ],
+  "batches": [
+    {
+      "index": 0,
+      "activations": {
+        "ln_q.in": {
+          "size": 1213440,
+          "max_abs": 2752.0,
+          "over": 884922,
+          "zero_diff": 2155
+        },
+        "ln_q.out": {
+          "size": 1213440,
+          "max_abs": 3.07421875,
+          "over": 208529,
+          "zero_diff": 0
+        },
+        "mlp.0.in": {
+          "size": 1213440,
+          "max_abs": 3.07421875,
+          "over": 208529,
+          "zero_diff": 0
+        },
+        "mlp.0.out": {
+          "size": 1213440,
+          "max_abs": 1.5625,
+          "over": 557311,
+          "zero_diff": 0
+        },
+        "mlp.1.in": {
+          "size": 1213440,
+          "max_abs": 1.5625,
+          "over": 557311,
+          "zero_diff": 0
+        },
+        "mlp.1.out": {
+          "size": 1213440,
+          "max_abs": 1.25,
+          "over": 336814,
+          "zero_diff": 213
+        },
+        "mlp.2.in": {
+          "size": 1213440,
+          "max_abs": 1.25,
+          "over": 336814,
+          "zero_diff": 213
+        },
+        "mlp.2.out": {
+          "size": 849408,
+          "max_abs": 2.59375,
+          "over": 463900,
+          "zero_diff": 0
+        }
+      },
+      "loss_absolute_error": 0.00044912099838256836,
+      "gradient_max_abs": 0.0040283203125,
+      "gradient_over": 0,
+      "gradient_zero_mask_mismatch": 0
+    },
+    {
+      "index": 1,
+      "activations": {
+        "ln_q.in": {
+          "size": 599040,
+          "max_abs": 2464.0,
+          "over": 450121,
+          "zero_diff": 1016
+        },
+        "ln_q.out": {
+          "size": 599040,
+          "max_abs": 1.78125,
+          "over": 108336,
+          "zero_diff": 0
+        },
+        "mlp.0.in": {
+          "size": 599040,
+          "max_abs": 1.78125,
+          "over": 108336,
+          "zero_diff": 0
+        },
+        "mlp.0.out": {
+          "size": 599040,
+          "max_abs": 1.53125,
+          "over": 302700,
+          "zero_diff": 0
+        },
+        "mlp.1.in": {
+          "size": 599040,
+          "max_abs": 1.53125,
+          "over": 302700,
+          "zero_diff": 0
+        },
+        "mlp.1.out": {
+          "size": 599040,
+          "max_abs": 1.3359375,
+          "over": 179245,
+          "zero_diff": 67
+        },
+        "mlp.2.in": {
+          "size": 599040,
+          "max_abs": 1.3359375,
+          "over": 179245,
+          "zero_diff": 67
+        },
+        "mlp.2.out": {
+          "size": 419328,
+          "max_abs": 2.5,
+          "over": 235510,
+          "zero_diff": 0
+        }
+      },
+      "loss_absolute_error": 0.007673501968383789,
+      "gradient_max_abs": 0.00241851806640625,
+      "gradient_over": 0,
+      "gradient_zero_mask_mismatch": 53622
+    }
+  ]
+}
