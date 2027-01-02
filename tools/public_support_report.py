@@ -622,6 +622,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{prefix_label}]({validation}#qwen2-prefix-scores)'
     keye_label = 'Keye video · prefix passed, score L2 failed' if english else 'Keye 视频 · 前缀通过，分数 L2 未通过'
     gemma_audio_label = 'Gemma 3n audio scores' if english else 'Gemma 3n 音频得分'
+    glm41_image_label = 'GLM-4.1V image templates' if english else 'GLM-4.1V 图片模板'
+    cuda_cell += f'<br>[{glm41_image_label}]({validation}#glm41-image-329914)'
     cuda_cell += f'<br>[{gemma_audio_label}]({validation}#gemma3n-audio-scores)'
     cuda_cell += f'<br>[{keye_label}]({validation}#keye-video-scores)'
     merge_label = 'LoRA merge training' if english else 'LoRA 合并前训练'
@@ -2522,6 +2524,9 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="qwen2-prefix-scores"></a>', '',
               ('[Qwen2-7B](../support/evidence/g-dataset-stream-20261217.en.md) matched all 1,520,640 scores at ten reconstructed divergence points in 280540.0. 280596.0 and 280619.0 matched all 430,189,056 scores on ten frozen cached trajectories with a shared RoPE buffer. 280874.0 and 280890.0 independently generated all 2,999 matching IDs on these ten prompts with a shared RoPE buffer. Full acceptance covers this configuration. Historical sampling remains unverified.'
                if english else '[Qwen2-7B](../support/evidence/g-dataset-stream-20261217.md) 在 280540.0 重建十个分歧点，1520640 个分数全部一致。280596.0 和 280619.0 共用 RoPE 缓冲区，十条冻结缓存轨迹的 430189056 个分数均一致。280874.0 和 280890.0 共享旋转频率，十条提示独立生成的 2999 个词元全部一致。完整验收限于该配置，历史采样仍未核验。')]
+    lines += ['', '<a id="glm41-image-329914"></a>', '',
+              ('[GLM-4.1V image templates](../support/evidence/glm41-image-329914.en.md) · CUDA L1 passed for the adapted image configuration. Steps 314982.0 and 329914.0 each matched Swift and Jinja on one RTX 4090. Both described the kitten and four sheep. The earlier quality failure in 329760.0 remains recorded.'
+               if english else '[GLM-4.1V 图片模板](../support/evidence/glm41-image-329914.md) · 图片适配配置通过 CUDA L1。314982.0 与 329914.0 各用单张 RTX 4090，两端各自的 Swift 与 Jinja 回复一致，均正确描述小猫和四只羊。保留 329760.0 的任务质量失败。')]
     lines += ['', '<a id="gemma3n-audio-scores"></a>', '',
               ('[Gemma 3n E4B audio templates](../support/evidence/gemma3n-audio-324916.en.md) · CUDA L1 accepted. Steps 283176.0 and 324916.0 matched all four replies. The independent L2 check failed on 4,185,208 of 11,545,600 scores per template.'
                if english else '[Gemma 3n E4B 音频模板](../support/evidence/gemma3n-audio-324916.md) · 283176.0 和 324916.0 四次回复一致，原例按 CUDA L1 验收。独立分数 L2 未通过，每套模板 11,545,600 项中有 4,185,208 项超差。'), '',

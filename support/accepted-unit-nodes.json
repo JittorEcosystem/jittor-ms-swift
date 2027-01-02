@@ -391,6 +391,7 @@
         "tests/test_align/test_template/test_vision.py::test_keye_vl_1_5",
         "tests/test_align/test_template/test_vision.py::test_mplug_owl3",
         "tests/test_align/test_template/test_vision.py::test_glyph",
+        "tests/test_align/test_template/test_vision.py::test_glm4_1v",
         "tests/test_align/test_template/test_vision.py::test_qwen2_5_vl_batch_infer",
         "tests/test_align/test_template/test_video.py::test_internvl2_5_mpo",
         "tests/test_align/test_template/test_video.py::test_interns1",

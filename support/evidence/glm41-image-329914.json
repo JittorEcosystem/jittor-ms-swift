@@ -1,0 +1,94 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_glm4_1v",
+  "source_sha": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model": [
+    "ZhipuAI/GLM-4.1V-9B-Thinking"
+  ],
+  "transformers": "5.13.0",
+  "image_sha256": [
+    "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+    "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+  ],
+  "input_ids": 1747,
+  "parameters": 10292777472,
+  "runs": [
+    {
+      "step": "314982.0",
+      "host": "qh04",
+      "gpu": "RTX 4090",
+      "count": 1,
+      "dtypes": [
+        "torch.bfloat16"
+      ],
+      "torch": "2.11.0+cu130",
+      "fallback": null,
+      "pytest_exit": 0,
+      "backends": [
+        "swift",
+        "jinja"
+      ],
+      "responses": [
+        "da783cbbfd12b306e81de2d9ce058b1f96d7d61f44d0169a6aecc5fef454cefc",
+        "da783cbbfd12b306e81de2d9ce058b1f96d7d61f44d0169a6aecc5fef454cefc"
+      ],
+      "junit_sha256": "cf521140f12818f6cf3bda4e075ccb48699d8bde37bc709846a15f26af29be29",
+      "log_sha256": "8ec239741e621336dc97e1b624f6da3f176e6287131028120265f7da7a633210"
+    },
+    {
+      "step": "329914.0",
+      "host": "qh04",
+      "gpu": "RTX 4090",
+      "count": 1,
+      "dtypes": [
+        "torch.bfloat16",
+        "torch.float32"
+      ],
+      "torch": "2.0.2",
+      "fallback": 0,
+      "pytest_exit": 0,
+      "backends": [
+        "swift",
+        "jinja"
+      ],
+      "responses": [
+        "099aaf1e006c99a98a376e95f5e46c43a09f02dc38888869382705e42acf2028",
+        "099aaf1e006c99a98a376e95f5e46c43a09f02dc38888869382705e42acf2028"
+      ],
+      "junit_sha256": "9b1032ee701bac13e36bf5978119564b51febc74163466b8f5b6ec224ad1d185",
+      "log_sha256": "08952a8340b6a5edb936bb24042056b9db13e32266cfdacb762123d7ce47d5f0"
+    }
+  ],
+  "previous": {
+    "step": "329760.0",
+    "host": "qh04",
+    "gpu": "RTX 4090",
+    "count": 1,
+    "dtypes": [
+      "torch.bfloat16",
+      "torch.float32"
+    ],
+    "torch": "2.0.2",
+    "fallback": 0,
+    "pytest_exit": 0,
+    "backends": [
+      "swift",
+      "jinja"
+    ],
+    "responses": [
+      "afd8d9e828e7a78e3fa22e87947fa4db15e89c874cf4df1d4e1cd5bcb0efeef8",
+      "afd8d9e828e7a78e3fa22e87947fa4db15e89c874cf4df1d4e1cd5bcb0efeef8"
+    ],
+    "junit_sha256": "315ec44af8f6dcd3414656a2f75f8941ad66e6173b5848ca2a0ab9f676c0650a",
+    "log_sha256": "d0193520b1f515e2e6a6bba9bab40802bb85015b20b77b4b8610a37c4aa056d3"
+  },
+  "loader_probe": "329853.0",
+  "before_zero": 96,
+  "restored": 96,
+  "rotary_sha256": {
+    "rotary_pos_emb.inv_freq": "734f9e6b629f7baccc4de81b7e8d2982035ee1b81f73f158e7d33a4dcf13fa0e",
+    "rotary_emb.inv_freq": "734f9e6b629f7baccc4de81b7e8d2982035ee1b81f73f158e7d33a4dcf13fa0e",
+    "rotary_emb.original_inv_freq": "734f9e6b629f7baccc4de81b7e8d2982035ee1b81f73f158e7d33a4dcf13fa0e"
+  },
+  "adapter_sha256": "0f200ff9ebea00ecd3fcc7f19b391c509d46b382544600bfb8aad5a58ccca4a3",
+  "peak_sample_mib": 23618
+}

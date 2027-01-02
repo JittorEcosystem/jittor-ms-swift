@@ -121,7 +121,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 396 | 286 | 110 | {l1} | 146 | 11 | 33 |' in summary
+        assert f'| 634 | 397 | 287 | 110 | {l1} | 146 | 11 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -185,9 +185,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         for left, right in [('313335.0', '317722.0'), ('257281.0', '317143.0'), ('257281.0', '278082.0'), ('274612.0', '279267.0'), ('269091.0', '279445.0'),
                             ('279410.0', '280049.0'), ('280243.0', '280810.0')]:
             assert first.count(f'`{left}` → `{right}`') == 1
-        assert '286/634' in cuda_cell
+        assert '287/634' in cuda_cell
         assert f'L1 {l1} · L2 146 · L3 11 · L4 33' in cuda_cell
-        assert '396/634' in cuda_cell
+        assert '397/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
@@ -1696,3 +1696,25 @@ def test_gemma3n_audio_accepts_template_only():
         page = (ROOT / 'docs' / f'validation{suffix}.md').read_text()
         row = page.split('id="gemma3n-audio-scores"', 1)[1].split('\n\n')[1]
         assert all(t in row for t in (failure, '283176.0', '324916.0', '4,185,208', '11,545,600'))
+
+
+def test_glm41_image_template_quality():
+    import hashlib
+    import json
+    proof = json.loads((ROOT / 'support/evidence/glm41-image-329914.json').read_text())
+    node = 'tests/test_align/test_template/test_vision.py::test_glm4_1v'
+    assert proof['nodeid'] == node
+    src = ROOT / 'upstream/snapshot' / node.split('::')[0]
+    assert hashlib.sha256(src.read_bytes()).hexdigest() == proof['source_sha']
+    groups = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())['groups']
+    assert sum(g['cuda'].count(node) for g in groups.values()) == 1
+    assert proof['previous']['step'] == '329760.0'
+    assert proof['before_zero'] == proof['restored'] == 96
+    assert proof['runs'][1]['fallback'] == 0
+    for row in proof['runs']:
+        assert row['backends'] == ['swift', 'jinja']
+        assert len(row['responses']) == 2 and len(set(row['responses'])) == 1
+        assert row['pytest_exit'] == 0 and row['count'] == 1
+    for suffix in ('', '.en'):
+        page = (ROOT / f'docs/validation{suffix}.md').read_text()
+        assert f'glm41-image-329914{suffix}.md' in page
