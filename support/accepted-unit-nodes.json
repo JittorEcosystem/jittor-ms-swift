@@ -150,7 +150,8 @@
         "tests/test_align/test_padding_side.py::test_mllm",
         "tests/deploy/test_dataset.py::test_pt",
         "tests/deploy/test_dataset.py::test_lmdeploy",
-        "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo"
+        "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+        "tests/test_align/test_padding_side.py::test_llm"
       ]
     },
     "C": {

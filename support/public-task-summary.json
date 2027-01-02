@@ -925,6 +925,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_llm.py::test_deepseek_r1_distill",
         "evidence": "support/evidence/e-astra3-deepseek-r1-profile-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_padding_side.py::test_llm",
+        "evidence": "support/evidence/cuda-unit-330128.md"
       }
     ],
     "additional_cuda_l2": [
