@@ -1,0 +1,84 @@
+{
+  "steps": [
+    "330039.0",
+    "330039.1"
+  ],
+  "gpu": "one RTX 4090 at qh04",
+  "scope": "BF16 LayerNorm 948 x 1280, forward and first derivatives",
+  "seed": 6329,
+  "epsilon": 1e-06,
+  "inputs": [
+    "x",
+    "weight",
+    "bias",
+    "dy"
+  ],
+  "input_sha256": [
+    "f5b6b40053cc767c22ba62b6e8197051b346510293a045e837968095a0300bc5",
+    "8a7ecc37c21824d2cd95113c9eeeeef632c99f6f24a97ce9be9119f578315d1c",
+    "298e8a4e2c228842f228434d50edb17d2c8aafe5c867da094fc435b336ddb441",
+    "83dde5d48be4481ca8b72e80c0a5dcd503f68810405dd139b381be578a936807"
+  ],
+  "atol": 0.01,
+  "rtol": 0.01,
+  "fallback": 0,
+  "jittor_branch_commit": "1272ada35963e1fb048f027f40ff7fd23576f6c4",
+  "trainable_affine": {
+    "y": {
+      "size": 1213440,
+      "max_abs": 0.0,
+      "changed": 0,
+      "over": 0,
+      "zero_diff": 0,
+      "native": "a25e6c39f3081449b7e15174ca30b51a827a44aa33d0d7ecba78f97b0d783c78",
+      "candidate": "a25e6c39f3081449b7e15174ca30b51a827a44aa33d0d7ecba78f97b0d783c78"
+    },
+    "dx": {
+      "size": 1213440,
+      "max_abs": 0.001953125,
+      "changed": 186,
+      "over": 0,
+      "zero_diff": 0,
+      "native": "0c2b144add7825dca9d1e0d77f556a84b34369d455dd12ba8d5ecd0e35b3ae2c",
+      "candidate": "5ba5734c29409cd746ee058becdaaa2da401df67ca03534cad6946764fc74e94"
+    },
+    "dw": {
+      "size": 1280,
+      "max_abs": 0.0,
+      "changed": 0,
+      "over": 0,
+      "zero_diff": 0,
+      "native": "e6074acadb6b1acb67d5e3ed6e2814631e7876050f28e8138fe957a27c696a20",
+      "candidate": "e6074acadb6b1acb67d5e3ed6e2814631e7876050f28e8138fe957a27c696a20"
+    },
+    "db": {
+      "size": 1280,
+      "max_abs": 0.0,
+      "changed": 0,
+      "over": 0,
+      "zero_diff": 0,
+      "native": "e8419dd9428ae06f2c756f2333937a21ad946b0ef4d10763fdf3b206d9255630",
+      "candidate": "e8419dd9428ae06f2c756f2333937a21ad946b0ef4d10763fdf3b206d9255630"
+    }
+  },
+  "frozen_affine": {
+    "y": {
+      "size": 1213440,
+      "max_abs": 0.0,
+      "changed": 0,
+      "over": 0,
+      "zero_diff": 0,
+      "native": "a25e6c39f3081449b7e15174ca30b51a827a44aa33d0d7ecba78f97b0d783c78",
+      "candidate": "a25e6c39f3081449b7e15174ca30b51a827a44aa33d0d7ecba78f97b0d783c78"
+    },
+    "dx": {
+      "size": 1213440,
+      "max_abs": 0.001953125,
+      "changed": 187,
+      "over": 0,
+      "zero_diff": 0,
+      "native": "0c2b144add7825dca9d1e0d77f556a84b34369d455dd12ba8d5ecd0e35b3ae2c",
+      "candidate": "17cd5b16878642c50aeebb93d363c6786fd09fb4fe647eac7fafb96de6111f4d"
+    }
+  }
+}
