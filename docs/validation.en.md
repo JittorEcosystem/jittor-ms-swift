@@ -425,6 +425,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [XComposer 2.5 image branch](../support/evidence/xcomposer-image-327213.en.md) · All 24 tokens matched in 326912.0 and 327213.0. Six tensors were excluded. The original test remains open.
 
+[TeleChat-7B resource substitute](../support/evidence/telechat-7b-328349.json) · In test_telechat, PyTorch 328343.0 and Jittor 328349.0 each used one RTX 4090 with FP16 weights. Both matched the required 207-character answer exactly. Jittor recorded zero fallbacks. The 12B case remains open.
+
 [Qwen tool calls and Kimi-Dev template controls](../support/evidence/template-controls-327676.en.md) · Tool arguments matched. The Coder replies differed in humidity detail. All three original cases remain open.
 
 [Qwen3.8 text templates with 0.8B weights](../support/evidence/qwen38-text-327178.en.md) · Both backends matched all three effort encodings and the arithmetic reply. Both 27B tests remain open.

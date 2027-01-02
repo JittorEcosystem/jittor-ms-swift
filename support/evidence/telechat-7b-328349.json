@@ -1,0 +1,58 @@
+{
+  "nodeid": "tests/test_align/test_template/test_llm.py::test_telechat",
+  "revision": "ff512877",
+  "resource_substitute": true,
+  "full_acceptance": false,
+  "precision": "fp16",
+  "manifest_sha256": "5dc7fe89eaa762f42a12c33fb5b789c83e6160d16b448c11160cd20ec4ddfa45",
+  "files": 41,
+  "runs": [
+    {
+      "role": "native",
+      "original": "TeleAI/TeleChat-12B",
+      "alternative": "TeleAI/TeleChat-7B",
+      "nodes": [
+        "test_telechat"
+      ],
+      "source": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+      "pytest": 0,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "full_acceptance": false,
+      "step": "328343.0",
+      "gpu_count": 1,
+      "peak_sample_mib": 14494,
+      "usage": {
+        "prompt_tokens": 4,
+        "completion_tokens": 117,
+        "total_tokens": 121
+      },
+      "text_sha256": "a5885303d9794836c00032a18bcd2aba2ac6ff493869882c2909323e31ea0bfa",
+      "junit_sha256": "5e553dde8a3975ee718d416e75c8c74361fe86962c185a1e30f6aca2b641c564",
+      "pytest_seconds": 7.607
+    },
+    {
+      "role": "candidate",
+      "original": "TeleAI/TeleChat-12B",
+      "alternative": "TeleAI/TeleChat-7B",
+      "nodes": [
+        "test_telechat"
+      ],
+      "source": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+      "pytest": 0,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "full_acceptance": false,
+      "fallback": 0,
+      "step": "328349.0",
+      "gpu_count": 1,
+      "peak_sample_mib": 14458,
+      "usage": {
+        "prompt_tokens": 4,
+        "completion_tokens": 117,
+        "total_tokens": 121
+      },
+      "text_sha256": "a5885303d9794836c00032a18bcd2aba2ac6ff493869882c2909323e31ea0bfa",
+      "junit_sha256": "e2e00ea8f2a0f881e53768b59fc89c79f7c98100a68034762fa5b65baafd52e8",
+      "pytest_seconds": 174.976
+    }
+  ]
+}

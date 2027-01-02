@@ -2157,6 +2157,12 @@ def unit_lines(registry,lock,english):
                'All 24 tokens matched in 326912.0 and 327213.0. Six tensors were excluded. The original test remains open.'
                if english else '[XComposer 2.5 图像分支](../support/evidence/xcomposer-image-327213.md) · '
                '326912.0 和 327213.0 的 24 个词元相同。该配置排除六项张量，原例仍待验收。'), '']
+    lines += [('[TeleChat-7B resource substitute](../support/evidence/telechat-7b-328349.json) · '
+               'In test_telechat, PyTorch 328343.0 and Jittor 328349.0 each used one RTX 4090 with FP16 weights. '
+               'Both matched the required 207-character answer exactly. Jittor recorded zero fallbacks. The 12B case remains open.'
+               if english else '[TeleChat-7B 资源替代](../support/evidence/telechat-7b-328349.json) · '
+               'test_telechat 的 PyTorch 328343.0 和 Jittor 328349.0 各使用一张 RTX 4090 和 FP16 权重，'
+               '两端均逐字匹配原断言的 207 个字符。Jittor 回退计数为零，12B 原例仍待验收。'), '']
     lines += [('[Qwen tool calls and Kimi-Dev template controls](../support/evidence/template-controls-327676.en.md) · '
                'Tool arguments matched. The Coder replies differed in humidity detail. All three original cases remain open.'
                if english else '[Qwen 工具调用与 Kimi-Dev 模板替代对照](../support/evidence/template-controls-327676.md) · '
