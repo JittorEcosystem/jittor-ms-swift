@@ -1,0 +1,141 @@
+{
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "steps": [
+    "330629.0",
+    "330629.1"
+  ],
+  "host": "cscg-qh04",
+  "gpu": "one RTX 4090 reused serially",
+  "full_acceptance": false,
+  "matched_inputs": 2,
+  "matched_trainable_tensors": 6,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "candidate_fallback": 0,
+  "scope": "Before the first optimizer update. Hooks materialize the inputs and outputs of four merger modules. BF16 values widened to FP32. Candidate loader serialized.",
+  "trace_sha256": [
+    "b8e8714c585bd1d18d39a12d6bdb8967120201ca1104fe12894e074dc7c100bd",
+    "7b8339ee0966787569b1842d004b0f47f4d0af362b552c3ebce81b262dc7e487"
+  ],
+  "batches": [
+    {
+      "index": 0,
+      "activations": {
+        "ln_q.in": {
+          "size": 1213440,
+          "max_abs": 3232.0,
+          "over": 878545,
+          "zero_diff": 2127
+        },
+        "ln_q.out": {
+          "size": 1213440,
+          "max_abs": 2.46875,
+          "over": 198362,
+          "zero_diff": 0
+        },
+        "mlp.0.in": {
+          "size": 1213440,
+          "max_abs": 2.46875,
+          "over": 198362,
+          "zero_diff": 0
+        },
+        "mlp.0.out": {
+          "size": 1213440,
+          "max_abs": 1.3515625,
+          "over": 547271,
+          "zero_diff": 0
+        },
+        "mlp.1.in": {
+          "size": 1213440,
+          "max_abs": 1.3515625,
+          "over": 547271,
+          "zero_diff": 0
+        },
+        "mlp.1.out": {
+          "size": 1213440,
+          "max_abs": 1.166015625,
+          "over": 325492,
+          "zero_diff": 204
+        },
+        "mlp.2.in": {
+          "size": 1213440,
+          "max_abs": 1.166015625,
+          "over": 325492,
+          "zero_diff": 204
+        },
+        "mlp.2.out": {
+          "size": 849408,
+          "max_abs": 2.4375,
+          "over": 457556,
+          "zero_diff": 0
+        }
+      },
+      "loss_absolute_error": 0.002100229263305664,
+      "gradient_max_abs": 0.00537109375,
+      "gradient_over": 0,
+      "gradient_zero_mask_mismatch": 0
+    },
+    {
+      "index": 1,
+      "activations": {
+        "ln_q.in": {
+          "size": 599040,
+          "max_abs": 4160.0,
+          "over": 462268,
+          "zero_diff": 1001
+        },
+        "ln_q.out": {
+          "size": 599040,
+          "max_abs": 1.859375,
+          "over": 112086,
+          "zero_diff": 0
+        },
+        "mlp.0.in": {
+          "size": 599040,
+          "max_abs": 1.859375,
+          "over": 112086,
+          "zero_diff": 0
+        },
+        "mlp.0.out": {
+          "size": 599040,
+          "max_abs": 1.515625,
+          "over": 310937,
+          "zero_diff": 0
+        },
+        "mlp.1.in": {
+          "size": 599040,
+          "max_abs": 1.515625,
+          "over": 310937,
+          "zero_diff": 0
+        },
+        "mlp.1.out": {
+          "size": 599040,
+          "max_abs": 1.4609375,
+          "over": 180440,
+          "zero_diff": 79
+        },
+        "mlp.2.in": {
+          "size": 599040,
+          "max_abs": 1.4609375,
+          "over": 180440,
+          "zero_diff": 79
+        },
+        "mlp.2.out": {
+          "size": 419328,
+          "max_abs": 2.8125,
+          "over": 243215,
+          "zero_diff": 0
+        }
+      },
+      "loss_absolute_error": 0.006117463111877441,
+      "gradient_max_abs": 0.00518798828125,
+      "gradient_over": 0,
+      "gradient_zero_mask_mismatch": 53810
+    }
+  ],
+  "bf16_calls": 130,
+  "prior_evidence": "align-merger-329232.json",
+  "native_trace_matches_prior": true,
+  "normalization_revision": "King-Wood-Shen/jittor@1272ada35963e1fb048f027f40ff7fd23576f6c4",
+  "error_rule": "abs(candidate - native) > 0.01 + 0.01 * abs(native)"
+}
