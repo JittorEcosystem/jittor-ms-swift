@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 398 | 288 | 110 | 288 | 146 | 11 | 33 |
+| 634 | 399 | 289 | 110 | 288 | 146 | 11 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -1189,6 +1189,10 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 <a id="qwen2-test-vllm-origin-306856"></a>
 
 [Qwen2 direct vLLM server](../support/evidence/cuda-unit-306856.en.md) · Official steps 274249.0 and 306856.0 passed CUDA L1 for model discovery and both request modes. Supplementary steps 327566.0 and 329965.0 matched all 42 selected tokens and log probabilities, with one tie reordered in the top five. Both returned 28622 instead of 28782. The test asserts neither arithmetic accuracy nor cross-backend probability equality.
+
+<a id="qwen2-test-vllm-306867"></a>
+
+[Qwen2 Swift vLLM deployment](../support/evidence/cuda-unit-306867.en.md) · Official steps 274132.0 and 306867.0 passed CUDA L1 for model discovery and both request modes. All 42 selected tokens matched. Log probabilities and top-five order differed. L2 remains unverified. Both returned 28622 instead of 28782. The test asserts neither arithmetic accuracy nor cross-backend probability equality.
 [Qwen2 deployment scores](../support/evidence/deploy-logprobs-274132.json) compare native 274132.0 with Jittor eager 306867.0 using retained logs. All 21 tokens including the end token matched in each mode. Selected log probabilities matched exactly at 6 positions without streaming and 2 with streaming. Maximum absolute differences were 0.031574 and 0.057778 respectively. The ordered top five matched at 19 positions in each mode. Both backends returned 28622 for 123 × 234. The correct result is 28782. The test did not assert arithmetic correctness. Direct server runs 274249.0 and 306856.0 did not print probabilities. Only functional results are credited.
 
 [Relative log probabilities](../support/evidence/deploy-logprob-gaps-306867.json) differed from the first token. In each mode, 19 of 21 positions ruled out a common additive shift followed by FP32 rounding. At position 17 both backends ranked the incorrect digit 6 first and the correct digit 7 third. The logs show different attention and sampling backends, but do not isolate the cause.

@@ -28,3 +28,5 @@ SHA-256
 - overlay/vllm/v1/worker/gpu_worker.py `f8ce441d277fd527fe6f5bb93677c8b14e9f74b1ca684b276e576f7516700545`
 
 [Native control 326428.0](deploy-probabilities-326423.json) used one RTX 4090 on qh06 with eager execution, Triton attention and built-in sampling. Against 306867.0 all 42 selected tokens matched. Identical top-five rankings increased from 38 to 39 and the largest absolute selected log probability difference fell from 0.057778 to 0.056635. The joint change cannot isolate any one operator. After the client finished, the harness terminated the server as in the original test. The server exit code was −15.
+
+Official steps 274132.0 and 306867.0 passed CUDA L1 for model discovery and both request modes. All 42 selected tokens matched. Log probabilities and top-five order differed. L2 remains unverified. Both returned 28622 instead of 28782. The test asserts neither arithmetic accuracy nor cross-backend probability equality.
