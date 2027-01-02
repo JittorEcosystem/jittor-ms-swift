@@ -622,6 +622,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{prefix_label}]({validation}#qwen2-prefix-scores)'
     keye_label = 'Keye video · prefix passed, score L2 failed' if english else 'Keye 视频 · 前缀通过，分数 L2 未通过'
     gemma_audio_label = 'Gemma 3n audio scores' if english else 'Gemma 3n 音频得分'
+    deploy_test_vllm_origin_label = 'Qwen2 direct vLLM server' if english else 'Qwen2 直接启动 vLLM'
+    cuda_cell += f'<br>[{deploy_test_vllm_origin_label}]({validation}#qwen2-test-vllm-origin-306856)'
     glm41_image_label = 'GLM-4.1V image templates' if english else 'GLM-4.1V 图片模板'
     cuda_cell += f'<br>[{glm41_image_label}]({validation}#glm41-image-329914)'
     cuda_cell += f'<br>[{gemma_audio_label}]({validation}#gemma3n-audio-scores)'
@@ -2940,6 +2942,9 @@ def unit_lines(registry,lock,english):
                'The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.'
                if english else '[Qwen2 数据集部署](../support/evidence/dataset-usage-306982.json)两端各完成 1,000 个请求，提示词元总数均为 154,531。'
                '原生 306505.0 生成 29,937 个词元，Jittor 306982.0 生成 29,098 个。日志缺逐条回复，注意力和采样后端也不同。仅计功能证据。'), '']
+    lines += ['', '<a id="qwen2-test-vllm-origin-306856"></a>', '',
+              ('[Qwen2 direct vLLM server](../support/evidence/cuda-unit-306856.en.md) · Official steps 274249.0 and 306856.0 passed CUDA L1 for model discovery and both request modes. Supplementary steps 327566.0 and 329965.0 matched all 42 selected tokens and log probabilities, with one tie reordered in the top five. Both returned 28622 instead of 28782. The test asserts neither arithmetic accuracy nor cross-backend probability equality.'
+               if english else '[Qwen2 直接启动 vLLM](../support/evidence/cuda-unit-306856.md) · 274249.0 与 306856.0 的官方原例通过 CUDA L1。模型发现、普通及流式请求均成功。限定补验 327566.0 与 329965.0 的 42 个所选词元和概率相同，一处前五候选同分换序。 两端均答 28622，正确值为 28782。原例未断言算术或跨端概率一致性。')]
     lines += [('[Qwen2 deployment scores](../support/evidence/deploy-logprobs-274132.json) compare native 274132.0 with Jittor eager 306867.0 using retained logs. All 21 tokens including the end token matched in each mode. Selected log probabilities matched exactly at 6 positions without streaming and 2 with streaming. Maximum absolute differences were 0.031574 and 0.057778 respectively. The ordered top five matched at 19 positions in each mode. Both backends returned 28622 for 123 × 234. The correct result is 28782. The test did not assert arithmetic correctness. Direct server runs 274249.0 and 306856.0 did not print probabilities. Only functional results are credited.' if english else '[Qwen2 部署概率对照](../support/evidence/deploy-logprobs-274132.json)复用原生 274132.0 与 Jittor eager 306867.0 的日志。普通和流式各 21 个词元（含结束符）均相同。所选词元的 logprob 分别有 6 个和 2 个完全一致，最大绝对差分别为 0.031574 和 0.057778。两种请求各有 19 个位置的前五候选顺序一致。两端都将 123 × 234 答成 28622，正确值为 28782。原例未断言算术结果。直接启动服务的 274249.0 和 306856.0 未打印概率。仅登记功能结果。'), '']
     lines += [('[Relative log probabilities](../support/evidence/deploy-logprob-gaps-306867.json) differed from the first token. '
                'In each mode, 19 of 21 positions ruled out a common additive shift followed by FP32 rounding. '

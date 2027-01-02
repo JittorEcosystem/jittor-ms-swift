@@ -1,0 +1,51 @@
+{
+  "runs": [
+    {
+      "step": "327566.0",
+      "cards": 1,
+      "starts": [
+        1,
+        23
+      ],
+      "logprob_max_error": 1.4223174211736023e-06,
+      "logits_sha256": "168fd903010af4a46944770737722c313865f7ce966aacb2275a0c15788a0acf",
+      "receipt_sha256": "abfc5cbd81e222fa9c160035985d77863e22295fb5a2ac2af7bb69f7c50a6a78"
+    },
+    {
+      "step": "329965.0",
+      "cards": 1,
+      "starts": [
+        1,
+        23
+      ],
+      "logprob_max_error": 1.4223174211736023e-06,
+      "logits_sha256": "168fd903010af4a46944770737722c313865f7ce966aacb2275a0c15788a0acf",
+      "receipt_sha256": "c49e89ad5b3af1b5528b0e96e3b337869454d4bcc43df742f0b21c2b9a3455ff"
+    }
+  ],
+  "metrics": {
+    "selected_equal": 42,
+    "score_equal": 42,
+    "max_score_delta": 0.0,
+    "mean_score_delta": 0.0,
+    "top5_order_equal": 41,
+    "full_rows_equal": 41,
+    "logits_changed": 0,
+    "logits_over": 0,
+    "logits_max_abs": 0.0,
+    "selected_over": 0
+  },
+  "scope": "Supplementary scores only",
+  "per_mode": 21,
+  "vocabulary": 152064,
+  "top5_sets_with_scores_equal": 42,
+  "tied_positions_1_based": [
+    3
+  ],
+  "gpu_per_step": "1 x RTX 4090",
+  "candidate_listener_and_model_verified": true,
+  "candidate_server_exit": 0,
+  "candidate_fallback": 0,
+  "candidate_parameters": 7615616512,
+  "runtime_bridge_sha256": "f302a5b55e7b8799903b0c5f9f122d0dc0a3502a430a7a80e282d0cb28d3a06c"
+}
