@@ -519,7 +519,8 @@ def support(registry,titles,lock,english):
                else f"完整验收合计 {complete}/{accepted['collected']} 项")
     cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (overall, host_label, unit, levels))
     host_cases = [r for r in registry['unit_tests']['additional_host_l1']
-                  if r['nodeid'] != 'tests/general/test_dataset.py::test_dataset_info']
+                  if r['nodeid'] not in {'tests/general/test_dataset.py::test_dataset_info',
+                                         'tests/general/test_model.py::test_modelscope_hub'}]
     for row in host_cases[:1]:
         name = row['nodeid'].split('::')[-1]
         label = 'Host L1 passed' if english else '主机 L1 通过'
@@ -1231,6 +1232,11 @@ def accepted_unit_totals(lock):
             or hashlib.sha256(host_source.read_bytes()).hexdigest()
             != '1ab67b752b2d9ceb4b2b6437b84db39c84271b3fd4113f7c7f717e66a1fa39cf'):
         raise ValueError('Review the host dataset loading receipts')
+    hub_source = ROOT / 'upstream/snapshot/tests/general/test_model.py'
+    if ('tests/general/test_model.py::test_modelscope_hub' not in data['groups']['B']['cpu_host']
+            or hashlib.sha256(hub_source.read_bytes()).hexdigest()
+            != '8d3554febad9553322f491b7d8243c6cb5773811bbb61f3d8b65a9b5eaf6a8b7'):
+        raise ValueError('Review the host ModelScope processor receipts')
     verify_realworldqa(lock, data)
     verify_dataset_deployment(data)
     verify_lmdeploy_dataset(lock, data)
@@ -2617,6 +2623,9 @@ def unit_lines(registry,lock,english):
         if 'native_junit_sha256' in row:
             label = ('Host L1 passed on both backends. Output comparison pending.' if english
                      else '主机 L1 两端均通过，尚未逐条比对输出。')
+        if row['nodeid'] == 'tests/general/test_model.py::test_modelscope_hub':
+            label = ('Both backends loaded the processor. Host functional case accepted. No CUDA credit.' if english
+                     else '两端均成功加载处理器，计入主机功能验收。不计入 CUDA。')
         if row['nodeid'] == 'tests/general/test_dataset.py::test_dataset_info':
             label = ('Host functional case accepted on both sides. No row equivalence or CUDA claim.' if english
                      else '两端均通过原例，计入主机功能验收。未验证逐行等价，不计入 CUDA。')

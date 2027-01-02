@@ -115,7 +115,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
         rm_file = 'cuda-unit-319199.en.md' if english else 'cuda-unit-319199.md'
         assert first.count(f'(../support/evidence/{rm_file})') == 2
-        assert f'| 634 | 392 | 283 | 109 | {l1} | 146 | 11 | 33 |' in summary
+        assert f'| 634 | 393 | 283 | 110 | {l1} | 146 | 11 | 33 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -126,10 +126,11 @@ def test_official_unit_counts_do_not_include_example_configurations():
         unit_row = next(line for line in matrix.splitlines() if '](testing' in line and line.startswith('| ['))
         _, task_cell, cuda_cell, *_ = unit_row.split('|')
         assert 'CPU /' not in task_cell
-        assert ('CPU / host fully accepted: 109' if english else 'CPU / 主机完整验收 109 项') in cuda_cell
+        assert ('CPU / host fully accepted: 110' if english else 'CPU / 主机完整验收 110 项') in cuda_cell
         assert '#host-test_deepseek_v4_flash_thinking' in cuda_cell
-        assert ('18 additional cases' if english else '18 项（另列）') in cuda_cell
+        assert ('17 additional cases' if english else '17 项（另列）') in cuda_cell
         assert ('Host functional case accepted' if english else '计入主机功能验收') in first
+        assert ('Both backends loaded the processor' if english else '两端均成功加载处理器') in first
         assert 'host-template-batch-1225' in first
         assert 'test_deepseek_v4_flash_thinking' in first
         assert 'test_preserve_thinking' in first
@@ -180,7 +181,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
             assert first.count(f'`{left}` → `{right}`') == 1
         assert '283/634' in cuda_cell
         assert f'L1 {l1} · L2 146 · L3 11 · L4 33' in cuda_cell
-        assert '392/634' in cuda_cell
+        assert '393/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell

@@ -1,6 +1,6 @@
 # ModelScope Hub · CPU L1
 
-The unmodified upstream function loaded the local Qwen2.5-Math-1.5B-Instruct processor with model weights disabled. The native function completed. Jittor passed pytest setup, call and teardown. Neither execution compared returned values. No CUDA or full acceptance credit.
+The unmodified upstream function loaded the local Qwen2.5-Math-1.5B-Instruct processor with model weights disabled. The native function completed. Jittor passed pytest setup, call and teardown. The upstream function calls `get_model_processor` and unpacks its result without asserting numerical or content equality. Both sides completed the original case, which counts toward host functional acceptance. The returned objects were not compared. No CUDA credit.
 
 [test_model.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_model.py) · SHA256 `8d3554febad9553322f491b7d8243c6cb5773811bbb61f3d8b65a9b5eaf6a8b7`
 

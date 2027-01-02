@@ -106,6 +106,7 @@
         "tests/general/test_dataset.py::test_dataset_info",
         "tests/general/test_gemma3_template.py::TestGemma3VisionTemplate::test_text_only_encode_has_token_type_ids",
         "tests/general/test_model.py::TestMolmo2Registration::test_registration",
+        "tests/general/test_model.py::test_modelscope_hub",
         "tests/general/test_optional_template_dependencies.py::TestOptionalTemplateDependencies::test_template_import_without_qwen_vl_utils",
         "tests/general/test_sampler_engine_kwargs.py::test_duplicate_torch_dtype_would_raise",
         "tests/general/test_sampler_engine_kwargs.py::test_engine_kwargs_passthrough",
