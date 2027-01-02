@@ -1,0 +1,146 @@
+{
+  "scope": "reduce_segments replay only",
+  "step": "329859.0",
+  "gpu": "1 x RTX 4090",
+  "node": "qh04",
+  "elements_per_case": 3584,
+  "metric": "count of BF16 elements differing from native or prior candidate",
+  "offline": {
+    "name": "reduce_segments",
+    "triton": "3.7.1",
+    "arch": "sm89",
+    "steps": [
+      "327871.0",
+      "327871.1"
+    ],
+    "native_compiler_matches": [
+      "ttir",
+      "ttgir",
+      "ptx",
+      "cubin"
+    ],
+    "candidate_matches_after_source_path_normalization": {
+      "000": [],
+      "001": [],
+      "010": [],
+      "011": [],
+      "100": [],
+      "101": [],
+      "110": [],
+      "111": [
+        "ttir",
+        "ttgir",
+        "cubin"
+      ]
+    },
+    "native_body_equals_candidate_000": true,
+    "bit_order": [
+      "runtime num_seqs",
+      "i32 strides",
+      "empty specialization attributes"
+    ],
+    "ptx_instruction_counts": {
+      "000": {
+        "div.full.f32": 4,
+        "ex2.approx.f32": 5,
+        "fma.rn.f32": 13,
+        "add.f32": 11
+      },
+      "001": {
+        "div.full.f32": 1,
+        "ex2.approx.f32": 17,
+        "fma.rn.f32": 16,
+        "add.f32": 3
+      },
+      "010": {
+        "div.full.f32": 4,
+        "ex2.approx.f32": 5,
+        "fma.rn.f32": 13,
+        "add.f32": 11
+      },
+      "011": {
+        "div.full.f32": 1,
+        "ex2.approx.f32": 17,
+        "fma.rn.f32": 16,
+        "add.f32": 3
+      },
+      "100": {
+        "div.full.f32": 4,
+        "ex2.approx.f32": 5,
+        "fma.rn.f32": 13,
+        "add.f32": 11
+      },
+      "101": {
+        "div.full.f32": 1,
+        "ex2.approx.f32": 17,
+        "fma.rn.f32": 16,
+        "add.f32": 3
+      },
+      "110": {
+        "div.full.f32": 4,
+        "ex2.approx.f32": 5,
+        "fma.rn.f32": 13,
+        "add.f32": 11
+      },
+      "111": {
+        "div.full.f32": 1,
+        "ex2.approx.f32": 17,
+        "fma.rn.f32": 16,
+        "add.f32": 3
+      }
+    }
+  },
+  "replay": {
+    "kv-10-2": {
+      "native": 0,
+      "prior": 1
+    },
+    "kv-10-16": {
+      "native": 0,
+      "prior": 1
+    },
+    "kv-29-1": {
+      "native": 0,
+      "prior": 1
+    },
+    "compilation": [
+      {
+        "signature": {
+          "output_ptr": "*bf16",
+          "segm_output_ptr": "*fp32",
+          "segm_max_ptr": "*fp32",
+          "segm_expsum_ptr": "*fp32",
+          "seq_lens_ptr": "*i32",
+          "num_seqs": "i32",
+          "num_query_heads": "constexpr",
+          "out_scale_inv": "fp32",
+          "output_stride_0": "i32",
+          "output_stride_1": "i32",
+          "block_table_stride": "i32",
+          "TILE_SIZE": "constexpr",
+          "HEAD_SIZE": "constexpr",
+          "HEAD_SIZE_PADDED": "constexpr",
+          "query_start_len_ptr": "*i32",
+          "BLOCK_Q": "constexpr",
+          "NUM_SEGMENTS_PER_SEQ": "constexpr",
+          "USE_FP8": "constexpr",
+          "FP8_MIN": "constexpr",
+          "FP8_MAX": "constexpr"
+        },
+        "aligned": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          8,
+          9,
+          14
+        ]
+      }
+    ],
+    "fallback": 0,
+    "ptx_body": "2dca4f0136bcdb8093b5b7233fa7f9d33f8fba8e95f4422c4831156cf2fca4bf",
+    "matches_offline": true
+  }
+}
