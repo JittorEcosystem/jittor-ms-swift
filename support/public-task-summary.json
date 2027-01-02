@@ -755,6 +755,10 @@
         "evidence": "support/evidence/cuda-unit-327488.md"
       },
       {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_step3_vl",
+        "evidence": "support/evidence/cuda-unit-328676.md"
+      },
+      {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_ovis1_6",
         "evidence": "support/evidence/cuda-unit-327207.md"
       },

@@ -2198,6 +2198,8 @@ def unit_lines(registry,lock,english):
                'All four replies matched across both templates and backends. The 27B text test remains open.'
                if english else '[MedGemma 4B 替代](../support/evidence/medgemma-4b-327205.md) · '
                '两端两套模板的四份回复一致。27B 文本原例仍待验收。'), '']
+    lines += [('[Step3-VL-10B](../support/evidence/cuda-unit-328676.en.md) · Native 328375.0 and Jittor 328676.0 produced identical 128-token descriptions with both templates after BF16 loading was corrected. L1 only.'
+               if english else '[Step3-VL-10B](../support/evidence/cuda-unit-328676.md) · 修正 BF16 加载后，原生 328375.0 与 Jittor 328676.0 的两套模板均生成相同的 128 词元描述。仅计 L1。'), '']
     lines += [('[Llama 3.2 Vision 11B](../support/evidence/cuda-unit-327488.en.md) · '
                'Native 327454.0 and Jittor 327488.0 returned the same kitten description with Swift and Jinja. '
                'The first-turn greetings differed across backends. L1 only.'

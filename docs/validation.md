@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 390 | 282 | 108 | 286 | 146 | 11 | 33 |
+| 634 | 391 | 283 | 108 | 287 | 146 | 11 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -443,6 +443,8 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 
 [MedGemma 4B 替代](../support/evidence/medgemma-4b-327205.md) · 两端两套模板的四份回复一致。27B 文本原例仍待验收。
 
+[Step3-VL-10B](../support/evidence/cuda-unit-328676.md) · 修正 BF16 加载后，原生 328375.0 与 Jittor 328676.0 的两套模板均生成相同的 128 词元描述。仅计 L1。
+
 [Llama 3.2 Vision 11B](../support/evidence/cuda-unit-327488.md) · 原生 327454.0 与 Jittor 327488.0 的 Swift 和 Jinja 图像回复均为“这是一只小猫。”。首轮问候措辞跨端有差异。仅计 L1。
 
 [Ovis 1.6 Gemma2](../support/evidence/cuda-unit-327207.md) · 两端各自的 Swift 和 Jinja 回答一致。带图回答原生 318115.0 生成 49 个词元，Jittor 327207.0 生成 44 个。仅计 L1。
@@ -665,7 +667,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 286 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 287 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -929,6 +931,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_vision.py::test_ui_tars` · [复核证据](../support/evidence/f-astra3-ui-tars-profile-20261218.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_ocr` · [复核证据](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md)
 - `tests/test_align/test_template/test_vision.py::test_llama_vision` · [复核证据](../support/evidence/cuda-unit-327488.md)
+- `tests/test_align/test_template/test_vision.py::test_step3_vl` · [复核证据](../support/evidence/cuda-unit-328676.md)
 - `tests/test_align/test_template/test_vision.py::test_ovis1_6` · [复核证据](../support/evidence/cuda-unit-327207.md)
 - `tests/test_align/test_template/test_vision.py::test_ovis2` · [复核证据](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md)
 - `tests/test_align/test_template/test_vision.py::test_dots_ocr` · [复核证据](../support/evidence/f-astra3-dots-ocr-profile-20261218.md)
@@ -1319,7 +1322,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 286, L2 146, L3 11, L4 33; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 287, L2 146, L3 11, L4 33; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

@@ -1,0 +1,107 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_step3_vl",
+  "level": "CUDA L1",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "runs": [
+    {
+      "role": "native",
+      "model": "stepfun-ai/Step3-VL-10B",
+      "node": "test_step3_vl",
+      "pytest": 0,
+      "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+      "entry": "0ac953c47081baafdc0cf816c48549a8910a7b23fd67e2d62ec7b8cc65b69504",
+      "device": "NVIDIA GeForce RTX 4090",
+      "seconds": 18.191759841516614,
+      "calls": 2,
+      "step": "328375.0",
+      "jittor_loaded": false,
+      "gpus": 1,
+      "status": "COMPLETED",
+      "placement": {
+        "count": 10171750144,
+        "devices": [
+          "cuda:0"
+        ],
+        "dtypes": [
+          "torch.bfloat16"
+        ],
+        "template": "step3_vl",
+        "model_type": "step3_vl"
+      },
+      "junit_sha256": "26fa7bdf3c1875508c08052c7d4846e9d621fbafa8b24e215497364784a262e1",
+      "log_sha256": "2ca8de6b13ea2984786c46d0457efea23b47544ab3318c0b2354bb0cec31676a"
+    },
+    {
+      "role": "candidate",
+      "model": "stepfun-ai/Step3-VL-10B",
+      "node": "test_step3_vl",
+      "pytest": 0,
+      "source": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+      "entry": "0ac953c47081baafdc0cf816c48549a8910a7b23fd67e2d62ec7b8cc65b69504",
+      "device": "NVIDIA GeForce RTX 4090",
+      "seconds": 609.6046184394509,
+      "calls": 2,
+      "step": "328676.0",
+      "fallback": 0,
+      "cuda": true,
+      "libtorch": false,
+      "gpus": 1,
+      "status": "COMPLETED",
+      "placement": {
+        "count": 10171750144,
+        "devices": [
+          "cuda:0"
+        ],
+        "dtypes": [
+          "torch.bfloat16"
+        ],
+        "template": "step3_vl",
+        "model_type": "step3_vl"
+      },
+      "junit_sha256": "f3aa610f28c01f640e9588d09619ff9f5a8f8ff1ad45432c668753ba730f5fb7",
+      "log_sha256": "fc7280724da17e73bcc2ca4d5632b81fe37492a578a5db59e0031c9f1c55e412"
+    }
+  ],
+  "transformers": "4.57.6",
+  "jittor": "2.0.2",
+  "image_sha256": "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2",
+  "manifest_sha256": "98436173ce07515d7d3e64f5fdde332f17d0e97a42e03afe3463f86c50abdf73",
+  "files": 21,
+  "bytes": 20359683165,
+  "template_backends": [
+    "swift",
+    "jinja"
+  ],
+  "prompt_tokens": 1182,
+  "temperature": 0,
+  "repetition_penalty": 1,
+  "max_tokens": 128,
+  "steps_each": 128,
+  "reply_sha256": "1d3237c10c607b8c311a08e99dbd7d23200f16a0b7c78aa9ec79c0dbc55cb06c",
+  "comparison": {
+    "swift_jinja": {
+      "first_diff_logits": 0,
+      "first_max": 0.0,
+      "first_argmax_change": null,
+      "same_length": true
+    },
+    "swift_native": {
+      "first_diff_logits": 113015,
+      "first_max": 0.25,
+      "first_argmax_change": null,
+      "same_length": true
+    },
+    "jinja_native": {
+      "first_diff_logits": 113015,
+      "first_max": 0.25,
+      "first_argmax_change": null,
+      "same_length": true
+    },
+    "same_replies": true
+  },
+  "weights": 1066,
+  "corrected_visual_layer_scales": 94,
+  "independent_rope_buffers": 47,
+  "load_trace_sha256": "3444d0f2169057a46718d8e134062ef6698b80a409a86ac9f11efbd4231ad93a",
+  "precision_adapter_sha256": "ff27ce10da501e34959b986cb3433b948f2d2dd2e10e923e12a1e915ecbc257c"
+}
