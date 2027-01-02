@@ -1,0 +1,540 @@
+{
+  "official_credit": false,
+  "model": "Qwen/Qwen2-7B-Instruct",
+  "dataset": "AI-ModelScope/alpaca-gpt4-data-zh#1000",
+  "device": "RTX 4090",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "steps": {
+    "328759.0": {
+      "job_state": "COMPLETED",
+      "step_state": "COMPLETED",
+      "exit": "0:0",
+      "elapsed": "00:05:49",
+      "host": "cscg-qh06",
+      "gpus": 4,
+      "launcher_sha256": "f2186e79c6d2c9c00210dfef4b14844e55a5aabd4a4c2244ab1ce86e9ee198bc",
+      "step_sha256": "3cdbad10f446b06bffe802c3ee746eed2981459a251fb87e46d4ddaa08d92fd9",
+      "ranks": [
+        {
+          "rank": 0,
+          "devices": [
+            "cuda:0",
+            "cuda:2"
+          ],
+          "responses_recorded": 500,
+          "sha256": "35eea8ef31a83a6b344bba0b42aff6b4cd06bbf6421654cacd971b6bfda2f340"
+        },
+        {
+          "rank": 1,
+          "devices": [
+            "cuda:1",
+            "cuda:3"
+          ],
+          "responses_recorded": 500,
+          "sha256": "2243e6a24fbfdb51eb7613cf1c027d918b02eafdfb17888bdf1edd68ef932021"
+        }
+      ],
+      "prompt_label_pairs_equal_to_329689": 1000,
+      "backend": "native",
+      "node": "tests/infer/test_main.py::test_dataset_mp_ddp",
+      "max_batch_size": 64
+    },
+    "329538.0": {
+      "job_state": "FAILED",
+      "step_state": "FAILED",
+      "exit": "1:0",
+      "elapsed": "00:04:52",
+      "host": "cscg-qh06",
+      "gpus": 4,
+      "launcher_sha256": "d17a7bb0a3d9bfb4623f4b6fb157f4e16667ae992874f9368b2d817fa13fc47f",
+      "step_sha256": "f2c8144383997d61b88079f0872742aaf45bdd5d780b23a3adb3c3694ef17799",
+      "ranks": [
+        {
+          "rank": 0,
+          "devices": [
+            "cuda:0",
+            "cuda:2"
+          ],
+          "responses_recorded": 0,
+          "sha256": "bb24308541c0b588ca4f17cc7192cc54ecce9dc1bdc4cfcfb03459db96982980"
+        },
+        {
+          "rank": 1,
+          "devices": [
+            "cuda:1",
+            "cuda:3"
+          ],
+          "responses_recorded": 0,
+          "sha256": "a8bec2205052ccbe2518b6267f21b39ad650097c6b75bfbbcd80b7104a298282"
+        }
+      ],
+      "backend": "jittor",
+      "node": "tests/infer/test_main.py::test_dataset_mp_ddp",
+      "max_batch_size": 64,
+      "error": "Cross-device indexed write during rotary embedding concatenation"
+    },
+    "329265.0": {
+      "job_state": "FAILED",
+      "step_state": "FAILED",
+      "exit": "1:0",
+      "elapsed": "00:04:46",
+      "host": "cscg-qh06",
+      "gpus": 4,
+      "launcher_sha256": "6d50a2d1dced74baae005983de11b8e6217e93404006a632b03b2d9d7df67f56",
+      "step_sha256": "918ff0a3ea0d4f5847cb84248d5a22bca1a2905d875d6001574ce99e0373ea42",
+      "ranks": [
+        {
+          "rank": 0,
+          "devices": [
+            "cuda:0"
+          ],
+          "responses_recorded": 250,
+          "sha256": "829a026949b900cdca07bb5a089fcc0fa4716afb090944fe7570fd1847360a59"
+        },
+        {
+          "rank": 1,
+          "devices": [
+            "cuda:1"
+          ],
+          "responses_recorded": 0,
+          "sha256": "12116a499317009166f2ffba9a3053dda5f72bd4bc6bf313365e7c74b5ea82c7"
+        },
+        {
+          "rank": 2,
+          "devices": [
+            "cuda:2"
+          ],
+          "responses_recorded": 250,
+          "sha256": "50239e4f671b3e8557389517aefa90c520f55de6a3fbe69d2950664412199ae7"
+        },
+        {
+          "rank": 3,
+          "devices": [
+            "cuda:3"
+          ],
+          "responses_recorded": 250,
+          "sha256": "9beb1f53f150942f48edf393bcb1b5cc8880afe399f5c881495d1891eac5adce"
+        }
+      ],
+      "backend": "native",
+      "node": "tests/infer/test_main.py::test_dataset_ddp",
+      "max_batch_size": 64,
+      "oom_rank": 1,
+      "requested_MiB": 842,
+      "free_MiB": 833.69
+    },
+    "329651.0": {
+      "job_state": "TIMEOUT",
+      "step_state": "CANCELLED",
+      "exit": "0:15",
+      "elapsed": "01:00:42",
+      "host": "cscg-qh06",
+      "gpus": 4,
+      "launcher_sha256": "7574f8d85eec654b3b369bbb3a637624ad4801c5f95cc40e2b809de623111319",
+      "step_sha256": "efe4de6fba3ca9f0e6c7e223d10ed989c5016b98d78f05d7b8934207719b5cf4",
+      "ranks": [
+        {
+          "rank": 0,
+          "devices": [
+            "cuda:0",
+            "cuda:2"
+          ],
+          "responses_recorded": 0,
+          "sha256": "bb24308541c0b588ca4f17cc7192cc54ecce9dc1bdc4cfcfb03459db96982980"
+        },
+        {
+          "rank": 1,
+          "devices": [
+            "cuda:1",
+            "cuda:3"
+          ],
+          "responses_recorded": 0,
+          "sha256": "a8bec2205052ccbe2518b6267f21b39ad650097c6b75bfbbcd80b7104a298282"
+        }
+      ],
+      "backend": "jittor",
+      "node": "tests/infer/test_main.py::test_dataset_mp_ddp",
+      "max_batch_size": 64
+    },
+    "329689.0": {
+      "job_state": "COMPLETED",
+      "step_state": "COMPLETED",
+      "exit": "0:0",
+      "elapsed": "00:04:04",
+      "host": "cscg-qh17",
+      "gpus": 4,
+      "launcher_sha256": "8ddb739269194eadd00986d5eec5dd48a5adde5f5b867d845823c722b4b15359",
+      "step_sha256": "53f60799382f1274f3b55eb9e89d1d9d1b82db049152d647c282816bc818d0b4",
+      "ranks": [
+        {
+          "rank": 0,
+          "devices": [
+            "cuda:0"
+          ],
+          "responses_recorded": 250,
+          "sha256": "8e13d9b5188a0fbcba82e364262be56cf490c7466f21401aac5d72d3b04c6c9e"
+        },
+        {
+          "rank": 1,
+          "devices": [
+            "cuda:1"
+          ],
+          "responses_recorded": 250,
+          "sha256": "d0d7b72e4f16d63eb36591eaebece72babfb1777152bd3b1b9a96b322f8860d2"
+        },
+        {
+          "rank": 2,
+          "devices": [
+            "cuda:2"
+          ],
+          "responses_recorded": 250,
+          "sha256": "c17e931e7990e13620dc38b8af2c6af0202ee3f3d5112350e5f50a18dbe21d68"
+        },
+        {
+          "rank": 3,
+          "devices": [
+            "cuda:3"
+          ],
+          "responses_recorded": 250,
+          "sha256": "3d729b936b72dee2c9e19e4d35458d6d6bac64b58690d4d25a526d5854db3f97"
+        }
+      ],
+      "scoped_source_sha256": "3e91c4ab7d9390e2a3d84f0fab15e77aecf6f317823177450a97e3beec16b590",
+      "original_source_sha256": "cf2fcc9ab7ffc3a0ee4fb08f8f3f84bc440731869ca07c8b8435f7a6f8933202",
+      "utilization": {
+        "cards": [
+          {
+            "n": 81,
+            "mean_gpu_pct": 87.296,
+            "nonzero": 75,
+            "peak_mib": 16274
+          },
+          {
+            "n": 81,
+            "mean_gpu_pct": 88.519,
+            "nonzero": 76,
+            "peak_mib": 16152
+          },
+          {
+            "n": 81,
+            "mean_gpu_pct": 88.049,
+            "nonzero": 76,
+            "peak_mib": 16232
+          },
+          {
+            "n": 81,
+            "mean_gpu_pct": 88.173,
+            "nonzero": 76,
+            "peak_mib": 16190
+          }
+        ],
+        "gpu_csv_sha256": "21ca1a0e8b69c29d44831c7e72ec871d58a30805c4e00f4fac666f0eab06c1b7",
+        "responses": [
+          250,
+          250,
+          250,
+          250
+        ]
+      },
+      "backend": "native",
+      "node": "tests/infer/test_main.py::test_dataset_ddp",
+      "max_batch_size": 16
+    },
+    "329734.0": {
+      "job_state": "TIMEOUT",
+      "step_state": "CANCELLED",
+      "exit": "0:15",
+      "elapsed": "01:30:05",
+      "host": "cscg-qh17",
+      "gpus": 4,
+      "launcher_sha256": "597578b1fea77ae3fe8102dd2d68c0debe802e531a3713fd1244f571d501257c",
+      "step_sha256": "a9eba24b8b67fc09208af1ee9409d2a97746e67ef10af352ebaa6e38590adc61",
+      "ranks": [
+        {
+          "rank": 0,
+          "devices": [
+            "cuda:0"
+          ],
+          "responses_recorded": 0,
+          "sha256": "36173ff3d5041c7c8b17335975566660b220f687253fcc7f807fb8a1ddf361dc"
+        },
+        {
+          "rank": 1,
+          "devices": [
+            "cuda:1"
+          ],
+          "responses_recorded": 0,
+          "sha256": "12116a499317009166f2ffba9a3053dda5f72bd4bc6bf313365e7c74b5ea82c7"
+        },
+        {
+          "rank": 2,
+          "devices": [
+            "cuda:2"
+          ],
+          "responses_recorded": 0,
+          "sha256": "0b13571b4814dc7432d78c7558c1fb658d77ae435f10a9d378ee60ea177e36fa"
+        },
+        {
+          "rank": 3,
+          "devices": [
+            "cuda:3"
+          ],
+          "responses_recorded": 0,
+          "sha256": "922fa8ac7dc7fa1ba51ff93b130fd9a75fbba1218be9732b79a4dd424d6f6b90"
+        }
+      ],
+      "utilization": {
+        "cards": [
+          {
+            "n": 1801,
+            "mean_gpu_pct": 0.428,
+            "nonzero": 20,
+            "peak_mib": 17757
+          },
+          {
+            "n": 1801,
+            "mean_gpu_pct": 0.318,
+            "nonzero": 17,
+            "peak_mib": 17398
+          },
+          {
+            "n": 1801,
+            "mean_gpu_pct": 0.445,
+            "nonzero": 22,
+            "peak_mib": 17310
+          },
+          {
+            "n": 1801,
+            "mean_gpu_pct": 0.282,
+            "nonzero": 18,
+            "peak_mib": 17310
+          }
+        ],
+        "gpu_csv_sha256": "51dbec8f197ff68574aaf0976cc193b5d25f6a0cacdfeb65b5cf754a3b024f9a",
+        "responses": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tqdm": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ],
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ]
+      },
+      "backend": "jittor",
+      "node": "tests/infer/test_main.py::test_dataset_ddp",
+      "max_batch_size": 16
+    },
+    "330269.0": {
+      "job_state": "TIMEOUT",
+      "step_state": "CANCELLED",
+      "exit": "0:15",
+      "elapsed": "00:20:18",
+      "host": "cscg-qh09",
+      "gpus": 1,
+      "launcher_sha256": "d41112a4fe2e7016e55ab34742befb6343c0d77a6db771ad69793b1e391c7381",
+      "step_sha256": "c23719bbf0321d1ee40aabe5ce73fcf6cd3b9a61baf88d1cc12488f0a16e5f28",
+      "backend": "jittor",
+      "node": "tests/infer/test_main.py::test_dataset_ddp",
+      "max_batch_size": 16
+    }
+  },
+  "diagnostic": {
+    "step": "330269.0",
+    "diagnostic_only": true,
+    "matched": 16,
+    "prefill_host_s": 148.03716,
+    "forward_calls": 34,
+    "returned": 34,
+    "first_intervals_s": [
+      299.7806,
+      62.6743,
+      14.614
+    ],
+    "later_intervals_s": [
+      10.7599,
+      10.7834,
+      10.8316,
+      10.853,
+      10.9101,
+      10.9204,
+      10.9221,
+      10.9836,
+      11.0282,
+      11.0931,
+      11.1225,
+      11.1573,
+      11.1901,
+      11.2795,
+      11.2981,
+      11.3434,
+      11.4036,
+      11.4485,
+      11.4849,
+      11.5003,
+      11.5483,
+      11.5533,
+      11.5967,
+      20.6004,
+      11.686,
+      11.7012,
+      11.7887,
+      11.8222,
+      11.8785,
+      11.9496
+    ],
+    "median_later_s": 11.32075,
+    "median_decode_host_s": 0.02111,
+    "so_first_last": [
+      0,
+      240
+    ],
+    "stack_samples": [
+      [
+        "attention.py:78 _exactly_causal",
+        "attention.py:100 causal_mask_rewrite",
+        "attention.py:352 scaled_dot_product_attention",
+        "sdpa_attention.py:93 sdpa_attention_forward",
+        "modeling_qwen2.py:231 forward",
+        "module_methods.py:247 _dispatch_module_call",
+        "module_methods.py:290 _call",
+        "module.py:249 __call__"
+      ],
+      [
+        "matrix.py:170 _cublas_batched_matmul",
+        "matrix.py:564 _matmul_kernel_dispatch",
+        "matrix.py:718 matmul",
+        "attention.py:594 _composite",
+        "attention.py:515 _composite",
+        "attention.py:451 scaled_dot_product_attention",
+        "attention.py:391 scaled_dot_product_attention",
+        "sdpa_attention.py:93 sdpa_attention_forward"
+      ],
+      [
+        "sorting.py:327 topk",
+        "random.py:226 multinomial",
+        "factories.py:685 _global_random_adapter",
+        "factories.py:690 _random_adapter",
+        "factories.py:107 _invoke_factory",
+        "factories.py:140 multinomial",
+        "utils.py:2900 _sample",
+        "utils.py:2645 generate"
+      ],
+      [
+        "sorting.py:327 topk",
+        "random.py:226 multinomial",
+        "factories.py:685 _global_random_adapter",
+        "factories.py:690 _random_adapter",
+        "factories.py:107 _invoke_factory",
+        "factories.py:140 multinomial",
+        "utils.py:2900 _sample",
+        "utils.py:2645 generate"
+      ],
+      [
+        "method_api.py:990 _var_numpy",
+        "method_api.py:2202 _api_tolist",
+        "generic.py:335 <lambda>",
+        "generic.py:343 to_py_obj",
+        "tokenization_utils_base.py:2893 decode",
+        "tokenization_utils_base.py:2942 batch_decode",
+        "utils.py:45 __call__",
+        "stopping_criteria.py:610 __call__"
+      ],
+      [
+        "method_api.py:990 _var_numpy",
+        "method_api.py:2202 _api_tolist",
+        "generic.py:335 <lambda>",
+        "generic.py:343 to_py_obj",
+        "tokenization_utils_base.py:2893 decode",
+        "tokenization_utils_base.py:2942 batch_decode",
+        "utils.py:45 __call__",
+        "stopping_criteria.py:610 __call__"
+      ],
+      [
+        "ordering.py:26 topk",
+        "logits_process.py:593 __call__",
+        "logits_process.py:96 __call__",
+        "utils.py:2874 _sample",
+        "utils.py:2645 generate",
+        "grad.py:34 wrapped",
+        "base.py:817 generate",
+        "transformers_engine.py:419 _infer_full"
+      ],
+      [
+        "method_api.py:990 _var_numpy",
+        "method_api.py:2202 _api_tolist",
+        "generic.py:335 <lambda>",
+        "generic.py:343 to_py_obj",
+        "tokenization_utils_base.py:2893 decode",
+        "tokenization_utils_base.py:2942 batch_decode",
+        "utils.py:45 __call__",
+        "stopping_criteria.py:610 __call__"
+      ],
+      [
+        "ordering.py:26 topk",
+        "logits_process.py:593 __call__",
+        "logits_process.py:96 __call__",
+        "utils.py:2874 _sample",
+        "utils.py:2645 generate",
+        "grad.py:34 wrapped",
+        "base.py:817 generate",
+        "transformers_engine.py:419 _infer_full"
+      ],
+      [
+        "method_api.py:990 _var_numpy",
+        "method_api.py:2202 _api_tolist",
+        "generic.py:335 <lambda>",
+        "generic.py:343 to_py_obj",
+        "tokenization_utils_base.py:2893 decode",
+        "tokenization_utils_base.py:2942 batch_decode",
+        "utils.py:45 __call__",
+        "stopping_criteria.py:610 __call__"
+      ],
+      [
+        "method_api.py:990 _var_numpy",
+        "method_api.py:2202 _api_tolist",
+        "generic.py:335 <lambda>",
+        "generic.py:343 to_py_obj",
+        "tokenization_utils_base.py:2893 decode",
+        "tokenization_utils_base.py:2942 batch_decode",
+        "utils.py:45 __call__",
+        "stopping_criteria.py:610 __call__"
+      ],
+      [
+        "var.py:1798 to_bool",
+        "utils.py:2671 _has_unfinished_sequences",
+        "utils.py:2852 _sample",
+        "utils.py:2645 generate",
+        "grad.py:34 wrapped",
+        "base.py:817 generate",
+        "transformers_engine.py:419 _infer_full",
+        "transformers_engine.py:568 _infer"
+      ]
+    ],
+    "hashes": {
+      "progress.jsonl": "8d8f1047670aaa7ba15c2b5b1b7f108dfdfcd86ea860473790763c766035fe05",
+      "step": "c23719bbf0321d1ee40aabe5ce73fcf6cd3b9a61baf88d1cc12488f0a16e5f28",
+      "cache.log": "57f0b9237cef9221a31bc37098ef0db2642615b9a4158e06856f93e410dcf8c3",
+      "stacks.log": "86c407211c5f26b17ead1a335883dc0373a6aeabfb72fc2229572e700e717286",
+      "launcher.log": "d41112a4fe2e7016e55ab34742befb6343c0d77a6db771ad69793b1e391c7381",
+      "gpu.csv": "f3337ba7fa0c8b47ce83154557a4f3ad3183533c99e99ffc88016927f71f12a2",
+      "devices": "52f92d2525c2d5809a6456099fe5475fad2c4a7e452821786c58662077cf20ae"
+    },
+    "scope": "One GPU and the first 16 examples of native rank zero only. Host call times exclude deferred CUDA work. Cache counts include all shared objects, not just generated operators.",
+    "so_last_255s": [
+      172,
+      240
+    ]
+  }
+}

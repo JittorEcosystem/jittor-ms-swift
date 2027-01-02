@@ -1193,6 +1193,8 @@ The unchanged original passes at251668.3:100 meaningful materialized replies,339
 
 [Qwen2 dataset deployment](../support/evidence/dataset-usage-306982.json) served 1,000 requests per run. Both reported 154,531 prompt tokens. Native 306505.0 reported 29,937 generated tokens and Jittor 306982.0 reported 29,098. The logs lack per-request answers. Attention and sampling backends differed. Functional evidence only.
 
+[Qwen2-7B distributed inference](../support/evidence/qwen2-distributed-inference-330269.json) · Each distributed run used four RTX 4090 GPUs. For test_dataset_ddp at batch size 64, native 329265.0 ran out of memory on rank 1. At 16, native 329689.0 returned all 1,000 responses and candidate 329734.0 timed out after 90 minutes. For test_dataset_mp_ddp, native 328759.0 completed both 500-request shards. Candidate 329538.0 failed during cross-device concatenation and 329651.0 timed out after 60 minutes. The candidate logs contain no complete shard. Single-GPU diagnostic 330269.0 matched the first 16 prompts and labels and returned from 34 forward calls before the time limit. Neither test is accepted.
+
 
 <a id="qwen2-test-vllm-origin-306856"></a>
 
