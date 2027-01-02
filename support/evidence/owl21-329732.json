@@ -1,0 +1,90 @@
+{
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "node": "tests/test_align/test_template/test_vision.py::test_mplug_owl2",
+  "level": "CUDA L1",
+  "model": "iic/mPLUG-Owl2.1",
+  "weights_sha256": "f10c8848a532540de4d89e7869c16263bdba0d6960fe6e689aaf129a89eb8ce2",
+  "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "transformers": "4.34.1",
+  "loader": "927c12cb5e99cbf970a3d9e410e8f16ce017096b",
+  "buffer_fix": "7c9909aabd8d40d4c1a06b2153c919cd3237c993",
+  "placement": {
+    "count": 11416723456,
+    "devices": [
+      "cuda:0"
+    ],
+    "dtypes": [
+      "torch.bfloat16"
+    ],
+    "template": "mplug_owl2",
+    "model_type": "mplug_owl2_1"
+  },
+  "inputs": [
+    {
+      "ids": [
+        [
+          6448,
+          25,
+          220,
+          -200,
+          100346,
+          99245,
+          4939,
+          3846,
+          2821,
+          25
+        ]
+      ],
+      "shape": [
+        1,
+        3,
+        448,
+        448
+      ],
+      "pixels": "d455120587b17a9886780444d8f4efe77322eb1e32d36899f812f4598a1cd9ce"
+    }
+  ],
+  "seed": 42,
+  "max_tokens": 128,
+  "temperature": 0,
+  "repetition_penalty": 1,
+  "device_per_run": "1 RTX 4090",
+  "runs": [
+    {
+      "step": "329591.0",
+      "side": "native",
+      "reply": {
+        "backend": "swift",
+        "content": "This is a picture of a cute kitten with big eyes.",
+        "steps": 13
+      },
+      "checksums": {
+        "junit.xml": "495ae8954c6c774a546aa05619923baf010acc1cbd8c692666f52a5e34facc2c",
+        "receipt.json": "4dfe3f02b7027d50815355969f0b83db0f589452e6233577fbdfa4240e6c8db7",
+        "inputs.json": "5b1ac889f07e8f06502d4e82b19ddf5e883b20f5c65fe87a860266f8375c800d",
+        "placement.json": "f3e7dd033055011f67486a88f5549aab2cf93c0f5925c2d71fd47484352fabfa",
+        "responses.jsonl": "889d23eababbc23904f46127025ff3a090cbebee2d6906e103ac0ea9b4d5140d"
+      }
+    },
+    {
+      "step": "329732.0",
+      "side": "candidate",
+      "reply": {
+        "backend": "swift",
+        "content": "This is a picture of a cute kitten with big eyes.",
+        "steps": 13
+      },
+      "checksums": {
+        "junit.xml": "29219661062ceb3d174cde16885c436149cf48f96b6c640920cfcbde71162c27",
+        "receipt.json": "45377ad990f13e4b08f2a8a851c6cd711a4ed791943eb791cd1b88889cc92f4b",
+        "inputs.json": "5b1ac889f07e8f06502d4e82b19ddf5e883b20f5c65fe87a860266f8375c800d",
+        "placement.json": "f3e7dd033055011f67486a88f5549aab2cf93c0f5925c2d71fd47484352fabfa",
+        "responses.jsonl": "889d23eababbc23904f46127025ff3a090cbebee2d6906e103ac0ea9b4d5140d"
+      }
+    }
+  ],
+  "candidate_fallback": 0,
+  "candidate_libtorch": false,
+  "native_jittor": false
+}

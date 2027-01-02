@@ -2223,6 +2223,8 @@ def unit_lines(registry,lock,english):
                '两端两套模板的四份回复一致。27B 文本原例仍待验收。'), '']
     lines += [('[Intern-S1-mini video](../support/evidence/a-interns1-20261219.en.md) · Native 276914.0 and Jittor 278029.0 both described the seated baby and book and passed the default/HF prefix assertion. Synchronous CUDA L1 only. The separate logits comparison failed.'
                if english else '[Intern-S1-mini 视频](../support/evidence/a-interns1-20261219.md) · 原生 276914.0 与 Jittor 278029.0 均描述了坐着的婴儿和书，默认回复与 HF 前缀的原断言通过。仅计同步 CUDA L1。另测的 logits 对照未通过。'), '']
+    lines += [('[mPLUG-Owl2.1](../support/evidence/cuda-unit-329732.en.md) · Native 329591.0 and Jittor 329732.0 identified the kitten with the same 13-token answer. CUDA L1.'
+               if english else '[mPLUG-Owl2.1](../support/evidence/cuda-unit-329732.md) · 原生 329591.0 和 Jittor 329732.0 均识别出小猫，13 个词元的回答一致。CUDA L1。'), '']
     lines += [('[Step3-VL-10B](../support/evidence/cuda-unit-328676.en.md) · Native 328375.0 and Jittor 328676.0 produced identical 128-token descriptions with both templates after BF16 loading was corrected. L1 only.'
                if english else '[Step3-VL-10B](../support/evidence/cuda-unit-328676.md) · 修正 BF16 加载后，原生 328375.0 与 Jittor 328676.0 的两套模板均生成相同的 128 词元描述。仅计 L1。'), '']
     lines += [('[Llama 3.2 Vision 11B](../support/evidence/cuda-unit-327488.en.md) · '

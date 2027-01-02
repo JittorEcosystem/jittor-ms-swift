@@ -369,6 +369,7 @@
         "tests/test_align/test_template/test_vision.py::test_interns1",
         "tests/test_align/test_template/test_vision.py::test_llama_vision",
         "tests/test_align/test_template/test_vision.py::test_step3_vl",
+        "tests/test_align/test_template/test_vision.py::test_mplug_owl2",
         "tests/test_align/test_template/test_vision.py::test_llava",
         "tests/test_align/test_template/test_vision.py::test_llava_hf",
         "tests/test_align/test_template/test_vision.py::test_llava_onevision1_5",
