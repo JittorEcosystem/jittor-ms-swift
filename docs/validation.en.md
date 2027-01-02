@@ -110,6 +110,8 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [Training and resume](../support/evidence/dpo-mllm-327937.json) used one RTX 4090 per run. Native 311073.0 ran out of memory on reload and 311312.0 ran inference separately. Candidate 327662.0 used a fused backward and projected only the supervised suffix. After 327846.0 stopped at update 12, 327937.0 restored 392 optimizer states at update 10 and counted the remaining microbatches in groups of 4, 4 and 2. It saved checkpoint 13 and merged LoRA. Reload ran out of memory with zero fallbacks. Validation loss exceeded tolerance at steps 5, 10 and 13. Final candidate loss was 0.59109 versus native 0.64674. In a fresh process, 328070.0 loaded the saved adapter, merged it and generated 27 tokens from 373 input tokens with zero fallbacks. Only counts could be compared with the native inference record. The original test remains open.
 
+[BF16 LayerNorm diagnostic](../support/evidence/dpo-mllm-328441.json) · On one RTX 4090, the same residual input produced two outputs across gradient modes. Preventing fusion into LayerNorm produced one output, also obtained by synchronizing the input. The first scaled microbatch loss changed from 0.17401570 (328270.0) to 0.17328697 (328441.0). Policy and reference matched at 23 of 24 observed layers. The final language normalization still differed. Seven CUDA LayerNorm tests passed. Full DPO acceptance remains open.
+
 <a id="kto-mllm-328009"></a>
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_kto.py::test_mllm
