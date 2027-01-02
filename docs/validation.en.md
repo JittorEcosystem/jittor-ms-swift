@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 394 | 284 | 110 | 287 | 146 | 11 | 33 |
+| 634 | 395 | 285 | 110 | 287 | 146 | 11 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -452,6 +452,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 [Qwen3.8 text templates with 0.8B weights](../support/evidence/qwen38-text-327178.en.md) · Both backends matched all three effort encodings and the arithmetic reply. Both 27B tests remain open.
 
 [MedGemma 4B substitution](../support/evidence/medgemma-4b-327205.en.md) · All four replies matched across both templates and backends. The 27B text test remains open.
+
+[Intern-S1-mini video](../support/evidence/a-interns1-20261219.en.md) · Native 276914.0 and Jittor 278029.0 both described the seated baby and book and passed the default/HF prefix assertion. Synchronous CUDA L1 only. The separate logits comparison failed.
 
 [Step3-VL-10B](../support/evidence/cuda-unit-328676.en.md) · Native 328375.0 and Jittor 328676.0 produced identical 128-token descriptions with both templates after BF16 loading was corrected. L1 only.
 

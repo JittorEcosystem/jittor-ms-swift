@@ -392,6 +392,7 @@
         "tests/test_align/test_template/test_vision.py::test_glyph",
         "tests/test_align/test_template/test_vision.py::test_qwen2_5_vl_batch_infer",
         "tests/test_align/test_template/test_video.py::test_internvl2_5_mpo",
+        "tests/test_align/test_template/test_video.py::test_interns1",
         "tests/test_align/test_template/test_vision.py::test_qwen3_vl",
         "tests/test_align/test_template/test_vision.py::test_qwen_vl"
       ]
