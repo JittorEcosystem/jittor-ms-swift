@@ -1,0 +1,737 @@
+{
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "steps": [
+    "329612.0",
+    "329612.1"
+  ],
+  "gpu": "one RTX 4090 reused serially",
+  "native": {
+    "implementation": "sdpa",
+    "scaling": 0.11180339887498948
+  },
+  "candidate": {
+    "implementation": "sdpa",
+    "scaling": 0.11180339887498948
+  },
+  "atol": 0.01,
+  "rtol": 0.01,
+  "full_acceptance": false,
+  "candidate_fallback": 0,
+  "scope": "First vision attention block. Replay with the native normalized input alone, then with both native normalization and rotary inputs. Values compared against the native observations. Hooks materialize QKV and projection input. No training update.",
+  "metrics": {
+    "live_qkv": {
+      "exact": false,
+      "size": 3640320,
+      "over": 0,
+      "max_abs": 0.00390625,
+      "zero_diff": 0
+    },
+    "live_projection_input": {
+      "exact": false,
+      "size": 1213440,
+      "over": 0,
+      "max_abs": 0.00390625,
+      "zero_diff": 0
+    },
+    "live_output": {
+      "exact": false,
+      "size": 1213440,
+      "over": 0,
+      "max_abs": 0.0078125,
+      "zero_diff": 0
+    },
+    "cumulative": {
+      "exact": true,
+      "size": 3,
+      "over": 0,
+      "max_abs": 0.0,
+      "zero_diff": 0
+    },
+    "normalized": {
+      "exact": false,
+      "size": 1213440,
+      "over": 0,
+      "max_abs": 0.000244140625,
+      "zero_diff": 0
+    },
+    "cos": {
+      "exact": true,
+      "size": 75840,
+      "over": 0,
+      "max_abs": 0.0,
+      "zero_diff": 0
+    },
+    "sin": {
+      "exact": true,
+      "size": 75840,
+      "over": 0,
+      "max_abs": 0.0,
+      "zero_diff": 0
+    },
+    "imported_normalized": {
+      "exact": true,
+      "size": 1213440,
+      "over": 0,
+      "max_abs": 0.0,
+      "zero_diff": 0
+    },
+    "imported_cos": {
+      "exact": true,
+      "size": 75840,
+      "over": 0,
+      "max_abs": 0.0,
+      "zero_diff": 0
+    },
+    "imported_sin": {
+      "exact": true,
+      "size": 75840,
+      "over": 0,
+      "max_abs": 0.0,
+      "zero_diff": 0
+    },
+    "native_norm_qkv": {
+      "exact": true,
+      "size": 3640320,
+      "over": 0,
+      "max_abs": 0.0,
+      "zero_diff": 0
+    },
+    "native_norm_projection_input": {
+      "exact": false,
+      "size": 1213440,
+      "over": 0,
+      "max_abs": 0.00390625,
+      "zero_diff": 0
+    },
+    "native_norm_output": {
+      "exact": false,
+      "size": 1213440,
+      "over": 0,
+      "max_abs": 0.0078125,
+      "zero_diff": 0
+    },
+    "native_all_qkv": {
+      "exact": true,
+      "size": 3640320,
+      "over": 0,
+      "max_abs": 0.0,
+      "zero_diff": 0
+    },
+    "native_all_projection_input": {
+      "exact": false,
+      "size": 1213440,
+      "over": 0,
+      "max_abs": 0.00390625,
+      "zero_diff": 0
+    },
+    "native_all_output": {
+      "exact": false,
+      "size": 1213440,
+      "over": 0,
+      "max_abs": 0.0078125,
+      "zero_diff": 0
+    },
+    "local_qkv": {
+      "exact": false,
+      "size": 3640320,
+      "over": 0,
+      "max_abs": 0.00390625,
+      "zero_diff": 0
+    },
+    "local_projection_input": {
+      "exact": false,
+      "size": 1213440,
+      "over": 0,
+      "max_abs": 0.00390625,
+      "zero_diff": 0
+    },
+    "local_output": {
+      "exact": false,
+      "size": 1213440,
+      "over": 0,
+      "max_abs": 0.0078125,
+      "zero_diff": 0
+    }
+  },
+  "local_replay_matches_live": {
+    "qkv": true,
+    "projection_input": false,
+    "output": false
+  },
+  "trace_sha256": [
+    "3d900958a4f5c2b4bedd7d368d9ec20a681e1f7c1ef1499017135094deccd566",
+    "578039007962ab841d5a3e6d2ac2612203ca16c678f0e8cb56da32341cfe6150"
+  ],
+  "unmatched_grad_flags": {
+    "steps": [
+      "329662.0",
+      "329662.1"
+    ],
+    "candidate_fallback": 0,
+    "chunks": [
+      {
+        "native_settings": {
+          "chunk": 0,
+          "scale": 0.11180339887498948,
+          "requires_grad": [
+            true,
+            true,
+            true
+          ]
+        },
+        "candidate_settings": {
+          "chunk": 0,
+          "scale": 0.11180339887498948,
+          "requires_grad": [
+            false,
+            false,
+            false
+          ]
+        },
+        "metrics": {
+          "q": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "k": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "v": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "live": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "same": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "native_input": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "native_nograd": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "local_nograd": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          }
+        },
+        "repeat_matches_live": true,
+        "candidate_contexts_match": true
+      },
+      {
+        "native_settings": {
+          "chunk": 1,
+          "scale": 0.11180339887498948,
+          "requires_grad": [
+            true,
+            true,
+            true
+          ]
+        },
+        "candidate_settings": {
+          "chunk": 1,
+          "scale": 0.11180339887498948,
+          "requires_grad": [
+            false,
+            false,
+            false
+          ]
+        },
+        "metrics": {
+          "q": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "k": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "v": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "live": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "same": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "native_input": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "native_nograd": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "local_nograd": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          }
+        },
+        "repeat_matches_live": true,
+        "candidate_contexts_match": true
+      }
+    ],
+    "scope": "First block with the native normalized input. Compare post-rotary Q, K, V, then replay native Q, K, V through candidate SDPA. Hash-verified transfers. Candidate reconstructed normalized input did not retain native gradient tracking. Descriptive only.",
+    "trace_sha256": [
+      "5df1a2a278b22d2ab1d111ba37f67b78c5536ce5a8675418b9a874eaf492fe19",
+      "1547f8f5c8f363f8d601491bc3b7409211a81b78bed906a0c3e7e881849040e5"
+    ]
+  },
+  "controlled_replay": {
+    "steps": [
+      "329695.0",
+      "329695.1"
+    ],
+    "candidate_fallback": 0,
+    "chunks": [
+      {
+        "native": {
+          "chunk": 0,
+          "scale": 0.11180339887498948,
+          "incoming_flags": [
+            true,
+            true,
+            true
+          ],
+          "controlled_flags": [
+            true,
+            true,
+            true
+          ]
+        },
+        "candidate": {
+          "chunk": 0,
+          "scale": 0.11180339887498948,
+          "incoming_flags": [
+            true,
+            true,
+            true
+          ],
+          "controlled_flags": [
+            true,
+            true,
+            true
+          ]
+        },
+        "metrics": {
+          "q": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "k": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "v": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "live": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "repeat": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "detached": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "nograd": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              468,
+              80
+            ],
+            "size": 599040,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          }
+        },
+        "native_nograd_matches_live": true,
+        "candidate_modes_match_live": {
+          "repeat": true,
+          "detached": false,
+          "nograd": false
+        }
+      },
+      {
+        "native": {
+          "chunk": 1,
+          "scale": 0.11180339887498948,
+          "incoming_flags": [
+            true,
+            true,
+            true
+          ],
+          "controlled_flags": [
+            true,
+            true,
+            true
+          ]
+        },
+        "candidate": {
+          "chunk": 1,
+          "scale": 0.11180339887498948,
+          "incoming_flags": [
+            true,
+            true,
+            true
+          ],
+          "controlled_flags": [
+            true,
+            true,
+            true
+          ]
+        },
+        "metrics": {
+          "q": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "k": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "v": {
+            "matches_native": true,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.0,
+            "zero_diff": 0
+          },
+          "live": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "repeat": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "detached": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          },
+          "nograd": {
+            "matches_native": false,
+            "dtype": "torch.bfloat16",
+            "shape": [
+              1,
+              16,
+              480,
+              80
+            ],
+            "size": 614400,
+            "over": 0,
+            "max_abs": 0.00390625,
+            "zero_diff": 0
+          }
+        },
+        "native_nograd_matches_live": true,
+        "candidate_modes_match_live": {
+          "repeat": true,
+          "detached": false,
+          "nograd": false
+        }
+      }
+    ],
+    "scope": "First visual block. Native normalized inputs on both sides. Both SDPA calls receive Q, K and V detached and re-enabled for gradients. Additional forward-only comparisons use no_grad or detached inputs. No optimizer step or backward comparison.",
+    "trace_sha256": [
+      "147cf88a1f040b27a606dcc20365c21a86c4d86b35422222fb914b9e52642351",
+      "dba4d7d04cb9a5730249908614dc3625dddb8c2643bf4e7451c61f62a3afd20b"
+    ]
+  }
+}
