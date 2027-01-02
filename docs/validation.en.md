@@ -439,6 +439,10 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [Qwen tool calls and Kimi-Dev template controls](../support/evidence/template-controls-327676.en.md) · Tool arguments matched. The Coder replies differed in humidity detail. All three original cases remain open.
 
+<a id="qwen38-vision-328692"></a>
+
+[Qwen3.8 vision templates with 0.8B weights](../support/evidence/qwen38-vision-328692.json) · Native 328192.0 and candidate 328692.0 each used one RTX 4090. Swift and Jinja replies matched within each backend. All four replies identified the cat, but wording differed across backends. The candidate used local shared reductions in normalization and linear attention with zero backend fallbacks. The original 27B test remains open.
+
 [Qwen3.8 text templates with 0.8B weights](../support/evidence/qwen38-text-327178.en.md) · Both backends matched all three effort encodings and the arithmetic reply. Both 27B tests remain open.
 
 [MedGemma 4B substitution](../support/evidence/medgemma-4b-327205.en.md) · All four replies matched across both templates and backends. The 27B text test remains open.

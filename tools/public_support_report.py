@@ -548,6 +548,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{grpo_run}]({validation}#grpo-minimal-327685)'
     vit_run = 'Vision LoRA · modified run only' if english else '视觉 LoRA · 仅变更配置运行通过'
     cuda_cell += f'<br>[{vit_run}]({validation}#freeze-lora-vit-327884)'
+    q38_vision = 'Qwen3.8 vision · 0.8B substitute' if english else 'Qwen3.8 视觉模板 · 0.8B 替代'
+    cuda_cell += f'<br>[{q38_vision}]({validation}#qwen38-vision-328692)'
     full_vit = 'Full ViT · gradient and accuracy differ' if english else '全量视觉训练 · 梯度和准确率有差异'
     cuda_cell += f'<br>[{full_vit}]({validation}#freeze-full-vit-328119)'
     kto_llm = 'Qwen2-7B KTO · L1 with adjusted KL pairing' if english else 'Qwen2-7B KTO · 调整 KL 配对后通过 L1'
@@ -2190,6 +2192,9 @@ def unit_lines(registry,lock,english):
                'Tool arguments matched. The Coder replies differed in humidity detail. All three original cases remain open.'
                if english else '[Qwen 工具调用与 Kimi-Dev 模板替代对照](../support/evidence/template-controls-327676.md) · '
                '两端工具参数一致，Coder 回复在湿度细节上有差异。三项原例仍待验收。'), '']
+    lines += ['<a id="qwen38-vision-328692"></a>', '',
+              ('[Qwen3.8 vision templates with 0.8B weights](../support/evidence/qwen38-vision-328692.json) · Native 328192.0 and candidate 328692.0 each used one RTX 4090. Swift and Jinja replies matched within each backend. All four replies identified the cat, but wording differed across backends. The candidate used local shared reductions in normalization and linear attention with zero backend fallbacks. The original 27B test remains open.'
+               if english else '[Qwen3.8 视觉模板与 0.8B 替代权重](../support/evidence/qwen38-vision-328692.json) · 原生 328192.0 与候选 328692.0 各用一张 RTX 4090。两端各自的 Swift 与 Jinja 回答一致，四次均识别出猫，跨端措辞不同。候选在归一化和线性注意力中局部使用共享内存归约，后端回退为零。27B 原例仍待验收。'), '']
     lines += [('[Qwen3.8 text templates with 0.8B weights](../support/evidence/qwen38-text-327178.en.md) · '
                'Both backends matched all three effort encodings and the arithmetic reply. Both 27B tests remain open.'
                if english else '[Qwen3.8 文本模板与 0.8B 替代权重](../support/evidence/qwen38-text-327178.md) · '

@@ -439,6 +439,10 @@ CUDA v2 仅验收最终消息中的身份回复断言，未验证通用量化质
 
 [Qwen 工具调用与 Kimi-Dev 模板替代对照](../support/evidence/template-controls-327676.md) · 两端工具参数一致，Coder 回复在湿度细节上有差异。三项原例仍待验收。
 
+<a id="qwen38-vision-328692"></a>
+
+[Qwen3.8 视觉模板与 0.8B 替代权重](../support/evidence/qwen38-vision-328692.json) · 原生 328192.0 与候选 328692.0 各用一张 RTX 4090。两端各自的 Swift 与 Jinja 回答一致，四次均识别出猫，跨端措辞不同。候选在归一化和线性注意力中局部使用共享内存归约，后端回退为零。27B 原例仍待验收。
+
 [Qwen3.8 文本模板与 0.8B 替代权重](../support/evidence/qwen38-text-327178.md) · 两端三档推理强度编码和加法回复一致。两项 27B 原例仍待验收。
 
 [MedGemma 4B 替代](../support/evidence/medgemma-4b-327205.md) · 两端两套模板的四份回复一致。27B 文本原例仍待验收。
