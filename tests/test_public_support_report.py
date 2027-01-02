@@ -337,15 +337,18 @@ def test_tested_display_label_keeps_reviewed_status_counts_and_links():
         assert ('Tested config' if english else '已测配置') not in page
 
 
-def test_bert_fixed_configuration_is_bounded_and_linked():
+def test_bert_fixed_configuration_matches_pinned_script():
     registry, titles, lock = report.inputs()
     record = registry['tasks']['examples/infer/demo_bert.py']['devices']['cuda']
-    assert (record['status'], record['config_count']) == ('bounded', 1)
-    for english, label in ((False, '限定验证 · 1 配置'), (True, 'Bounded validation · 1 config')):
+    assert (record['status'], record['config_count']) == ('tested', 1)
+    for english, label in ((False, '已验证 · 1 配置'), (True, 'Verified · 1 config')):
         matrix = report.support(registry, titles, lock, english)
         ledger = report.validation(registry, titles, lock, english)
         section = ledger.split('<a id="examples-infer-demo-bert-py"></a>', 1)[1].split('<a id="examples-infer-demo-embedding-py"></a>', 1)[0]
-        assert label in matrix and label in section
+        pinned_url = lock['repository'] + '/blob/' + lock['commit'] + '/' + report.BERT_TASK
+        row = next(line for line in matrix.splitlines() if pinned_url in line)
+        assert label in row and label in section and pinned_url in section
+        assert 'bert-infer-r14.md' in section
         assert report.BERT_EVIDENCE in section
         assert '88d727951203256baa564c643c651b6f8d90fd7e' in section
         assert 'ff512' in section

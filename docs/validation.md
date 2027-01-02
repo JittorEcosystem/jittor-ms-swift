@@ -4341,7 +4341,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 ## BERT 分类推理
 
-[官方示例](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py)
+[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py)
 
 <a id="history-examples-infer-demo-bert-py"></a>
 
@@ -4359,7 +4359,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 官方 BERT LoRA 示例，京东评论 1,000 条及两条公开文本 | CPU 限定用例通过 | [CPU 验收证据](cuda-evidence/bert-infer-login-cpu.md) | Linux 登录节点，零 GPU。数值对照覆盖两条公开输入。 |
-| NVIDIA / CUDA | BERT 分类；DAMO_NLP/jd:cls#1000、种子 42、两条公开文本；原样 88d 源码运行于实际安装的 ff512 Swift 4.5.2 | 限定验证 · 1 配置 | [BERT r14 固定配置证据](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | L1/L2 通过；无状态推理的 L3 不适用；L4 仅限此源码/运行时组合及固定数据。其他版本、输入、模型、精度与任务全配置仍未验证。 |
+| NVIDIA / CUDA | BERT 分类，DAMO_NLP/jd:cls#1000、种子 42 和两条公开文本。[88d 脚本](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) 与 ff512 逐字节一致，运行时为 ff512 Swift 4.5.2。 | 已验证 · 1 配置 | [BERT r14 固定配置证据](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | r14 的 L1/L2 通过，logits 对照限两条公开输入。L3 不适用。历史 L4 工作流记录不代表性能达标。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -4368,7 +4368,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 官方入口 | 已公开结果 |
 |---|---|
-| [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) | [限定结果](cuda-evidence/bert-infer-r14.md) |
+| [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py) | [已验证](cuda-evidence/bert-infer-r14.md) |
 <a id="examples-infer-demo-embedding-py"></a>
 
 ## 向量嵌入推理

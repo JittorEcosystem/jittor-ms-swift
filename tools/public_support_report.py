@@ -248,6 +248,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/train/multimodal/ocr.sh',
 }
 REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
+    BERT_TASK,
     GROUNDING_NOTEBOOK_TASK,
     'examples/models/internvl3',
     OCR_NOTEBOOK_TASK,
@@ -407,6 +408,16 @@ def inputs():
                 raise ValueError('Unknown public source revision')
     tested={task for task,row in registry['tasks'].items()
             if row['devices'].get('cuda',{}).get('status')=='tested'}
+    bert = registry['tasks'][BERT_TASK]['devices']['cuda']
+    proof = (ROOT / 'docs/cuda-evidence/bert-infer-r14.md').read_text()
+    if (bert['source_version'] != 'pinned-swift' or bert['config_count'] != 1
+            or bert['configurations'] != [{'model': 'BERT'}]
+            or lock['commit'] != 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
+            or not all(v in proof for v in (BERT_SOURCE, lock['commit'], '192338.0',
+                                            'bc2944b05d80d3bcf80ab151b05139d4941f2bffacce6c4e7d93f98ee9e8e4b3',
+                                            '3969c15348cb363f47c0d1a19414d570cbc9d5b2',
+                                            '928ab61b9cbf34a5fe5a49d0606b454a82306bffa7dfdddcc945d66dacbe12c8'))):
+        raise ValueError('Review BERT classification source and r14 CUDA evidence')
     if tested != REVIEWED_TESTED_CONFIGS:
         raise ValueError('Tested configuration status differs from reviewed records')
     return registry,titles,lock
@@ -433,7 +444,6 @@ def status(record,english):
     return text
 
 def task_url(key,lock):
-    if key==BERT_TASK:return BERT_SOURCE
     kind='blob' if key.endswith(('.py','.sh')) else 'tree'
     return lock['repository']+'/'+kind+'/'+lock['commit']+'/'+key
 
@@ -3151,9 +3161,9 @@ def validation(registry,titles,lock,english):
                 lines.append('| '+NAMES[dev]+' | '+('No accepted selected configuration' if english else '尚无已验收选定配置')+' | '+status(None,english)+' | — | '+('No device-wide claim' if english else '不作设备整体通过声明')+' |')
                 continue
             if dev=='cuda' and key==BERT_TASK:
-                selected=('BERT classification; DAMO_NLP/jd:cls#1000, seed 42, two public strings; unchanged 88d source on actual installed ff512 Swift 4.5.2 runtime' if english else 'BERT 分类；DAMO_NLP/jd:cls#1000、种子 42、两条公开文本；原样 88d 源码运行于实际安装的 ff512 Swift 4.5.2')
+                selected=('BERT classification, DAMO_NLP/jd:cls#1000, seed 42 and two public strings. The [88d script]('+BERT_SOURCE+') matches the ff512 script byte for byte. Swift 4.5.2 ran at ff512.' if english else 'BERT 分类，DAMO_NLP/jd:cls#1000、种子 42 和两条公开文本。[88d 脚本]('+BERT_SOURCE+') 与 ff512 逐字节一致，运行时为 ff512 Swift 4.5.2。')
                 evidence='['+('BERT r14 fixed-configuration evidence' if english else 'BERT r14 固定配置证据')+']('+BERT_EVIDENCE+')'
-                boundary=('L1/L2 passed; L3 not applicable to stateless inference; L4 passed only for this source/runtime pair and fixed data. Other revisions, inputs, models, precisions and full-task support remain unverified.' if english else 'L1/L2 通过；无状态推理的 L3 不适用；L4 仅限此源码/运行时组合及固定数据。其他版本、输入、模型、精度与任务全配置仍未验证。')
+                boundary=('L1/L2 for r14 with logits checked on two public inputs. L3 inapplicable. The historical L4 workflow record grants no speed claim.' if english else 'r14 的 L1/L2 通过，logits 对照限两条公开输入。L3 不适用。历史 L4 工作流记录不代表性能达标。')
                 lines.append('| '+NAMES[dev]+' | '+selected+' | '+status(record,english)+' | '+evidence+' | '+boundary+' |')
                 continue
             configs=record['configurations']
@@ -3541,10 +3551,10 @@ def validation(registry,titles,lock,english):
                 if key == QWEN3_VL_TASK and not english:
                     evidence_page = evidence_page.replace('.md', '.zh.md')
                 fragment = '#' + anchor(item[2]) if len(item) == 3 else ''
-                revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
+                revision = lock['commit']
                 source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script
                 evidence_link = evidence_page if evidence_page.startswith('../') else 'cuda-evidence/'+evidence_page
-                label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK, OCR_NOTEBOOK_TASK) else (
+                label = ('Verified' if english else '已验证') if key in (BERT_TASK, AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK, OCR_NOTEBOOK_TASK) else (
                     'Bounded result' if english else '限定结果')
                 extra = ''
                 if script == QUANTIZE_TASK + '/bert/gptq.sh':
@@ -3577,7 +3587,7 @@ def validation(registry,titles,lock,english):
                    (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
             lines += ['', ('The unchanged script produced identical 489-byte Modelfiles with native PyTorch and the patched Jittor runtime. The older 516-byte comparison used a different local path and explicit model and template flags. Both runs cover CPU/meta export only. See the evidence for the exact runtime and file hashes.' if english else '原脚本在原生 PyTorch 与应用修复的 Jittor 环境中生成了逐字节一致的 489 字节 Modelfile。早期 516 字节记录使用不同的本地路径，并显式指定模型类型和模板。两次仅验证 CPU/meta 导出，具体运行环境与文件哈希见证据。'), '']
-        if recorded and key not in (REFT_TASK, SELF_COGNITION_TASK, OCR_NOTEBOOK_TASK, GROUNDING_NOTEBOOK_TASK, 'examples/models/internvl3'):
+        if recorded and key not in (BERT_TASK, REFT_TASK, SELF_COGNITION_TASK, OCR_NOTEBOOK_TASK, GROUNDING_NOTEBOOK_TASK, 'examples/models/internvl3'):
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',
                       '|---|---|---|---|']

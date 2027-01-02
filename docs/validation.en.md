@@ -4341,7 +4341,7 @@ Limit: Original larger model, HTTP deployment, live tools and other locations un
 
 ## BERT classification inference
 
-[Official example](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py)
+[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py)
 
 <a id="history-examples-infer-demo-bert-py"></a>
 
@@ -4359,7 +4359,7 @@ Limit: Original larger model, HTTP deployment, live tools and other locations un
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | Official BERT LoRA demo, 1,000 JD examples and two public strings | Selected CPU case passed | [CPU evidence](cuda-evidence/bert-infer-login-cpu.en.md) | Linux login node, zero GPUs. Numeric comparison covers two public inputs. |
-| NVIDIA / CUDA | BERT classification; DAMO_NLP/jd:cls#1000, seed 42, two public strings; unchanged 88d source on actual installed ff512 Swift 4.5.2 runtime | Bounded validation · 1 config | [BERT r14 fixed-configuration evidence](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | L1/L2 passed; L3 not applicable to stateless inference; L4 passed only for this source/runtime pair and fixed data. Other revisions, inputs, models, precisions and full-task support remain unverified. |
+| NVIDIA / CUDA | BERT classification, DAMO_NLP/jd:cls#1000, seed 42 and two public strings. The [88d script](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) matches the ff512 script byte for byte. Swift 4.5.2 ran at ff512. | Verified · 1 configuration | [BERT r14 fixed-configuration evidence](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | L1/L2 for r14 with logits checked on two public inputs. L3 inapplicable. The historical L4 workflow record grants no speed claim. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -4368,7 +4368,7 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Official entrypoint | Published result |
 |---|---|
-| [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) | [Bounded result](cuda-evidence/bert-infer-r14.md) |
+| [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py) | [Verified](cuda-evidence/bert-infer-r14.md) |
 <a id="examples-infer-demo-embedding-py"></a>
 
 ## Embedding inference

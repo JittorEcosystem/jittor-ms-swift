@@ -19,4 +19,27 @@
 
 - r13, step `192322.0`, **failed** with exit 1: `ModuleNotFoundError: triton.compiler` at compat triton backend `real_triton()`. The r14 dependency overlay added official PyPI `triton==3.6.0`, required by the independent Torch 2.11.0 oracle; wheel SHA-256: `e8e323d608e3a9bfcc2d9efcc90ceefb764a82b99dea12a86d643c72539ad5d3`. Audit, tests and fallback behavior were unchanged. / r13 失败记录保留；r14 仅补足任务依赖，未更改审计、测试或回退行为。
 - Source delivery is on the personal branch `fix/bert-infer-88d-bootstrap-path-20261119`, commit `43360212c571465e64ef0b887e877da82c7b1cfa`, tree `84b8f902e5d6321c20d473741813815efe2397d1`. This page is the separate evidence publication on this repository's main. / 个人分支承载源码交付；本页是独立的 main 证据发布。
-- [Support scope](../support.md) and [validation record](../validation.md) still await their generators and tests to recover before they can incorporate this result. No support count is changed by this page. / 支持范围与验证记录仍待生成器及测试恢复，本页不调整支持计数。
+
+## Source equivalence / 脚本复核
+
+[Original script](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) · [Pinned script](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py)
+
+The two scripts match byte for byte. The r14 process already used the pinned Swift runtime. Count one verified CUDA configuration using the original run, with no new performance claim. The separate BERT GPTQ unit test merges and quantizes the adapter. It does not execute this classification example.
+
+两个提交的脚本逐字节一致。原运行已使用固定版本的 Swift，复用 r14 计入一个 CUDA 分类推理配置。数值对照仅覆盖两条公开输入，不代表全部评论逐条对齐，不新增性能结论。BERT GPTQ 单测仅涉及适配器合并及量化，不替代本例的推理记录。
+
+| Revisions / 两版一致 | Value / 数值 |
+|---|---|
+| Bytes | 2185 |
+| Git blob | `3969c15348cb363f47c0d1a19414d570cbc9d5b2` |
+| SHA256 | `bc2944b05d80d3bcf80ab151b05139d4941f2bffacce6c4e7d93f98ee9e8e4b3` |
+
+```bash
+# Run in an upstream ms-swift clone containing both revisions.
+set -eu
+for rev in 88d727951203256baa564c643c651b6f8d90fd7e ff5128777dd3dc5538f1a95fbcc29442c327d7d2
+do
+  test "$(git rev-parse "$rev:examples/infer/demo_bert.py")" = 3969c15348cb363f47c0d1a19414d570cbc9d5b2
+  git show "$rev:examples/infer/demo_bert.py" | shasum -a 256
+done
+```

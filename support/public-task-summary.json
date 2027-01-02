@@ -2365,14 +2365,14 @@
     "examples/infer/demo_bert.py": {
       "devices": {
         "cuda": {
-          "status": "bounded",
+          "status": "tested",
           "config_count": 1,
           "configurations": [
             {
               "model": "BERT"
             }
           ],
-          "source_version": "earlier-swift"
+          "source_version": "pinned-swift"
         }
       }
     },
