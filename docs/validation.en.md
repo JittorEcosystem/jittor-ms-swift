@@ -86,6 +86,8 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [Five-step comparison](../support/evidence/freeze-full-vit-328119.json) · Both runs used two RTX 4090 GPUs and selected the same 385 vision tensors. Candidate 328119.0 used a serial loader and bounded L2 reduction. Pytest passed with zero backend fallbacks and saved four model shards, optimizer and scheduler. The first logged gradient norm was 136 on native 324945.0 and 62.14 on the candidate. Evaluation token accuracy was 0.5385 on both, but evaluation loss was 1.459 and NaN respectively. Numerical acceptance remains open.
 
+[Peer copy retry](../support/evidence/freeze-full-vit-328654.json) · After the copy began waiting for the destination compute stream, 328605.0 passed eight copy tests and both initial evaluation losses were finite. On two RTX 4090 GPUs, 328654.0 passed pytest, saved four model shards plus optimizer and scheduler states, and recorded zero backend fallbacks. Evaluation loss was 1.476 versus 1.459 on native 324945.0. First-step gradient norm (61.51 versus 136) and evaluation token accuracy (0.5769 versus 0.5385) still differ. Numerical acceptance remains open.
+
 <a id="freeze-lora-vit-327884"></a>
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit · 327884.0

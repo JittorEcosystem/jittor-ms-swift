@@ -1,0 +1,109 @@
+{
+  "node": "tests/train/test_freeze.py::test_full_vit",
+  "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "native": "324945.0",
+  "candidate": "328654.0",
+  "gpus": 2,
+  "pytest_exit": 0,
+  "fallback": 0,
+  "copy_regression_step": "328605.0",
+  "copy_tests_passed": 8,
+  "batches_before_training": [
+    {
+      "shape": [
+        1,
+        51
+      ],
+      "valid": 12,
+      "image": false,
+      "loss_device": "cuda:0",
+      "computed": 0.608088493347168,
+      "logits": [
+        1,
+        13,
+        152064
+      ],
+      "nonfinite": 0,
+      "prediction": 0.608088493347168
+    },
+    {
+      "shape": [
+        1,
+        157
+      ],
+      "valid": 14,
+      "image": true,
+      "loss_device": "cuda:0",
+      "computed": 2.4550893306732178,
+      "logits": [
+        1,
+        15,
+        152064
+      ],
+      "nonfinite": 0,
+      "prediction": 2.4550893306732178
+    }
+  ],
+  "initial_eval_loss": 1.5315889120101929,
+  "driver_sha256": "1c3124f2642b38c1709cf9c6c7d0d91b8c8a15a58e75ca903b03b3b1f35cfc19",
+  "checkpoint_sha256": {
+    "model-00001-of-00004.safetensors": "57c566fc889d84bdcf417ef4c55e9c40838008c91b557359305962d7327097c8",
+    "model-00002-of-00004.safetensors": "f278e86aacba76e805e1166d99ddcc0ac47e1ca83d3e157e1b009bade61ca235",
+    "model-00003-of-00004.safetensors": "50d60789ca411774c169cf35960d605ea9a134cc1982cf4a89ffa3ed55d901fb",
+    "model-00004-of-00004.safetensors": "f485572e33a9ee0e42884dac6a42d53373dc099fde37368b0482e40e305b1b3e",
+    "trainer_state.json": "a96d90c1a6dd2d92e20601fa8d09f046b4f6dc3616f3d85a330425e8835dc786",
+    "optimizer.pt": "9422538620ab0dec903c913a98e0c2ba636b168fa20b20bd31b1e35a08f38ceb",
+    "scheduler.pt": "c8cbe1029ce58a9aa5bbe8ef1efcb936afcb4894e7eb9e4a4fb9d3eb38c64123"
+  },
+  "logged": [
+    {
+      "global_step/max_steps": "1/5",
+      "loss": "2.428",
+      "grad_norm": "61.51",
+      "token_acc": "0.5137"
+    },
+    {
+      "global_step/max_steps": "5/5",
+      "loss": "1.016",
+      "grad_norm": "0",
+      "token_acc": "0.6979"
+    },
+    {
+      "global_step/max_steps": "5/5",
+      "eval_loss": "1.476",
+      "eval_token_acc": "0.5769"
+    },
+    {
+      "global_step/max_steps": "5/5",
+      "train_loss": "1.299"
+    }
+  ],
+  "raw_sha256": "c417463520060191ccd016fd4d040438a89a23d91998761d44e81b199cf42b16",
+  "receipt_sha256": "5a7c14443f952aaf7c4d4aeedd58f2f292097d05f7d1aec18bc641003d08b2b9",
+  "official_credit": false,
+  "native_logged": [
+    {
+      "global_step/max_steps": "1/5",
+      "loss": "2.416",
+      "grad_norm": "136",
+      "token_acc": "0.5068"
+    },
+    {
+      "global_step/max_steps": "5/5",
+      "loss": "1.015",
+      "grad_norm": "0",
+      "token_acc": "0.6974"
+    },
+    {
+      "global_step/max_steps": "5/5",
+      "eval_loss": "1.459",
+      "eval_token_acc": "0.5385"
+    },
+    {
+      "global_step/max_steps": "5/5",
+      "train_loss": "1.295"
+    }
+  ],
+  "configuration": "Serial loader and bounded L2 reduction as in 328119.0. The peer copy waits for the destination compute stream before writing.",
+  "driver_revision": "King-Wood-Shen/jittor@9390da541289911970a6785ce6b784d8ab2ea808"
+}
