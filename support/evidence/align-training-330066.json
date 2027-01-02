@@ -1,0 +1,70 @@
+{
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+  "model": "Qwen/Qwen2-VL-7B-Instruct",
+  "samples": [
+    38,
+    2
+  ],
+  "train": {
+    "tensors": 730,
+    "parameters": 8291375616,
+    "trainable": 44575744,
+    "devices": [
+      "cuda:0",
+      "cuda:1"
+    ]
+  },
+  "workers": 0,
+  "bf16_norm_calls": 1235,
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "checkpoint": {
+    "model-00001-of-00004.safetensors": "57c566fc889d84bdcf417ef4c55e9c40838008c91b557359305962d7327097c8",
+    "model-00002-of-00004.safetensors": "f278e86aacba76e805e1166d99ddcc0ac47e1ca83d3e157e1b009bade61ca235",
+    "model-00003-of-00004.safetensors": "50d60789ca411774c169cf35960d605ea9a134cc1982cf4a89ffa3ed55d901fb",
+    "model-00004-of-00004.safetensors": "5919efcf3f09317ebb7a55caad152e08ee06048b116e7e357a327b06c21b8a97",
+    "trainer_state.json": "5018972fadff15a8e7f150086ee55141e06e11a6e07b4420bed74cf9add55873",
+    "optimizer.pt": "bea88a66ebbb2bb0d93254ead4686b543de88a973c27ac8723f149cc3c17654b",
+    "scheduler.pt": "c8cbe1029ce58a9aa5bbe8ef1efcb936afcb4894e7eb9e4a4fb9d3eb38c64123"
+  },
+  "exit": 0,
+  "steps": 5,
+  "step": "330066.0",
+  "node_name": "qh09",
+  "devices": "2 x RTX 4090",
+  "slurm": "COMPLETED 0:0",
+  "junit_seconds": 1522.834,
+  "observations": [
+    {
+      "loss": 2.422,
+      "grad_norm": 1.474,
+      "token_acc": 0.5137
+    },
+    {
+      "loss": 1.017,
+      "grad_norm": 0.0,
+      "token_acc": 0.6976
+    },
+    {
+      "eval_loss": 1.509,
+      "eval_token_acc": 0.5769
+    },
+    {
+      "train_loss": 1.298
+    }
+  ],
+  "sampled_gpu_memory_mib": [
+    12286,
+    16892
+  ],
+  "sample_period_seconds": 2,
+  "source_commit": "1272ada35963e1fb048f027f40ff7fd23576f6c4",
+  "sha256": {
+    "receipt.json": "04c2416af6aab428a38b0b70938d595869e6a679663872e51ddcae1fe06d09ce",
+    "raw.log": "58748a7193d4dad753ec2b95b7ac92bfd4837d07b4ff626459e75530a185d564",
+    "step": "f60267ccdb89aef5ee002b2183d28b47824d61c1ea15dd5eaba8741bbacab6b9",
+    "memory.csv": "eb29f7c154581261e25423017c9709ba5281e6e87e849f86f55fb12720fdaa97",
+    "junit.xml": "bee60200c94075379184a615669d3de04a4b7cdbe55b3257db70a820e0ac5e34"
+  }
+}
