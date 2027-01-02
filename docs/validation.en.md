@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 391 | 283 | 108 | 287 | 146 | 11 | 33 |
+| 634 | 392 | 283 | 109 | 287 | 146 | 11 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -708,7 +708,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 
 <a id="host-test_dataset_info"></a>
 
-[`tests/general/test_dataset.py::test_dataset_info`](../support/evidence/host-unit-303483.en.md) · 303483.0 · Host L1 passed on both backends. Output comparison pending.
+[`tests/general/test_dataset.py::test_dataset_info`](../support/evidence/host-unit-303483.en.md) · 303483.0 · Host functional case accepted on both sides. No row equivalence or CUDA claim.
 
 <a id="host-test_deepseek_v4_flash_thinking"></a>
 

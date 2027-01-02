@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 391 | 283 | 108 | 287 | 146 | 11 | 33 |
+| 634 | 392 | 283 | 109 | 287 | 146 | 11 | 33 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -708,7 +708,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="host-test_dataset_info"></a>
 
-[`tests/general/test_dataset.py::test_dataset_info`](../support/evidence/host-unit-303483.md) · 303483.0 · 主机 L1 两端均通过，尚未逐条比对输出。
+[`tests/general/test_dataset.py::test_dataset_info`](../support/evidence/host-unit-303483.md) · 303483.0 · 两端均通过原例，计入主机功能验收。未验证逐行等价，不计入 CUDA。
 
 <a id="host-test_deepseek_v4_flash_thinking"></a>
 

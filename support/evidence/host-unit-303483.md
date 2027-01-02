@@ -2,7 +2,7 @@
 
 [`tests/general/test_dataset.py::test_dataset_info`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_dataset.py#L72)
 
-原测试使用 swift/self-cognition#500。离线读取固定原始 JSONL，解析出 108 行，再交由官方加载器处理。测试源码和断言保持不变。pytest 的准备、调用和清理均通过，JUnit 1 项通过，无失败、错误或跳过。Slurm Step 303483.0 正常退出。独立的 PyTorch 2.11.0 主机环境在隐藏 CUDA 设备后，用相同测试源码和输入文件运行通过，pytest 退出码为 0，JUnit 记录 1 项通过。两次运行均验证了数据加载，尚未逐条比对输出，不计入完整验收或 CUDA。
+原测试使用 swift/self-cognition#500。离线读取固定原始 JSONL，解析出 108 行，再交由官方加载器处理。测试源码和断言保持不变。pytest 的准备、调用和清理均通过，JUnit 1 项通过，无失败、错误或跳过。Slurm Step 303483.0 正常退出。独立的 PyTorch 2.11.0 主机环境在隐藏 CUDA 设备后，用相同测试源码和输入文件运行通过，pytest 退出码为 0，JUnit 记录 1 项通过。复核两端 execution.json 和 JUnit 摘要后，按原例计入主机功能验收。固定源码的 _test_dataset 仅调用 load_dataset 并访问返回值的第 0、1 项，无跨端逐行比较、训练或性能断言。未验证逐条输出等价，不计入 CUDA。
 
 | 2026-12-25 | SHA256 |
 |---|---|

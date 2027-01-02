@@ -2,7 +2,7 @@
 
 [`tests/general/test_dataset.py::test_dataset_info`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_dataset.py#L72)
 
-The original test requested swift/self-cognition#500. An offline resolver read 108 rows from the pinned JSONL file for the official loader. The test source and assertions were unchanged. Pytest setup, call and teardown passed. JUnit recorded one pass with no failures, errors or skips. Slurm step 303483.0 exited successfully. An independent PyTorch 2.11.0 host run passed the same test on identical input bytes with CUDA hidden. Pytest exited with code 0 and JUnit recorded one pass. Neither receipt establishes output equivalence. This host result adds no full acceptance or CUDA credit.
+The original test requested swift/self-cognition#500. An offline resolver read 108 rows from the pinned JSONL file for the official loader. The test source and assertions were unchanged. Pytest setup, call and teardown passed. JUnit recorded one pass with no failures, errors or skips. Slurm step 303483.0 exited successfully. An independent PyTorch 2.11.0 host run passed the same test on identical input bytes with CUDA hidden. Pytest exited with code 0 and JUnit recorded one pass. Both execution and JUnit digests were rechecked. The pinned _test_dataset calls load_dataset and accesses returned entries 0 and 1. This completes the host functional case. The case has no row comparison, training or performance assertion. No row equivalence or CUDA credit is claimed.
 
 | 2026-12-25 | SHA256 |
 |---|---|

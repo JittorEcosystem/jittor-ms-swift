@@ -103,6 +103,7 @@
         "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls",
         "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash",
         "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved",
+        "tests/general/test_dataset.py::test_dataset_info",
         "tests/general/test_gemma3_template.py::TestGemma3VisionTemplate::test_text_only_encode_has_token_type_ids",
         "tests/general/test_model.py::TestMolmo2Registration::test_registration",
         "tests/general/test_optional_template_dependencies.py::TestOptionalTemplateDependencies::test_template_import_without_qwen_vl_utils",
