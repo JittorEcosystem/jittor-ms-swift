@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 393 | 283 | 110 | 287 | 146 | 11 | 33 |
+| 634 | 394 | 284 | 110 | 287 | 146 | 11 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -584,6 +584,8 @@ On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native bloc
 [Qwen2-7B](../support/evidence/g-dataset-stream-20261217.en.md) matched all 1,520,640 scores at ten reconstructed divergence points in 280540.0. 280596.0 and 280619.0 matched all 430,189,056 scores on ten frozen cached trajectories with a shared RoPE buffer. 280874.0 and 280890.0 independently generated all 2,999 matching IDs on these ten prompts with a shared RoPE buffer. Full acceptance covers this configuration. Historical sampling remains unverified.
 
 <a id="gemma3n-audio-scores"></a>
+
+[Gemma 3n E4B audio templates](../support/evidence/gemma3n-audio-324916.en.md) · CUDA L1 accepted. Steps 283176.0 and 324916.0 matched all four replies. The independent L2 check failed on 4,185,208 of 11,545,600 scores per template.
 
 [Gemma 3n E4B audio](../support/evidence/a-gemma3n-20261218.en.md) steps 283176.0 and 284036.0 matched all 1,676 parameters and 186 buffers. Each backend passed the template equality assertion. Both templates diverged across backends at token 8. Step 294471.0 matched all four inputs to layer 0 in an isolated AltUp replay. CUDA L2 remains open.
 

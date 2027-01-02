@@ -1,0 +1,102 @@
+{
+  "nodeid": "tests/test_align/test_template/test_audio.py::test_gemma3n",
+  "source_sha": "ce21829b526f1f4b59831ca7918d3af6f62fbb236585e85a0e39548c8e5e2cb9",
+  "revision": "a3d0b6241d4863f0af2bf2e402fdf939478eed43",
+  "media_sha": "7ed6d3ee56b1ced833778204d0a67a0110720df816166b80953bfe44aeb5d579",
+  "transformers": "4.57.6",
+  "model": "google/gemma-3n-E4B-it",
+  "runs": [
+    {
+      "step": "283176.0",
+      "node": "qh04",
+      "gpu": "RTX 4090",
+      "cards": 1,
+      "framework": "PyTorch",
+      "version": "2.11.0+cu130",
+      "junit_seconds": 179.983,
+      "passed": 1,
+      "fallback": null,
+      "parameter_digest": "3cdcba47a372d1b474a2b18c8cf8775068e397c4ae7b76b34003f8fa04e84475",
+      "buffer_digest": "8c747be3d07eb4bad3df858e65a551488044d283859e49f634d7f0c8d0cceb49",
+      "raw_sha256": {
+        "raw.log": "dc673f1ca88ba9caa5313e67291237cfab47ae7d78c6f44ab19f35605a967dd9",
+        "receipt.json": "c17b66b3dd34294a0331821ab280eb65312dae6af6a8def1dffa3f25a4b4a548",
+        "junit.xml": "73f0d2fa5d9ee2e8f13a611162d672b8b3ba4ee58f753b22f003c2e88d539cbb",
+        "step-full.txt": "6af7e5f23aee52f13456b96200f642bb1438b23fc1f41826e3d5bc14494ef077",
+        "step.txt": "1524256713fcc56649c9f0fd6ed329b65827cab5066ec4dc6ed3478369e2ede0",
+        "gpu.csv": "435a54a0a32dd128421a0d3c0bf8598be93c385eb6cdfdef76a568a668a6965e",
+        "scores-0.npy": "80672aa21083dc24659b81b82157b0e07cc07275c7394742e4accbb8b4f119a3",
+        "scores-1.npy": "80672aa21083dc24659b81b82157b0e07cc07275c7394742e4accbb8b4f119a3"
+      }
+    },
+    {
+      "step": "324916.0",
+      "node": "qh04",
+      "gpu": "RTX 4090",
+      "cards": 1,
+      "framework": "Jittor",
+      "version": "2.0.2",
+      "junit_seconds": 2010.832,
+      "passed": 1,
+      "fallback": 0,
+      "parameter_digest": "3cdcba47a372d1b474a2b18c8cf8775068e397c4ae7b76b34003f8fa04e84475",
+      "buffer_digest": "dbc732f31ae527cf6cf10f2e851dba0e6aad151d5e719084fc7be26aee945346",
+      "raw_sha256": {
+        "candidate.log": "b59e34283281a2023b32617ba6ff1162dc6ef4eb7e5eadfa7bddf2eb9a17cf10",
+        "receipt.json": "1bbe2bba2c893a6ed906843d073871e4d11f2fe9fc6d8862eefb57b825272c7e",
+        "junit.xml": "468fa0ecc6e8cb98eff71ce8f731ea7c0ac7e33d3a478bd7680abedf9580d73a",
+        "step-full.txt": "4e58fedd2249dd58bf19ad92d6b455e09e8b84bc44148c512615c6eb7e9684fc",
+        "step.txt": "277e1fe9be27406a8417b7eb4a2f1fc3a25f5c57d6d856721b740356962a6b26",
+        "gpu.csv": "100bd6dfb1de4647e43e8f281c444dc81cca8098a30e70fbcf62ec3668cefd44",
+        "scores-0.npy": "56adf58ef4bed24f84afef2f7a802fb64a9484a2686c0b93717768aa41108990",
+        "scores-1.npy": "56adf58ef4bed24f84afef2f7a802fb64a9484a2686c0b93717768aa41108990",
+        "dispatch.jsonl": "9c40b5ff8a8f57274f12a161f675813d3291f59a0e7db39f786e57ae40fb403a"
+      }
+    }
+  ],
+  "params": 1676,
+  "buffers": 186,
+  "frequency_differences": [
+    {
+      "key": "model.language_model.rotary_emb.inv_freq",
+      "formula_sha": "af5ba2f0758b3b8783efb310f7f79f1f0eae1c4542aeed9daaeb6b535580be91",
+      "scalar_sha": "dfde8906d04ebe4078a7d68c1594ffcf35c45ebd3bc010a5d825b08e55879779",
+      "candidate_scalar": true,
+      "differ": 1,
+      "ulp": 1
+    },
+    {
+      "key": "model.language_model.rotary_emb_local.inv_freq",
+      "formula_sha": "cc63341a0ac42a60b986ed638fd0d45b838b72fabeffec059c463eac4ed9ea15",
+      "scalar_sha": "c82b2359721e28d88e0524313d53e30230dda0c24e6c4c59061a5931b33d13ef",
+      "candidate_scalar": true,
+      "differ": 1,
+      "ulp": 1
+    }
+  ],
+  "reply_count": 4,
+  "reply_sha256": "8d5b4cec0be773005d1087c4535fd2bd721d401119843ab74ec9d09be2fb6f22",
+  "token_count": 44,
+  "token_ids_sha256": "942413d0574e61a1f6fc0f0a2572f3494c75149188b5ad91c76e9edb04e8f101",
+  "generation_sha": "55fd5c50aa785e226afa03e4507b8d27c0328714c0bd048bc60af9e8813a1173",
+  "inputs_sha256": "9979a6f208b4e9d75a9a86adf4fb071fdd079ce39265c4640a883af9844265c3",
+  "initial_sha256": "978687021c7cb40fc09aaf471e01e684b4dc2ca9de01d6eae42f818200ccfd79",
+  "score_diagnostics": [
+    {
+      "outside": 4185208,
+      "first_outside": 172266,
+      "max_abs": 0.7890625,
+      "total": 11545600
+    },
+    {
+      "outside": 4185208,
+      "first_outside": 172266,
+      "max_abs": 0.7890625,
+      "total": 11545600
+    }
+  ],
+  "atol": 0.01,
+  "rtol": 0.01,
+  "all_scores_finite": true,
+  "scope": "CUDA L1 template functionality only. Independent full-vocabulary score comparison failed. No L2, training or performance credit."
+}
