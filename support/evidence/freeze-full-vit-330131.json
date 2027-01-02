@@ -1,0 +1,111 @@
+{
+  "reference_step": "324945.0",
+  "reference": [
+    {
+      "step": "1/5",
+      "loss": 2.416,
+      "grad_norm": 136.0,
+      "token_acc": 0.5068
+    },
+    {
+      "step": "5/5",
+      "loss": 1.015,
+      "grad_norm": 0.0,
+      "token_acc": 0.6974
+    },
+    {
+      "step": "5/5",
+      "eval_loss": 1.459,
+      "eval_token_acc": 0.5385
+    },
+    {
+      "step": "5/5",
+      "train_loss": 1.295
+    }
+  ],
+  "candidate": {
+    "node": "tests/train/test_freeze.py::test_full_vit",
+    "step": "330131.0",
+    "host": "cscg-qh09",
+    "gpus": 2,
+    "sampled_peak_MiB": [
+      12286,
+      19030
+    ],
+    "sample_period_s": 2,
+    "source": "5b765906cd054fdfdb43b3963148a95c90896ad90cc8186bbccdc8d389fc4b36",
+    "backend": "jittor",
+    "trainable": 631183360,
+    "train_eval": [
+      38,
+      2
+    ],
+    "bf16_calls": 1235,
+    "fallback_after": 0,
+    "pytest_exit": 0,
+    "seconds": 1652.505,
+    "logged": [
+      {
+        "step": "1/5",
+        "loss": 2.425,
+        "grad_norm": 60.98,
+        "token_acc": 0.5137
+      },
+      {
+        "step": "5/5",
+        "loss": 1.016,
+        "grad_norm": 0.0,
+        "token_acc": 0.699
+      },
+      {
+        "step": "5/5",
+        "eval_loss": 1.479,
+        "eval_token_acc": 0.5769
+      },
+      {
+        "step": "5/5",
+        "train_loss": 1.297
+      }
+    ],
+    "checkpoint_sha256": {
+      "model-00001-of-00004.safetensors": "57c566fc889d84bdcf417ef4c55e9c40838008c91b557359305962d7327097c8",
+      "model-00002-of-00004.safetensors": "f278e86aacba76e805e1166d99ddcc0ac47e1ca83d3e157e1b009bade61ca235",
+      "model-00003-of-00004.safetensors": "50d60789ca411774c169cf35960d605ea9a134cc1982cf4a89ffa3ed55d901fb",
+      "model-00004-of-00004.safetensors": "283a9ed82b8a64d6bbb6eafce35f9f4eb7be0a649e3b6309c7a6434b33f84105",
+      "trainer_state.json": "0c93bd876ec39e04331ef9fdeb845c4339204147eff119af58584b67eeec9fbc",
+      "optimizer.pt": "1b9dd2d6438eddc7e0236d38832619233cc81db8f7c2107f8ee3cc4d02bd2b2f",
+      "scheduler.pt": "c8cbe1029ce58a9aa5bbe8ef1efcb936afcb4894e7eb9e4a4fb9d3eb38c64123"
+    },
+    "sha256": {
+      "receipt.json": "b9d198286d55a82b7f01f4b611f69efe6273e556d38acf117c85b777675d39a5",
+      "raw.log": "d50d44903f18b7ad6b933814acf7a3448e16a8e92bf0850e25acd8261ab19b03",
+      "step": "4877ebde7326601c235698f58f10d9630b2df627c19936b55095df6a50e97090",
+      "junit.xml": "7bde0753c2c18f0afdc603b8e5f18c308608e19a5f169054ca88075b19ea7cdd",
+      "memory.csv": "548aa6175910c78b9a99d71235030160c603bffad497fd0cee493fcd32fa9ede"
+    }
+  },
+  "delta": [
+    {
+      "loss": 0.009,
+      "grad_norm": -75.02,
+      "token_acc": 0.0069
+    },
+    {
+      "loss": 0.001,
+      "grad_norm": 0.0,
+      "token_acc": 0.0016
+    },
+    {
+      "eval_loss": 0.02,
+      "eval_token_acc": 0.0384
+    },
+    {
+      "train_loss": 0.002
+    }
+  ],
+  "official_credit": false,
+  "configuration": "Two RTX 4090 GPUs, serial candidate data loader, BF16 LayerNorm training path for width 1280.",
+  "normalization_revision": "King-Wood-Shen/jittor@1272ada35963e1fb048f027f40ff7fd23576f6c4",
+  "reference_file": "freeze-full-vit-328119.json",
+  "delta_definition": "Candidate minus native at logged precision"
+}

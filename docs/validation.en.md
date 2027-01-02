@@ -88,6 +88,8 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [Peer copy retry](../support/evidence/freeze-full-vit-328654.json) · After the copy began waiting for the destination compute stream, 328605.0 passed eight copy tests and both initial evaluation losses were finite. On two RTX 4090 GPUs, 328654.0 passed pytest, saved four model shards plus optimizer and scheduler states, and recorded zero backend fallbacks. Evaluation loss was 1.476 versus 1.459 on native 324945.0. First-step gradient norm (61.51 versus 136) and evaluation token accuracy (0.5769 versus 0.5385) still differ. Numerical acceptance remains open.
 
+[BF16 LayerNorm training](../support/evidence/freeze-full-vit-330131.json) · On two RTX 4090 GPUs, 330131.0 passed pytest, completed five steps and saved four model shards plus optimizer and scheduler states. The serial loader run recorded 1,235 calls to the width-1280 path and zero fallbacks. Compared with native 324945.0, first-step gradient norm was 60.98 versus 136, evaluation loss was 1.479 versus 1.459, and evaluation token accuracy was 0.5769 versus 0.5385. Numerical parity remains unverified.
+
 <a id="freeze-lora-vit-327884"></a>
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit · 327884.0
