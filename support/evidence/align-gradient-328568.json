@@ -1,0 +1,47 @@
+{
+  "node": "tests/train/test_freeze.py::test_full_aligner",
+  "steps": [
+    "328568.0",
+    "328568.1"
+  ],
+  "gpu": "one RTX 4090 reused serially",
+  "full_acceptance": false,
+  "scope": "First two accumulation microbatches, before any optimizer update. Candidate used a serial loader. Comparison on finite values with BF16 widened to FP32.",
+  "candidate_fallback": 0,
+  "matched_initial_parameters": 730,
+  "matched_inputs": 2,
+  "matched_visual_rotary_buffer": true,
+  "matched_language_rotary_digests": false,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "trace_sha256": [
+    "77d9a15a23f2215e3ff1004de2831a75005d34c9df7a1d235490392768998944",
+    "f1273e787089ba18df75434abdb83e4bc187404d95b23ad0f498746d40191e1f"
+  ],
+  "batches": [
+    {
+      "index": 0,
+      "parameters": 6,
+      "gradient_values": 44575744,
+      "gradient_over": 0,
+      "loss_absolute_error": 0.00044912099838256836,
+      "gradient_max_abs": 0.00439453125,
+      "zero_mask_mismatch": 0,
+      "zero_only_native": 0,
+      "zero_only_candidate": 0,
+      "max_at_zero": 0
+    },
+    {
+      "index": 1,
+      "parameters": 6,
+      "gradient_values": 44575744,
+      "gradient_over": 0,
+      "loss_absolute_error": 0.007673501968383789,
+      "gradient_max_abs": 0.00240325927734375,
+      "zero_mask_mismatch": 53994,
+      "zero_only_native": 26662,
+      "zero_only_candidate": 27332,
+      "max_at_zero": 0.0012664794921875
+    }
+  ]
+}
