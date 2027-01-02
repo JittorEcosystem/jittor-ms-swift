@@ -427,6 +427,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 [XComposer 2.5 image branch](../support/evidence/xcomposer-image-327213.en.md) · All 24 tokens matched in 326912.0 and 327213.0. Six tensors were excluded. The original test remains open.
 
+[Phi-4 Mini comparison](../support/evidence/e-astra3-phi4-mini-20261217.en.md) · The six Phi-4 shards require 27.3 GiB for weights alone. The two test bodies differ only in model ID. For test_phi4_mini, PyTorch 247748.0 and Jittor 273882.5 each used one RTX 4090 and passed the second-turn equality assertion across templates. This L1 result counts once, under test_phi4_mini. The original test_phi4 remains open.
+
 [Mistral 7B template comparison](../support/evidence/mistral-7b-328591.json) · For test_mistral_small, PyTorch 328571.0 and Jittor 328591.0 each used one RTX 4090 with Mistral-7B-Instruct-v0.3 in BF16 and the mistral_nemo template. Swift and Jinja produced identical tokens in both turns on both backends. Jittor recorded zero fallbacks. The earlier 7B run 327266.0 failed with the llama template. The original 24B case remains open.
 
 [TeleChat-7B resource substitute](../support/evidence/telechat-7b-328349.json) · In test_telechat, PyTorch 328343.0 and Jittor 328349.0 each used one RTX 4090 with FP16 weights. Both matched the required 207-character answer exactly. Jittor recorded zero fallbacks. The 12B case remains open.

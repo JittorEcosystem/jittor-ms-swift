@@ -2159,6 +2159,15 @@ def unit_lines(registry,lock,english):
                'All 24 tokens matched in 326912.0 and 327213.0. Six tensors were excluded. The original test remains open.'
                if english else '[XComposer 2.5 图像分支](../support/evidence/xcomposer-image-327213.md) · '
                '326912.0 和 327213.0 的 24 个词元相同。该配置排除六项张量，原例仍待验收。'), '']
+    lines += [('[Phi-4 Mini comparison](../support/evidence/e-astra3-phi4-mini-20261217.en.md) · '
+               'The six Phi-4 shards require 27.3 GiB for weights alone. The two test bodies differ only in model ID. '
+               'For test_phi4_mini, PyTorch 247748.0 and Jittor 273882.5 each used one RTX 4090 and passed the '
+               'second-turn equality assertion across templates. This L1 result counts once, under test_phi4_mini. '
+               'The original test_phi4 remains open.'
+               if english else '[Phi-4 Mini 对照](../support/evidence/e-astra3-phi4-mini-20261217.md) · '
+               'Phi-4 的六个分片仅权重就需 27.3 GiB。两项测试的函数体仅模型 ID 不同。'
+               'test_phi4_mini 的 PyTorch 247748.0 和 Jittor 273882.5 各用一张 RTX 4090，均通过两种模板第二轮回复相等的断言。'
+               '这份 L1 结果仅在 test_phi4_mini 下计一次，原版 test_phi4 仍待验收。'), '']
     lines += [('[Mistral 7B template comparison](../support/evidence/mistral-7b-328591.json) · '
                'For test_mistral_small, PyTorch 328571.0 and Jittor 328591.0 each used one RTX 4090 with Mistral-7B-Instruct-v0.3 in BF16 and the mistral_nemo template. '
                'Swift and Jinja produced identical tokens in both turns on both backends. Jittor recorded zero fallbacks. '
