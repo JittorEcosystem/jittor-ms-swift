@@ -94,6 +94,8 @@ The first microbatch loss was 0.33050391 for native and 0.33013940 for the candi
 
 [Candidate 327884.0](../support/evidence/freeze-lora-vit-327884.json) passed pytest on two RTX 4090 GPUs with zero backend fallbacks. The loader used one worker with deferred prefetch. At each of five steps all 256 visual LoRA tensors changed and had finite gradients and both AdamW moments. The adapter was saved. Logged losses at steps 1 and 5 were 7.416 and 7.73. [Native 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) on one GPU logged 2.416 and 1.016. The native receipt captured only the parent process preview. Offline replay attributed 19 training reads to the worker and one read to validation. The reconstructed first update used seven images for native and three for the candidate. With the corrected sampler, offline replay matched all 19 training batches in order, 40 token and label records including validation, and 20 image grid and pixel records. The original native GPU batch trace is unavailable. The loss gap and resume behavior remain unresolved.
 
+[Evaluation audit](../support/evidence/freeze-vit-eval-327884.json) · Native 324801.0 logged 1.461. Both candidates 327606.0 and 327884.0 logged NaN despite successful pytest exits. Offline label selection retained 12 and 14 targets in both branches on both backends. The saved logs cannot locate the first nonfinite value. This case remains unaccepted.
+
 <a id="freeze-lora-vit-327606"></a>
 
 ### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit

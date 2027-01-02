@@ -1,0 +1,155 @@
+{
+  "node": "tests/train/test_freeze.py::test_lora_vit",
+  "accepted": false,
+  "history": {
+    "324801.0": {
+      "raw_sha": "42c8ce6f5a12fe9824eed08420bc7821d790a5f71f35d0ea6f3a8ffeeeadc9d5",
+      "loss": [
+        "2.416",
+        "1.016"
+      ],
+      "eval_loss": "1.461",
+      "finite": true,
+      "token_accuracy": "0.5769"
+    },
+    "vit-327606.0": {
+      "raw_sha": "43a6237e3d84abcd38e92bef31cca19cd87a129ad786b8b3fcb2040c79829fb5",
+      "loss": [
+        "7.416",
+        "7.731"
+      ],
+      "eval_loss": "nan",
+      "finite": false,
+      "token_accuracy": "0.1538"
+    },
+    "vit-327884.0": {
+      "raw_sha": "6acc57b7c4e87fcfc59e584c4341fe8705453dffe2eca58c0520292cc76b3915",
+      "loss": [
+        "7.416",
+        "7.73"
+      ],
+      "eval_loss": "nan",
+      "finite": false,
+      "token_accuracy": "0.1154"
+    }
+  },
+  "scope": "Retained training logs plus offline label selection only. No collator, forward, CUDA replay or loss calculation.",
+  "method": "prepare_logits_to_keep",
+  "source_sha": "ea8d3defb233bcf2df7e5548b6efe16caef36deb404de6b191e32dc0e099c5c9",
+  "line": 1199,
+  "selection_equal": true,
+  "records": [
+    {
+      "mp": false,
+      "index": 0,
+      "labels": "41a1af47e4f1a579d7db7294165fb9ed823c0c34009296262aa7197504cf79f2",
+      "ids": "d20f5c2e35c240edd8bc5bd216829c2d5ad74d9978bd1aec26d6f04d2bdb1ae3",
+      "length": 51,
+      "target_rows": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "keep": 13,
+      "kept_label_shape": [
+        1,
+        13
+      ],
+      "image": false
+    },
+    {
+      "mp": false,
+      "index": 1,
+      "labels": "7df6d46d455fb51248576d4d13ee575186b0f2a6d716e914e4c4f1ca93d5bdd1",
+      "ids": "68315f4bb203d362062dd78d6e4fe579835f8387bb60bc884b719ddd4ce8c17a",
+      "length": 157,
+      "target_rows": [
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155
+      ],
+      "keep": 15,
+      "kept_label_shape": [
+        1,
+        15
+      ],
+      "image": true
+    },
+    {
+      "mp": true,
+      "index": 0,
+      "labels": "41a1af47e4f1a579d7db7294165fb9ed823c0c34009296262aa7197504cf79f2",
+      "ids": "d20f5c2e35c240edd8bc5bd216829c2d5ad74d9978bd1aec26d6f04d2bdb1ae3",
+      "length": 51,
+      "target_rows": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "keep": 13,
+      "kept_label_shape": [
+        1,
+        13
+      ],
+      "image": false
+    },
+    {
+      "mp": true,
+      "index": 1,
+      "labels": "7df6d46d455fb51248576d4d13ee575186b0f2a6d716e914e4c4f1ca93d5bdd1",
+      "ids": "68315f4bb203d362062dd78d6e4fe579835f8387bb60bc884b719ddd4ce8c17a",
+      "length": 157,
+      "target_rows": [
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155
+      ],
+      "keep": 15,
+      "kept_label_shape": [
+        1,
+        15
+      ],
+      "image": true
+    }
+  ]
+}

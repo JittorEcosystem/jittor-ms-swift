@@ -558,7 +558,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{vl_native}]({validation}#grpo-vl-native-328120)'
     grpo_run = 'Minimal GRPO · adapters match, generations differ' if english else '最小 GRPO · 适配器一致，生成结果不同'
     cuda_cell += f'<br>[{grpo_run}]({validation}#grpo-minimal-327685)'
-    vit_run = 'Vision LoRA · modified run only' if english else '视觉 LoRA · 仅变更配置运行通过'
+    vit_run = 'Vision LoRA · nonfinite evaluation loss' if english else '视觉 LoRA · 验证损失非有限'
     cuda_cell += f'<br>[{vit_run}]({validation}#freeze-lora-vit-327884)'
     q38_vision = 'Qwen3.8 vision · 0.8B substitute' if english else 'Qwen3.8 视觉模板 · 0.8B 替代'
     cuda_cell += f'<br>[{q38_vision}]({validation}#qwen38-vision-328692)'
@@ -1806,6 +1806,14 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="freeze-lora-vit-327884"></a>', '', '### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit · 327884.0', '',
               ('[Candidate 327884.0](../support/evidence/freeze-lora-vit-327884.json) passed pytest on two RTX 4090 GPUs with zero backend fallbacks. The loader used one worker with deferred prefetch. At each of five steps all 256 visual LoRA tensors changed and had finite gradients and both AdamW moments. The adapter was saved. Logged losses at steps 1 and 5 were 7.416 and 7.73. [Native 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) on one GPU logged 2.416 and 1.016. The native receipt captured only the parent process preview. Offline replay attributed 19 training reads to the worker and one read to validation. The reconstructed first update used seven images for native and three for the candidate. With the corrected sampler, offline replay matched all 19 training batches in order, 40 token and label records including validation, and 20 image grid and pixel records. The original native GPU batch trace is unavailable. The loss gap and resume behavior remain unresolved.'
                if english else '[候选 327884.0](../support/evidence/freeze-lora-vit-327884.json) 使用两张 RTX 4090，数据加载器以单工作线程延迟预取，通过 pytest，后端回退为零。5 步中每步均观测到全部 256 个视觉 LoRA 张量更新，梯度及 AdamW 两组矩均为有限值，已保存适配器。第 1 和第 5 步日志的损失为 7.416 和 7.73，[原生 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) 单卡对应值为 2.416 和 1.016。原生回执仅保留父进程预览。离线复核另见工作进程训练读图 19 次，验证读图 1 次。按重建顺序，首次更新涉及的图片数为原生 7 张、候选 3 张。采用修正后的采样器离线对照，19 个训练微批顺序、含验证集的 40 条词元和标签、20 张图的网格及像素摘要全部吻合。原生 GPU 作业未保留逐批记录，损失差异及恢复能力仍待核查。'), '']
+    lines += [('[Evaluation audit](../support/evidence/freeze-vit-eval-327884.json) · Native 324801.0 logged 1.461. '
+               'Both candidates 327606.0 and 327884.0 logged NaN despite successful pytest exits. '
+               'Offline label selection retained 12 and 14 targets in both branches on both backends. '
+               'The saved logs cannot locate the first nonfinite value. This case remains unaccepted.'
+               if english else '[验证损失复核](../support/evidence/freeze-vit-eval-327884.json) · 原生 324801.0 为 1.461。'
+               '候选 327606.0 和 327884.0 虽然 pytest 退出成功，验证损失均为 NaN。'
+               '离线核对两端的标签裁剪逻辑，两条分支均保留 12 和 14 个目标。现有日志无法定位首个非有限值，该用例仍未验收。'), '']
+
     lines += ['<a id="freeze-lora-vit-327606"></a>', '', '### Qwen2-VL-7B-Instruct · tests/train/test_freeze.py::test_lora_vit', '',
               ('[Candidate 327606.0](../support/evidence/freeze-lora-vit-327606.json) passed pytest on two RTX 4090 GPUs with zero backend fallbacks after the cross-device scalar and cross-entropy checks passed. It completed five updates and saved an adapter. Only 256 LoRA tensors in visual blocks were trainable. The candidate used zero data loader workers instead of one. [Native 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) used one GPU. Original configuration and gradient and optimizer comparisons remain open.'
                if english else '[候选 327606.0](../support/evidence/freeze-lora-vit-327606.json) 在两张 RTX 4090 上通过跨卡标量和交叉熵检查后通过 pytest，后端回退为零。完成 5 步更新并保存适配器，仅视觉块内的 256 个 LoRA 张量可训练。候选数据加载进程数从 1 改为 0，[原生 324801.0](#execution-compat6-freeze-lora-vit-native-20270101) 使用单卡。原配置运行及梯度、优化器对比仍待验证。'), '']
