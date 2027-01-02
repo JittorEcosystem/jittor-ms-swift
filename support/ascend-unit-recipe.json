@@ -1,0 +1,42 @@
+{
+  "base_framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "changed_files_sha256": {
+    "backends/acl/include/acl_jittor.h": "81cb5f2816024b0824e5fd86df8bcd428cabb0dcaf2e4e98966bb805e521e60f",
+    "backends/acl/include/aclops/acl_code_attributes.h": "924fbae30869f3025f80686a8d6d85b317482c5fc4fb82b54652de0122b0b437",
+    "backends/acl/kernels/native/flashattention_op_acl.cc": "8c651787ef5362eea1a0172ee75284dd35edbd28f7cbdafa21ff98429b9bf314",
+    "backends/acl/kernels/ops/_attributes.py": "5b6009094c041d62a65562ba4f32e91c4938afab35ca8c31da2e52b3192a84a0",
+    "backends/acl/kernels/ops/flashattention_op.py": "fec5d23e61fa42f4fb15c83aac44ba7cf3738a94b704ef9868fcbb7f875b17f8",
+    "backends/acl/kernels/ops/getitem_op.py": "d852c2007546ed7c2217e0e8356f88b8677f402ad7f7447caf0a9caaa694163d",
+    "compat/tests/torch/test_npu_device_protocol.py": "9a11ebacbb02dc5ecc659a13b113fec3c7be8c948baef26167bec59795c61f3c",
+    "compat/tests/torch/test_torch_compat_autograd_semantics.py": "5b6fc999836657b887b7f4f15b2013d1a5e7a250f4415c468be574b87cd9a3c5",
+    "compat/tests/torch/test_torch_compiler_fidelity.py": "66c27274912203b58a31aae2f3702a897445507d35c27a50c0ab5ce5bd8be9e0",
+    "compat/torch/frontend.py": "ecc1a63aea2c4b0b6b66f8e7412da38e07189e532d298f0f500de27570afd358",
+    "compat/torch/grad.py": "616dede54648084a16c4fcab0abe4cf89aaff42a4c1158caa57904b4b2ca9ca8",
+    "compat/torch/installers/compiler.py": "4ee7aa67bde867645cd6ff9b840e4a7c4ea3df2400cf3a06e50a01150f455e27",
+    "compat/torch/installers/core.py": "646315f4c638fd0a207852612721b0ffec97014dd6539b5e479a48723cc8aa61",
+    "compat/torch/installers/cuda/api.py": "54c778f5f54fffb22dd381fa2a8a4647e805f40b7f522f2be73b2fe1d4e83c93",
+    "compat/torch/installers/nn/functional.py": "0c3613dec16eda4b958486437e0d40a40da5f28958cfb82857369a17b9638947",
+    "compat/torch/installers/npu.py": "29f815d5c783fe76d7bfccab02a6bf2b05ae7b3335e461ec465968d695b9ed83",
+    "compat/torch/optimizer_adam.py": "b3a1643a45d0d8bba2b306b44fb3bf2069eba8a6dcab93736a04fa4b05743ac0",
+    "compat/torch/optimizers.py": "14edf14801309dee19789896adfa607de17b28849df87296bd9190851b10c21c",
+    "python/jittor/autograd/checkpoint.py": "bfd845b6f79263e5445b3a9f07c77e411a0febdd981790c9789519c241eb86d7",
+    "src/mem/mem_info.cc": "0facc175e76df780509d66fa8daa524dc5e17520c1b1cd59f447b5bf9cb8f57e",
+    "src/mem/mem_info.h": "5c48f06cd51d00c60d48cabed2fd65191e02d4f624a1b9c9554ca7197e1876a9",
+    "src/ops/unary_op.cc": "fd79e770b1a05bb6ef0ca574be2a08aca7d8b055995798116d206dc45e17e38a",
+    "tests/backends/acl/test_acl_torch_compat.py": "04a1e760b75a8d120c109740228b5095551e02d81d408d0af223fbc3ea998ac9"
+  },
+  "device": "ascend",
+  "framework_source_commit": "818f2c06dc745f16cd02787dd3336436c87f1c14",
+  "id": "ascend-checkpoint-release-v1",
+  "local_source_required": true,
+  "purpose": "Validate first-order checkpoint replay without retaining each temporary graph.",
+  "schema_version": 1,
+  "scope": "official-unit-tests",
+  "source_bundle": {
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-checkpoint-release-public-delta-v1.bundle",
+    "distribution": "public-base-git-delta-bundle",
+    "prerequisite_commit": "2684e972f833ad54a32ca0089370202d0564a2bb",
+    "sha256": "aa38098e370e8cd673f7974aa5f3044d2699d922ef50a30a6fd2eed72f452ef4",
+    "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
+  }
+}

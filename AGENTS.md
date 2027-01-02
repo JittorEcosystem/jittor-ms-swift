@@ -8,7 +8,7 @@
 - Run host tests and wheel/sdist checks. Exclude real device tests unless explicitly configured.
 - Keep raw logs, caches, models and artifacts outside the repository. Stage task files only.
 
-- No private adapter is currently required. Do not register placeholder hooks or modify Swift/Jittor runtime behavior.
+- Explicit opt-in input compatibility may use Swift public register_template for the pinned Swift/HF recipe. Ordinary module import must not register templates or import tensor libraries. Preserve original feature extraction, frozen Swift/Core source, model math, assertions and dependency warnings; verify genuine installed provenance and matching Native/Candidate workflows. Do not register placeholder hooks or change public Torch semantics.
 
 - Keep the fixed support template: concise matrix only, unit tests first, named task rows, per-device links to stable validation anchors. Generate paired support and validation pages together with `tools/support_matrix.py`; retain underlying scope/evidence and task names. New claims still require the existing source/device/evidence gates. Never hand-edit generated statuses.
 

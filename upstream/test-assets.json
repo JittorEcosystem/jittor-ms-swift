@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/modelscope/ms-swift",
+  "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "purpose": "Unchanged non-executable input assets required by the pinned official Ray GKD YAML contract test; not model/engine acceptance.",
+  "consumers": {
+    "tests/megatron/test_ray_gkd.py": [
+      "examples/ray/gkd/rollout_colocate_teacher_colocate.yaml",
+      "examples/ray/gkd/rollout_colocate_teacher_standalone.yaml",
+      "examples/ray/gkd/rollout_separate_teacher_colocate.yaml"
+    ]
+  },
+  "files": {
+    "examples/ray/gkd/rollout_colocate_teacher_colocate.yaml": {
+      "sha256": "fe7a5bf62f7f6af3e81506338f69353176d62a831451a5739d50476e1973c0af",
+      "git_blob_sha1": "7a91006f85f193850395fdc7de6025adda4220ec",
+      "size_bytes": 1283
+    },
+    "examples/ray/gkd/rollout_colocate_teacher_standalone.yaml": {
+      "sha256": "2ebbdcd2aebbfcdd24cc8fcf587db98c41f931d540df131a23f7751a3cc9e8e9",
+      "git_blob_sha1": "d770015cd5b5b1a6ffbef5cf098135df3baf759b",
+      "size_bytes": 1532
+    },
+    "examples/ray/gkd/rollout_separate_teacher_colocate.yaml": {
+      "sha256": "19fa804d54ec0f2ff2fc37fb61d7e741c8dc66e4bd87a0467318799bbabcb460",
+      "git_blob_sha1": "afe47fc44814131da2d8cc679563e0573f4b87c9",
+      "size_bytes": 1245
+    }
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "repository_path": "upstream/snapshot/LICENSE",
+    "upstream_path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+  }
+}

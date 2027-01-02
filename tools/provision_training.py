@@ -123,7 +123,15 @@ def stage_build_source(source, build):
     if not build.exists():
         shutil.copytree(source, build, symlinks=True, ignore=shutil.ignore_patterns('.git'))
 TORCH = '2.11.0+cpu'
-DEPENDENCIES = ('numpy==1.26.4', 'accelerate==1.10.1', 'huggingface-hub==0.35.3', 'tokenizers==0.22.2', 'safetensors==0.8.0', 'astunparse==1.6.3', 'pillow==11.0.0', 'tqdm==4.67.1', 'datasets==3.6.0', 'pyarrow==19.0.1', 'modelscope==1.33.0', 'addict==2.4.0', 'dacite==1.9.2', 'einops==0.8.1', 'pandas==2.2.3', 'simplejson==4.2.0', 'sentencepiece==0.2.1', 'rouge==1.0.1', 'trl==0.21.0', 'transformers==4.56.2', 'peft==0.17.1')
+_RECIPE = json.loads((ROOT / 'compatibility.json').read_bytes())['recipe_versions']
+DEPENDENCIES = tuple(
+    f'{name}=={version}' for name, version in _RECIPE.items() if name != 'ms-swift'
+) + (
+    'huggingface-hub==0.35.3', 'tokenizers==0.22.2', 'safetensors==0.8.0',
+    'astunparse==1.6.3', 'pillow==11.0.0', 'tqdm==4.67.1', 'modelscope==1.33.0',
+    'addict==2.4.0', 'dacite==1.9.2', 'einops==0.8.1', 'pandas==2.2.3',
+    'simplejson==4.2.0', 'sentencepiece==0.2.1', 'rouge==1.0.1',
+)
 RUNTIME_SETUPTOOLS = 'setuptools==80.9.0'
 
 
@@ -148,7 +156,7 @@ def main(argv=None):
     for interpreter in (candidate,oracle,controller):commands.run(args.python,'-m','venv',interpreter.parents[1])
     cached=['--find-links',external(args.wheel_cache)] if args.wheel_cache else []
     for interpreter in (oracle,controller):
-        commands.run(interpreter,'-m','pip','install',*cached,RUNTIME_SETUPTOOLS,'wheel==0.45.1','build==1.2.2.post1','pytest==7.4.4','numpy==1.26.4')
+        commands.run(interpreter,'-m','pip','install',*cached,RUNTIME_SETUPTOOLS,'wheel==0.45.1','build==1.2.2.post1','pytest==7.4.4','numpy=='+_RECIPE['numpy'])
     source=state/'upstream'/lock['library']
     checkout(commands,source,lock['upstream_repository']+'.git',lock['upstream_commit'],args.source_cache)
     sys.path.insert(0,str(ROOT/'tools/training'))
@@ -157,18 +165,19 @@ def main(argv=None):
     (state/'upstream-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
     build=state/'build-source';stage_build_source(source,build)
     wheels=state/'wheels';wheels.mkdir()
-    commands.run(controller,'-m','pip','wheel','--no-deps','--no-build-isolation','--wheel-dir',wheels,build)
+    commands.run(controller,'-m','build','--wheel','--outdir',wheels,build)
     built=list(wheels.glob('*.whl'));require(len(built)==1,'Expected exactly one upstream wheel')
     wheel=built[0]
-    commands.run(oracle,'-m','pip','download','--index-url','https://download.pytorch.org/whl/cpu',
-                 '--only-binary=:all:','--no-deps','--dest',wheels,*cached,'torch=='+TORCH)
+    commands.run(oracle,'-m','pip','download','--extra-index-url','https://download.pytorch.org/whl/cpu',
+                 '--only-binary=:all:','--dest',wheels,*cached,'torch=='+TORCH)
     requirements=[wheel,'torch=='+TORCH,RUNTIME_SETUPTOOLS,'pytest==7.4.4','scipy==1.15.3','wheel==0.45.1',*DEPENDENCIES]
     commands.run(oracle,'-m','pip','wheel','--index-url','https://pypi.org/simple','--no-build-isolation',
                  '--wheel-dir',wheels,'--find-links',wheels,*cached,*requirements)
     install_wheels(commands,candidate,oracle,wheels,requirements)
     commit=lock['framework_source_commit']
-    vcs='git+https://github.com/Jittor/jittor.git@'+commit
-    commands.run(candidate,'-m','pip','install','--no-deps','--no-build-isolation',vcs,vcs+'#subdirectory=compat')
+    vcs='git+'+lock['framework_repository']+'@'+commit
+    commands.run(candidate,'-m','pip','install','--find-links',wheels,*cached,*requirements,
+                 vcs,vcs+'#subdirectory=compat')
     for side,interpreter in (('candidate',candidate),('oracle',oracle),('controller',controller)):
         commands.run(interpreter,'-m','pip','check')
         log=commands.run(interpreter,'-m','pip','list','--format=freeze')

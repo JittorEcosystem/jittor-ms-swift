@@ -6,6 +6,14 @@
 
 先更新登记源，再运行 `python tools/check_support.py`、`python tools/support_matrix.py --update` 和 `python tools/support_matrix.py`。最后运行公开内容扫描及主机测试。不要手改生成页。表格设备格只显示限定状态与覆盖数，点击进入同任务的验证节；单测覆盖数是选定官方节点，示例覆盖数是可核实的不同配置。未核实的数量不显示。
 
+模型生成数据采样的单卡本地 Transformers 适配记录见[任务验收索引](evidence/SAMPLER-SAMPLE-cuda-bounded-20261107.json)。该条目记录四行 JSONL 的有界执行结果；官方 vLLM/4卡/视觉/PRM 与远程数据配置仍未验收，CUDA 支持矩阵保持未验证。
+
+支持升级需要两侧完整 Swift 源码文件哈希、配套版本、core/compat pin、真实硬件、零fallback、完整逐节点测试生命周期、独立Torch对照及审查的数值断言。每个要求节点还须有 `node_placement[node]`：真实device、正整数tensors_observed、single_process worker_scope以及外部原始驻留trace的64位trace_sha256。通用runner现由 `unit_evidence.py` 记录实际测试张量、原始JSONL及来源摘要；父探针、纯主机节点、未物化张量、观测错误和未完整观测的worker不能授予设备支持。Ascend门禁交叉核对生命周期、worker范围、NPU和物理驻留计数；设备端核验原始trace哈希，CI检查内嵌回执而不访问服务器私有路径。分布式场景仍须扩展逐worker验收协议。
+
+字段：runtime_runs以run id索引；scope的test_nodes列出必需节点，runtime_evidence.<device>引用run id。候选oracle_run_id绑定独立oracle；comparison填写kind=official_assertions、reviewed_nodes、description、有限非负atol/rtol。支持partial/unsupported/not_applicable须填写limitations。新条目默认unverified；删除条目和已验收来源变化须显式复核。
+
+用 `python tools/check_support.py` 和 `python tools/support_matrix.py` 检查；`--update` 生成唯一双语支持表。
+
 单测第一节仅统计上游 Swift 官方 `tests` 用例。参数化节点按收集结果计数；L1–L4 有交集，不能相加。CPU/主机行为另列。示例适配、工具合约和设备探针不计入单测。尚无公开原始证据时标“待公开”，上游源码链接只作索引。历史通过不代表当前固定版本通过；失败及未覆盖范围留在对应验证节和固定旧版公开记录。
 
 <a id="validation-template"></a>

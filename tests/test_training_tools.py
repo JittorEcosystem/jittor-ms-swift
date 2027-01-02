@@ -6,11 +6,32 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tomllib
 from types import SimpleNamespace
 
 import pytest
 
+import provision_training
+
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_provisioner_and_package_resolve_the_same_companions():
+    recipe = json.loads((ROOT / 'compatibility.json').read_text(encoding='utf-8'))['recipe_versions']
+    dependencies = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))['project']['dependencies']
+    for name, version in recipe.items():
+        if name == 'ms-swift':
+            continue
+        assert f'{name}=={version}' in dependencies
+        assert f'{name}=={version}' in provision_training.DEPENDENCIES
+
+
+def test_training_protocol_uses_the_declared_framework_source():
+    compatibility = json.loads((ROOT / 'compatibility.json').read_text(encoding='utf-8'))
+    protocol = json.loads((ROOT / 'support/training-protocol.json').read_text(encoding='utf-8'))
+    assert protocol['framework_source_commit'] == compatibility['framework_source_commit']
+    assert protocol['upstream_commit'] == compatibility['upstream_commit']
+    assert 'ascend' in protocol['devices']
 
 
 def load(name, path):
@@ -83,8 +104,9 @@ def test_provision_controller_can_compare_arrays_and_launches_independent_worker
         def __init__(self,state,env):self.state,self.env=state,env
         def run(self,*command,**kwargs):
             command=[str(v) for v in command];calls.append(command)
-            if '--wheel-dir' in command:
-                folder=Path(command[command.index('--wheel-dir')+1]);(folder/'upstream.whl').write_bytes(b'host-fixture')
+            if 'build' in command and '--outdir' in command:
+                folder = Path(command[command.index('--outdir') + 1])
+                (folder / 'upstream.whl').write_bytes(b'host-fixture')
             if 'download' in command:
                 folder=Path(command[command.index('--dest')+1]);(folder/('torch-'+provision.TORCH+'-host.whl')).write_bytes(b'host-fixture')
             path=self.state/('command-%d.txt'%len(calls));path.write_text('host-fixture')
@@ -99,7 +121,8 @@ def test_provision_controller_can_compare_arrays_and_launches_independent_worker
     assert last[1]==str(ROOT/'tools/run_training_protocol.py')
     assert last[last.index('--candidate-python')+1]==str(state/'candidate/bin/python')
     assert last[last.index('--oracle-python')+1]==str(state/'oracle/bin/python')
-    core_install=next(row for row in calls if any('git+https://github.com/Jittor/jittor.git@' in arg for arg in row))
-    pin=json.loads((ROOT/'support/training-protocol.json').read_text())['framework_source_commit']
-    assert core_install[-2:]==['git+https://github.com/Jittor/jittor.git@'+pin,
-                               'git+https://github.com/Jittor/jittor.git@'+pin+'#subdirectory=compat']
+    protocol=json.loads((ROOT/'support/training-protocol.json').read_text())
+    vcs='git+'+protocol['framework_repository']+'@'+protocol['framework_source_commit']
+    assert all('--no-deps' not in row for row in calls)
+    core_install=next(row for row in calls if vcs in row)
+    assert core_install[-2:]==[vcs,vcs+'#subdirectory=compat']

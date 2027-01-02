@@ -45,7 +45,7 @@ def options(argv=None):
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--model', type=Path, required=True)
     parser.add_argument('--runtime', choices=('torch', 'jittor'), default='torch')
-    parser.add_argument('--device', choices=('cpu', 'cuda'), default='cpu')
+    parser.add_argument('--device', choices=('cpu', 'cuda', 'npu'), default='cpu')
     parser.add_argument('--upstream', type=Path)
     parser.add_argument('--wheel', type=Path)
     parser.add_argument('--output', type=Path)
@@ -160,9 +160,9 @@ def run(torch, runner, stack, args):
             raise AssertionError('Actual tensor device mismatch: ' + name)
         if args.runtime == 'jittor':
             value.sync()
-            if value.location() != ('device' if args.device == 'cuda' else 'cpu'):
+            if value.location() != ('cpu' if args.device == 'cpu' else 'device'):
                 raise AssertionError('Physical tensor residency mismatch: ' + name)
-            if jt.core.dispatch_context([value])[0] != args.device:
+            if jt.core.dispatch_context([value])[0] != ('acl' if args.device == 'npu' else args.device):
                 raise AssertionError('Native dispatch device mismatch: ' + name)
         result = np.array(value.detach().cpu().numpy(), copy=True)
         if not np.isfinite(result).all():

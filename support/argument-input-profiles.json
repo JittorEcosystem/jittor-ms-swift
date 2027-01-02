@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "megatron-argument-state-7882-v1": {
+      "format": "swift-megatron-argument-state-v4",
+      "job": 7882,
+      "producer_source_commit": "2b11b79cf479de83335845b6d8cbc58125f8c21e",
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "upstream_files": 532,
+      "consumer_file": "tests/megatron/test_megatron_args.py",
+      "consumer_sha256": "d1074bacf29e4265e008cb025d8abdcb09c94c74e5aa403c20aced15384b878f",
+      "allowed_backends": [
+        "torch"
+      ],
+      "allowed_devices": [
+        "ascend"
+      ],
+      "required_unit_profile": "optional-native-megatron-ray",
+      "input_type": "genuine-sdk-argument-state-only",
+      "is_weights_checkpoint": false,
+      "relative_directory": "Qwen2-7B-Instruct-mcore",
+      "copied_files": [
+        "args.json"
+      ],
+      "original_sdk_api": "MegatronSftArguments(...).save_args(path)",
+      "installation_versions": {
+        "ms-swift": "4.5.2",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "accelerate": "1.10.1",
+        "trl": "0.26.2",
+        "msgspec": "0.19.0",
+        "numpy": "1.26.0",
+        "pyarrow": "19.0.1",
+        "datasets": "3.6.0",
+        "mindspeed": "0.16.0",
+        "megatron-core": "0.16.0",
+        "mcore-bridge": "1.6.3",
+        "ray": "2.60.0",
+        "triton-ascend": "3.2.0",
+        "huggingface-hub": "0.36.2",
+        "torch": "2.7.1",
+        "torch-npu": "2.7.1.post2",
+        "pyyaml": "6.0.3",
+        "modelscope": "1.40.3"
+      },
+      "artifacts_sha256": {
+        "producer": "c9aaa8081b1e5f7cb45027570aac69cd6ccf5d8dca99a97fae2091cf6dcb0bc9",
+        "completion": "0c46d2ed93f50d49ecd73e0a0db8b6cb793408a028c5d92ea51e204c2e13e1bb",
+        "installation_before": "406dda2b2f1aefd3729d45409358aa69d63bd0c18514f97606596a362e3ee15e",
+        "installation_after": "406dda2b2f1aefd3729d45409358aa69d63bd0c18514f97606596a362e3ee15e",
+        "installation_before_bootstrap": "b6dcfb28170fb7532111c699d71899ea12ae3931b490b488232508a2de5c846f",
+        "bootstrap": "6ee396a3ac47dfde638d9dbe8a0e7ad81c58c64b903f929d566651c57f2fe4b2",
+        "metadata_before": "ff47bdb16508bd9b3ba320e5813c5cdb1df6cbaccbc10041fed5b302559a003e",
+        "metadata_after": "2b5bc556ccf1fc402f6a06a281e043827ac4d7f789f3855d1b9b4fa7d8dc938d",
+        "model_source": "ee0730d57298b9cf5e9b7d5139623ccb2e7735adc640e8048c6d936561678552",
+        "terminal": "7b47efa5c4e82411e01cf57eb4d9222108e9deb23555b48604da9a367c2ecda7",
+        "submission": "9efb04fd2596ee87c732c8e509da06887f27a716f73b7f45941cd9ca7aedcee5",
+        "batch": "fb4492b8e3535d9a57ac2cfdbd6f077ba7b4c4d70f9a0dfbf4b3bdbef9e376ae",
+        "generator": "757f708b629d3376b634d95cd3ddef8b6e77917335d2fbf6686cfe857b908c6b",
+        "root_verification": "d2ab2324cddf74745eae18a15e513cb53b655fc8aba9bd9da2ce740b6eab023d",
+        "fresh_main": "5459353b8c9b1f2822ba8f5dae9470636aab7cc17ab4e94bec7847897dea491b"
+      },
+      "argument_file": {
+        "bytes": 37856,
+        "sha256": "d8153fc6ec6c41f24ebe85d38c607f4f7bc1925fb004b004d3cc9a92f603c5bb"
+      },
+      "model_repository": "Qwen/Qwen2-7B-Instruct",
+      "model_commit": "f2826a00ceef68f0f2b946d945ecc0477ce4450c",
+      "config_payloads": {
+        "config.json": {
+          "bytes": 663,
+          "sha256": "8b9a4f6c0acf4854a2d301616d4203039c3d7972cb0a557dae98686b6c3ae4b2",
+          "git_blob_sha1": "ae681edbd9486961e27d023f91d97b15562da7a9"
+        },
+        "generation_config.json": {
+          "bytes": 243,
+          "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+          "git_blob_sha1": "0eb3c536657dcd12626e09eca4b6198c0cbcde1e"
+        }
+      },
+      "scope": "Original whole four argument smoke methods only; both constructors explicitly skip Megatron initialization. The directory name is inherited from original tests; the input is real SDK argument state and contains no MCore weights. No training, checkpoint-loading, candidate or device acceptance."
+    }
+  }
+}

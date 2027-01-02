@@ -22,11 +22,22 @@ def external_new(path):
     if path.exists() or path==ROOT or ROOT in path.parents:raise ValueError('Use a new output outside the repository')
     return path
 
-def transfer_state(model,torch,path):
+
+def _state_tensors(model):
+    # The same object may have several names. No name may identify two entries.
+    values = {}
+    for entries in (model.named_parameters(), model.named_buffers()):
+        for name, tensor in entries:
+            if name in values:
+                raise ValueError('Ambiguous state names: ' + name)
+            values[name] = tensor
+    return values
+
+
+def transfer_state(model, torch, path):
     import numpy as np
-    values=dict(model.named_parameters());buffers=dict(model.named_buffers())
-    if set(values)&set(buffers):raise ValueError('Ambiguous state names')
-    values.update(buffers)
+
+    values = _state_tensors(model)
     with np.load(path,allow_pickle=False) as arrays:
         if set(arrays.files)!=set(values):raise ValueError('Initial state must include all parameters AND buffers, including frozen backbone')
         with torch.no_grad():
@@ -37,17 +48,22 @@ def transfer_state(model,torch,path):
 
 def snapshot(model,torch,jt,device):
     from runtime_context import synchronize
+    from device_runtime import tensor_device
     synchronize(torch,jt,device)
-    values=dict(model.named_parameters());values.update(dict(model.named_buffers()))
-    if not values or any(str(value.device).split(':')[0]!=device for value in values.values()):raise RuntimeError('Model placement differs from requested device')
-    return {name:value.detach().cpu().numpy().copy() for name,value in values.items()}
+    values = _state_tensors(model)
+    expected = tensor_device(device)
+    if not values or any(str(value.device).split(':')[0] != expected for value in values.values()):
+        raise RuntimeError('Model placement differs from requested device')
+    return {name: value.detach().cpu().numpy().copy() for name, value in values.items()}
+
 
 def state_hashes(arrays):
     return {name:hashlib.sha256(value.tobytes()).hexdigest() for name,value in arrays.items()}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--backend',choices=('jittor','torch'),required=True);p.add_argument('--device',choices=('cpu','cuda'),default='cpu')
+    p.add_argument('--backend', choices=('jittor', 'torch'), required=True)
+    p.add_argument('--device', choices=('cpu', 'cuda', 'ascend'), default='cpu')
     p.add_argument('--task',choices=('full-sft','lora-sft'),default='full-sft')
     p.add_argument('--model',type=Path,required=True);p.add_argument('--dataset',type=Path,required=True)
     p.add_argument('--batch',type=positive,default=1);p.add_argument('--max-length',type=positive,default=128)
